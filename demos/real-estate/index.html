@@ -5,7 +5,11 @@
   <meta name="description" content="Демонстрационные предложения. Цены, фотографии и параметры служат примерами и не относятся к реальным объявлениям.">
   <title>Недвижимость в Праге · Praha Estate · Demo</title>
   <link rel="stylesheet" href="estate-market.css?v=1">
-  <script defer src="estate-market.js?v=1"></script>
+  <script defer src="estate-market.js?v=2"></script>
+<link rel="stylesheet" href="../shared/nd-hero-motion.css?v=1">
+<script defer src="../shared/nd-hero-motion.js?v=1"></script>
+<link rel="stylesheet" href="../shared/nd-side-panel.css?v=1">
+<script defer src="../shared/nd-side-panel.js?v=1"></script>
 </head>
 <body>
   <a class="skip" href="#main">К основному содержанию</a>
@@ -15,12 +19,11 @@
     <details class="head-phone"><summary>Меню <span aria-hidden="true">⌄</span></summary><nav aria-label="Меню"><a href="#listings">Объекты</a><a href="#services">Услуги</a><a href="#lead">Контакты</a></nav></details>
   </div></header>
   <main id="main">
-    <section class="hero" aria-labelledby="estate-title"><div class="hero-shell">
+    <section class="hero nd-motion-hero nd-motion-estate" aria-labelledby="estate-title"><div class="nd-motion-layer" aria-hidden="true"><img src="hero-still.webp" alt="" fetchpriority="high" decoding="async"><video data-src="hero-loop.mp4" poster="hero-still.webp" autoplay muted loop playsinline preload="none" disablepictureinpicture tabindex="-1"></video></div><button class="nd-motion-toggle" type="button" data-play="Включить видео" data-pause="Пауза видео" hidden>Включить видео</button><div class="hero-shell">
       <div class="hero-copy"><span class="demo-label">Демо-сайт риелтора</span><h1 id="estate-title">Недвижимость в Праге</h1><p>Выберите район, сравните квартиры и дома, посмотрите детали и попробуйте запись на просмотр.</p>
         <div class="hero-actions"><a class="btn btn-light" href="#listings">Смотреть подборку <span aria-hidden="true">↓</span></a><a class="btn btn-outline" href="#lead">Консультация</a></div>
       </div>
-      <figure class="hero-media"><picture><source media="(max-width:760px)" srcset="assets/market/hero-mobile.webp">
-        <img src="assets/market/hero.webp" alt="Прага · жилые районы" width="1480" height="1000" fetchpriority="high" decoding="async"></picture><button class="hero-video-toggle" type="button" aria-expanded="false" aria-controls="estate-video" data-open-label="Видео об объекте" data-close-label="Закрыть видео" hidden>Видео об объекте</button><video id="estate-video" data-src="assets/videos/realtor-showing-apartment.mp4" aria-label="Видео об объекте" controls playsinline preload="none" hidden></video><figcaption>Прага · жилые районы</figcaption></figure>
+      
     </div></section>
     <section class="section catalog shell" id="listings" aria-labelledby="estate-catalog">
       <div class="section-head"><p class="eyebrow">Подборка объектов</p><h2 id="estate-catalog">Квартиры и дома</h2><p>Демонстрационные предложения. Цены, фотографии и параметры служат примерами и не относятся к реальным объявлениям.</p></div>

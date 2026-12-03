@@ -348,5 +348,62 @@ window.siteCategories = [
     image: "assets/images/categories/bug-fixing.jpg",
     features: ["Баги", "Формы", "Адаптив", "Деплой"],
     demoUrl: "demos/bug-fixing/index.html"
+  },
+  {
+    "id": "venue-finder",
+    "filter": "b2b",
+    "title": "Каталог площадок для мероприятий",
+    "badge": "Новое интерактивное демо",
+    "status": "Рабочее демо",
+    "description": "Поиск площадки по типу события, району и числу гостей. Есть карточка и сохраняемый список площадок.",
+    "price": "Стоимость после брифа",
+    "timeline": "По задаче",
+    "image": "assets/images/restaurant-cafe/hero-food.jpg",
+    "features": [
+      "Фильтры",
+      "Карточка площадки",
+      "Избранное"
+    ],
+    "demoUrl": "demos/venue-finder/index.html",
+    "newDemo": true,
+    "quoteOnly": true
+  },
+  {
+    "id": "kitchen-planner",
+    "filter": "mvp",
+    "title": "Конфигуратор кухни",
+    "badge": "Новое интерактивное демо",
+    "status": "Рабочее демо",
+    "description": "Выбор планировки, фасадов и ширины меняет эскиз. Из выбранных параметров собирается задание.",
+    "price": "Стоимость после брифа",
+    "timeline": "По задаче",
+    "image": "demos/kitchen-planner/thumbnail.svg",
+    "features": [
+      "Интерактивный эскиз",
+      "Выбор фасадов",
+      "Сводка проекта"
+    ],
+    "demoUrl": "demos/kitchen-planner/index.html",
+    "newDemo": true,
+    "quoteOnly": true
+  },
+  {
+    "id": "pet-grooming",
+    "filter": "services",
+    "title": "Груминг-салон Tlapka",
+    "badge": "Новое интерактивное демо",
+    "status": "Рабочее демо",
+    "description": "Услуги, ответы перед первым визитом и демонстрационная запись по размеру собаки и виду ухода.",
+    "price": "Стоимость после брифа",
+    "timeline": "По задаче",
+    "image": "demos/pet-grooming/hero.webp",
+    "features": [
+      "Услуги",
+      "Выбор процедуры",
+      "Демо-запись"
+    ],
+    "demoUrl": "demos/pet-grooming/index.html",
+    "newDemo": true,
+    "quoteOnly": true
   }
 ];

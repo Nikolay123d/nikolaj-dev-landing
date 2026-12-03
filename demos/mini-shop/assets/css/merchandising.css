@@ -1,0 +1,50 @@
+/* ZEVO storefront: light merchandising, preserve dark checkout and product UI contracts. */
+body.zevo-merch{color-scheme:light;--text:#14213a;--muted:#42546f;--soft:#344967;--line:#dce5f1;--panel:#fff;--panel-2:#eef4fc;--bg:#f4f7fc;--bg-soft:#eef4fb;--radius:14px;--cyan:#1159d6;--cyan-2:#1857bd;--green:#13815b;--green-dark:#066042;background:#f4f7fc}
+.zevo-merch :focus-visible{outline:2px solid #0455cc;outline-offset:3px}
+.zevo-demo-bar{display:flex;justify-content:space-between;align-items:center;gap:6px 12px;flex-wrap:wrap;background:#15334f;color:#fff;padding:6px max(14px,calc((100vw - 1200px)/2));font-size:.77rem;line-height:1.35}
+.zevo-demo-bar a{text-decoration:underline;text-underline-offset:2px}
+.zevo-merch .site-header{background:#fff;box-shadow:0 6px 20px #1830550b}
+.zevo-merch .brand-mark{background:#1259d3;color:#fff}
+.zevo-merch .search input,.zevo-merch .header-icon,.zevo-merch .bottom-nav button{background:#f0f5fd;color:#14213a}
+.zevo-merch .search input::placeholder{color:#546781}
+.zevo-merch .page{max-width:1280px;margin-inline:auto}
+.zevo-merch .shop-start{display:grid;gap:12px}
+.zevo-hero{display:grid;grid-template-columns:1.32fr 1fr;min-width:0;background:#143858;color:#fff;border-radius:20px;overflow:hidden}
+.zevo-hero-copy{align-self:center;position:relative;min-width:0;padding:clamp(12px,4vw,47px)}
+.zevo-hero-copy p{margin:0 0 7px;color:#b9daff;font-size:clamp(.57rem,1.3vw,.77rem);font-weight:850;letter-spacing:.13em}
+.zevo-hero-copy h1{max-width:17ch;font-size:clamp(1.34rem,4.1vw,3.8rem);line-height:1.02;letter-spacing:-.05em;margin:0 0 clamp(10px,2.4vw,25px);text-wrap:balance}
+.zevo-hero-media{min-width:0;background:#f0eeea}
+.zevo-hero-media img{width:100%;height:100%;min-height:145px;max-height:380px;object-fit:cover;mix-blend-mode:multiply}
+.zevo-hero-links{display:flex;align-items:center;flex-wrap:wrap;gap:5px 13px}
+.zevo-hero-links a{min-height:44px;display:grid;align-content:center;color:#e8f4ff;font-size:.81rem;font-weight:800;text-decoration:underline;text-underline-offset:4px}
+.zevo-primary{min-height:44px;border:0;border-radius:8px;background:#dfeeff;color:#14314e;padding:5px 11px;font-size:clamp(.69rem,1.75vw,.94rem);font-weight:900;cursor:pointer}
+.zevo-utility{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.zevo-utility :is(a,button){min-height:44px;min-width:0;display:grid;place-items:center;padding:3px;border:1px solid #dbe5f1;border-radius:9px;background:#fff;color:#164879;font-weight:800;font-size:clamp(.66rem,1.9vw,.88rem);white-space:normal;text-align:center}
+.zevo-utility :is(a,button):hover,.zevo-primary:hover{background:#ccedfc}
+.zevo-merch .promo-banners{display:none}
+.zevo-merch .section h2{color:#172944;letter-spacing:-.035em}
+.zevo-merch .eyebrow{color:#205eb4}
+.zevo-merch :is(.product-card,.category-card,.deal,.drawer-panel,.modal-box,.operator-box,.template-info,.trust-card){background:#fff;color:var(--text);border-color:#dbe5f1}
+.zevo-merch .product-card{box-shadow:0 5px 16px #2c5e9410}
+.zevo-merch .product-image{background:#f3f6fb}
+.zevo-merch .product-card h3{min-height:0}
+.zevo-merch .product-promo{color:#465b76}
+.zevo-merch :is(.icon-btn,.btn-ghost,.catalog-filter button,.cart-item,.checkout-summary div,.drawer-head button,.modal-head button){background:#f0f5fd;color:#183853;border-color:#d9e3f2}
+.zevo-merch :is(.cart-mini,.btn-cart){background:#13704f;color:#fff}
+.zevo-merch .cart-mini.in-cart,.zevo-merch .catalog-filter button.active{background:#1159c8;color:#fff}
+.zevo-merch :is(.footer,.bottom-nav){background:#fff;color:#203a59;border-color:#e0e9f4}
+.zevo-merch .form-grid :is(input:not([type=hidden]),textarea,select){background:#f4f7fc;color:#203a59;border:1px solid #dbe5f1}
+.zevo-merch .demo-note,.zevo-merch .form-status{color:#244260;background:#eff6fc;border-color:#dbe5f1}
+@media(max-width:640px){
+ .zevo-merch .header-actions{min-width:0}
+ .zevo-hero{border-radius:14px;grid-template-columns:1.48fr minmax(0,1fr)}
+ .zevo-hero-copy{padding:10px}
+ .zevo-hero-copy p{letter-spacing:.07em}
+ .zevo-hero-links{gap:1px 5px}
+ .zevo-hero-links a{display:none}
+ .zevo-merch .catalog-grid{gap:8px}
+ .zevo-merch .product-actions{grid-template-columns:32px 32px minmax(28px,1fr);gap:3px}
+ .zevo-merch .product-actions button{min-width:0;min-height:44px}
+}
+.zevo-merch :is(.product-detail,.product-detail-shell .detail-media,.product-detail-shell .detail-copy,.contact-card,.cart-summary){background:white;color:var(--text);border-color:#dbe5f1}
+.zevo-merch .product-detail :is(h1,h2,h3){color:#152944}

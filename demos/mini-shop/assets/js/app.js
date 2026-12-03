@@ -464,29 +464,22 @@
     $("#orderSummaryField").value = buildOrderSummary(lines);
     $("#orderItemsJsonField").value = JSON.stringify(orderItems);
     $("#orderTotalField").value = window.ZevoData.price(orderTotal);
-    const orderPayload = {
-      client: data,
-      delivery: data.delivery || "Не вибрано",
-      comment: data.comment || "",
-      items: orderItems,
-      total: orderTotal
-    };
-    let sent = false;
-    try {
-      sent = await sendCheckoutEmail(form);
-    } catch (error) {
-      $("#formStatus").textContent = `Не вдалося відправити заявку через email endpoint: ${error.message}. Перевірте endpoint або залиште demo-safe режим.`;
+    if (!orderItems.length) {
+      $("#formStatus").textContent = "Спочатку додайте товар у кошик.";
       return;
     }
-    const order = window.ZevoCart.addOrder(orderPayload);
+    const order = window.ZevoCart.addOrder({
+      client: { name: "Demo" },
+      delivery: data.delivery || "Demo",
+      items: orderItems,
+      total: orderTotal
+    });
     window.ZevoCart.clear();
     updateBadges();
     renderCartDrawer();
     form.reset();
-    $("#formStatus").innerHTML = sent
-      ? `Заявка <b>${order.id}</b> відправлена. Власник магазину зв'яжеться з вами.`
-      : `Demo-заявку <b>${order.id}</b> збережено локально. Endpoint для email ще не вказано, тому зовнішня відправка не виконувалась.`;
-    toast(sent ? "Заявку відправлено" : "Demo-заявку створено локально");
+    $("#formStatus").textContent = `Демо-замовлення ${order.id} створено на цьому пристрої. Нічого не оплачено й не надіслано. Введені контакти не збережено.`;
+    toast("Демо-замовлення створено");
   }
 
   function buildOrderItems(lines) {
@@ -503,19 +496,6 @@
     const rows = lines.map(({ product, qty, lineTotal }) => `${product.name} x ${qty} = ${window.ZevoData.price(lineTotal)}`);
     rows.push(`Total: ${window.ZevoData.price(window.ZevoCart.total(state.products))}`);
     return rows.join("\n");
-  }
-
-  async function sendCheckoutEmail(form) {
-    const endpoint = form.dataset.emailEndpoint?.trim();
-    if (!endpoint || endpoint.includes("PASTE_")) return false;
-    $("#formStatus").textContent = "Відправляємо заявку...";
-    const response = await fetch(endpoint, {
-      method: "POST",
-      body: new FormData(form),
-      headers: { Accept: "application/json" }
-    });
-    if (!response.ok) throw new Error(`Email endpoint HTTP ${response.status}`);
-    return true;
   }
 
   function updateBadges() {

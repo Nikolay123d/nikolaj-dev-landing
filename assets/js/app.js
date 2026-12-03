@@ -249,7 +249,7 @@ const projects = [
 const projectIds = new Set(projects.map((project) => project.id));
 const categoryProjectSkips = new Set(["bakery-cafe", "tedition-eu", "restaurant-cafe", "renovation", "tours-guides", "delivery-fleet", "beauty-salon"]);
 siteCategories.forEach((category) => {
-  if (!category.demoUrl || projectIds.has(category.id) || categoryProjectSkips.has(category.id)) return;
+  if (category.quoteOnly || !category.demoUrl || projectIds.has(category.id) || categoryProjectSkips.has(category.id)) return;
   projects.push({
     id: category.id,
     group: "template",
@@ -922,7 +922,7 @@ function buildCategoryModal(category) {
       <div>
         <div class="modal-meta stacked">
           <span>${categoryPriceLabel(category, saleActive)}</span>
-          ${category.specialSale ? `<span>обычно ${itemRegularPrice(category, "10 000 Kč / ≈400 €")}</span>` : (saleActive && !category.fixedPrice ? `<span>обычно от 10 000 Kč / ≈400 €</span>` : "")}
+          ${category.specialSale && saleActive ? `<span>обычно ${itemRegularPrice(category, "10 000 Kč / ≈400 €")}</span>` : (saleActive && !category.fixedPrice && !category.quoteOnly && !category.specialSale ? `<span>обычно от 10 000 Kč / ≈400 €</span>` : "")}
           <span>${category.timeline}</span>
           <span>${category.badge}</span>
         </div>
@@ -930,7 +930,7 @@ function buildCategoryModal(category) {
         <ul>${featureList(category.features)}</ul>
         <div class="modal-actions-row">
           ${category.demoUrl ? `<a class="btn dark" href="${category.demoUrl}">Открыть демо ↗</a>` : ""}
-          <button class="btn primary" type="button" data-lead-category="${category.id}" data-sale-source="category_detail_sale">${category.specialSale && saleActive ? "Заказать за 4 000 Kč" : (saleActive && !category.fixedPrice ? "Заказать со скидкой -50%" : "Заказать похожий")}</button>
+          <button class="btn primary" type="button" data-lead-category="${category.id}" data-sale-source="category_detail_sale">${category.quoteOnly ? "Обсудить проект" : category.specialSale && saleActive ? "Заказать за 4 000 Kč" : (saleActive && !category.fixedPrice ? "Заказать со скидкой -50%" : "Заказать похожий")}</button>
         </div>
       </div>
     </div>`;
@@ -962,6 +962,7 @@ function bindModalActions() {
     const startPlan = pricingPlans.find((item) => item.key === "Start");
     button.addEventListener("click", () => {
       const category = siteCategories.find((item) => item.id === button.dataset.leadCategory) || {};
+      if (category.quoteOnly) return openModal("lead", {title: category.title, sourceCta: "catalog_quote"});
       openSaleLead({
         ...category,
         selectedPackage: "Start",
@@ -1157,9 +1158,19 @@ function openLeadFromUrl() {
   }, 120);
 }
 
+const catalogCardArtwork = {
+  "real-estate": "assets/img/catalog-card/real-estate.webp",
+  "restaurant-cafe": "assets/img/catalog-card/restaurant-cafe.webp",
+  "bakery-cafe": "assets/img/catalog-card/bakery-cafe.webp",
+  "renovation": "assets/img/catalog-card/renovation.webp",
+  "tedition-eu": "assets/img/catalog-card/tedition-eu.webp",
+  "mini-shop": "assets/img/catalog-card/mini-shop.webp"
+};
 function renderCategoryVisual(category, lazy = true) {
-  if (category.image) {
-    return `<img class="category-image" src="${category.image}" alt="${category.title}" ${lazy ? "loading=\"lazy\"" : ""}>`;
+  const curated = catalogCardArtwork[category.id];
+  const image = curated || category.image;
+  if (image) {
+    return `<img class="category-image${curated ? " category-image-curated" : ""}" src="${image}" alt="" decoding="async" ${lazy ? 'loading="lazy"' : ''}${curated ? ' width="720" height="540"' : ""}>`;
   }
   return `
     <div class="category-visual tone-${category.imageTone || "default"}" aria-hidden="true">
@@ -1169,7 +1180,8 @@ function renderCategoryVisual(category, lazy = true) {
 }
 
 function categoryPriceLabel(category, saleActive = isSaleActive()) {
-  if (category.specialSale && saleActive) return `по акции ${category.specialSalePrice}`;
+  if (category.quoteOnly) return category.price;
+  if (category.specialSale) return saleActive ? `по акции ${category.specialSalePrice}` : category.specialRegularPrice;
   if (category.fixedPrice) return category.price;
   return saleActive ? "по акции от 5 000 Kč / ≈200 €" : (category.price || "от 10 000 Kč / ≈400 €");
 }
@@ -1206,9 +1218,9 @@ function renderCategories(filter = "all") {
   if (!categoryGrid) return;
   const saleActive = isSaleActive();
   const startPlan = pricingPlans.find((item) => item.key === "Start");
-  const referenceOrder = ["real-estate","mini-shop","restaurant-cafe"];
+  const referenceOrder = ["real-estate","mini-shop","restaurant-cafe","venue-finder","kitchen-planner","pet-grooming"];
   const rank = (category) => { const position = referenceOrder.indexOf(category.id); return position < 0 ? 99 : position; };
-  const list = (filter === "all" ? [...siteCategories] : siteCategories.filter((category) => category.filter === filter)).sort((a,b) => rank(a) - rank(b));
+  const list = (filter === "all" ? [...siteCategories] : siteCategories.filter((category) => filter === "new" ? category.newDemo === true : category.filter === filter)).sort((a,b) => rank(a) - rank(b));
   const limited = studioCatalogMore && filter === "all" && list.length > 6;
   if (studioCatalogMore) {
     studioCatalogMore.hidden = !limited;
@@ -1247,6 +1259,7 @@ function renderCategories(filter = "all") {
   categoryGrid.querySelectorAll("[data-order-category]").forEach((button) => {
     button.addEventListener("click", () => {
       const category = siteCategories.find((item) => item.id === button.dataset.orderCategory) || {};
+      if (category.quoteOnly) return openModal("lead", {title: category.title, sourceCta: "catalog_quote"});
       openSaleLead({
         ...category,
         selectedPackage: "Start",

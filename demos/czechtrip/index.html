@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CzechTrip — однодневные туры по Чехии из Праги</title>
+<title>CzechTrip · Демо однодневных туров</title>
 <meta name="description" content="Однодневные групповые поездки по Чехии и Европе: замки, пещеры, исторические города и готовая программа без самостоятельной подготовки маршрута.">
 <meta property="og:title" content="CzechTrip — туры выходного дня по Чехии">
 <meta property="og:description" content="Выберите поездку, оставьте заявку и получите детали в мессенджере. Демо-прототип сайта для организатора туров.">
@@ -400,8 +400,9 @@ footer li a:hover{color:var(--gold)}
   <link rel="stylesheet" href="../shared/demo-refinement.css?v=responsive-2026-12">
   <link rel="stylesheet" href="../shared/demo-guide.css?v=studio-guide-1">
   <script defer src="../shared/demo-guide.js?v=studio-guide-1"></script>
+  <link rel="stylesheet" href="hospitality.css?v=20261203-1">
 </head>
-<body data-demo-treatment="trip">
+<body data-demo-treatment="trip" class="hospitality-site hospitality-trip">
 <div class="nd-demo-bar" aria-label="Demo controls">
   <a href="../../index.html#work">← Назад к портфолио</a>
   <a class="order" href="../../index.html?lead=1&template=CzechTrip%20Tours%20Landing#contacts">Заказать похожий</a>
@@ -422,10 +423,10 @@ footer li a:hover{color:var(--gold)}
       </nav>
       <div class="hdr-r">
         <div class="msg-row">
-          <a href="https://t.me/czechtrip_demo" class="mi mi-tg" title="Telegram" target="_blank"><svg viewBox="0 0 24 24" fill="white"><path d="M11.944 0A12 12 0 1 0 24 12 12 12 0 0 0 11.944 0zm5.952 7.338-2.021 9.52c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.884.7z"/></svg></a>
-          <a href="https://wa.me/420777000000" class="mi mi-ms" title="WhatsApp" target="_blank"><svg viewBox="0 0 24 24" fill="white"><path d="M11.4.002C8.9-.034 3.245.639 1.035 6.143c-1.006 2.5-1.065 5.744-.977 7.71.088 1.97.32 5.669 3.051 7.675v3.122s-.019.87.538.87c.48 0 1.597-1.22 2.246-2.003 2.36.322 4.226.085 4.447.071 4.887-.552 7.797-3.18 8.165-7.112l.002-.035c.098-1.076.158-3.738-.43-5.824-.78-2.809-2.63-4.783-7.66-4.614l-.019.999c4.474-.147 5.988 1.454 6.647 3.79.524 1.881.464 4.356.375 5.337-.316 3.372-2.798 5.625-7.15 6.11-.179.02-1.888.242-4.1-.076l-.426-.065-.364.367s-1.055 1.19-1.532 1.72v-2.523l-.264-.177C2.885 14.033 2.624 11 2.545 9.15c-.078-1.78.007-4.838.894-7.062C5.108 2.5 7.83 1.013 11.402.998z"/></svg></a>
+          <a href="#flow" class="mi mi-tg" title="Telegram" target="_blank"><svg viewBox="0 0 24 24" fill="white"><path d="M11.944 0A12 12 0 1 0 24 12 12 12 0 0 0 11.944 0zm5.952 7.338-2.021 9.52c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.884.7z"/></svg></a>
+          <a href="#flow" class="mi mi-ms" title="WhatsApp" target="_blank"><svg viewBox="0 0 24 24" fill="white"><path d="M11.4.002C8.9-.034 3.245.639 1.035 6.143c-1.006 2.5-1.065 5.744-.977 7.71.088 1.97.32 5.669 3.051 7.675v3.122s-.019.87.538.87c.48 0 1.597-1.22 2.246-2.003 2.36.322 4.226.085 4.447.071 4.887-.552 7.797-3.18 8.165-7.112l.002-.035c.098-1.076.158-3.738-.43-5.824-.78-2.809-2.63-4.783-7.66-4.614l-.019.999c4.474-.147 5.988 1.454 6.647 3.79.524 1.881.464 4.356.375 5.337-.316 3.372-2.798 5.625-7.15 6.11-.179.02-1.888.242-4.1-.076l-.426-.065-.364.367s-1.055 1.19-1.532 1.72v-2.523l-.264-.177C2.885 14.033 2.624 11 2.545 9.15c-.078-1.78.007-4.838.894-7.062C5.108 2.5 7.83 1.013 11.402.998z"/></svg></a>
           <a href="https://www.facebook.com/" class="mi mi-fb" title="Facebook" target="_blank"><svg viewBox="0 0 24 24" fill="white"><path d="M24 12.073C24 5.404 18.627 0 12 0S0 5.404 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.79-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.885v2.272h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg></a>
-          <a href="https://wa.me/420777000000" class="mi mi-wa" title="WhatsApp" target="_blank"><svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></a>
+          <a href="#flow" class="mi mi-wa" title="WhatsApp" target="_blank"><svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></a>
         </div>
         <a href="#" class="btn btn-gold btn-sm" onclick="openBook(null,event)">Забронировать</a>
         <button class="ham" id="ham" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mm"><span></span><span></span><span></span></button>
@@ -444,72 +445,21 @@ footer li a:hover{color:var(--gold)}
   <div class="mm-sub">
     <a href="#" class="btn btn-gold btn-full" onclick="closeMM();openBook(null,event)">Забронировать место</a>
     <div class="mm-msgs">
-      <a href="https://t.me/czechtrip_demo" class="mm-msg" target="_blank">Telegram</a>
+      <a href="#flow" class="mm-msg" target="_blank">Telegram</a>
       <a href="https://www.facebook.com/" class="mm-msg" target="_blank">Facebook</a>
-      <a href="https://wa.me/420777000000" class="mm-msg" target="_blank">WhatsApp</a>
+      <a href="#flow" class="mm-msg" target="_blank">WhatsApp</a>
     </div>
   </div>
 </div>
 
 <!-- ══ HERO ══ -->
-<section id="hero">
-  <div class="hero-scene">
-    <video class="hero-video-bg" muted loop playsinline preload="none" poster="../../assets/img/czechtrip/preview.svg" data-video-src="../../assets/videos/czechtrip-hero.mp4"></video>
-    <div class="hero-photo-grid" aria-hidden="true">
-      <div class="hero-photo big" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Lednice_%28Eisgrub%29_-_z%C3%A1mek.JPG/960px-Lednice_%28Eisgrub%29_-_z%C3%A1mek.JPG')"></div>
-      <div class="hero-photo" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Propast_Macocha_02.jpg/640px-Propast_Macocha_02.jpg')"></div>
-      <div class="hero-photo" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Historic_Centre_of_%C4%8Cesk%C3%BD_Krumlov-111747.jpg/800px-Historic_Centre_of_%C4%8Cesk%C3%BD_Krumlov-111747.jpg')"></div>
-    </div>
-    <div class="hero-route-card">
-      <span class="route-pill">Ближайшая поездка</span>
-      <div class="route-copy"><strong>Леднице + Моравский карст</strong> · 1 день · программа, время и место сбора заранее</div>
-    </div>
-  </div>
-  
-<div class="hero-in">
-      <div class="hero-grid">
-        <div class="hero-left">
-          <span class="lbl">Туры выходного дня · Чехия</span>
-          <h1 class="hero-title">Готовый день<br> по Чехии<br> <em>без лишней</em><br> подготовки.</h1>
-          <p class="hero-sub">Вы выбираете поездку, оставляете заявку и получаете детали в мессенджере. Маршрут, программа, время и место сбора уже подготовлены.</p>
-          <div class="hero-cta">
-            <a href="#tours" class="btn btn-gold">Ближайшие туры</a>
-            <a href="#" class="btn btn-ghost-w" onclick="openBook(null,event)">Забронировать место</a>
-          </div>
-          <div class="hero-stats">
-            <div class="hs-item"><span class="hs-num">Demo</span><span class="hs-lbl">Прототип</span></div>
-            <div class="hs-item"><span class="hs-num">1 день</span><span class="hs-lbl">Формат</span></div>
-            <div class="hs-item"><span class="hs-num">12</span><span class="hs-lbl">Направлений</span></div>
-            <div class="hs-item"><span class="hs-num">TG/WA</span><span class="hs-lbl">Связь</span></div>
-          </div>
-        </div>
-        <div>
-          <div class="hero-card">
-            <div class="hc-badge"><div class="hc-dot"></div>Ближайшая поездка</div>
-            <div class="hc-title">Замок Леднице + Моравский карст</div>
-            <div class="hc-meta">
-              <div class="hc-row"><span class="hc-icon">◈</span><span>Дата: <strong>16 мая 2026</strong></span></div>
-              <div class="hc-row"><span class="hc-icon">◈</span><span>Время: <strong>7:30 — 19:30</strong></span></div>
-              <div class="hc-row"><span class="hc-icon">◈</span><span>Формат: <strong>Групповая поездка</strong></span></div>
-              <div class="hc-row"><span class="hc-icon">◈</span><span>Маршрут: замок, пещера, лодка</span></div>
-            </div>
-            <div class="hc-price">
-              <span class="hc-price-num">1 650</span>
-              <div><div style="font-family:'Cormorant',serif;font-size:1.1rem;color:var(--gold)">Kč</div><div class="hc-price-unit">/ человек</div></div>
-            </div>
-            <div class="seats-wrap">
-              <div class="seats-bar"><div class="seats-fill"></div></div>
-              <div class="seats-txt">⚡ Осталось несколько мест</div>
-            </div>
-            <div class="hc-btns">
-              <a href="#feat" class="btn btn-ghost btn-sm" style="justify-content:center">Программа</a>
-              <a href="#" class="btn btn-gold btn-sm" style="justify-content:center" onclick="openBook('Замок Леднице + Моравский карст (16.05.2026)',event)">Забронировать</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-</section>
+<section id="hero" class="hero ht-hero">
+   <div class="ht-grid">
+     <div class="ht-copy"><span class="ht-eyebrow">CzechTrip · Маршруты из Праги</span><h1>Чехия<br><em>на один день.</em></h1>
+     <p class="ht-lead">Замки, карстовые пещеры и старые города. Выберите направление, откройте программу и попробуйте путь до заявки.</p><div class="ht-actions"><a class="ht-btn" href="#tours">Выбрать маршрут</a><a class="ht-btn alt" href="#feat">Пример маршрута</a></div><ul class="ht-meta"><li>Старт из Праги · пример</li><li>Демо маршрутов</li></ul></div>
+     <figure class="ht-visual"><img src="scene-0.svg" width="960" height="720" alt="Авторская иллюстрация замка и холмов" loading="eager" fetchpriority="high"><figcaption>Иллюстрация для демо</figcaption></figure>
+   </div>
+ </section>
 
 <!-- MARQUEE -->
 <div class="marquee-wrap">
@@ -522,7 +472,7 @@ footer li a:hover{color:var(--gold)}
     <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem;gap:2rem;flex-wrap:wrap">
       <div>
         <span class="lbl">Расписание</span>
-        <h2>Ближайшие поездки</h2>
+        <h2>Выберите маршрут</h2><p data-ht-note>Маршруты, цены и сроки показаны как примеры. Демо не продаёт реальные билеты.</p>
       </div>
       <p style="max-width:340px">Выберите направление и оставьте заявку — место подтвердим в мессенджере.</p>
     </div>
@@ -539,29 +489,10 @@ footer li a:hover{color:var(--gold)}
 </section>
 
 <!-- ══ VIDEO ══ -->
-<section id="vid-sec">
-  <div class="vid-full">
-    <div class="vid-media">
-      <video id="myVid" muted loop playsinline preload="none" poster="https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Prague_07-2016_view_from_Lesser_Town_Tower_of_Charles_Bridge_img3.jpg/1280px-Prague_07-2016_view_from_Lesser_Town_Tower_of_Charles_Bridge_img3.jpg"><source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4"></video>
-      <div class="vid-play" id="vidBtn" onclick="toggleVid()">
-        <div class="vp-ring">
-          <svg viewBox="0 0 24 24" fill="white"><polygon points="8,5 19,12 8,19"/></svg>
-        </div>
-      </div>
-    </div>
-    <div class="vid-content">
-      <span class="lbl">Видео-фон</span>
-      <h2>Маршрут<br><em style="font-style:italic;color:var(--gold)">как готовый день</em></h2>
-      <span class="gold-line"></span>
-      <p>Демо-видео включено как рабочий фон, чтобы секция не была битой. Для финальной версии нужно поставить короткий ролик организатора из поездок по Чехии.</p>
-      <p style="margin-top:1rem">Видео работает как лёгкий фон: autoplay, muted, loop и poster-фото остаётся fallback, если ролик не загрузится.</p>
-      <div style="display:flex;gap:.75rem;flex-wrap:wrap;margin-top:2.5rem">
-        <a href="#tours" class="btn btn-gold">Выбрать тур</a>
-        <a href="#" class="btn btn-ghost" onclick="openBook(null,event)">Забронировать</a>
-      </div>
-    </div>
-  </div>
-</section>
+<section id="vid-sec" class="ht-section"><div class="cnt"><h2>Как устроен день</h2><ol class="ht-steps">
+ <li><b>01 · Старт</b><span>Место встречи и время видны в программе.</span></li>
+ <li><b>02 · Маршрут</b><span>Заранее понятны остановки и свободное время.</span></li>
+ <li><b>03 · Возвращение</b><span>В карточке можно указать примерное время возвращения.</span></li></ol></div></section>
 
 
 
@@ -574,12 +505,12 @@ footer li a:hover{color:var(--gold)}
       <p style="max-width:420px">Замки, курортные города, пещеры и красивые места рядом с Чехией. Конкретные даты и цены клиент сможет обновлять под расписание.</p>
     </div>
     <div class="dest-grid">
-      <a class="dest-card" href="#tours" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Lednice_%28Eisgrub%29_-_z%C3%A1mek.JPG/960px-Lednice_%28Eisgrub%29_-_z%C3%A1mek.JPG')"><div class="dest-body"><h3>Замки Чехии</h3><p>Леднице, Крумлов и другие маршруты выходного дня.</p></div></a>
-      <a class="dest-card" href="#tours" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Karlovy_Vary_Czech.jpg/960px-Karlovy_Vary_Czech.jpg')"><div class="dest-body"><h3>Карловы Вары</h3><p>Курортная прогулка, колоннады и свободное время.</p></div></a>
-      <a class="dest-card" href="#tours" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Propast_Macocha_02.jpg/640px-Propast_Macocha_02.jpg')"><div class="dest-body"><h3>Моравский карст</h3><p>Пещеры, пропасть Мацоха и природный маршрут.</p></div></a>
-      <a class="dest-card" href="#tours" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Historic_Centre_of_%C4%8Cesk%C3%BD_Krumlov-111747.jpg/800px-Historic_Centre_of_%C4%8Cesk%C3%BD_Krumlov-111747.jpg')"><div class="dest-body"><h3>Чешский Крумлов</h3><p>Исторический центр, замок и видовые точки.</p></div></a>
-      <a class="dest-card" href="#tours" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Prague_07-2016_view_from_Lesser_Town_Tower_of_Charles_Bridge_img3.jpg/960px-Prague_07-2016_view_from_Lesser_Town_Tower_of_Charles_Bridge_img3.jpg')"><div class="dest-body"><h3>Прага и природа</h3><p>Вечерние маршруты, мосты, парки и фотопрогулки.</p></div></a>
-      <a class="dest-card" href="#tours" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/100130_150006_Dresden_Frauenkirche_winter_blue_sky-2.jpg/960px-100130_150006_Dresden_Frauenkirche_winter_blue_sky-2.jpg')"><div class="dest-body"><h3>Дрезден / Вена</h3><p>Городские поездки за границу — как отдельное направление.</p></div></a>
+      <a class="dest-card" href="#tours" style="background-image:url('scene-3.svg')"><div class="dest-body"><h3>Замки Чехии</h3><p>Леднице, Крумлов и другие маршруты выходного дня.</p></div></a>
+      <a class="dest-card" href="#tours" style="background-image:url('scene-0.svg')"><div class="dest-body"><h3>Карловы Вары</h3><p>Курортная прогулка, колоннады и свободное время.</p></div></a>
+      <a class="dest-card" href="#tours" style="background-image:url('scene-0.svg')"><div class="dest-body"><h3>Моравский карст</h3><p>Пещеры, пропасть Мацоха и природный маршрут.</p></div></a>
+      <a class="dest-card" href="#tours" style="background-image:url('scene-2.svg')"><div class="dest-body"><h3>Чешский Крумлов</h3><p>Исторический центр, замок и видовые точки.</p></div></a>
+      <a class="dest-card" href="#tours" style="background-image:url('scene-2.svg')"><div class="dest-body"><h3>Прага и природа</h3><p>Вечерние маршруты, мосты, парки и фотопрогулки.</p></div></a>
+      <a class="dest-card" href="#tours" style="background-image:url('scene-3.svg')"><div class="dest-body"><h3>Дрезден / Вена</h3><p>Городские поездки за границу — как отдельное направление.</p></div></a>
     </div>
   </div>
 </section>
@@ -591,7 +522,7 @@ footer li a:hover{color:var(--gold)}
       <div>
         <span class="lbl">Детально</span>
         <div class="bdgs">
-          <span class="bdg">16 мая 2026</span>
+          <span class="bdg">пример даты</span>
           <span class="bdg">1 день</span>
           <span class="bdg">1 650 Kč</span>
           <span class="bdg">Группа</span>
@@ -600,8 +531,8 @@ footer li a:hover{color:var(--gold)}
         <span class="gold-line"></span>
         <p class="feat-desc">За один день — один из красивейших замков Чехии и природные чудеса Моравского карста: пещера Пунква, пропасть Мацоха и лодка по подземной реке.</p>
         <div class="feat-cta">
-          <a href="#" class="btn btn-gold" onclick="openBook('Замок Леднице + Моравский карст (16.05.2026)',event)">Забронировать место</a>
-          <a href="https://t.me/czechtrip_demo" class="btn btn-ghost" target="_blank">Написать в Telegram</a>
+          <a href="#" class="btn btn-gold" onclick="openBook('Замок Леднице + Моравский карст (пример даты)',event)">Забронировать место</a>
+          <a href="#flow" class="btn btn-ghost" target="_blank">Написать в Telegram</a>
         </div>
       </div>
       <div>
@@ -747,11 +678,11 @@ footer li a:hover{color:var(--gold)}
         <span class="gold-line"></span>
         <p>Оставьте заявку или напишите напрямую — отвечу и подтвержу детали поездки.</p>
         <div class="msg-btns">
-          <a href="https://t.me/czechtrip_demo" class="mbl mbl-tg" target="_blank">
+          <a href="#flow" class="mbl mbl-tg" target="_blank">
             <span class="mbl-ico"><svg viewBox="0 0 24 24" fill="white"><path d="M11.944 0A12 12 0 1 0 24 12 12 12 0 0 0 11.944 0zm5.952 7.338-2.021 9.52c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.884.7z"/></svg></span>
             <div class="mbl-text">Telegram<small>Написать в Telegram</small></div>
           </a>
-          <a href="https://wa.me/420777000000" class="mbl mbl-wa" target="_blank">
+          <a href="#flow" class="mbl mbl-wa" target="_blank">
             <span class="mbl-ico"><svg viewBox="0 0 24 24" fill="white"><path d="M11.4.002C8.9-.034 3.245.639 1.035 6.143c-1.006 2.5-1.065 5.744-.977 7.71.088 1.97.32 5.669 3.051 7.675v3.122s-.019.87.538.87c.48 0 1.597-1.22 2.246-2.003 2.36.322 4.226.085 4.447.071 4.887-.552 7.797-3.18 8.165-7.112l.002-.035c.098-1.076.158-3.738-.43-5.824-.78-2.809-2.63-4.783-7.66-4.614l-.019.999c4.474-.147 5.988 1.454 6.647 3.79.524 1.881.464 4.356.375 5.337-.316 3.372-2.798 5.625-7.15 6.11-.179.02-1.888.242-4.1-.076l-.426-.065-.364.367s-1.055 1.19-1.532 1.72v-2.523l-.264-.177C2.885 14.033 2.624 11 2.545 9.15c-.078-1.78.007-4.838.894-7.062C5.108 2.5 7.83 1.013 11.402.998z"/></svg></span>
             <div class="mbl-text">WhatsApp<small>+420 XXX XXX XXX</small></div>
           </a>
@@ -759,7 +690,7 @@ footer li a:hover{color:var(--gold)}
             <span class="mbl-ico"><svg viewBox="0 0 24 24" fill="white"><path d="M24 12.073C24 5.404 18.627 0 12 0S0 5.404 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.79-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.885v2.272h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg></span>
             <div class="mbl-text">Facebook<small>Messenger</small></div>
           </a>
-          <a href="https://wa.me/420777000000" class="mbl mbl-wa" target="_blank">
+          <a href="#flow" class="mbl mbl-wa" target="_blank">
             <span class="mbl-ico"><svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></span>
             <div class="mbl-text">WhatsApp<small>+420 XXX XXX XXX</small></div>
           </a>
@@ -778,7 +709,7 @@ footer li a:hover{color:var(--gold)}
         <div class="fg"><label>Выберите тур *</label>
           <select id="fi-tour">
             <option value="">— выберите поездку —</option>
-            <option>Замок Леднице + Моравский карст (16.05.2026)</option>
+            <option>Замок Леднице + Моравский карст (пример даты)</option>
             <option>Карловы Вары на 1 день</option>
             <option>Дрезден + шопинг</option>
             <option>Чешский Крумлов</option>
@@ -804,10 +735,10 @@ footer li a:hover{color:var(--gold)}
   </div>
   <a href="#" class="btn btn-gold btn-full btn-sm" onclick="openBook(null,event);document.getElementById('fcta').classList.remove('vis')">Забронировать место</a>
   <div class="fcta-msgs">
-    <a href="https://t.me/czechtrip_demo" class="mi mi-tg" target="_blank"><svg viewBox="0 0 24 24" fill="white"><path d="M11.944 0A12 12 0 1 0 24 12 12 12 0 0 0 11.944 0zm5.952 7.338-2.021 9.52c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.884.7z"/></svg></a>
-    <a href="https://wa.me/420777000000" class="mi mi-ms" target="_blank"><svg viewBox="0 0 24 24" fill="white"><path d="M11.4.002C8.9-.034 3.245.639 1.035 6.143c-1.006 2.5-1.065 5.744-.977 7.71.088 1.97.32 5.669 3.051 7.675v3.122s-.019.87.538.87c.48 0 1.597-1.22 2.246-2.003 2.36.322 4.226.085 4.447.071 4.887-.552 7.797-3.18 8.165-7.112l.002-.035c.098-1.076.158-3.738-.43-5.824-.78-2.809-2.63-4.783-7.66-4.614l-.019.999c4.474-.147 5.988 1.454 6.647 3.79.524 1.881.464 4.356.375 5.337-.316 3.372-2.798 5.625-7.15 6.11-.179.02-1.888.242-4.1-.076l-.426-.065-.364.367s-1.055 1.19-1.532 1.72v-2.523l-.264-.177C2.885 14.033 2.624 11 2.545 9.15c-.078-1.78.007-4.838.894-7.062C5.108 2.5 7.83 1.013 11.402.998z"/></svg></a>
+    <a href="#flow" class="mi mi-tg" target="_blank"><svg viewBox="0 0 24 24" fill="white"><path d="M11.944 0A12 12 0 1 0 24 12 12 12 0 0 0 11.944 0zm5.952 7.338-2.021 9.52c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.884.7z"/></svg></a>
+    <a href="#flow" class="mi mi-ms" target="_blank"><svg viewBox="0 0 24 24" fill="white"><path d="M11.4.002C8.9-.034 3.245.639 1.035 6.143c-1.006 2.5-1.065 5.744-.977 7.71.088 1.97.32 5.669 3.051 7.675v3.122s-.019.87.538.87c.48 0 1.597-1.22 2.246-2.003 2.36.322 4.226.085 4.447.071 4.887-.552 7.797-3.18 8.165-7.112l.002-.035c.098-1.076.158-3.738-.43-5.824-.78-2.809-2.63-4.783-7.66-4.614l-.019.999c4.474-.147 5.988 1.454 6.647 3.79.524 1.881.464 4.356.375 5.337-.316 3.372-2.798 5.625-7.15 6.11-.179.02-1.888.242-4.1-.076l-.426-.065-.364.367s-1.055 1.19-1.532 1.72v-2.523l-.264-.177C2.885 14.033 2.624 11 2.545 9.15c-.078-1.78.007-4.838.894-7.062C5.108 2.5 7.83 1.013 11.402.998z"/></svg></a>
     <a href="https://www.facebook.com/" class="mi mi-fb" target="_blank"><svg viewBox="0 0 24 24" fill="white"><path d="M24 12.073C24 5.404 18.627 0 12 0S0 5.404 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.79-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.491 0-1.956.93-1.956 1.885v2.272h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg></a>
-    <a href="https://wa.me/420777000000" class="mi mi-wa" target="_blank"><svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></a>
+    <a href="#flow" class="mi mi-wa" target="_blank"><svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></a>
   </div>
 </div>
 
@@ -832,7 +763,7 @@ footer li a:hover{color:var(--gold)}
       <div class="fg"><label>Тур *</label>
         <select id="mb-tour">
           <option value="">— выберите поездку —</option>
-          <option>Замок Леднице + Моравский карст (16.05.2026)</option>
+          <option>Замок Леднице + Моравский карст (пример даты)</option>
           <option>Карловы Вары на 1 день</option>
           <option>Дрезден + шопинг</option>
           <option>Чешский Крумлов</option>
@@ -882,10 +813,10 @@ footer li a:hover{color:var(--gold)}
       <div>
         <h4>Связаться</h4>
         <ul>
-          <li><a href="https://t.me/czechtrip_demo" target="_blank">Telegram</a></li>
-          <li><a href="https://wa.me/420777000000" target="_blank">WhatsApp</a></li>
+          <li><a href="#flow" target="_blank">Telegram</a></li>
+          <li><a href="#flow" target="_blank">WhatsApp</a></li>
           <li><a href="https://www.facebook.com/" target="_blank">Facebook</a></li>
-          <li><a href="https://wa.me/420777000000" target="_blank">WhatsApp</a></li>
+          <li><a href="#flow" target="_blank">WhatsApp</a></li>
           <li><a href="#contact">Форма заявки</a></li>
         </ul>
       </div>
@@ -911,7 +842,7 @@ const S={
 
 // ── DATA ──
 const tours=[
-  {id:1,cat:['castle','cave','weekend'],scene:'castle',title:'Замок Леднице + Моравский карст',date:'16.05.2026',price:'1 650 Kč',pn:'/ чел.',desc:'Замок, парк, пещера Пунква, пропасть Мацоха и лодка по подземной реке.',hot:true},
+  {id:1,cat:['castle','cave','weekend'],scene:'castle',title:'Замок Леднице + Моравский карст',date:'пример даты',price:'1 650 Kč',pn:'/ чел.',desc:'Замок, парк, пещера Пунква, пропасть Мацоха и лодка по подземной реке.',hot:true},
   {id:2,cat:['city','weekend'],scene:'city',title:'Карловы Вары на 1 день',date:'Скоро',price:'уточняется',pn:'',desc:'Курортный город, термальные источники, красивые виды и свободное время.',hot:false},
   {id:3,cat:['city','weekend'],scene:'panorama',title:'Дрезден + шопинг',date:'Скоро',price:'уточняется',pn:'',desc:'Городская прогулка, свободное время и комфортная поездка за границу.',hot:false},
   {id:4,cat:['castle','city'],scene:'bridge',title:'Чешский Крумлов',date:'Скоро',price:'уточняется',pn:'',desc:'Исторический замок, красивейший город Чехии, виды и прогулка.',hot:false},
@@ -963,17 +894,17 @@ const faqs=[
 
 // ── RENDER ──
 const P={
-  castle:'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Lednice_%28Eisgrub%29_-_z%C3%A1mek.JPG/960px-Lednice_%28Eisgrub%29_-_z%C3%A1mek.JPG',
-  cave:'https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Propast_Macocha_02.jpg/640px-Propast_Macocha_02.jpg',
-  city:'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Karlovy_Vary_Czech.jpg/960px-Karlovy_Vary_Czech.jpg',
-  nature:'https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Prague_07-2016_view_from_Lesser_Town_Tower_of_Charles_Bridge_img3.jpg/960px-Prague_07-2016_view_from_Lesser_Town_Tower_of_Charles_Bridge_img3.jpg',
-  panorama:'https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/100130_150006_Dresden_Frauenkirche_winter_blue_sky-2.jpg/960px-100130_150006_Dresden_Frauenkirche_winter_blue_sky-2.jpg',
-  bridge:'https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Historic_Centre_of_%C4%8Cesk%C3%BD_Krumlov-111747.jpg/800px-Historic_Centre_of_%C4%8Cesk%C3%BD_Krumlov-111747.jpg',
-  park:'https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Prague_07-2016_view_from_Lesser_Town_Tower_of_Charles_Bridge_img3.jpg/960px-Prague_07-2016_view_from_Lesser_Town_Tower_of_Charles_Bridge_img3.jpg'
+  castle:'scene-3.svg',
+  cave:'scene-0.svg',
+  city:'scene-0.svg',
+  nature:'scene-2.svg',
+  panorama:'scene-3.svg',
+  bridge:'scene-2.svg',
+  park:'scene-2.svg'
 };
 function photoBg(k){return P[k]||P.castle}
 
-function svgBg(k){return `<div class="photo-bg" style="position:absolute;inset:0;background-image:url('${photoBg(k)}')"></div><span class="img-credit">Wikimedia</span>`}
+function svgBg(k){return `<div class="photo-bg" style="position:absolute;inset:0;background-image:url('${photoBg(k)}')"></div><span class="img-credit">Иллюстрация</span>`}
 
 function renderTours(cat){
   const g=document.getElementById('tgrid');
@@ -982,7 +913,7 @@ function renderTours(cat){
     <div class="tc-card">
       <div class="tc-img">
         <div class="tc-img-inner" style="position:relative;height:100%">${svgBg(t.scene)}</div>
-        ${t.hot?'<span class="tc-tag">🔥 16 мая</span>':'<span class="tc-tag tc-tag-soon">Скоро</span>'}
+        ${t.hot?'<span class="tc-tag">пример даты</span>':'<span class="tc-tag tc-tag-soon">Скоро</span>'}
       </div>
       <div class="tc-body">
         <div class="tc-name">${t.title}</div>
@@ -1091,17 +1022,6 @@ function openBook(name,e){
   openModal('bookModal');
 }
 
-// VIDEO
-let vidOn=false;
-function toggleVid(){
-  const v=document.getElementById('myVid'),btn=document.getElementById('vidBtn');
-  if(vidOn){v.pause();btn.classList.remove('hidden');vidOn=false;}
-  else{v.play().then(()=>{btn.classList.add('hidden');vidOn=true;}).catch(()=>{v.muted=true;v.play().then(()=>{btn.classList.add('hidden');vidOn=true;});});}
-}
-document.getElementById('myVid').addEventListener('click',toggleVid);
-document.getElementById('myVid').addEventListener('pause',()=>{document.getElementById('vidBtn').classList.remove('hidden');vidOn=false;});
-document.getElementById('myVid').addEventListener('ended',()=>{document.getElementById('vidBtn').classList.remove('hidden');vidOn=false;});
-
 // HEADER
 window.addEventListener('scroll',()=>{
   const h=document.getElementById('hdr');
@@ -1177,9 +1097,15 @@ renderGal('all');
 renderWhy();
 renderFlow();
 renderFAQ();
-const bgv=document.getElementById('myVid'); if(bgv && !matchMedia('(prefers-reduced-motion: reduce), (max-width: 640px)').matches && !navigator.connection?.saveData){bgv.muted=true; bgv.play().catch(()=>{});}
+
 </script>
   <script src="../../assets/js/demo-sale.js"></script>
-  <script src="../../assets/js/forminit-submit.js?v=forminit-safe-2"></script>
+
+<script>
+   window.addEventListener('DOMContentLoaded',()=>{
+    const guide=document.querySelector('.nd-demo-guide, .nd-guide');const content=document.getElementById('tours');if(guide&&content)content.after(guide);
+   });
+   document.addEventListener('click',e=>{const link=e.target.closest('.demo-sale-popup a.btn.primary');if(!link)return;e.preventDefault();e.stopPropagation();location.href='../../index.html?lead=1&template=CzechTrip#contacts';},true);
+ </script>
 </body>
 </html>

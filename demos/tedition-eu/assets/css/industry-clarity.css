@@ -1,0 +1,12 @@
+body[data-demo-treatment="tedition"] .hero-tagline{font-size:clamp(2rem,4.85vw,4.5rem);line-height:1.04;max-width:18ch;text-wrap:balance}
+body[data-demo-treatment="tedition"] .hero-tagline strong{display:block;font:800 clamp(.91rem,1.63vw,1.25rem)/1.15 Montserrat,system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;margin-bottom:8px}
+body[data-demo-treatment="tedition"] .hero-tagline br{display:none}
+body[data-demo-treatment="tedition"] #services{padding-block:clamp(36px,7vw,80px)}
+.te-intent-grid{width:min(1020px,100%);margin:24px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.te-intent-grid button{background:#fff;text-align:left;color:#1b222e;border:1px solid #e8dfde;border-radius:13px;padding:15px;display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:7px;box-shadow:0 12px 26px #20141d10}
+.te-intent-grid button:focus-visible,.te-intent-grid button:hover{border-color:#b94039;background:#fff8f4}
+.te-intent-grid span{grid-column:1/-1;color:#9e332b;font-family:Montserrat,system-ui,sans-serif;font-size:.75rem;font-weight:800;letter-spacing:.08em}
+.te-intent-grid strong{grid-column:1/-1;font:780 clamp(1rem,2vw,1.3rem)/1.13 Montserrat,system-ui,sans-serif}
+.te-intent-grid small{font:.86rem/1.45 system-ui,sans-serif;color:#414454}
+.te-intent-grid i{align-self:end;color:#8f2f28;font:800 1.20rem/1 system-ui,sans-serif}
+@media(max-width:610px){.te-intent-grid{grid-template-columns:1fr;margin-top:12px;gap:7px}.te-intent-grid button{padding:10px 12px}}

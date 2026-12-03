@@ -14,8 +14,10 @@
   <script defer src="assets/js/products.js"></script>
   <script defer src="assets/js/cart.js"></script>
   <script defer src="assets/js/app.js"></script>
+  <link rel="stylesheet" href="assets/css/merchandising.css?v=1">
 </head>
-<body data-page="product">
+<body data-page="product" class="zevo-merch">
+  <div class="zevo-demo-bar"><span>Демо магазину · без реальних покупок</span><a href="../../index.html#catalog">Повернутися до портфоліо ↗</a></div>
   <header class="site-header">
     <a class="brand" id="brandLogo" href="index.html" aria-label="ZEVO Shop">
       <span class="brand-mark">Z</span>
@@ -81,7 +83,7 @@
         <div class="cart-total"><span>Разом</span><strong id="cartTotal">0 ₴</strong></div>
         <div class="cart-buttons">
           <button class="btn btn-ghost" type="button" data-action="clear-cart">Очистити</button>
-          <button class="btn btn-cart" type="button" data-action="checkout">Pokračovat k objednávce</button>
+          <button class="btn btn-cart" type="button" data-action="checkout">Перевірити замовлення</button>
         </div>
       </div>
     </div>
@@ -115,13 +117,13 @@
           </label>
           <label>Месенджер <input name="messenger" placeholder="Telegram / WhatsApp"></label>
           <label class="wide">Коментар <textarea name="comment" placeholder="Питання, адреса, зручний час дзвінка"></textarea></label>
-          <p class="form-status wide" id="formStatus">Demo-safe режим: endpoint для email ще не вказано. Після вставки Web3Forms/Formspree/FormSubmit endpoint заявка буде надсилатися власнику магазину.</p>
-          <button class="btn btn-cart wide" type="submit">Objednávka zavazující k platbě</button>
+          <p class="form-status wide" id="formStatus">Це демо. Використовуйте вигадані дані. Нічого не надсилається й не оплачується.</p>
+          <button class="btn btn-cart wide" type="submit">Створити демонстраційне замовлення</button>
         </form>
         <aside>
           <h3>Обрані товари</h3>
           <div class="checkout-summary" id="checkoutSummary"></div>
-          <div class="demo-note">Integration point готовий: вставте endpoint у data-email-endpoint форми. Без endpoint заявка зберігається тільки локально.</div>
+          <div class="demo-note">Замовлення не передається продавцю. Демо зберігає тільки список товарів і суму на цьому пристрої.</div>
         </aside>
       </div>
     </div>

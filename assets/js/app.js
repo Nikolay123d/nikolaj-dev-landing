@@ -776,7 +776,7 @@ function escapeLeadText(value) {
   return String(value ?? "").replace(/[&<>"']/g, (character) => entities[character]);
 }
 
-function buildLeadModal(projectOrPlan = "") {
+function buildLeadModal(projectOrPlan = "", inline = false) {
   const leadData = normalizeLeadPayload(projectOrPlan);
   const saleActive = isSaleActive();
   const selected = leadData.selected;
@@ -806,17 +806,18 @@ function buildLeadModal(projectOrPlan = "") {
     ? `Хочу похожий сайт по акции ${discountPercent || 50}%. Demo/шаблон: ${selected || "нужно подобрать"}. Пакет: ${selectedPackage || "нужно обсудить"}.`
     : "");
   return `
-    <div class="modal-header">
+    ${inline ? "" : `<div class="modal-header">
       <p class="eyebrow">Заявка</p>
       <h2 id="modalTitle">Опишите задачу</h2>
       <p>Заявка отправится на email Николая. Быстрее всего можно написать напрямую в Facebook / Messenger, Telegram остаётся как второй канал.</p>
     </div>
-    ${requestType === "consultant_popup" ? `<div class="sale-form-notice">
+    `}
+${requestType === "consultant_popup" ? `<div class="sale-form-notice">
       <strong>Вы пришли из помощника подбора</strong>
       <span>Напишите, для какого бизнеса нужен сайт — я предложу подходящий demo-вариант и примерную цену.</span>
     </div>` : ""}
     ${saleNote}
-    <form class="lead-form" id="leadForm" action="https://forminit.com/f/kshbr37bfe4" method="POST">
+    <form class="lead-form" id="${inline ? "referenceLeadForm" : "leadForm"}" data-reference-form action="https://forminit.com/f/kshbr37bfe4" method="POST"><ol class="ref-form-steps"><li><span>1</span>Детали проекта</li><li><span>2</span>Контакты и пожелания</li><li><span>3</span>Отправка</li></ol><fieldset class="ref-form-format"><legend>Формат проекта</legend><div><label><input type="radio" name="project_format" value="Шаблон" checked><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='m12 2 10 5-10 5L2 7l10-5ZM2 12l10 5 10-5M2 17l10 5 10-5'/></svg>Шаблон</span></label><label><input type="radio" name="project_format" value="Похожий сайт"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x='3' y='4' width='18' height='13' rx='2'/><path d='M8 21h8m-4-4v4'/></svg>Похожий сайт</span></label><label><input type="radio" name="project_format" value="Индивидуальный проект"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='m7 6-5 6 5 6m10-12 5 6-5 6m-3-15-4 18'/></svg>Индивидуальный проект</span></label></div></fieldset>
       <input type="hidden" name="selected_template" value="${escapeLeadText(selected)}">
       <input type="hidden" name="selected_package" value="${escapeLeadText(selectedPackage)}">
       <input type="hidden" name="package_price" value="${packagePrice}">
@@ -898,8 +899,8 @@ function buildLeadModal(projectOrPlan = "") {
         </select></label>
         <label>Цена пакета<input name="package_price_visible" value="${packagePrice}" placeholder="Автоматически после выбора" readonly></label>
       </div>
-      <label>Что нужно сделать?<textarea name="message" rows="5" required placeholder="Опишите услугу, сроки, материалы, что уже есть">${escapeLeadText(messageValue)}</textarea></label>
-      <button class="btn dark full" type="submit">Отправить заявку</button>
+      <div class="field-row"><label>Язык сайта<select name="site_language"><option value="">Выберите или обсудим</option><option>Čeština</option><option>Русский</option><option>English</option><option>Несколько языков</option></select></label></div><fieldset class="ref-form-format ref-form-format--domain"><legend>Нужен домен?</legend><div><label><input type="radio" name="needs_domain" value="Да, нужна помощь с выбором"><span>Да, нужна помощь с выбором</span></label><label><input type="radio" name="needs_domain" value="Нет, домен уже есть"><span>Нет, домен уже есть</span></label></div></fieldset><label>Что нужно сделать?<textarea name="message" rows="5" required placeholder="Опишите услугу, сроки, материалы, что уже есть">${escapeLeadText(messageValue)}</textarea></label>
+      <aside class="ref-form-receive"><div><h3>Что вы получите</h3><ul><li><span class="ref-plan-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x='5' y='3' width='14' height='18' rx='2'/><path d='M8 8h8m-8 4h8m-8 4h5'/></svg></span><div><strong>Условия работы</strong><small>Согласованный объём и формат</small></div></li><li><span class="ref-plan-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 2'/></svg></span><div><strong>Сроки</strong><small>План после уточнения задачи</small></div></li><li><span class="ref-plan-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x='3' y='5' width='18' height='14' rx='2'/><path d='M3 9h18'/></svg></span><div><strong>Стоимость</strong><small>Цена и этапы оплаты</small></div></li><li><span class="ref-plan-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x='6' y='2' width='12' height='20' rx='2'/><path d='M11 18h2'/></svg></span><div><strong>Мобильная версия</strong><small>Адаптация под разные экраны</small></div></li></ul></div><div class="ref-conversion-device" aria-hidden="true"><div class="ref-conversion-screen"><img src="assets/img/studio/desktop.webp" alt="" loading="lazy" decoding="async" width="840" height="498"></div><div class="ref-conversion-phone"><img src="assets/img/studio/mobile.webp" alt="" loading="lazy" decoding="async" width="360" height="600"></div></div></aside><button class="btn dark full" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='m3 10 18-7-7 18-3-8-8-3Zm8 3 10-10'/></svg>Отправить заявку</button>
       <div class="messenger-row">
         <a href="https://www.facebook.com/share/1D8igDrmuT/" target="_blank" rel="noopener">Facebook</a>
         <a href="https://t.me/pracehub" target="_blank" rel="noopener">Telegram @pracehub</a>
@@ -972,9 +973,14 @@ function bindModalActions() {
   modalContent.querySelectorAll("[data-open-lead]").forEach((button) => {
     button.addEventListener("click", () => openModal("lead", packagePayloadFromButton(button)));
   });
-  const leadForm = modalContent.querySelector("#leadForm");
-  const packageSelect = modalContent.querySelector("[name='selected_package_visible']");
-  const packagePriceInput = modalContent.querySelector("[name='package_price_visible']");
+  bindReferenceLeadForm(modalContent.querySelector("#leadForm"));
+}
+
+function bindReferenceLeadForm(leadForm) {
+  if (!leadForm || leadForm.dataset.referenceBound) return;
+  leadForm.dataset.referenceBound = "true";
+  const packageSelect = leadForm.querySelector("[name='selected_package_visible']");
+  const packagePriceInput = leadForm.querySelector("[name='package_price_visible']");
   if (packageSelect && packagePriceInput) {
     packageSelect.addEventListener("change", () => {
       const plan = pricingPlans.find((item) => item.key === packageSelect.value);
@@ -1014,6 +1020,20 @@ function bindModalActions() {
     if (hiddenSaleExpires) hiddenSaleExpires.value = saleActive ? new Date(state.expiresAt).toISOString() : "";
     if (hiddenSaleRemaining) hiddenSaleRemaining.value = saleActive ? formatSaleTime(state.remainingMs) : "";
     const messageField = leadForm.querySelector("[name='message']");
+    if (messageField && !messageField.dataset.referenceDetails) {
+      const selection = [
+        ["project_format", 'Формат проекта'],
+        ["site_language", 'Язык сайта'],
+        ["needs_domain", 'Домен']
+      ].flatMap(([name, label]) => {
+        const control = leadForm.elements.namedItem(name);
+        return control?.value ? [label + ": " + control.value] : [];
+      });
+      if (selection.length) {
+        messageField.value = [messageField.value.trim(), selection.join("\n")].filter(Boolean).join("\n\n");
+        messageField.dataset.referenceDetails = "true";
+      }
+    }
     const hiddenSource = leadForm.querySelector("[name='source_cta']");
     const summaryLines = saleActive
       ? [
@@ -1117,11 +1137,16 @@ function packagePayloadFromButton(button) {
 function openLeadFromUrl() {
   const params = new URLSearchParams(window.location.search);
   if (params.get("lead") !== "1") return;
+  const requestedPromo = params.get("promo");
+  const featuredSource = requestedPromo === "real-estate" ? "featured_real_estate_sale60" :
+    requestedPromo === "mini-shop" ? "featured_mini_shop" : "";
+  const featuredButton = featuredSource ? document.querySelector(`[data-open-lead][data-sale-source="${featuredSource}"]`) : null;
   const packageKey = params.get("package") || "";
   const template = (params.get("template") || "").trim().slice(0, 180);
   const plan = pricingPlans.find((item) => item.key.toLowerCase() === packageKey.toLowerCase());
   window.setTimeout(() => {
-    openModal("lead", {
+    if (featuredButton) featuredButton.click();
+    else openModal("lead", {
       kind: "package",
       template,
       package: plan?.key || "",
@@ -1181,34 +1206,40 @@ function renderCategories(filter = "all") {
   if (!categoryGrid) return;
   const saleActive = isSaleActive();
   const startPlan = pricingPlans.find((item) => item.key === "Start");
-  const list = filter === "all" ? siteCategories : siteCategories.filter((category) => category.filter === filter);
+  const referenceOrder = ["real-estate","mini-shop","restaurant-cafe"];
+  const rank = (category) => { const position = referenceOrder.indexOf(category.id); return position < 0 ? 99 : position; };
+  const list = (filter === "all" ? [...siteCategories] : siteCategories.filter((category) => category.filter === filter)).sort((a,b) => rank(a) - rank(b));
   const limited = studioCatalogMore && filter === "all" && list.length > 6;
   if (studioCatalogMore) {
     studioCatalogMore.hidden = !limited;
     studioCatalogMore.setAttribute("aria-expanded", String(studioCatalogExpanded));
     studioCatalogMore.textContent = studioCatalogExpanded ? studioCatalogMore.dataset.less : studioCatalogMore.dataset.more;
   }
+  const displayTitles = {"real-estate":"Real Estate","mini-shop":"Mini e-shop","restaurant-cafe":"Restaurant"};
+  const displayDescriptions = {"real-estate":"Лендинг для риелтора и агентства недвижимости.","mini-shop":"Каталог, корзина и заявки для небольшого бизнеса.","restaurant-cafe":"Меню, бронь и галерея для ресторана или кафе."};
   const visible = limited && !studioCatalogExpanded ? list.slice(0, 6) : list;
   categoryGrid.innerHTML = visible.map((category) => `
-    <article class="category-card ${category.highlight ? `category-card--${category.highlight}` : ""}">
-      ${renderCategoryVisual(category)}
+    <article class="category-card nd-reference-card ${category.highlight ? `category-card--${category.highlight}` : ""}">
+      <div class="nd-reference-media">
+        ${renderCategoryVisual(category)}
+        <span class="nd-image-tag ${category.id === "real-estate" ? "nd-hot" : category.id === "restaurant-cafe" ? "nd-demo" : ""}">${category.specialSale && saleActive ? "TOP · −60%" : category.id === "mini-shop" ? "TOP" : "Demo"}</span>
+      </div>
       <div class="category-body">
         <div class="category-labels">
-          <span>${category.badge}</span>
+          <span>${category.id === "real-estate" ? "PREMIUM ШАБЛОН" : category.badge}</span>
           <span>${category.status}</span>
           ${specialSaleBadge(category, saleActive) || (saleActive && !category.fixedPrice ? `<span class="sale-card-badge">-50% сегодня</span>` : "")}
         </div>
-        <h3>${category.title}</h3>
-        <p>${category.description}</p>
-        <div class="project-meta">
-          <span>${categoryPriceLabel(category, saleActive)}</span>
-          <span>${category.timeline}</span>
-        </div>
-        <ul>${featureList(category.features.slice(0, 4))}</ul>
+        <h3>${displayTitles[category.id] || category.title}</h3>
+        <p>${displayDescriptions[category.id] || category.description}</p>
+        <ul>${featureList(category.features.slice(0, 3))}</ul>
+        <button class="nd-card-detail" type="button" data-category-details="${category.id}">Подробнее</button>
+      </div>
+      <div class="nd-card-foot">
+        <div class="nd-card-price">${saleActive && category.specialSale ? "<del>10 000 Kč</del>" : ""}<strong>${category.specialSale && saleActive ? "4 000 Kč <small>≈ 160 €</small>" : categoryPriceLabel(category, saleActive)}</strong><small>${category.timeline}</small></div>
         <div class="category-actions">
-          ${category.demoUrl ? `<a class="btn dark" href="${category.demoUrl}">Посмотреть шаблон</a>` : ""}
-          <button class="btn primary" type="button" data-order-category="${category.id}">${category.specialSale && saleActive ? "Заказать за 4 000 Kč" : (saleActive && !category.fixedPrice ? "Заказать со скидкой -50%" : "Заказать похожий")}</button>
-          <button class="btn secondary" type="button" data-category-details="${category.id}">Подробнее</button>
+          ${category.demoUrl ? `<a class="btn dark" href="${category.demoUrl}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.6"/></svg>Смотреть демо</a>` : ""}
+          <button class="btn primary" type="button" data-order-category="${category.id}">Заказать похожий<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
         </div>
       </div>
     </article>
@@ -1255,26 +1286,46 @@ function renderServices() {
   });
 }
 
+const ndWorkMore = document.querySelector("#ndWorkMore");
+let ndWorkExpanded = false;
+if (ndWorkMore) ndWorkMore.addEventListener("click", () => {
+  ndWorkExpanded = !ndWorkExpanded;
+  renderProjects();
+  if (!ndWorkExpanded) document.querySelector("#work")?.scrollIntoView({block:"start"});
+});
+
 function renderProjects(filter = "all") {
   const saleActive = isSaleActive();
   const startPlan = pricingPlans.find((item) => item.key === "Start");
-  const list = filter === "all" ? projects : projects.filter((project) => project.group === filter);
-  projectGrid.innerHTML = list.map((project) => `
-    <article class="project-card ${project.highlight ? `project-card--${project.highlight}` : ""}" data-card="${project.id}">
+  const featuredOrder = ["real-estate","mini-shop","restaurant-cafe"];
+  const rank = (project) => { const i = featuredOrder.indexOf(project.id); return i < 0 ? 99 : i; };
+  const list = (filter === "all" ? [...projects] : projects.filter((project) => project.group === filter)).sort((a,b) => rank(a) - rank(b));
+  const limited = ndWorkMore && filter === "all" && list.length > 2;
+  if (ndWorkMore) {
+    ndWorkMore.hidden = !limited;
+    ndWorkMore.setAttribute("aria-expanded", String(ndWorkExpanded));
+    ndWorkMore.textContent = ndWorkExpanded ? ndWorkMore.dataset.less : ndWorkMore.dataset.more;
+  }
+  const visible = limited && !ndWorkExpanded ? list.slice(0, 2) : list;
+  projectGrid.innerHTML = visible.map((project) => `
+    <article class="project-card nd-reference-case ${project.highlight ? `project-card--${project.highlight}` : ""}" data-card="${project.id}">
       <img src="${project.image}" alt="${project.title} preview" loading="lazy" decoding="async">
       <div class="project-body">
         <span class="project-label">${project.label}</span>
         ${specialSaleBadge(project, saleActive) || (saleActive && !project.fixedPrice ? `<span class="sale-card-badge">-50% сегодня · от 5 000 Kč</span>` : "")}
         <h3>${project.title}</h3>
         <p>${project.short}</p>
+      </div>
+      <div class="nd-case-foot">
         <div class="project-meta">
+          <span>${project.group === "template" ? "Демо" : "Проект"}</span>
           <span>${project.specialSale && saleActive ? `по акции ${project.specialSalePrice}` : (project.fixedPrice ? project.price : (saleActive ? "по акции от 5 000 Kč / ≈200 €" : "от 10 000 Kč / ≈400 €"))}</span>
           <span>${project.timeline}</span>
         </div>
-        <ul>${featureList(project.features.slice(0, 3))}</ul>
+
         <div class="project-actions">
           ${project.group === "template" && project.demoUrl
-            ? `<a href="${project.demoUrl}" data-demo-link="${project.id}">Посмотреть шаблон</a>`
+            ? `<a href="${project.demoUrl}" data-demo-link="${project.id}">Смотреть демо →</a>`
             : `<button type="button" data-preview="${project.id}">Посмотреть проект</button>`}
           <button type="button" data-details="${project.id}">Подробнее</button>
           <button type="button" data-order="${project.id}">${project.specialSale && saleActive ? "Заказать за 4 000 Kč" : (saleActive && !project.fixedPrice ? "Заказать со скидкой -50%" : "Заказать похожий")}</button>
@@ -1314,18 +1365,22 @@ function renderProjects(filter = "all") {
 }
 
 function renderFaq() {
-  faqList.innerHTML = faqItems.map(([question, answer]) => `
-    <details>
-      <summary>${question}</summary>
+  const icons = [`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x='3' y='5' width='18' height='14' rx='2'/><path d='M3 9h18'/></svg>`,`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx='12' cy='12' r='9'/><path d='M12 7v5l3 2'/></svg>`,`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='m12 2 10 5-10 5L2 7l10-5ZM2 12l10 5 10-5M2 17l10 5 10-5'/></svg>`,`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x='5' y='3' width='14' height='18' rx='2'/><path d='M8 8h8m-8 4h8m-8 4h5'/></svg>`,`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M4 13v-2a8 8 0 0 1 16 0v5a4 4 0 0 1-4 4h-3M4 12h2v5H4zm14 0h2v5h-2z'/></svg>`,`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx='12' cy='12' r='9'/><path d='M3 12h18m-9-9c5 4 5 14 0 18-5-4-5-14 0-18Z'/></svg>`];
+  faqList.innerHTML = [1,2,0,3,4,5].map((index, row) => {
+    const [question, answer] = faqItems[index];
+    return `
+    <details ${row === 1 || row === 4 ? "open" : ""}>
+      <summary><span class="ref-faq-icon">${icons[index]}</span><span>${question}</span><i aria-hidden="true"></i></summary>
       <p>${answer}</p>
-    </details>
-  `).join("");
+    </details>`;
+  }).join("");
 }
 
 document.querySelectorAll("[data-filter]").forEach((button) => {
   button.addEventListener("click", () => {
     document.querySelectorAll("[data-filter]").forEach((item) => item.classList.remove("active"));
     button.classList.add("active");
+    ndWorkExpanded = false;
     renderProjects(button.dataset.filter);
   });
 });
@@ -1521,7 +1576,14 @@ closeFloatingCta.addEventListener("click", () => {
 renderServices();
 renderCategories();
 renderProjects();
+function renderReferenceLead() {
+  const mount = document.querySelector("#referenceLeadMount");
+  if (!mount) return;
+  mount.innerHTML = buildLeadModal({sourceCta: "contact_inline"}, true);
+  bindReferenceLeadForm(mount.querySelector("#referenceLeadForm"));
+}
 renderFaq();
+renderReferenceLead();
 updateSaleCountdowns();
 window.setInterval(updateSaleCountdowns, 1000);
 openLeadFromUrl();

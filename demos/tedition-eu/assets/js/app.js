@@ -1,9 +1,7 @@
 const POPUP_KEY = "tedition_scroll_popup_closed";
-const PRELOADER_KEY = "tedition_preloader_seen";
 
 const body = document.body;
 const header = document.querySelector("#header");
-const preloader = document.querySelector("#preloader");
 const menuButton = document.querySelector("#menuButton");
 const navOverlay = document.querySelector("#navOverlay");
 const navClose = document.querySelector("#navClose");
@@ -14,25 +12,8 @@ const formStatus = document.querySelector("#formStatus");
 const dots = Array.from(document.querySelectorAll(".dot"));
 const sections = Array.from(document.querySelectorAll(".tracked-section"));
 
-function hidePreloader() {
-  if (!preloader) return;
-  preloader.classList.add("hidden");
-  sessionStorage.setItem(PRELOADER_KEY, "1");
-  setTimeout(() => preloader.remove(), 700);
-}
-
-function setupPreloader() {
-  if (!preloader) return;
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (sessionStorage.getItem(PRELOADER_KEY) === "1" || reducedMotion) {
-    hidePreloader();
-    return;
-  }
-  setTimeout(hidePreloader, 1700);
-  setTimeout(hidePreloader, 2400);
-}
-
 function setupVideos() {
+  if (matchMedia("(prefers-reduced-motion: reduce), (max-width: 640px)").matches || navigator.connection?.saveData) return;
   document.querySelectorAll("video").forEach((video) => {
     video.muted = true;
     video.playsInline = true;
@@ -153,7 +134,6 @@ window.addEventListener("scroll", () => {
   maybeOpenScrollPopup();
 }, { passive: true });
 
-setupPreloader();
 setupVideos();
 setupReveal();
 setHeaderState();

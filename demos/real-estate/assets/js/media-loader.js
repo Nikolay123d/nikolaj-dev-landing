@@ -1,5 +1,5 @@
 (function () {
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 640px)").matches || navigator.connection?.saveData === true;
 
   function dispatchHeroReady() {
     window.dispatchEvent(new CustomEvent("hero-media-ready"));

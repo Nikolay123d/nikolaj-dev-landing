@@ -9,30 +9,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=mobile-solid-scroll-fix-2">
+  <link rel="stylesheet" href="assets/css/style.css?v=portfolio-mobile-20261203-1">
 </head>
-<body>
-  <div class="site-preloader" id="sitePreloader" aria-hidden="true">
-    <div class="preloader-card">
-      <span class="preloader-mark">N/</span>
-      <strong>Nikolaj Dev</strong>
-      <p>Websites • Landing Pages • MVP</p>
-      <small>Preparing your digital presence</small>
-      <i></i>
-    </div>
-  </div>
-
-  <div class="site-page-wallpaper" aria-hidden="true">
-    <img src="assets/img/lower-text-wallpaper-poster.jpg" alt="" loading="eager" decoding="async">
-    <video class="site-wallpaper-video" autoplay muted loop playsinline preload="metadata" poster="assets/img/lower-text-wallpaper-poster.jpg">
-      <source src="assets/video/lower-text-wallpaper-mobile.mp4" type="video/mp4" media="(max-width: 640px)">
-      <source src="assets/video/lower-text-wallpaper.mp4" type="video/mp4">
-    </video>
-    <div class="site-page-wallpaper-overlay"></div>
-  </div>
-
+<body class="portfolio-page">
+  <a class="skip-link" href="#home">К основному содержимому</a>
   <header class="site-header" id="top">
-    <a class="brand" href="#home" aria-label="Nikolaj Dev home">
+    <a class="brand" href="#home" aria-label="Nikolaj Dev: главная">
       <span class="brand-mark">N/</span>
       <span>Nikolaj Dev</span>
     </a>
@@ -45,13 +27,14 @@
       <a href="#process">Как работаю</a>
       <a href="#contacts">Контакты</a>
     </nav>
+    <a class="language-link" href="https://nikolay123d.github.io/nikolaj-dev-landing-cz/" hreflang="cs" lang="cs">Čeština</a>
     <button class="header-cta" type="button" data-open-lead data-sale-source="header_sale">Скидка -50%</button>
     <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu">
       <span></span><span></span><span></span>
     </button>
   </header>
 
-  <nav class="mobile-menu" id="mobileMenu" aria-label="Мобильная навигация">
+  <nav class="mobile-menu" id="mobileMenu" hidden aria-label="Мобильная навигация">
     <a href="#home">Главная</a>
     <a href="#catalog">Каталог</a>
     <a href="#services">Услуги</a>
@@ -62,49 +45,38 @@
     <button class="mobile-cta" type="button" data-open-lead data-sale-source="mobile_menu_sale">Забрать скидку</button>
   </nav>
 
-  <div class="sale-side-ribbon sale-side-left" aria-hidden="true">
-    <span>АКЦИЯ -50%</span>
-    <strong data-sale-countdown>03:00:00</strong>
-  </div>
-  <div class="sale-side-ribbon sale-side-right" aria-hidden="true">
-    <span>от 5 000 Kč</span>
-    <strong>SALE50</strong>
-  </div>
-
   <main>
     <section class="hero hero-video-first" id="home">
-      <div class="hero-video-stage" aria-label="Nikolaj Dev video intro">
-        <img class="hero-poster" src="assets/img/hero-business-poster.jpg" alt="" aria-hidden="true" loading="eager" decoding="sync">
-        <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/img/hero-business-poster.jpg" aria-hidden="true">
-          <source src="assets/videos/hero-business.mp4" type="video/mp4">
-        </video>
+      <div class="hero-video-stage" id="heroMedia" aria-hidden="true">
+        <img class="hero-poster" src="assets/img/hero-business-poster.jpg" alt="" aria-hidden="true" loading="eager" decoding="async" fetchpriority="high">
+        <video class="hero-video" muted loop playsinline preload="none" poster="assets/img/hero-business-poster.jpg" data-src="assets/videos/hero-business.mp4" aria-hidden="true"></video>
       </div>
       <div class="hero-content-band">
         <div class="hero-copy-overlay" aria-hidden="true"></div>
         <div class="page-shell hero-grid">
           <div class="hero-copy">
           <p class="eyebrow">Websites / Landing pages / MVP / Audit</p>
+          <h1>Сайты и лендинги<br class="hero-break"> под ваш бизнес</h1>
+          <p class="hero-sub">Делаю сайты для малого бизнеса, услуг и личных брендов. Выберите готовый шаблон или опишите свою задачу: адаптирую сайт под ваш бизнес и подключу форму заявки.</p>
+          <div class="hero-actions">
+            <button class="btn primary" type="button" data-open-lead data-sale-source="hero_sale_primary">Обсудить сайт</button>
+            <a class="btn ghost" href="#catalog">Посмотреть шаблоны</a>
+          </div>
+          <div class="hero-contact-links" aria-label="Дополнительные способы связи">
+            <a class="hero-contact-link" href="https://www.facebook.com/share/1D8igDrmuT/" target="_blank" rel="noopener" data-source-cta="hero_facebook_primary">Написать в Facebook</a>
+            <a class="hero-contact-link" href="https://t.me/pracehub" target="_blank" rel="noopener">Telegram</a>
+          </div>
           <div class="sale-hero-badge sale-hero-block">
             <span>-50%</span>
             <strong>Стартовая акция 50%</strong>
             <small>Сайт по demo-шаблону от 5 000 Kč. До конца предложения: <b data-sale-countdown>03:00:00</b></small>
-          </div>
-          <h1>Сайты и лендинги<br>под ваш бизнес</h1>
-          <p class="hero-sub">Делаю современные сайты для услуг, локального бизнеса, туров, доставки, ремонта, салонов и личного бренда. Можно начать с готового demo-шаблона, адаптировать его под ваш бизнес и получить страницу, которая принимает заявки.</p>
-          <div class="hero-actions">
-            <a class="btn primary" href="#catalog">Посмотреть шаблоны</a>
-            <a class="btn facebook" href="https://www.facebook.com/share/1D8igDrmuT/" target="_blank" rel="noopener" data-source-cta="hero_facebook_primary">Написать в Facebook</a>
-            <button class="btn dark" type="button" data-open-lead data-sale-source="hero_sale_primary">Заказать сайт</button>
-            <a class="btn ghost" href="https://t.me/pracehub" target="_blank" rel="noopener">Telegram</a>
           </div>
           <div class="trust-row" aria-label="Преимущества">
             <span>Живые demo-шаблоны</span>
             <span>Адаптация под телефон</span>
             <span>Форма заявки на почту</span>
             <span>Помощь с публикацией</span>
-            <span>Прага / удалённо</span>
-            <span>Facebook / Messenger</span>
-            <span>Акция от 5 000 Kč</span>
+            <span>Онлайн по всей Чехии</span>
           </div>
           </div>
           <aside class="hero-showcase" aria-label="Быстрый обзор">
@@ -134,8 +106,9 @@
           </div>
           <div class="hero-showcase-actions">
             <a class="btn primary" href="#catalog">Все шаблоны</a>
-            <button class="btn ghost" type="button" data-open-lead data-sale-source="hero_showcase_sale">Заказать со скидкой</button>
+            <button class="btn ghost" type="button" data-open-lead data-sale-source="hero_showcase_sale">Оставить заявку</button>
           </div>
+          <button type="button" class="hero-video-toggle" aria-pressed="false" aria-controls="heroMedia" data-play="Включить видео" data-pause="Поставить видео на паузу"><span aria-hidden="true">▶</span> <span data-video-label>Включить видео</span></button>
           </aside>
         </div>
       </div>
@@ -314,14 +287,14 @@
       <div class="page-shell">
         <div class="section-head">
           <p class="eyebrow">Как проходит работа</p>
-          <h2>Понятный процесс без хаоса</h2>
+          <h2>От заявки до запуска сайта</h2>
         </div>
         <div class="process-grid">
-          <article><span>01</span><h3>Вы выбираете шаблон или описываете задачу</h3><p>Можно показать пример, выбрать категорию из каталога или просто коротко описать бизнес.</p></article>
-          <article><span>02</span><h3>Я уточняю детали</h3><p>Смотрю цель сайта, материалы, сроки, бюджет и что нужно собрать в первую очередь.</p></article>
-          <article><span>03</span><h3>Готовлю структуру и адаптирую сайт</h3><p>Переношу смысл под ваш бизнес: оффер, услуги, блоки доверия, формы и CTA.</p></article>
-          <article><span>04</span><h3>Вы проверяете и даёте правки</h3><p>Показываю рабочий вариант, исправляю тексты, визуал, кнопки и мобильные моменты.</p></article>
-          <article><span>05</span><h3>Публикуем сайт</h3><p>После подтверждения готовлю публикацию и проверяю, что форма и ссылки работают.</p></article>
+          <article><span>01</span><h3>Оставляете заявку</h3><p>Коротко расскажите о задаче. Если есть пример или готовые материалы, добавьте их.</p></article>
+          <article><span>02</span><h3>Уточняем задачу</h3><p>Обсудим цель сайта, нужные страницы и форму связи с клиентами.</p></article>
+          <article><span>03</span><h3>Получаете предложение</h3><p>Я предложу объём работ, сроки и цену. До согласования заявка ни к чему не обязывает.</p></article>
+          <article><span>04</span><h3>Согласуем договор</h3><p>Если предложение подходит, оформляем договор. Предоплата возможна только после его подписания и по его условиям.</p></article>
+          <article><span>05</span><h3>Проверяем и запускаем</h3><p>Показываю рабочий вариант, вношу согласованные правки и публикую сайт после вашего подтверждения.</p></article>
         </div>
         <div class="section-cta-row">
           <button class="btn primary" type="button" data-open-lead data-sale-source="process_section_sale">Оставить заявку по акции</button>
@@ -382,7 +355,6 @@
           <button class="btn dark" type="button" data-open-pricing>Смотреть подробнее</button>
           <div class="ambient-video-card compact" aria-hidden="true">
             <img src="assets/img/hero-business-poster.jpg" alt="" loading="lazy">
-            <video class="ambient-video" muted loop playsinline preload="none" poster="assets/img/hero-business-poster.jpg" data-src="assets/videos/hero-business.mp4"></video>
           </div>
         </div>
       </div>
@@ -478,7 +450,6 @@
         <div class="contact-panel">
           <div class="ambient-video-card contact-video" aria-hidden="true">
             <img src="assets/img/hero-business-poster.jpg" alt="" loading="lazy">
-            <video class="ambient-video" muted loop playsinline preload="none" poster="assets/img/hero-business-poster.jpg" data-src="assets/videos/hero-business.mp4"></video>
           </div>
           <strong>Быстрая заявка</strong>
           <p>Откройте форму в отдельном окне, выберите тип проекта и отправьте заявку.</p>
@@ -518,7 +489,7 @@
   </footer>
 
   <script src="assets/js/site-categories.js?v=tedition-ru-demo-1"></script>
-  <script src="assets/js/app.js?v=tedition-ru-demo-1"></script>
+  <script src="assets/js/app.js?v=portfolio-mobile-20261203-1"></script>
   <script src="assets/js/forminit-submit.js?v=first-impression-1"></script>
 </body>
 </html>

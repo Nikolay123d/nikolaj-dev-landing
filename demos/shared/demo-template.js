@@ -179,7 +179,7 @@
         <section class="hero hero-panel">
           <div class="hero-media" aria-hidden="true">
             <img src="${image}" alt="">
-            <video class="hero-video" muted loop playsinline preload="metadata" poster="${image}">
+            <video class="hero-video" muted loop playsinline preload="none" poster="${image}">
               <source src="${heroVideo}" type="video/mp4">
             </video>
           </div>
@@ -201,7 +201,7 @@
         <section class="hero hero-showcase">
           <div class="hero-media" aria-hidden="true">
             <img src="${image}" alt="">
-            <video class="hero-video" muted loop playsinline preload="metadata" poster="${image}">
+            <video class="hero-video" muted loop playsinline preload="none" poster="${image}">
               <source src="${heroVideo}" type="video/mp4">
             </video>
           </div>
@@ -217,7 +217,7 @@
       <section class="hero hero-${heroMode}">
         <div class="hero-media" aria-hidden="true">
           <img src="${image}" alt="">
-          <video class="hero-video" muted loop playsinline preload="metadata" poster="${image}">
+          <video class="hero-video" muted loop playsinline preload="none" poster="${image}">
             <source src="${heroVideo}" type="video/mp4">
           </video>
         </div>
@@ -641,7 +641,7 @@
     document.body.appendChild(safeSubmitScript);
   }
 
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 640px)").matches || navigator.connection?.saveData === true;
 
   document.querySelectorAll(".hero-video").forEach((item) => {
     if (reducedMotion) {

@@ -12,14 +12,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="../shared/demo-refinement.css?v=responsive-2026-12">
 </head>
-<body>
-  <div class="preloader" id="preloader" aria-hidden="true">
-    <div class="preloader-logo">Tedition EU</div>
-    <div class="preloader-line-wrap"><div class="preloader-line"></div></div>
-    <div class="preloader-tagline">Работа • документы • проекты</div>
-  </div>
-
+<body data-demo-treatment="tedition">
   <header class="header" id="header">
     <a class="header-logo light" href="#sec0" aria-label="Tedition EU">Tedition EU</a>
     <button class="header-menu" id="menuButton" type="button" aria-expanded="false" aria-controls="navOverlay" aria-label="Открыть меню">
@@ -67,7 +62,7 @@
     <section class="hero tracked-section" id="sec0">
       <div class="hero-video-bg">
         <img class="hero-poster" src="assets/img/hero-poster.jpg" alt="" aria-hidden="true" loading="eager" decoding="sync">
-        <video id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="assets/img/hero-poster.jpg" aria-hidden="true">
+        <video id="heroVideo" muted loop playsinline preload="none" poster="assets/img/hero-poster.jpg" aria-hidden="true">
           <source src="assets/video/hero-teamwork.mp4" type="video/mp4">
         </video>
       </div>
@@ -275,6 +270,6 @@
     </div>
   </aside>
 
-  <script src="assets/js/app.js"></script>
+  <script src="assets/js/app.js?v=responsive-2026-12"></script>
 </body>
 </html>

@@ -10,8 +10,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css?v=portfolio-mobile-20261203-1">
+  <link rel="stylesheet" href="assets/css/studio.css?v=20261203-2">
 </head>
-<body class="portfolio-page">
+<body class="portfolio-page studio-refresh">
   <a class="skip-link" href="#home">К основному содержимому</a>
   <header class="site-header" id="top">
     <a class="brand" href="#home" aria-label="Nikolaj Dev: главная">
@@ -48,71 +49,95 @@
   <main>
     <section class="hero hero-video-first" id="home">
       <div class="hero-video-stage" id="heroMedia" aria-hidden="true">
-        <img class="hero-poster" src="assets/img/hero-business-poster.jpg" alt="" aria-hidden="true" loading="eager" decoding="async" fetchpriority="high">
         <video class="hero-video" muted loop playsinline preload="none" poster="assets/img/hero-business-poster.jpg" data-src="assets/videos/hero-business.mp4" aria-hidden="true"></video>
       </div>
       <div class="hero-content-band">
         <div class="hero-copy-overlay" aria-hidden="true"></div>
         <div class="page-shell hero-grid">
           <div class="hero-copy">
-          <p class="eyebrow">Websites / Landing pages / MVP / Audit</p>
-          <h1>Сайты и лендинги<br class="hero-break"> под ваш бизнес</h1>
-          <p class="hero-sub">Делаю сайты для малого бизнеса, услуг и личных брендов. Выберите готовый шаблон или опишите свою задачу: адаптирую сайт под ваш бизнес и подключу форму заявки.</p>
+          <p class="eyebrow">Дизайн · Разработка · Запуск</p>
+          <h1>Сайты для вашего бизнеса</h1>
+          <p class="hero-sub">Выберите готовый шаблон или закажите сайт под свою задачу. Адаптирую его под телефон и подключу форму заявок.</p>
           <div class="hero-actions">
             <button class="btn primary" type="button" data-open-lead data-sale-source="hero_sale_primary">Обсудить сайт</button>
             <a class="btn ghost" href="#catalog">Посмотреть шаблоны</a>
           </div>
-          <div class="hero-contact-links" aria-label="Дополнительные способы связи">
-            <a class="hero-contact-link" href="https://www.facebook.com/share/1D8igDrmuT/" target="_blank" rel="noopener" data-source-cta="hero_facebook_primary">Написать в Facebook</a>
-            <a class="hero-contact-link" href="https://t.me/pracehub" target="_blank" rel="noopener">Telegram</a>
-          </div>
-          <div class="sale-hero-badge sale-hero-block">
-            <span>-50%</span>
-            <strong>Стартовая акция 50%</strong>
-            <small>Сайт по demo-шаблону от 5 000 Kč. До конца предложения: <b data-sale-countdown>03:00:00</b></small>
-          </div>
+          <button type="button" class="hero-video-toggle" aria-pressed="false" aria-controls="heroMedia" data-play="Включить видео" data-pause="Поставить видео на паузу"><span aria-hidden="true">▶︎</span> <span data-video-label>Включить видео</span></button>
           <div class="trust-row" aria-label="Преимущества">
-            <span>Живые demo-шаблоны</span>
+
             <span>Адаптация под телефон</span>
             <span>Форма заявки на почту</span>
-            <span>Помощь с публикацией</span>
+
             <span>Онлайн по всей Чехии</span>
           </div>
           </div>
-          <aside class="hero-showcase" aria-label="Быстрый обзор">
-          <div class="showcase-top">
-            <span>Готовые demo-шаблоны</span>
-            <strong>real estate TOP -60%</strong>
-          </div>
-          <div class="hero-demo-stack">
-            <a class="hero-demo-card is-hot-sale" href="demos/real-estate/index.html">
-              <img src="demos/real-estate/assets/images/apartment-premium.jpg" alt="Premium Real Estate Landing demo">
-              <span>🔥 -60%</span>
-              <strong>Real Estate</strong>
-              <small>Видео, объекты, консультация</small>
+          <figure class="studio-preview">
+            <a class="studio-device-link" href="demos/real-estate/index.html" aria-label="Открыть демо сайта риелтора">
+              <span class="studio-monitor"><span class="studio-window" aria-hidden="true"><i></i><i></i><i></i><span>Real Estate / demo</span></span><img src="assets/img/studio/desktop.webp" alt="" width="840" height="498" fetchpriority="high" decoding="async"></span>
+              <span class="studio-phone"><img src="assets/img/studio/mobile.webp" alt="" width="240" height="446" decoding="async"></span>
+              <span class="studio-preview-pill"><i aria-hidden="true"></i>Живое демо <span aria-hidden="true">↗︎</span></span>
             </a>
-            <a class="hero-demo-card is-featured" href="demos/mini-shop/index.html">
-              <img src="assets/img/mini-shop/preview.svg" alt="Интернет-магазин / mini e-shop demo">
-              <span>TOP</span>
-              <strong>Mini e-shop</strong>
-              <small>Каталог, корзина, заявки</small>
-            </a>
-            <a class="hero-demo-card" href="demos/restaurant-cafe/index.html">
-              <img src="assets/images/restaurant-cafe/hero-food.jpg" alt="Restaurant / Cafe Website Demo">
-              <span>Demo</span>
-              <strong>Restaurant</strong>
-              <small>Меню, бронь, галерея</small>
-            </a>
-          </div>
-          <div class="hero-showcase-actions">
-            <a class="btn primary" href="#catalog">Все шаблоны</a>
-            <button class="btn ghost" type="button" data-open-lead data-sale-source="hero_showcase_sale">Оставить заявку</button>
-          </div>
-          <button type="button" class="hero-video-toggle" aria-pressed="false" aria-controls="heroMedia" data-play="Включить видео" data-pause="Поставить видео на паузу"><span aria-hidden="true">▶</span> <span data-video-label>Включить видео</span></button>
-          </aside>
+            <figcaption>Real Estate · один сайт, два экрана</figcaption>
+          </figure>
         </div>
       </div>
     </section>
+
+    <section class="section studio-selected" aria-labelledby="selectedTitle">
+      <div class="page-shell">
+        <div class="section-head split">
+          <div><p class="eyebrow">Живые примеры</p><h2 id="selectedTitle">Готовые демо-шаблоны</h2></div>
+          <p>Откройте любой пример и посмотрите, как сайт работает на телефоне. Дизайн и содержание можно адаптировать под ваш бизнес.</p>
+        </div>
+        <div class="studio-selected-grid">
+          <a class="hero-demo-card is-hot-sale" href="demos/real-estate/index.html">
+              <img src="demos/real-estate/assets/images/apartment-premium.jpg" alt="Premium Real Estate Landing demo" loading="lazy" decoding="async">
+              <span>🔥 -60%</span>
+              <strong>Real Estate</strong>
+              <small>Видео, объекты, консультация</small>
+            <i aria-hidden="true">↗</i></a><a class="hero-demo-card is-featured" href="demos/mini-shop/index.html">
+              <img src="assets/img/mini-shop/preview.svg" alt="Интернет-магазин / mini e-shop demo" loading="lazy" decoding="async">
+              <span>TOP</span>
+              <strong>Mini e-shop</strong>
+              <small>Каталог, корзина, заявки</small>
+            <i aria-hidden="true">↗</i></a><a class="hero-demo-card" href="demos/restaurant-cafe/index.html">
+              <img src="assets/images/restaurant-cafe/hero-food.jpg" alt="Restaurant / Cafe Website Demo" loading="lazy" decoding="async">
+              <span>Demo</span>
+              <strong>Restaurant</strong>
+              <small>Меню, бронь, галерея</small>
+            <i aria-hidden="true">↗</i></a>
+        </div>
+        <a class="studio-catalog-link" href="#catalog">Все шаблоны <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="section catalog-section" id="catalog">
+      <div class="page-shell">
+        <div class="section-head split">
+          <div>
+            <p class="eyebrow">Каталог сайтов</p>
+            <h2>Выберите формат сайта</h2>
+          </div>
+          <p>Выберите направление: можно начать с готового шаблона, заказать похожий сайт или постепенно собрать индивидуальный проект под ваш бизнес.</p>
+        </div>
+        <div class="catalog-toolbar" aria-label="Фильтры типов сайтов">
+          <button class="active" type="button" data-category-filter="all">Все</button>
+          <button type="button" data-category-filter="property">Недвижимость</button>
+          <button type="button" data-category-filter="restaurants">Рестораны</button>
+          <button type="button" data-category-filter="services">Услуги</button>
+          <button type="button" data-category-filter="tourism">Туризм</button>
+          <button type="button" data-category-filter="ecommerce">E-commerce</button>
+          <button type="button" data-category-filter="delivery">Доставка</button>
+          <button type="button" data-category-filter="medical">Медицина</button>
+          <button type="button" data-category-filter="b2b">B2B</button>
+          <button type="button" data-category-filter="mvp">MVP</button>
+          <button type="button" data-category-filter="audit">Аудит</button>
+        </div>
+        <div class="category-grid" id="categoryGrid"></div>
+        <button class="btn studio-more" id="studioCatalogMore" type="button" aria-controls="categoryGrid" aria-expanded="false" data-more="Показать весь каталог" data-less="Свернуть каталог" hidden>Показать весь каталог</button>
+      </div>
+    </section>
+
 
     <section class="featured-demo-section featured-demo-section--hot" aria-labelledby="featuredRealEstateTitle">
       <div class="page-shell featured-demo-card featured-demo-card--hot">
@@ -171,7 +196,12 @@
           </div>
           <p>Базовая цена считается в Kč. По акции START начинается от 5 000 Kč / ≈200 €. Для premium real estate demo сейчас отдельная скидка -60%: 4 000 Kč вместо 10 000 Kč.</p>
         </div>
-        <div class="quick-price-grid">
+                  <div class="sale-hero-badge sale-hero-block">
+            <span>-50%</span>
+            <strong>Стартовая акция 50%</strong>
+            <small>Сайт по demo-шаблону от 5 000 Kč. До конца предложения: <b data-sale-countdown>03:00:00</b></small>
+          </div>
+          <div class="quick-price-grid">
           <article>
             <span>START</span>
             <strong><span class="price-sale-current">5 000 Kč <small>≈200 €</small></span><span class="price-sale-old">обычно 10 000 Kč / ≈400 €</span></strong>
@@ -201,30 +231,6 @@
       </div>
     </section>
 
-    <section class="section catalog-section" id="catalog">
-      <div class="page-shell">
-        <div class="section-head split">
-          <div>
-            <p class="eyebrow">Каталог сайтов</p>
-            <h2>Какие сайты можно заказать</h2>
-          </div>
-          <p>Выберите направление: можно начать с готового шаблона, заказать похожий сайт или постепенно собрать индивидуальный проект под ваш бизнес.</p>
-        </div>
-        <div class="catalog-toolbar" aria-label="Фильтры типов сайтов">
-          <button class="active" type="button" data-category-filter="all">Все</button>
-          <button type="button" data-category-filter="restaurants">Рестораны</button>
-          <button type="button" data-category-filter="services">Услуги</button>
-          <button type="button" data-category-filter="tourism">Туризм</button>
-          <button type="button" data-category-filter="ecommerce">E-commerce</button>
-          <button type="button" data-category-filter="delivery">Доставка</button>
-          <button type="button" data-category-filter="medical">Медицина</button>
-          <button type="button" data-category-filter="b2b">B2B</button>
-          <button type="button" data-category-filter="mvp">MVP</button>
-          <button type="button" data-category-filter="audit">Аудит</button>
-        </div>
-        <div class="category-grid" id="categoryGrid"></div>
-      </div>
-    </section>
 
     <section class="section value-section">
       <div class="page-shell">
@@ -452,6 +458,9 @@
             <img src="assets/img/hero-business-poster.jpg" alt="" loading="lazy">
           </div>
           <strong>Быстрая заявка</strong>
+          <div class="studio-contact-steps" aria-label="Что указать в заявке">
+            <span>01 · Задача</span><span>02 · Сроки</span><span>03 · Бюджет</span>
+          </div>
           <p>Откройте форму в отдельном окне, выберите тип проекта и отправьте заявку.</p>
           <button class="btn dark" type="button" data-open-lead data-sale-source="contact_panel_sale">Оставить заявку по акции</button>
           <a class="btn facebook" href="https://www.facebook.com/share/1D8igDrmuT/" target="_blank" rel="noopener">Написать в Facebook</a>
@@ -488,8 +497,8 @@
     </div>
   </footer>
 
-  <script src="assets/js/site-categories.js?v=tedition-ru-demo-1"></script>
-  <script src="assets/js/app.js?v=portfolio-mobile-20261203-1"></script>
+  <script src="assets/js/site-categories.js?v=studio-20261203-2"></script>
+  <script src="assets/js/app.js?v=studio-20261203-2"></script>
   <script src="assets/js/forminit-submit.js?v=first-impression-1"></script>
 </body>
 </html>

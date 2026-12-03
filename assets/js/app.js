@@ -771,6 +771,11 @@ function buildPricingModal() {
     </div>`;
 }
 
+function escapeLeadText(value) {
+  const entities = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+  return String(value ?? "").replace(/[&<>"']/g, (character) => entities[character]);
+}
+
 function buildLeadModal(projectOrPlan = "") {
   const leadData = normalizeLeadPayload(projectOrPlan);
   const saleActive = isSaleActive();
@@ -790,8 +795,8 @@ function buildLeadModal(projectOrPlan = "") {
     ? `<div class="sale-form-notice">
         <strong>Вы выбрали заявку по акции ${discountPercent || 50}%</strong>
         <span>Промокод: ${promoCode}</span>
-        ${selected ? `<span>Шаблон: ${selected}</span>` : ""}
-        ${selectedPackage ? `<span>Пакет: ${selectedPackage}</span>` : ""}
+        ${selected ? `<span>Шаблон: ${escapeLeadText(selected)}</span>` : ""}
+        ${selectedPackage ? `<span>Пакет: ${escapeLeadText(selectedPackage)}</span>` : ""}
         ${packagePrice ? `<span>Цена по акции: ${packagePrice}</span>` : ""}
         ${regularPrice ? `<span>Обычная цена: ${regularPrice}</span>` : ""}
         <span>До конца предложения: <b data-sale-countdown>03:00:00</b></span>
@@ -812,8 +817,8 @@ function buildLeadModal(projectOrPlan = "") {
     </div>` : ""}
     ${saleNote}
     <form class="lead-form" id="leadForm" action="https://forminit.com/f/kshbr37bfe4" method="POST">
-      <input type="hidden" name="selected_template" value="${selected}">
-      <input type="hidden" name="selected_package" value="${selectedPackage}">
+      <input type="hidden" name="selected_template" value="${escapeLeadText(selected)}">
+      <input type="hidden" name="selected_package" value="${escapeLeadText(selectedPackage)}">
       <input type="hidden" name="package_price" value="${packagePrice}">
       <input type="hidden" name="regular_price" value="${regularPrice}">
       <input type="hidden" name="discount_price" value="${isSale ? packagePrice : ""}">
@@ -832,8 +837,8 @@ function buildLeadModal(projectOrPlan = "") {
       <input type="hidden" name="fi-text-phone" value="">
       <input type="hidden" name="fi-text-telegramWhatsapp" value="">
       <input type="hidden" name="fi-text-businessType" value="">
-      <input type="hidden" name="fi-text-selectedTemplate" value="${selected}">
-      <input type="hidden" name="fi-text-selectedPackage" value="${selectedPackage}">
+      <input type="hidden" name="fi-text-selectedTemplate" value="${escapeLeadText(selected)}">
+      <input type="hidden" name="fi-text-selectedPackage" value="${escapeLeadText(selectedPackage)}">
       <input type="hidden" name="fi-text-packagePrice" value="${packagePrice}">
       <input type="hidden" name="fi-text-regularPrice" value="${regularPrice}">
       <input type="hidden" name="fi-text-discountPrice" value="${isSale ? packagePrice : ""}">
@@ -885,7 +890,7 @@ function buildLeadModal(projectOrPlan = "") {
           <option>Гибко</option>
         </select></label>
       </div>
-      <label>Выбранный шаблон<input name="selected_template_visible" placeholder="Ссылка или название шаблона" value="${selected}"></label>
+      <label>Выбранный шаблон<input name="selected_template_visible" placeholder="Ссылка или название шаблона" value="${escapeLeadText(selected)}"></label>
       <div class="field-row">
         <label>Пакет / уровень запуска<select name="selected_package_visible" required>
           <option value="">Нужно обсудить</option>
@@ -893,7 +898,7 @@ function buildLeadModal(projectOrPlan = "") {
         </select></label>
         <label>Цена пакета<input name="package_price_visible" value="${packagePrice}" placeholder="Автоматически после выбора" readonly></label>
       </div>
-      <label>Что нужно сделать?<textarea name="message" rows="5" required placeholder="Опишите услугу, сроки, материалы, что уже есть">${messageValue}</textarea></label>
+      <label>Что нужно сделать?<textarea name="message" rows="5" required placeholder="Опишите услугу, сроки, материалы, что уже есть">${escapeLeadText(messageValue)}</textarea></label>
       <button class="btn dark full" type="submit">Отправить заявку</button>
       <div class="messenger-row">
         <a href="https://www.facebook.com/share/1D8igDrmuT/" target="_blank" rel="noopener">Facebook</a>
@@ -923,7 +928,7 @@ function buildCategoryModal(category) {
         <h3>Что можно включить</h3>
         <ul>${featureList(category.features)}</ul>
         <div class="modal-actions-row">
-          ${category.demoUrl ? `<a class="btn dark" href="${category.demoUrl}">Посмотреть шаблон</a>` : ""}
+          ${category.demoUrl ? `<a class="btn dark" href="${category.demoUrl}">Открыть демо ↗</a>` : ""}
           <button class="btn primary" type="button" data-lead-category="${category.id}" data-sale-source="category_detail_sale">${category.specialSale && saleActive ? "Заказать за 4 000 Kč" : (saleActive && !category.fixedPrice ? "Заказать со скидкой -50%" : "Заказать похожий")}</button>
         </div>
       </div>
@@ -1113,13 +1118,13 @@ function openLeadFromUrl() {
   const params = new URLSearchParams(window.location.search);
   if (params.get("lead") !== "1") return;
   const packageKey = params.get("package") || "";
-  const template = params.get("template") || "";
+  const template = (params.get("template") || "").trim().slice(0, 180);
   const plan = pricingPlans.find((item) => item.key.toLowerCase() === packageKey.toLowerCase());
   window.setTimeout(() => {
     openModal("lead", {
       kind: "package",
       template,
-      package: plan?.key || packageKey,
+      package: plan?.key || "",
       price: plan?.price || ""
     });
     const cleanUrl = `${window.location.pathname}${window.location.hash || ""}`;
@@ -1160,12 +1165,31 @@ function itemRegularPrice(item, fallback = "") {
   return fallback;
 }
 
+const studioCatalogMore = document.querySelector("#studioCatalogMore");
+let studioCatalogExpanded = false;
+if (studioCatalogMore) {
+  studioCatalogMore.addEventListener("click", () => {
+    studioCatalogExpanded = !studioCatalogExpanded;
+    renderCategories();
+    if (!studioCatalogExpanded) {
+      document.querySelector("#catalog")?.scrollIntoView({ block: "start" });
+    }
+  });
+}
+
 function renderCategories(filter = "all") {
   if (!categoryGrid) return;
   const saleActive = isSaleActive();
   const startPlan = pricingPlans.find((item) => item.key === "Start");
   const list = filter === "all" ? siteCategories : siteCategories.filter((category) => category.filter === filter);
-  categoryGrid.innerHTML = list.map((category) => `
+  const limited = studioCatalogMore && filter === "all" && list.length > 6;
+  if (studioCatalogMore) {
+    studioCatalogMore.hidden = !limited;
+    studioCatalogMore.setAttribute("aria-expanded", String(studioCatalogExpanded));
+    studioCatalogMore.textContent = studioCatalogExpanded ? studioCatalogMore.dataset.less : studioCatalogMore.dataset.more;
+  }
+  const visible = limited && !studioCatalogExpanded ? list.slice(0, 6) : list;
+  categoryGrid.innerHTML = visible.map((category) => `
     <article class="category-card ${category.highlight ? `category-card--${category.highlight}` : ""}">
       ${renderCategoryVisual(category)}
       <div class="category-body">
@@ -1307,9 +1331,14 @@ document.querySelectorAll("[data-filter]").forEach((button) => {
 });
 
 document.querySelectorAll("[data-category-filter]").forEach((button) => {
+  button.setAttribute("aria-pressed", String(button.classList.contains("active")));
   button.addEventListener("click", () => {
-    document.querySelectorAll("[data-category-filter]").forEach((item) => item.classList.remove("active"));
-    button.classList.add("active");
+    document.querySelectorAll("[data-category-filter]").forEach((item) => {
+      const selected = item === button;
+      item.classList.toggle("active", selected);
+      item.setAttribute("aria-pressed", String(selected));
+    });
+    studioCatalogExpanded = false;
     renderCategories(button.dataset.categoryFilter);
   });
 });

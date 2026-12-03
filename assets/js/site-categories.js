@@ -30,7 +30,7 @@ window.siteCategories = [
   },
   {
     id: "real-estate",
-    filter: "b2b",
+    filter: "property",
     title: "Premium сайт для риелтора в Праге",
     badge: "🔥 TOP · -60%",
     status: "Новое premium demo",

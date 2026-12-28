@@ -17,7 +17,7 @@ expert_api.Store.answer=simulated
 def refuse_network(*a,**kw):raise AssertionError('Unexpected model API request')
 expert_api.call=refuse_network
 oldmain=Gtk.main
-started=time.monotonic();state='gate';fail=False;finished=False;pending=False;browser_start=0;captured=[]
+started=time.monotonic();state='gate';fail=False;finished=False;pending=False;browser_start=0;gate_seen=0;captured=[]
 def shoot(window,name):
     gdk=window.get_window();assert gdk is not None
     w,h=gdk.get_width(),gdk.get_height()
@@ -45,14 +45,16 @@ def loop():
             return True
         if pending:return True
         pending=True
-        js="""JSON.stringify((()=>{const a=document.querySelector('#avatar iframe')?.contentWindow?.AstraOverlay;return {station:a?.station||'',standing:!!a?.standing,seated:!!a?.seated,error:a?.loadError||'',gate:!document.getElementById('gate').hidden,entry:!document.getElementById('enter').disabled,chat:!document.getElementById('chat').hidden,work:!document.getElementById('stop').hidden,text:document.getElementById('messages').innerText||''}})())"""
+        js="""JSON.stringify((()=>{const a=document.querySelector('#avatar iframe')?.contentWindow?.AstraOverlay;return {station:a?.station||'',standing:!!a?.standing,seated:!!a?.seated,error:a?.loadError||'',gate:!document.getElementById('gate').hidden,providerCount:document.getElementById('provider').options.length,status:document.getElementById('status').innerText,entry:!document.getElementById('enter').disabled,chat:!document.getElementById('chat').hidden,work:!document.getElementById('stop').hidden,text:document.getElementById('messages').innerText||''}})())"""
         def done(v,res,*_):
-            global pending,state
+            global pending,state,gate_seen
             pending=False
             try:
                 x=json.loads(v.evaluate_javascript_finish(res).to_string())
                 if x['error']:raise RuntimeError(x['error'])
-                if state=='gate' and x['gate'] and x['station']=='AstraStudio' and x['standing']:
+                if state=='gate' and x['gate'] and x['station']=='AstraStudio' and x['standing'] and x['providerCount']>0 and 'Профиль Linux' in x['status']:
+                    if not gate_seen:gate_seen=time.monotonic();return
+                    if time.monotonic()-gate_seen<1.0:return
                     shoot(win,'linux-gate');state='verified'
                     view.evaluate_javascript("document.getElementById('key').value='gsk_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';document.getElementById('test').click();",-1,None,None,None,None,None)
                 elif state=='verified' and x['entry']:

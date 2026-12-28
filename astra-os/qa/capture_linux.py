@@ -45,7 +45,7 @@ def loop():
             return True
         if pending:return True
         pending=True
-        js="""JSON.stringify((()=>{const a=document.querySelector('#avatar iframe')?.contentWindow?.AstraOverlay;return {station:a?.station,standing:!!a?.standing,seated:!!a?.seated,error:a?.loadError||'',gate:!document.getElementById('gate').hidden,entry:!document.getElementById('enter').disabled,chat:!document.getElementById('chat').hidden,work:!document.getElementById('stop').hidden,text:document.getElementById('messages').innerText||''}})())"""
+        js="""JSON.stringify((()=>{const a=document.querySelector('#avatar iframe')?.contentWindow?.AstraOverlay;return {station:a?.station||'',standing:!!a?.standing,seated:!!a?.seated,error:a?.loadError||'',gate:!document.getElementById('gate').hidden,entry:!document.getElementById('enter').disabled,chat:!document.getElementById('chat').hidden,work:!document.getElementById('stop').hidden,text:document.getElementById('messages').innerText||''}})())"""
         def done(v,res,*_):
             global pending,state
             pending=False

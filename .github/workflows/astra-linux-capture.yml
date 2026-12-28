@@ -1,0 +1,43 @@
+name: Astra Linux real window captures
+on:
+  push:
+    branches: [astra-studio-102]
+    paths: ['astra-os/qa/capture_linux.py', '.github/workflows/astra-linux-capture.yml']
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            astra-os/downloads
+            astra-os/qa
+      - name: Install exact public package and GUI dependencies
+        working-directory: astra-os/downloads
+        run: |
+          set -eux
+          sha256sum -c astra-os_1.0.2~beta2_all.deb.sha256
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ./astra-os_1.0.2~beta2_all.deb xvfb xauth dbus-x11 fonts-dejavu
+      - name: Run installed Astra with isolated synthetic test profile, and capture actual windows
+        run: |
+          export HOME="$RUNNER_TEMP/qa-vault"
+          export XDG_RUNTIME_DIR="$HOME/run"
+          export ASTRA_SHOTS="$RUNNER_TEMP/astra-shots"
+          export LIBGL_ALWAYS_SOFTWARE=1
+          mkdir -pm700 "$HOME" "$XDG_RUNTIME_DIR" "$ASTRA_SHOTS"
+          timeout 100 xvfb-run -a -s '-screen 0 1600x1000x24' dbus-run-session -- bash -ec '
+            head -c 48 /dev/urandom | base64 | tr -d "\n" | gnome-keyring-daemon --unlock --components=secrets
+            /usr/bin/python3 -B astra-os/qa/capture_linux.py
+          '
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: astra-linux-screenshots
+          path: ${{ runner.temp }}/astra-shots/*.png
+          if-no-files-found: error
+          retention-days: 7

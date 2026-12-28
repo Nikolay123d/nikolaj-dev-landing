@@ -1,0 +1,77 @@
+"""Capture the installed package in a clean fixture-only profile. No real API key."""
+import json,os,runpy,sys,time,traceback
+from pathlib import Path
+from unittest.mock import patch
+sys.path.insert(0,'/usr/lib/astra-os')
+import gi
+gi.require_version('Gtk','3.0');gi.require_version('Gdk','3.0');gi.require_version('WebKit2','4.1')
+from gi.repository import Gtk,Gdk,GLib
+import client,expert_api
+OUT=Path(os.environ['ASTRA_SHOTS']);OUT.mkdir(parents=True,exist_ok=True)
+client.LABELS['groq']='Groq · тестовая заглушка'
+client.Client.verify=lambda self,p,k:'OK' if p=='groq' else 'Нет доступа'
+def simulated(self,*args,**kwargs):
+    time.sleep(5)
+    return 'groq','Это тестовый ответ без обращения к API.\n\nВ Linux Астра открывает отдельное окно браузера. Вы можете просматривать страницы, вводить адрес и открывать новые вкладки.\n\nПроверка интерфейса: история, карточка чата и 3D-модель.'
+expert_api.Store.answer=simulated
+def refuse_network(*a,**kw):raise AssertionError('Unexpected model API request')
+expert_api.call=refuse_network
+oldmain=Gtk.main
+started=time.monotonic();state='gate';fail=False;finished=False;pending=False;browser_start=0;captured=[]
+def shoot(window,name):
+    gdk=window.get_window();assert gdk is not None
+    w,h=gdk.get_width(),gdk.get_height()
+    pix=Gdk.pixbuf_get_from_window(gdk,0,0,w,h);assert pix is not None
+    assert w>800 and h>500
+    pix.savev(str(OUT/(name+'.png')),'png',[],[])
+    captured.append(name);print('CAPTURE',name,w,h,flush=True)
+def quit_bad(exc):
+    global fail
+    print('FAIL',str(exc),flush=True);traceback.print_exc();fail=True;Gtk.main_quit()
+def loop():
+    global pending, state, browser_start,finished
+    try:
+        if time.monotonic()-started>80:raise RuntimeError('Capture timeout in '+state)
+        mod=sys.modules['__main__'];view=mod.view;win=mod.win
+        if state=='browser':
+            b=mod.browser
+            if b and b.tabs.get_n_pages():
+                page=b.tabs.get_nth_page(b.tabs.get_current_page())
+                if page.get_uri() and 'example.com' not in page.get_uri():
+                    # Use the actual browser's address entry, not a mock page.
+                    b.address.set_text('https://example.com/');b.go()
+                if 'example.com' in (page.get_uri() or '') and not page.is_loading() and 'Example Domain' in (page.get_title() or ''):
+                    shoot(b.window,'linux-browser');b.close();finished=True;print('PASS public browser Example Domain; no external model API used',flush=True);Gtk.main_quit();return False
+            return True
+        if pending:return True
+        pending=True
+        js="""JSON.stringify((()=>{const a=document.querySelector('#avatar iframe')?.contentWindow?.AstraOverlay;return {station:a?.station,standing:!!a?.standing,seated:!!a?.seated,error:a?.loadError||'',gate:!document.getElementById('gate').hidden,entry:!document.getElementById('enter').disabled,chat:!document.getElementById('chat').hidden,work:!document.getElementById('stop').hidden,text:document.getElementById('messages').innerText||''}})())"""
+        def done(v,res,*_):
+            global pending,state
+            pending=False
+            try:
+                x=json.loads(v.evaluate_javascript_finish(res).to_string())
+                if x['error']:raise RuntimeError(x['error'])
+                if state=='gate' and x['gate'] and x['station']=='AstraStudio' and x['standing']:
+                    shoot(win,'linux-gate');state='verified'
+                    view.evaluate_javascript("document.getElementById('key').value='gsk_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';document.getElementById('test').click();",-1,None,None,None,None,None)
+                elif state=='verified' and x['entry']:
+                    state='enter';view.evaluate_javascript("document.getElementById('enter').click()",-1,None,None,None,None,None)
+                elif state=='enter' and x['chat'] and x['standing']:
+                    state='working';view.evaluate_javascript("document.getElementById('voice').checked=false;document.getElementById('draft').value='Астра, как работает браузер в Linux?';document.getElementById('send').requestSubmit()",-1,None,None,None,None,None)
+                elif state=='working' and x['work'] and x['seated']:
+                    shoot(win,'linux-working');state='answer'
+                elif state=='answer' and not x['work'] and x['standing'] and 'Это тестовый ответ' in x['text']:
+                    shoot(win,'linux-chat');state='browser';view.evaluate_javascript("document.getElementById('web').click()",-1,None,None,None,None,None)
+            except Exception as e:quit_bad(e)
+        view.evaluate_javascript(js,-1,None,None,None,done,None)
+        return True
+    except Exception as e:quit_bad(e);return False
+
+def main():
+    GLib.timeout_add(260,loop)
+    oldmain()
+Gtk.main=main
+runpy.run_module('desktop',run_name='__main__',alter_sys=True)
+assert not fail and finished and len(captured)==4, captured
+print('PASS actual installed GTK/WebKit window: gate, 3D seated, chat, real separate browser; test key and model mocked',flush=True)

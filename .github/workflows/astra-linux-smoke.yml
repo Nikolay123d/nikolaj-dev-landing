@@ -27,3 +27,24 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/test-home"
           HOME="$RUNNER_TEMP/test-home" xvfb-run -a dbus-run-session -- astra-os --smoke
+      - name: Run the Dot instructions and test isolated Linux keyring
+        working-directory: astra-os/downloads
+        run: |
+          set -eu
+          curl -fsSL --retry 2 -o AstraOS-Dot-Linux.zip https://raw.githubusercontent.com/Nikolay123d/nikolaj-dev-landing/2dcc8384b2ffc4c11f70a5067deffcb3506abbda/astra-os/downloads/AstraOS-Dot-Linux.zip
+          echo "6d7ed3440c5123bbc9f078425c37a0c54cac656ed15ad4f06207c3ae58fb7119  AstraOS-Dot-Linux.zip" | sha256sum -c
+          unzip -q AstraOS-Dot-Linux.zip
+          cd Astra-Dot
+          /usr/bin/python3 build.py
+          (cd dist && sha256sum -c *.sha256)
+          mkdir unpacked
+          dpkg-deb -x ../*.deb unpacked
+          for f in $(cd app && find . -type f); do cmp "app/$f" "unpacked/usr/lib/astra-os/$f"; done
+          export HOME="$RUNNER_TEMP/qa-vault"
+          export XDG_RUNTIME_DIR="$HOME/run"
+          mkdir -pm700 "$HOME" "$XDG_RUNTIME_DIR"
+          timeout 50 xvfb-run -a dbus-run-session -- bash -ec '
+            head -c 48 /dev/urandom | base64 | tr -d "\n" | gnome-keyring-daemon --unlock --components=secrets
+            /usr/bin/python3 -B test_linux.py
+          '
+

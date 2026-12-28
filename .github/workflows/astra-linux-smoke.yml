@@ -19,9 +19,9 @@ jobs:
         run: |
           set -eux
           sha256sum -c *.deb.sha256
-          dpkg-deb --info *.deb
+          dpkg-deb --info astra-os_1.0.2*.deb
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends ./*.deb xvfb xauth dbus-x11
+          sudo apt-get install -y --no-install-recommends ./astra-os_1.0.2*.deb xvfb xauth dbus-x11
           /usr/bin/python3 -IB -c 'import sys; sys.path.insert(0,"/usr/lib/astra-os"); import client; print(list(client.REGISTRY))'
       - name: Test GTK WebKit startup and bridge without keys
         run: |
@@ -31,14 +31,14 @@ jobs:
         working-directory: astra-os/downloads
         run: |
           set -eu
-          curl -fsSL --retry 2 -o AstraOS-Dot-Linux.zip https://raw.githubusercontent.com/Nikolay123d/nikolaj-dev-landing/2dcc8384b2ffc4c11f70a5067deffcb3506abbda/astra-os/downloads/AstraOS-Dot-Linux.zip
-          echo "6d7ed3440c5123bbc9f078425c37a0c54cac656ed15ad4f06207c3ae58fb7119  AstraOS-Dot-Linux.zip" | sha256sum -c
+          sha256sum -c AstraOS-Dot-Linux.zip.sha256
+
           unzip -q AstraOS-Dot-Linux.zip
           cd Astra-Dot
           /usr/bin/python3 build.py
           (cd dist && sha256sum -c *.sha256)
           mkdir unpacked
-          dpkg-deb -x ../*.deb unpacked
+          dpkg-deb -x ../astra-os_1.0.2*.deb unpacked
           for f in $(cd app && find . -type f); do cmp "app/$f" "unpacked/usr/lib/astra-os/$f"; done
           export HOME="$RUNNER_TEMP/qa-vault"
           export XDG_RUNTIME_DIR="$HOME/run"
@@ -48,3 +48,6 @@ jobs:
             /usr/bin/python3 -B test_linux.py
           '
 
+
+      - name: Load the licensed GLB and seat Astra at the new desk
+        run: HOME="$RUNNER_TEMP/test-home" LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a dbus-run-session -- astra-os --smoke --smoke-scene

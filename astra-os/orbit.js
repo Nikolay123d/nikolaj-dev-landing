@@ -14,7 +14,7 @@ buttons.forEach(b=>b.onclick=()=>{
  const entry=shots[b.dataset.page];if(!entry)return;
  buttons.forEach(el=>el.setAttribute("aria-pressed",String(el===b)));
  shot.width=entry[2];shot.height=entry[3];shot.alt=entry[0];
- zoom.href=b.dataset.page+".png?v=1023";shot.src=zoom.href;
+ zoom.href=b.dataset.page+".png?v=1031";shot.src=zoom.href;
  caption.textContent=entry[1];
 });
 

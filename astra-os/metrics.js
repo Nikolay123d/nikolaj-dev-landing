@@ -39,10 +39,20 @@
    try{
     const r=await fetch(a.href,{credentials:"omit",redirect:"error"});
     if(r.status!==200)throw Error();
-    const blob=await r.blob();
+    const size=Number(r.headers.get("content-length"));
+    let stream=r;
+    if(size&&r.body&&window.TransformStream&&!r.headers.has("content-encoding")){
+     let received=0,last=0;
+     stream=new Response(r.body.pipeThrough(new TransformStream({transform(chunk,out){
+      received+=chunk.byteLength;
+      const percent=Math.min(99,Math.floor(100*received/size));
+      if(percent>last){last=percent;a.textContent="Загружаю "+percent+"%"}
+      out.enqueue(chunk);
+     }})));
+    }
+    const blob=await stream.blob();
     const signature=new Uint8Array(await blob.slice(0,2).arrayBuffer());
     if(blob.size<100000||signature[0]!== (kind==="win"?77:33)||signature[1]!== (kind==="win"?90:60))throw Error();
-    const size=Number(r.headers.get("content-length"));
     if(size&&!r.headers.has("content-encoding")&&size!==blob.size)throw Error();
     const link=document.createElement("a");
     link.href=URL.createObjectURL(blob);link.download=new URL(a.href).pathname.split("/").pop();

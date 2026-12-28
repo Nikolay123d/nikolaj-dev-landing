@@ -20,7 +20,7 @@
 <div><span class="label"><i></i> ВЫПУСК 1.0.2 · БЕТА</span>
 <h1>Astra OS</h1><h2>AI-ассистент на вашем<br>рабочем столе</h2>
 <p>Задавайте вопросы, ищите в браузере и слушайте ответы. Выбирайте модель для каждой задачи или доверьте переключение Астре.</p>
-<div class="actions"><a class="btn" data-os="win" href="downloads/AstraOS-1.0.2-Windows-x64.exe" download><svg><use href="#win"/></svg> Windows <svg><use href="#down"/></svg></a><a class="btn alt" data-os="linux" href="downloads/astra-os_1.0.2~beta1_all.deb" download><svg><use href="#linux"/></svg> Linux <svg><use href="#down"/></svg></a></div>
+<div class="actions"><a class="btn" data-os="win" href="downloads/AstraOS-1.0.2-Windows-x64.exe" download><svg><use href="#win"/></svg> Windows <svg><use href="#down"/></svg></a><a class="btn alt" data-os="linux" href="downloads/astra-os_1.0.2~beta2_all.deb" download><svg><use href="#linux"/></svg> Linux <svg><use href="#down"/></svg></a></div>
 <small>Для чата нужен свой API-ключ и интернет.</small></div>
 <div class="visual"><div class="orbit"></div><img src="logo.png" alt="Эмблема Астры" fetchpriority="high"><em>✦ &nbsp; A S T R A &nbsp; / &nbsp; 01</em></div>
 </section>
@@ -38,15 +38,15 @@
 <section id="download"><span class="label">ЗАГРУЗКИ</span><h2>Выберите систему</h2>
 <div class="files">
 <div><svg><use href="#win"/></svg><div><h3>Windows x64</h3><small>EXE · 30,1 МБ · Установщик Lite</small></div><a href="downloads/AstraOS-1.0.2-Windows-x64.exe.sha256">SHA-256</a><a class="btn" data-os="win" href="downloads/AstraOS-1.0.2-Windows-x64.exe" download>Скачать <svg><use href="#down"/></svg></a></div>
-<div><svg><use href="#linux"/></svg><div><h3>Ubuntu 24.04</h3><small>DEB · 6,33 МБ · Linux Desktop</small></div><a href="downloads/astra-os_1.0.2~beta1_all.deb.sha256">SHA-256</a><a class="btn alt" data-os="linux" href="downloads/astra-os_1.0.2~beta1_all.deb" download>Скачать <svg><use href="#down"/></svg></a></div>
+<div><svg><use href="#linux"/></svg><div><h3>Ubuntu 24.04</h3><small>DEB · 6,33 МБ · Linux beta 2</small></div><a href="downloads/astra-os_1.0.2~beta2_all.deb.sha256">SHA-256</a><a class="btn alt" data-os="linux" href="downloads/astra-os_1.0.2~beta2_all.deb" download>Скачать <svg><use href="#down"/></svg></a></div>
 </div>
-<p class="note">Для разработчиков · <a href="downloads/AstraOS-Dot-Linux.zip?v=102" download>Исходники Linux для Dot с 3D-моделью и столом, ZIP</a> · <a href="downloads/AstraOS-Dot-Linux.zip.sha256?v=102">SHA-256</a></p></section>
+<p class="note">Для разработчиков · <a href="downloads/AstraOS-Dot-Linux-1.0.2-beta2.zip" download>Исходники Linux для Dot с 3D-моделью и столом, ZIP</a> · <a href="downloads/AstraOS-Dot-Linux-1.0.2-beta2.zip.sha256">SHA-256</a></p></section>
 <section id="help"><h2>Установка и вопросы</h2>
 <details open><summary>Как запустить Астру?</summary><p>В Windows откройте установщик. Для установки может понадобиться загрузка Microsoft Edge WebView2. Установщик пока без цифровой подписи. Сверьте SHA-256 перед запуском.</p><p>В Ubuntu откройте терминал в папке загрузки и выполните команду. Понадобятся репозиторий Universe и активная системная связка ключей.</p>
-<code>sudo apt install ./astra-os_1.0.2~beta1_all.deb</code>
+<code>sudo apt install ./astra-os_1.0.2~beta2_all.deb</code>
 <p>Выберите текстовый сервис, вставьте его ключ, нажмите «Тест ключа» и затем «Подключить и войти в чат». Чтобы добавить резерв, проверьте ещё один ключ и выберите основной сервис.</p></details>
 <details><summary>Что бесплатно и куда отправляются данные?</summary><p>Клиент можно скачать бесплатно. Лимиты и цены задаёт ваш API-провайдер. Для изображений доступны отдельные настройки Cloudflare и AI Horde. Не отправляйте конфиденциальные данные в запросах. Подключённые сервисы получают запросы и необходимый контекст. Для защиты ключей используются DPAPI в Windows и Secret Service в Linux.</p></details>
-<details><summary>Что проверено в этой версии?</summary><p>В Windows проверены целостность пакета и запуск интерфейса в тестовом профиле. В <a href="https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52385405653">проверке на Ubuntu 24.04</a> пакет установился, WebKit загрузил 3D-модель, Астра села за компьютер. Также проверены повторная сборка из ZIP, шифрование тестового профиля, повторный ответ, отмена и обработка ошибок. Реальные API-ключи и внешние модели в эти тесты не входили.</p><p>В эти сборки не включены локальная Qwen, шахматный движок и модуль зрения. Управление рабочим столом Windows и распознавание речи недоступны на Linux.</p></details>
+<details><summary>Что проверено в этой версии?</summary><p>В Windows проверены целостность пакета и запуск интерфейса в тестовом профиле. В <a href="https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52388523095">проверке на Ubuntu 24.04</a> пакет установился, WebKit загрузил 3D-модель, Астра села за компьютер и вернулась в положение стоя. Исправлена обрезка длинных озвучиваемых ответов в Linux; автоматический тест проверяет передачу всего текста, а не качество звука. Также проверены повторная сборка из ZIP, шифрование тестового профиля, повторный ответ, отмена и обработка ошибок. Реальные API-ключи и внешние модели в эти тесты не входили.</p><p>В эти сборки не включены локальная Qwen, шахматный движок и модуль зрения. Управление рабочим столом Windows и распознавание речи недоступны на Linux.</p></details>
 </section>
 </main><footer><a class="brand" href="#"><svg><use href="#star"/></svg>ASTRA OS</a><a href="#download">К загрузкам ↑</a></footer>
 </body></html>

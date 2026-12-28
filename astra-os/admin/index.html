@@ -1,10 +1,18 @@
 <!doctype html><html lang="ru"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<title>Astra OS · Статистика</title><link rel="icon" href="../logo.png"><link rel="stylesheet" href="../site.css"><script defer src="../metrics.js"></script>
+<title>Astra OS · Статистика</title><link rel="icon" href="../logo.png"><link rel="stylesheet" href="../site.css"><script defer src="../metrics.js?v=1031"></script>
+<style>#stats{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:26px 0}#stats[hidden]{display:none}#token{font:inherit;padding:12px;background:#102231;color:white;border:1px solid #32566a;border-radius:10px;width:min(360px,80vw)}.cards article h2{margin:8px 0 0}.cards{margin:26px 0}#stats button{cursor:pointer}</style>
+<style>.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cards article h2{color:#7ef9ed;font-variant-numeric:tabular-nums}.cards article b{letter-spacing:.1em}#token{max-width:100%}#stats button{font-family:inherit}@media(max-width:560px){.cards{grid-template-columns:1fr}}</style>
 </head><body><header><a class="brand" href="../">✦ ASTRA OS</a><a href="../">К сайту</a></header>
 <main style="padding:60px 0"><span class="label">ЕВРОПА / ПРАГА</span><h2>Сегодня на сайте</h2>
-<p id="status" role="status">Ищу подключение к счётчику…</p>
-<form hidden id="stats"><label>Ключ администратора <input style="font:inherit;padding:12px;background:#102231;border:1px solid #32566a;border-radius:10px" type="password" required autocomplete="off" id="token"></label><button type="submit" class="small">Обновить</button></form>
-<div class="cards"><article><b>ПОСЕТИТЕЛИ</b><h2 id="visit">—</h2><p>Уникальные IP за сегодня</p></article><article><b>СКАЧИВАНИЯ</b><h2 id="download">—</h2><p>Уникальные IP, запросившие установщик</p></article></div>
-<p class="note">Повторные нажатия с одного адреса за день не увеличивают счётчик. Запрос файла не подтверждает завершение загрузки или установку. Устройства в одной сети могут иметь общий IP.</p>
+<p id="status" role="status">Проверяю подключение к счётчику…</p>
+<form hidden id="stats"><input placeholder="Ключ администратора" aria-label="Ключ администратора" type="password" required autocomplete="off" id="token"><button type="submit" class="btn">Обновить</button></form>
+<div class="cards">
+<article><b>ПРОСМОТРЫ</b><h2 id="visit">—</h2><p>Открытия страницы</p></article>
+<article><b>ПОСЕТИТЕЛИ</b><h2 id="unique">—</h2><p>Разные адреса за сутки</p></article>
+<article><b>WINDOWS · EXE</b><h2 id="win">—</h2><p>Уникальные загрузки · всего <strong id="winTotal">—</strong></p></article>
+<article><b>LINUX · DEB</b><h2 id="linux">—</h2><p>Уникальные загрузки · всего <strong id="linuxTotal">—</strong></p></article>
+</div>
+<p class="note">Загрузка засчитывается, когда страница получила файл целиком. Сохранение на диск и установку сайт не проверяет. Повторные загрузки учитываются только в общем числе. В каждой системе один IP за день считается один раз. В одной сети может быть несколько человек. Прямые ссылки, блокировщики и режимы отказа от отслеживания могут уменьшить показатели.</p>
+<p class="note">Счётчик хранит суточные метки HMAC без открытых IP. Учитываются события с момента подключения сервера.</p>
 </main></body></html>

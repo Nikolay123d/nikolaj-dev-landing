@@ -145,3 +145,7 @@ h3,strong,.holo h3{font-size:clamp(23px,2.4vw,31px)}
 #faq h2,#help h2{font-size:9.25vw}
 #help strong{font-size:5.1vw}
 }
+
+#guide .steps103{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px;margin:26px auto}
+#guide article{padding:24px}#guide article p{text-align:left;line-height:1.55}#guide b,#guide a{color:#75f7ec}#guide b{font-size:.77em;letter-spacing:.11em}#guide h3{margin:14px 0;font-size:1.25em}
+#guide a{text-decoration:underline}#guide details{text-align:left}

@@ -18,10 +18,10 @@ jobs:
         working-directory: astra-os/downloads
         run: |
           set -eux
-          sha256sum -c astra-os_1.0.2~beta2_all.deb.sha256
-          dpkg-deb --info astra-os_1.0.2~beta2_all.deb
+          sha256sum -c astra-os_1.0.2~beta3_all.deb.sha256
+          dpkg-deb --info astra-os_1.0.2~beta3_all.deb
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends ./astra-os_1.0.2~beta2_all.deb xvfb xauth dbus-x11
+          sudo apt-get install -y --no-install-recommends ./astra-os_1.0.2~beta3_all.deb xvfb xauth dbus-x11
           /usr/bin/python3 -IB -c 'import sys; sys.path.insert(0,"/usr/lib/astra-os"); import client; print(list(client.REGISTRY))'
       - name: Test GTK WebKit startup and bridge without keys
         run: |
@@ -31,18 +31,18 @@ jobs:
         working-directory: astra-os/downloads
         run: |
           set -eu
-          sha256sum -c AstraOS-Dot-Linux-1.0.2-beta2.zip.sha256
+          sha256sum -c AstraOS-Dot-Linux-1.0.2-beta3.zip.sha256
 
-          unzip -q AstraOS-Dot-Linux-1.0.2-beta2.zip
+          unzip -q AstraOS-Dot-Linux-1.0.2-beta3.zip
           cd Astra-Dot
           /usr/bin/python3 build.py
           (cd dist && sha256sum -c *.sha256)
-          cmp dist/astra-os_1.0.2~beta2_all.deb ../astra-os_1.0.2~beta2_all.deb
+          cmp dist/astra-os_1.0.2~beta3_all.deb ../astra-os_1.0.2~beta3_all.deb
           /usr/bin/python3 -B test_regression.py
           /usr/bin/python3 -B test_bridge.py
           node test_voice.js
           mkdir unpacked
-          dpkg-deb -x ../astra-os_1.0.2~beta2_all.deb unpacked
+          dpkg-deb -x ../astra-os_1.0.2~beta3_all.deb unpacked
           for f in $(cd app && find . -type f); do cmp "app/$f" "unpacked/usr/lib/astra-os/$f"; done
           export HOME="$RUNNER_TEMP/qa-vault"
           export XDG_RUNTIME_DIR="$HOME/run"

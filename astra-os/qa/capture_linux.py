@@ -17,7 +17,7 @@ expert_api.Store.answer=simulated
 def refuse_network(*a,**kw):raise AssertionError('Unexpected model API request')
 expert_api.call=refuse_network
 oldmain=Gtk.main
-started=time.monotonic();state='gate';fail=False;finished=False;pending=False;browser_start=0;gate_seen=0;captured=[]
+started=time.monotonic();state='gate';fail=False;finished=False;pending=False;browser_start=0;gate_seen=0;overlay_seen=0;captured=[]
 def shoot(window,name):
     gdk=window.get_window();assert gdk is not None
     w,h=gdk.get_width(),gdk.get_height()
@@ -29,7 +29,7 @@ def quit_bad(exc):
     global fail
     print('FAIL',str(exc),flush=True);traceback.print_exc();fail=True;Gtk.main_quit()
 def loop():
-    global pending, state, browser_start,finished
+    global pending, state, browser_start,finished,overlay_seen
     try:
         if time.monotonic()-started>80:raise RuntimeError('Capture timeout in '+state)
         mod=sys.modules['__main__'];view=mod.view;win=mod.win
@@ -41,8 +41,27 @@ def loop():
                     # Use the actual browser's address entry, not a mock page.
                     b.address.set_text('https://example.com/');b.go()
                 if 'example.com' in (page.get_uri() or '') and not page.is_loading() and 'Example Domain' in (page.get_title() or ''):
-                    shoot(b.window,'linux-browser');b.close();finished=True;print('PASS public browser Example Domain; no external model API used',flush=True);Gtk.main_quit();return False
+                    shoot(b.window,'linux-browser');print('PASS public browser Example Domain; no external model API used',flush=True)
+                    state='overlay';view.evaluate_javascript("document.getElementById('patrol').click()",-1,None,None,None,None,None)
             return True
+        if state=='overlay':
+            avatar=mod.desktop_avatar
+            if avatar is None or not avatar.ready:return True
+            if not avatar.window.get_visible():raise RuntimeError('External avatar not visible')
+            if not (win.get_window().get_state() & Gdk.WindowState.ICONIFIED):return True
+            if not (avatar.window.get_window().get_state() & Gdk.WindowState.ABOVE):return True
+            if not overlay_seen:overlay_seen=time.monotonic();return True
+            if time.monotonic()-overlay_seen<1.2:return True
+            root=Gdk.get_default_root_window();w,h=root.get_width(),root.get_height()
+            pix=Gdk.pixbuf_get_from_window(root,0,0,w,h);assert pix is not None
+            pix.savev(str(OUT/'linux-desktop.png'),'png',[],[]);captured.append('linux-desktop')
+            print('CAPTURE linux-desktop',w,h,'composited',avatar.window.get_screen().is_composited(),flush=True)
+            avatar.view.evaluate_javascript("document.getElementById('patrol').click()",-1,None,None,None,None,None)
+            state='restore';return True
+        if state=='restore':
+            if mod.desktop_avatar.window.get_visible() or win.get_window().get_state() & Gdk.WindowState.ICONIFIED:return True
+            print('PASS standalone 3D window above other windows; chat minimized and restored through its own button',flush=True)
+            finished=True;Gtk.main_quit();return False
         if pending:return True
         pending=True
         js="""JSON.stringify((()=>{const a=document.querySelector('#avatar iframe')?.contentWindow?.AstraOverlay;return {station:a?.station||'',standing:!!a?.standing,seated:!!a?.seated,error:a?.loadError||'',gate:!document.getElementById('gate').hidden,providerCount:document.getElementById('provider').options.length,status:document.getElementById('status').innerText,entry:!document.getElementById('enter').disabled,chat:!document.getElementById('chat').hidden,work:!document.getElementById('stop').hidden,text:document.getElementById('messages').innerText||''}})())"""
@@ -75,5 +94,5 @@ def main():
     oldmain()
 Gtk.main=main
 runpy.run_module('desktop',run_name='__main__',alter_sys=True)
-assert not fail and finished and len(captured)==4, captured
-print('PASS actual installed GTK/WebKit window: gate, 3D seated, chat, real separate browser; test key and model mocked',flush=True)
+assert not fail and finished and len(captured)==5, captured
+print('PASS actual installed GTK/WebKit window: gate, 3D seated, chat, real separate browser and standalone desktop avatar; test key and model mocked',flush=True)

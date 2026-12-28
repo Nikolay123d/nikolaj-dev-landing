@@ -1,4 +1,5 @@
 *{box-sizing:border-box}
+.art-credit{margin:16px auto 0;text-align:center;max-width:810px;font-size:14px;line-height:1.55}
 :root{color-scheme:dark;--text:#f2f7ff;--muted:#a9bdcf;--a:#50f6e8;--line:#223746;--bg:#060e18;font-family:"Segoe UI",Arial,sans-serif;color:var(--text);background:var(--bg);scroll-behavior:smooth;scroll-padding-top:25px}
 body{margin:0;background:radial-gradient(ellipse 52% 650px at 72% 335px,#0734477a,transparent),linear-gradient(180deg,#071421,transparent 900px);overflow-wrap:anywhere}
 body:before{content:"";position:absolute;inset:0 0 auto;height:850px;pointer-events:none;background-image:linear-gradient(#8adffc09 1px,transparent 1px),linear-gradient(90deg,#8adffc09 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(transparent,#000,transparent)}

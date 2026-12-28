@@ -1,0 +1,29 @@
+name: Astra Linux package smoke
+on:
+  push:
+    branches: [astra-linux-qa]
+    paths: ['astra-os/downloads/*.deb', '.github/workflows/astra-linux-smoke.yml']
+permissions:
+  contents: read
+jobs:
+  ubuntu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: astra-os/downloads
+      - name: Verify and install
+        working-directory: astra-os/downloads
+        run: |
+          set -eux
+          sha256sum -c *.deb.sha256
+          dpkg-deb --info *.deb
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ./*.deb xvfb xauth dbus-x11
+          /usr/bin/python3 -IB -c 'import sys; sys.path.insert(0,"/usr/lib/astra-os"); import client; print(list(client.REGISTRY))'
+      - name: Test GTK WebKit startup and bridge without keys
+        run: |
+          mkdir -p "$RUNNER_TEMP/test-home"
+          HOME="$RUNNER_TEMP/test-home" xvfb-run -a dbus-run-session -- astra-os --smoke

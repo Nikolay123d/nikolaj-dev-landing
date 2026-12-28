@@ -50,8 +50,10 @@ def loop():
             if not avatar.window.get_visible():raise RuntimeError('External avatar not visible')
             if not (win.get_window().get_state() & Gdk.WindowState.ICONIFIED):return True
             if not (avatar.window.get_window().get_state() & Gdk.WindowState.ABOVE):return True
-            if not overlay_seen:overlay_seen=time.monotonic();return True
-            if time.monotonic()-overlay_seen<1.2:return True
+            if not overlay_seen:
+                avatar.window.move(760,310)
+                overlay_seen=time.monotonic();return True
+            if time.monotonic()-overlay_seen<2.0:return True
             root=Gdk.get_default_root_window();w,h=root.get_width(),root.get_height()
             pix=Gdk.pixbuf_get_from_window(root,0,0,w,h);assert pix is not None
             pix.savev(str(OUT/'linux-desktop.png'),'png',[],[]);captured.append('linux-desktop')

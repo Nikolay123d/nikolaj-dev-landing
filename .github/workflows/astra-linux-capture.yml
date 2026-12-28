@@ -33,7 +33,7 @@ jobs:
           timeout 100 xvfb-run -a -s '-screen 0 1600x1000x24' dbus-run-session -- bash -ec '
             head -c 48 /dev/urandom | base64 | tr -d "\n" | gnome-keyring-daemon --unlock --components=secrets
             openbox --sm-disable &
-            xcompmgr -a &
+            xcompmgr &
             xsetroot -solid "#253449"
             sleep 2
             /usr/bin/python3 -B astra-os/qa/capture_linux.py

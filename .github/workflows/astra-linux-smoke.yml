@@ -1,7 +1,7 @@
 name: Astra Linux package smoke
 on:
   push:
-    branches: [astra-linux-qa]
+    branches: [astra-studio-102]
     paths: ['astra-os/downloads/*.deb', '.github/workflows/astra-linux-smoke.yml']
 permissions:
   contents: read
@@ -37,6 +37,9 @@ jobs:
           cd Astra-Dot
           /usr/bin/python3 build.py
           (cd dist && sha256sum -c *.sha256)
+          cmp dist/astra-os_1.0.2*.deb ../astra-os_1.0.2*.deb
+          /usr/bin/python3 -B test_regression.py
+          /usr/bin/python3 -B test_bridge.py
           mkdir unpacked
           dpkg-deb -x ../astra-os_1.0.2*.deb unpacked
           for f in $(cd app && find . -type f); do cmp "app/$f" "unpacked/usr/lib/astra-os/$f"; done

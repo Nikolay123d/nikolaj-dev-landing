@@ -1,0 +1,56 @@
+name: Verify public Astra RC4 responsive site and consent gate
+on:
+  push:
+    branches: [astra-dot-110-rc4-site-qa]
+    paths: ['.github/workflows/astra-linux-110-rc4-site-qa.yml']
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Install browser testing dependencies
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Public site on desktop and phone viewports
+        run: |
+          node <<'JS'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          (async()=>{
+            const url='https://nikolay123d.github.io/nikolaj-dev-landing/astra-os/';
+            // Wait only for own Pages deployment to propagate.
+            let good=false;
+            for(let i=0;i<20;i++){
+              const response=await fetch(url+'?qa='+Date.now());const html=await response.text();
+              if(html.includes('Ubuntu 1.1.0 RC4: после загрузки модели чат работает без ключа и сети.')){good=true;break;}
+              await new Promise(r=>setTimeout(r,5000));
+            }
+            assert(good,'latest public site not deployed');
+            const b=await chromium.launch();
+            for(const width of [320,390,768,1366]){
+              const p=await b.newPage({viewport:{width,height:900}});
+              await p.route('**/astra-os-metrics.nikolay123d-astra.workers.dev/**',r=>r.abort());
+              await p.goto(url+'?qa='+Date.now(),{waitUntil:'domcontentloaded'});
+              await p.locator('#preview button[data-page="rc4-chat.png"]').click();
+              await p.waitForFunction(()=>document.querySelector('#shot').complete&&document.querySelector('#shot').naturalWidth===1280);
+              assert.equal(await p.locator('#shot').getAttribute('src'),'rc4-chat.png');
+              await p.locator('a[data-os="linux"]').first().click();
+              assert(await p.locator('#downloadDialog').isVisible());
+              assert.equal(await p.locator('#acceptTerms').isChecked(),false);
+              assert.equal(await p.locator('#allowStats').isChecked(),false);
+              assert(await p.locator('#acceptTerms').evaluate(e=>e.required));
+              // Submit without consent: HTML's required validation must prevent download.
+              await p.locator('#agreement button[type="submit"]').click();assert(await p.locator('#downloadDialog').isVisible());
+              await p.locator('#closeGate').click();assert.equal(await p.locator('#downloadDialog').isVisible(),false);
+              const size=await p.evaluate(()=>({inner:innerWidth,scroll:document.documentElement.scrollWidth}));
+              assert(size.scroll<=size.inner+1,JSON.stringify(size));
+              const windows=await p.locator('a[data-os="win"]').first().getAttribute('data-astra-download');assert.equal(windows,'downloads/AstraOS-1.1.0-Windows-x64.exe');
+              console.log('PASS',width,'gallery, mandatory unchecked consent, optional analytics off, no download, width',size);
+              await p.close();
+            }
+            await b.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS

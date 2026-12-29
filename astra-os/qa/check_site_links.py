@@ -1,0 +1,63 @@
+"""Static link, preserved archive and download integrity QA. No live telemetry."""
+from pathlib import Path
+from html.parser import HTMLParser
+from urllib.parse import urlparse,unquote
+from collections import defaultdict
+import hashlib,json,sys
+root=Path('astra-os').resolve();assert root.exists()
+class P(HTMLParser):
+ def __init__(self):super().__init__();self.ids=set();self.duplicates=[];self.refs=[]
+ def handle_starttag(self,tag,attrs):
+  a=dict(attrs)
+  if 'id' in a:
+   if a['id'] in self.ids:self.duplicates.append(a['id'])
+   self.ids.add(a['id'])
+  for k in ('href','src','data-astra-download'):
+   if a.get(k):self.refs.append(a[k])
+def parse(p):
+ a=P();a.feed(p.read_text());return a
+cache={}
+def ids(p):
+ if p not in cache:cache[p]=parse(p).ids
+ return cache[p]
+refs=set();errors=[];external=set()
+def check(base,value):
+ if not isinstance(value,str) or not value.strip():return
+ u=urlparse(value)
+ if u.scheme or u.netloc:external.add(value);return
+ if value.startswith('data:'):return
+ path=(base.parent/unquote(u.path)).resolve() if u.path else base
+ if not path.is_relative_to(root):return  # intentional other repository pages are outside this migration.
+ if path.is_dir():path=path/'index.html'
+ refs.add((str(path.relative_to(root)),u.fragment))
+ if not path.exists():errors.append((str(base.relative_to(root)),value,'missing'));return
+ if u.fragment and path.suffix=='.html' and unquote(u.fragment) not in ids(path):errors.append((str(base.relative_to(root)),value,'anchor'))
+for name in ['index.html','benchmarks/index.html']:
+ p=root/name;parsed=parse(p);assert not parsed.duplicates,(name,parsed.duplicates)
+ for ref in parsed.refs:check(p,ref)
+# Data assets and evidence paths are defined relative to the Astra root.
+def walk(x):
+ if isinstance(x,dict):
+  for key,val in x.items():
+   if key in ['url','href','image','src','github_url','sha256_url','link'] and isinstance(val,str):check(root/'index.html',val)
+   else:walk(val)
+ elif isinstance(x,list):
+  for item in x:walk(item)
+for p in (root/'data').glob('*.json'):walk(json.loads(p.read_text()))
+# Exact site files must have immutable old archive, terms and analytics admin.
+for name in ['legacy.html','terms.html','admin/index.html','legal.js','metrics.js']:
+ assert (root/name).is_file(),name
+current=[r for r in json.loads((root/'data/releases.json').read_text())['releases'] if r['current']]
+assert len(current)==2 and {r['platform'] for r in current}=={'Windows','Linux'}
+for release in current:
+ for item in [release['download']]+([release['source']] if 'source' in release else []):
+  p=root/item['url'];name=item['filename'];expected=(root/item['sha256_url']).read_text().split()[0]
+  with p.open('rb') as f:
+   h=hashlib.sha256()
+   for chunk in iter(lambda: f.read(1024*1024),b''):h.update(chunk)
+   actual=h.hexdigest()
+  assert actual==expected==item['sha256'] and p.stat().st_size==item['size_bytes'],(name,actual,expected)
+  print('PASS actual installer/source checksum',name,p.stat().st_size,actual)
+print('Checked relative references:',len(refs),'distinct external refs preserved:',len(external))
+print('Errors',json.dumps(errors,ensure_ascii=False))
+assert not errors,errors[:30]

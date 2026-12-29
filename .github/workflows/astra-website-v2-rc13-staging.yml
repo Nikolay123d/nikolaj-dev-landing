@@ -1,0 +1,51 @@
+name: Stage verified Astra RC13 site assets
+on:
+  push:
+    branches: [astra-website-v2-rc13-staging]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            astra-os
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc13-native-evidence
+          run-id: 52515021173
+          github-token: ${{ github.token }}
+          path: /tmp/rc13
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc13-targeted-qwen17-evidence
+          run-id: 52519448340
+          github-token: ${{ github.token }}
+          path: /tmp/q17
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc13-targeted-qwen8-evidence
+          run-id: 52519448340
+          github-token: ${{ github.token }}
+          path: /tmp/q8
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc13-dialogue-evidence
+          run-id: 52515021173
+          github-token: ${{ github.token }}
+          path: /tmp/full
+      - name: Validate exact release artifacts and stage versioned data
+        run: |
+          set -euo pipefail
+          python astra-os/qa/stage_rc13_data.py /tmp/rc13 /tmp/q17 /tmp/q8 /tmp/full
+          python astra-os/qa/check_site_links.py
+          git config user.name "Astra release bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add astra-os/downloads/*rc13* astra-os/qa-*-rc13*.json astra-os/rc13-*.png astra-os/data/ astra-os/v2.js
+          git diff --cached --stat
+          git commit -m "Site: stage verified Linux RC13 assets and scoped evidence"
+          git push origin HEAD:astra-website-v2-rc13-staging

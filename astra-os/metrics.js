@@ -47,43 +47,105 @@
   });
   return;
  }
+ // Native downloads start immediately. Buffered mode is a separate, optional
+ // transaction that counts only a validated, fully received installer.
+ const panel=document.createElement("section");panel.id="astraDownloadStatus";panel.hidden=true;
+ panel.setAttribute("aria-label","Скачивание");panel.className="astra-download-status";
+ const title=document.createElement("h2");title.textContent="Скачивание Astra OS";
+ const message=document.createElement("p");message.setAttribute("role","status");message.setAttribute("aria-live","polite");message.setAttribute("aria-atomic","true");
+ const progress=document.createElement("progress");progress.max=100;progress.hidden=true;progress.setAttribute("aria-label","Получение файла");
+ const actions=document.createElement("div");actions.className="astra-download-actions";
+ function button(label){const b=document.createElement("button");b.type="button";b.textContent=label;return b}
+ const fast=button("Скачать напрямую без статистики"),cancel=button("Отменить"),close=button("Закрыть");
+ actions.append(fast,cancel,close);panel.append(title,message,progress,actions);document.body.append(panel);
+ let pending=null;
+ function privateMode(){return navigator.globalPrivacyControl||navigator.doNotTrack==="1"||window.doNotTrack==="1"}
+ function update(text,{loading=false,value=null,offer=false}={}){
+  panel.hidden=false;message.textContent=text;progress.hidden=!loading;
+  if(value===null)progress.removeAttribute("value");else progress.value=value;
+  fast.hidden=!offer;cancel.hidden=!loading;close.hidden=loading;
+ }
+ function nativeDownload(request){
+  const link=document.createElement("a");link.href=request.url;link.download="";link.rel="noreferrer";
+  document.body.append(link);link.click();link.remove();
+  finish(request);
+  update("Файл передан браузеру. Ход загрузки смотрите в разделе «Загрузки» браузера.");
+ }
+ function finish(request){
+  if(pending!==request)return false;
+  clearTimeout(request.idleTimer);clearTimeout(request.totalTimer);
+  request.link.removeAttribute("aria-busy");pending=null;return true;
+ }
+ function stop(request){
+  if(pending!==request)return false;
+  request.controller?.abort();return finish(request);
+ }
+ const mb=n=>(n/1000000).toLocaleString("ru-RU",{maximumFractionDigits:1})+" МБ";
+ function touch(request){clearTimeout(request.idleTimer);request.idleTimer=setTimeout(()=>request.controller.abort(),30000)}
+ let failed=null;
+ fast.onclick=()=>{
+  const request=pending||failed;
+  if(!request)return;
+  if(pending&&!stop(request))return;
+  failed=null;
+  nativeDownload(request);
+ };
+ cancel.onclick=()=>{if(pending&&stop(pending)){failed=null;update("Скачивание отменено. Файл не передан браузеру.")}};
+ close.onclick=()=>{failed=null;panel.hidden=true};
+ window.addEventListener("pagehide",()=>{if(pending)stop(pending);failed=null;panel.hidden=true});
  document.addEventListener("astra-download",async ev=>{
-   const {link:a,stats}=ev.detail;
-   const url=new URL(a.dataset.astraDownload,document.baseURI).href, kind=a.dataset.os;
-   function direct(){
-    const directLink=document.createElement("a");
-    directLink.href=url;directLink.download="";directLink.rel="noreferrer";
-    document.body.append(directLink);directLink.click();directLink.remove();
-   }
-   if(!stats||!["win","linux"].includes(kind)||!window.fetch||!URL.createObjectURL){
-     direct();return;
-   }
-   if(a.getAttribute("aria-busy")==="true")return;
-   const old=a.innerHTML;
-   a.setAttribute("aria-busy","true");a.textContent="Загружаю…";
-   try{
-    const r=await fetch(url,{credentials:"omit",redirect:"error"});
-    if(r.status!==200)throw Error();
-    const size=Number(r.headers.get("content-length"));
-    let stream=r;
-    if(size&&r.body&&window.TransformStream&&!r.headers.has("content-encoding")){
-     let received=0,last=0;
-     stream=new Response(r.body.pipeThrough(new TransformStream({transform(chunk,out){
-      received+=chunk.byteLength;
-      const percent=Math.min(99,Math.floor(100*received/size));
-      if(percent>last){last=percent;a.textContent="Загружаю "+percent+"%"}
-      out.enqueue(chunk);
-     }})));
+  if(pending)return;
+  const {link:a,stats}=ev.detail;
+  const url=new URL(a.dataset.astraDownload,document.baseURI).href,kind=a.dataset.os;
+  failed=null;
+  const request={link:a,url,kind};
+  if(!stats||privateMode()||!["win","linux"].includes(kind)||!window.fetch||!URL.createObjectURL||!window.ReadableStream){
+   nativeDownload(request);return;
+  }
+  pending=request;request.controller=new AbortController();
+  a.setAttribute("aria-busy","true");touch(request);
+  request.totalTimer=setTimeout(()=>request.controller.abort(),10*60*1000);
+  update("Подключаемся к серверу. Получение файла для добровольной статистики…",{loading:true,offer:true});
+  try{
+   const r=await fetch(url,{credentials:"omit",redirect:"error",signal:request.controller.signal,referrerPolicy:"no-referrer"});
+   if(pending!==request)return;
+   if(r.status!==200||!r.body)throw Error();
+   const length=Number(r.headers.get("content-length")),maxSize=256*1024*1024;
+   const size=Number.isSafeInteger(length)&&length>0&&!r.headers.has("content-encoding")?length:null;
+   if(size!==null&&size>maxSize)throw Error();
+   const reader=r.body.getReader(),chunks=[];
+   let received=0,lastPaint=0;touch(request);
+   while(true){
+    const {done,value}=await reader.read();
+    if(pending!==request)return;
+    if(done)break;
+    received+=value.byteLength;touch(request);
+    if(received>maxSize||(size!==null&&received>size))throw Error();
+    chunks.push(value);
+    const now=performance.now();
+    if(now-lastPaint>=400){
+     const percent=size!==null?Math.min(100,Math.floor(100*received/size)):null;
+     update("Получено "+mb(received)+(size!==null?" из "+mb(size)+" · "+percent+"%":" · размер ответа неизвестен"),{loading:true,value:percent,offer:true});
+     lastPaint=now;
     }
-    const blob=await stream.blob();
-    const signature=new Uint8Array(await blob.slice(0,2).arrayBuffer());
-    if(blob.size<100000||signature[0]!== (kind==="win"?77:33)||signature[1]!== (kind==="win"?90:60))throw Error();
-    if(size&&!r.headers.has("content-encoding")&&size!==blob.size)throw Error();
-    const link=document.createElement("a");
-    link.href=URL.createObjectURL(blob);link.download=new URL(url).pathname.split("/").pop();
-    document.body.append(link);link.click();link.remove();
-    setTimeout(()=>URL.revokeObjectURL(link.href),90000);fetch(endpoint+"/"+kind,{method:"POST",credentials:"omit",referrerPolicy:"no-referrer",keepalive:true,redirect:"error"}).catch(()=>{});
-   }catch{direct()}
-   finally{a.removeAttribute("aria-busy");a.innerHTML=old}
-  });
+   }
+   const blob=new Blob(chunks);
+   const signature=new Uint8Array(await blob.slice(0,2).arrayBuffer());
+   if(pending!==request)return;
+   if(blob.size<100000||signature[0]!==(kind==="win"?77:33)||signature[1]!==(kind==="win"?90:60))throw Error();
+   if(size!==null&&size!==blob.size)throw Error();
+   const link=document.createElement("a"),objectURL=URL.createObjectURL(blob);
+   link.href=objectURL;link.download=new URL(url).pathname.split("/").pop();
+   document.body.append(link);link.click();link.remove();
+   setTimeout(()=>URL.revokeObjectURL(objectURL),90000);
+   finish(request);
+   update("Файл получен ("+mb(blob.size)+") и передан браузеру. Сохранение смотрите в разделе «Загрузки».");
+   // Exactly one optional POST, never on a cancelled, direct or failed transfer.
+   if(!privateMode())fetch(endpoint+"/"+kind,{method:"POST",credentials:"omit",referrerPolicy:"no-referrer",keepalive:true,redirect:"error"}).catch(()=>{});
+  }catch{
+   if(pending!==request)return;
+   const timedOut=request.controller.signal.aborted;stop(request);failed=request;
+   update(timedOut?"Получение файла не завершилось вовремя. Можно скачать напрямую без статистики.":"Не удалось получить или проверить файл. Можно скачать напрямую без статистики.",{offer:true});
+  }
+ });
 })();

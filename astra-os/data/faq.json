@@ -1,0 +1,803 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "privacy",
+      "title": "Куда уходят данные?",
+      "question": "Куда уходят данные?",
+      "description": "В локальном GGUF-режиме чат остаётся на компьютере. В облачном или гибридном режиме выбранный сервис может получить запрос и допустимый контекст. Не отправляйте конфиденциальные данные в облако. Для хранения ключей используются DPAPI на Windows и Secret Service на Ubuntu, согласно соответствующим сборкам.",
+      "answer": "В локальном GGUF-режиме чат остаётся на компьютере. В облачном или гибридном режиме выбранный сервис может получить запрос и допустимый контекст. Не отправляйте конфиденциальные данные в облако. Для хранения ключей используются DPAPI на Windows и Secret Service на Ubuntu, согласно соответствующим сборкам.",
+      "category": "privacy",
+      "links": [
+        {
+          "label": "Данные и cookies",
+          "url": "terms.html#privacy"
+        }
+      ],
+      "source": [
+        {
+          "label": "Данные и cookies",
+          "url": "terms.html#privacy"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "Данные и cookies",
+          "url": "terms.html#privacy"
+        }
+      ],
+      "categoryLabel": "Приватность"
+    },
+    {
+      "id": "memory",
+      "title": "Что именно хранится в памяти?",
+      "question": "Что именно хранится в памяти?",
+      "description": "Профиль и записи можно посмотреть, исправить, удалить или отключить в «Характер и память» → «Память». Автоматически сохранённые локальные предпочтения остаются на ПК. При работе через API провайдер получает настройки характера и может получить вручную заданные предпочтения и допустимые записи облачных чатов. Биография персонажа вымышленная.",
+      "answer": "Профиль и записи можно посмотреть, исправить, удалить или отключить в «Характер и память» → «Память». Автоматически сохранённые локальные предпочтения остаются на ПК. При работе через API провайдер получает настройки характера и может получить вручную заданные предпочтения и допустимые записи облачных чатов. Биография персонажа вымышленная.",
+      "category": "privacy",
+      "links": [
+        {
+          "label": "Память RC4",
+          "url": "qa-rc4.json"
+        },
+        {
+          "label": "Политика данных",
+          "url": "terms.html#privacy"
+        }
+      ],
+      "source": [
+        {
+          "label": "Память RC4",
+          "url": "qa-rc4.json"
+        },
+        {
+          "label": "Политика данных",
+          "url": "terms.html#privacy"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "Память RC4",
+          "url": "qa-rc4.json"
+        },
+        {
+          "label": "Политика данных",
+          "url": "terms.html#privacy"
+        }
+      ],
+      "categoryLabel": "Приватность"
+    },
+    {
+      "id": "internet",
+      "title": "Когда нужен интернет?",
+      "question": "Когда нужен интернет?",
+      "description": "Для первой загрузки модели и дополнительных компонентов, посещения сайтов, прогноза погоды, внешнего поиска и облачного API. После загрузки совместимого GGUF локальный чат может работать без сети. Облачный резерв включается отдельно.",
+      "answer": "Для первой загрузки модели и дополнительных компонентов, посещения сайтов, прогноза погоды, внешнего поиска и облачного API. После загрузки совместимого GGUF локальный чат может работать без сети. Облачный резерв включается отдельно.",
+      "category": "help",
+      "links": [
+        {
+          "label": "Архив локального режима",
+          "url": "legacy.html#local"
+        }
+      ],
+      "source": [
+        {
+          "label": "Архив локального режима",
+          "url": "legacy.html#local"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "Архив локального режима",
+          "url": "legacy.html#local"
+        }
+      ],
+      "categoryLabel": "Общие вопросы"
+    },
+    {
+      "id": "hardware",
+      "title": "Какой компьютер нужен?",
+      "question": "Какой компьютер нужен?",
+      "description": "Ubuntu 24.04 amd64 с X11 или Windows x64 с WebView2 (отдельная beta). Оценочно облако: 4 ГБ минимум, комфортнее 8; Qwen3 1.7B: 8 ГБ минимум, лучше 12–16; Qwen3 8B: 16 ГБ минимум, лучше 24–32. Это инженерные рекомендации, не приёмка всех ПК. Держите запас SSD и ОЗУ под ОС, 3D, браузер. Микрофон нужен только для голосового режима.",
+      "answer": "Ubuntu 24.04 amd64 с X11 или Windows x64 с WebView2 (отдельная beta). Оценочно облако: 4 ГБ минимум, комфортнее 8; Qwen3 1.7B: 8 ГБ минимум, лучше 12–16; Qwen3 8B: 16 ГБ минимум, лучше 24–32. Это инженерные рекомендации, не приёмка всех ПК. Держите запас SSD и ОЗУ под ОС, 3D, браузер. Микрофон нужен только для голосового режима.",
+      "category": "help",
+      "links": [
+        {
+          "label": "Полные прежние замеры",
+          "url": "legacy.html#local-ai"
+        }
+      ],
+      "source": [
+        {
+          "label": "Полные прежние замеры",
+          "url": "legacy.html#local-ai"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "Полные прежние замеры",
+          "url": "legacy.html#local-ai"
+        }
+      ],
+      "categoryLabel": "Общие вопросы"
+    },
+    {
+      "id": "free",
+      "title": "Что бесплатно?",
+      "question": "Что бесплатно?",
+      "description": "Клиент и локальный режим доступны бесплатно без обязательной подписки и API-ключа после загрузки модели. Для API нужны собственные ключи. Цены, доступность и лимиты определяет провайдер. Проверка ключа может расходовать квоту; HTTP 429 означает временное ограничение запросов. Прогноз Open-Meteo указан для личного некоммерческого использования.",
+      "answer": "Клиент и локальный режим доступны бесплатно без обязательной подписки и API-ключа после загрузки модели. Для API нужны собственные ключи. Цены, доступность и лимиты определяет провайдер. Проверка ключа может расходовать квоту; HTTP 429 означает временное ограничение запросов. Прогноз Open-Meteo указан для личного некоммерческого использования.",
+      "category": "help",
+      "links": [
+        {
+          "label": "Условия",
+          "url": "terms.html#terms"
+        },
+        {
+          "label": "Условия погоды",
+          "url": "https://open-meteo.com/en/terms"
+        }
+      ],
+      "source": [
+        {
+          "label": "Условия",
+          "url": "terms.html#terms"
+        },
+        {
+          "label": "Условия погоды",
+          "url": "https://open-meteo.com/en/terms"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "Условия",
+          "url": "terms.html#terms"
+        },
+        {
+          "label": "Условия погоды",
+          "url": "https://open-meteo.com/en/terms"
+        }
+      ],
+      "categoryLabel": "Общие вопросы"
+    },
+    {
+      "id": "stats",
+      "title": "Что считает сайт?",
+      "question": "Что считает сайт?",
+      "description": "Необязательная статистика Cloudflare учитывает только получение основных установщиков Windows/Linux через сайт после согласия. Просмотры страниц и загрузки из GitHub Releases не входят. Для события используется суточная метка на основе IP; открытые IP не записываются в базу счётчика. Согласие на статистику отдельно от условий скачивания.",
+      "answer": "Необязательная статистика Cloudflare учитывает только получение основных установщиков Windows/Linux через сайт после согласия. Просмотры страниц и загрузки из GitHub Releases не входят. Для события используется суточная метка на основе IP; открытые IP не записываются в базу счётчика. Согласие на статистику отдельно от условий скачивания.",
+      "category": "privacy",
+      "links": [
+        {
+          "label": "Данные и cookies",
+          "url": "terms.html#privacy"
+        }
+      ],
+      "source": [
+        {
+          "label": "Данные и cookies",
+          "url": "terms.html#privacy"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "Данные и cookies",
+          "url": "terms.html#privacy"
+        }
+      ],
+      "categoryLabel": "Приватность"
+    },
+    {
+      "id": "install-win",
+      "title": "Как установить или обновить Windows?",
+      "question": "Как установить или обновить Windows?",
+      "description": "Скачайте EXE Windows x64 и сверьте SHA-256. Установщик текущей beta без цифровой подписи; может потребоваться Microsoft Edge WebView2. Закройте Астру, запустите скачанный EXE. Если предыдущая версия найдена, появится «Обновить». Выберите локальную модель в менеджере либо подключите собственный API. Windows beta пока остаётся прежней; голос и Llama 3.2 1B требуют отдельной проверки.",
+      "answer": "Скачайте EXE Windows x64 и сверьте SHA-256. Установщик текущей beta без цифровой подписи; может потребоваться Microsoft Edge WebView2. Закройте Астру, запустите скачанный EXE. Если предыдущая версия найдена, появится «Обновить». Выберите локальную модель в менеджере либо подключите собственный API. Windows beta пока остаётся прежней; голос и Llama 3.2 1B требуют отдельной проверки.",
+      "category": "installation",
+      "links": [
+        {
+          "label": "Контрольная сумма",
+          "url": "downloads/AstraOS-1.1.0-Windows-x64.exe.sha256"
+        },
+        {
+          "label": "Ограничения Windows",
+          "url": "CHANGELOG-1.1.0.md"
+        },
+        {
+          "label": "Релиз",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.0-windows-beta"
+        }
+      ],
+      "source": [
+        {
+          "label": "Контрольная сумма",
+          "url": "downloads/AstraOS-1.1.0-Windows-x64.exe.sha256"
+        },
+        {
+          "label": "Ограничения Windows",
+          "url": "CHANGELOG-1.1.0.md"
+        },
+        {
+          "label": "Релиз",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.0-windows-beta"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "Контрольная сумма",
+          "url": "downloads/AstraOS-1.1.0-Windows-x64.exe.sha256"
+        },
+        {
+          "label": "Ограничения Windows",
+          "url": "CHANGELOG-1.1.0.md"
+        },
+        {
+          "label": "Релиз",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.0-windows-beta"
+        }
+      ],
+      "categoryLabel": "Установка"
+    },
+    {
+      "id": "install-linux",
+      "title": "Как установить Astra в Ubuntu?",
+      "question": "Как установить Astra в Ubuntu?",
+      "description": "Для Ubuntu 24.04 amd64, графическая сессия X11. Скачайте DEB и сверьте SHA-256. В папке загрузки выполните: sudo apt install ./astra-os_1.1.0~rc8_amd64.deb. Нужны Universe и системная связка ключей. Выберите локальную Qwen3 или совместимую GGUF; после завершения загрузки войдите в чат. Для локального режима ключ не нужен.",
+      "answer": "Для Ubuntu 24.04 amd64, графическая сессия X11. Скачайте DEB и сверьте SHA-256. В папке загрузки выполните: sudo apt install ./astra-os_1.1.0~rc8_amd64.deb. Нужны Universe и системная связка ключей. Выберите локальную Qwen3 или совместимую GGUF; после завершения загрузки войдите в чат. Для локального режима ключ не нужен.",
+      "category": "installation",
+      "links": [
+        {
+          "label": "Linux RC8 Release",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.0-linux-rc8"
+        },
+        {
+          "label": "Контрольная сумма",
+          "url": "downloads/astra-os_1.1.0~rc8_amd64.deb.sha256"
+        },
+        {
+          "label": "Полные исходники и шаги",
+          "url": "legacy.html#download"
+        }
+      ],
+      "source": [
+        {
+          "label": "Linux RC8 Release",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.0-linux-rc8"
+        },
+        {
+          "label": "Контрольная сумма",
+          "url": "downloads/astra-os_1.1.0~rc8_amd64.deb.sha256"
+        },
+        {
+          "label": "Полные исходники и шаги",
+          "url": "legacy.html#download"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "Linux RC8 Release",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.0-linux-rc8"
+        },
+        {
+          "label": "Контрольная сумма",
+          "url": "downloads/astra-os_1.1.0~rc8_amd64.deb.sha256"
+        },
+        {
+          "label": "Полные исходники и шаги",
+          "url": "legacy.html#download"
+        }
+      ],
+      "categoryLabel": "Установка"
+    },
+    {
+      "id": "voice",
+      "title": "Как начать голосовой разговор?",
+      "question": "Как начать голосовой разговор?",
+      "description": "Подключите модель и включите микрофон с согласия. В режиме охоты скажите «Привет, Астра». После активации используйте разговорный режим. В Linux RC8 42/42 синтетических Vosk-тестов и 3/3 активаций прошли; физический микрофон, шум и реальные акценты не проверялись. В Windows beta активация/команды требуют новой приёмки. Для отключения нажмите кнопку микрофона.",
+      "answer": "Подключите модель и включите микрофон с согласия. В режиме охоты скажите «Привет, Астра». После активации используйте разговорный режим. В Linux RC8 42/42 синтетических Vosk-тестов и 3/3 активаций прошли; физический микрофон, шум и реальные акценты не проверялись. В Windows beta активация/команды требуют новой приёмки. Для отключения нажмите кнопку микрофона.",
+      "category": "voice",
+      "links": [
+        {
+          "label": "Голос RC8",
+          "url": "qa-voice-rc8.json"
+        },
+        {
+          "label": "Старое руководство",
+          "url": "legacy.html#guide"
+        }
+      ],
+      "source": [
+        {
+          "label": "Голос RC8",
+          "url": "qa-voice-rc8.json"
+        },
+        {
+          "label": "Старое руководство",
+          "url": "legacy.html#guide"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "Голос RC8",
+          "url": "qa-voice-rc8.json"
+        },
+        {
+          "label": "Старое руководство",
+          "url": "legacy.html#guide"
+        }
+      ],
+      "categoryLabel": "Голос и патруль"
+    },
+    {
+      "id": "overlay",
+      "title": "Как вывести Астру поверх окон?",
+      "question": "Как вывести Астру поверх окон?",
+      "description": "Windows beta: «На рабочий стол». Linux RC8: «Голограмма на рабочий стол», затем «ЧАТ» для возврата. X11 с композитором поддерживает прозрачное отдельное окно. Wayland не проверен. Сам вывод окна не включает микрофон. Режим охоты добровольный, движение к курсору ограничено и не использует скриншоты.",
+      "answer": "Windows beta: «На рабочий стол». Linux RC8: «Голограмма на рабочий стол», затем «ЧАТ» для возврата. X11 с композитором поддерживает прозрачное отдельное окно. Wayland не проверен. Сам вывод окна не включает микрофон. Режим охоты добровольный, движение к курсору ограничено и не использует скриншоты.",
+      "category": "voice",
+      "links": [
+        {
+          "label": "Тест озвучки и охоты",
+          "url": "qa-onboarding-rc8.json"
+        }
+      ],
+      "source": [
+        {
+          "label": "Тест озвучки и охоты",
+          "url": "qa-onboarding-rc8.json"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "Тест озвучки и охоты",
+          "url": "qa-onboarding-rc8.json"
+        }
+      ],
+      "categoryLabel": "Голос и патруль"
+    },
+    {
+      "id": "browser-control",
+      "title": "Какие браузеры и команды проверены?",
+      "question": "Какие браузеры и команды проверены?",
+      "description": "Linux RC13: встроенное окно WebKit, 48 ожидаемых исходов на тестовом HTTPS-стенде (42 действия, 6 безопасных отказов); поиск кнопок, вкладки, тестовое HTML5-видео. Реальные Chrome Stable, Opera Stable, Firefox, DRM и сторонние видеосервисы этой проверкой не покрыты. Эксперимент RC12 на Chromium-стенде не сертифицирует сторонние браузеры, RC13 не включает экспериментальный адаптер.",
+      "answer": "Linux RC13: встроенное окно WebKit, 48 ожидаемых исходов на тестовом HTTPS-стенде (42 действия, 6 безопасных отказов); поиск кнопок, вкладки, тестовое HTML5-видео. Реальные Chrome Stable, Opera Stable, Firefox, DRM и сторонние видеосервисы этой проверкой не покрыты. Эксперимент RC12 на Chromium-стенде не сертифицирует сторонние браузеры, RC13 не включает экспериментальный адаптер.",
+      "category": "browser",
+      "links": [
+        {
+          "label": "Отчёт RC13",
+          "url": "qa-browser-rc13.json"
+        },
+        {
+          "label": "Релизы",
+          "url": "https://github.com/Nikolay123d/astra-os/releases"
+        }
+      ],
+      "source": [
+        {
+          "label": "Отчёт RC13",
+          "url": "qa-browser-rc13.json"
+        },
+        {
+          "label": "Релизы",
+          "url": "https://github.com/Nikolay123d/astra-os/releases"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "Отчёт RC13",
+          "url": "qa-browser-rc13.json"
+        },
+        {
+          "label": "Релизы",
+          "url": "https://github.com/Nikolay123d/astra-os/releases"
+        }
+      ],
+      "categoryLabel": "Браузер"
+    },
+    {
+      "id": "handoff",
+      "title": "Как безопасно войти в аккаунт?",
+      "question": "Как безопасно войти в аккаунт?",
+      "description": "Воспользуйтесь ручным входом, самостоятельно введите пароль и коды в окне браузера и затем подтвердите возврат управления. Во время ручного входа Астра отключает микрофон и автоматизацию. После возврата команды остаются ограниченными. 31 проверка RC8 использовала синтетический аккаунт, не реальные сторонние сервисы.",
+      "answer": "Воспользуйтесь ручным входом, самостоятельно введите пароль и коды в окне браузера и затем подтвердите возврат управления. Во время ручного входа Астра отключает микрофон и автоматизацию. После возврата команды остаются ограниченными. 31 проверка RC8 использовала синтетический аккаунт, не реальные сторонние сервисы.",
+      "category": "browser",
+      "links": [
+        {
+          "label": "Протокол ручного входа",
+          "url": "qa-handoff-rc8.json"
+        }
+      ],
+      "source": [
+        {
+          "label": "Протокол ручного входа",
+          "url": "qa-handoff-rc8.json"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "Протокол ручного входа",
+          "url": "qa-handoff-rc8.json"
+        }
+      ],
+      "categoryLabel": "Браузер"
+    },
+    {
+      "id": "quota",
+      "title": "Как посмотреть квоты и выбрать провайдера?",
+      "question": "Как посмотреть квоты и выбрать провайдера?",
+      "description": "Откройте «Квоты» и настройки «Модели ИИ». Укажите собственные ключи, выберите основной сервис и резерв. Groq, Gemini, NVIDIA, OpenRouter в прежней иллюстрации — пример очередности; не гарантируем актуальные модели, лимиты или их бесплатность. Groq GPT-OSS 120B по API не сертифицирован настоящей приёмкой.",
+      "answer": "Откройте «Квоты» и настройки «Модели ИИ». Укажите собственные ключи, выберите основной сервис и резерв. Groq, Gemini, NVIDIA, OpenRouter в прежней иллюстрации — пример очередности; не гарантируем актуальные модели, лимиты или их бесплатность. Groq GPT-OSS 120B по API не сертифицирован настоящей приёмкой.",
+      "category": "help",
+      "links": [
+        {
+          "label": "Архив схемы провайдеров",
+          "url": "legacy.html#features"
+        }
+      ],
+      "source": [
+        {
+          "label": "Архив схемы провайдеров",
+          "url": "legacy.html#features"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "Архив схемы провайдеров",
+          "url": "legacy.html#features"
+        }
+      ],
+      "categoryLabel": "Общие вопросы"
+    },
+    {
+      "id": "chess",
+      "title": "Можно ли продолжить партию в браузере?",
+      "question": "Можно ли продолжить партию в браузере?",
+      "description": "Это прежняя экспериментальная функция Windows beta с дополнительным пакетом Stockfish. Только подтверждённые тренировочные партии с ботом; если соперник не подтверждён, выбирайте локальную копию без кликов. Прекратите действия по Esc или при смене окна. Не используйте помощь движка против реальных людей в нарушение правил площадки. Для Linux RC8 не сертифицировано.",
+      "answer": "Это прежняя экспериментальная функция Windows beta с дополнительным пакетом Stockfish. Только подтверждённые тренировочные партии с ботом; если соперник не подтверждён, выбирайте локальную копию без кликов. Прекратите действия по Esc или при смене окна. Не используйте помощь движка против реальных людей в нарушение правил площадки. Для Linux RC8 не сертифицировано.",
+      "category": "help",
+      "links": [
+        {
+          "label": "Архив инструкции и пакет",
+          "url": "legacy.html#guide"
+        },
+        {
+          "label": "SHA-256 пакета",
+          "url": "downloads/AstraOS-1.1.0-Chess.zip.sha256"
+        },
+        {
+          "label": "Chess.com Fair Play",
+          "url": "https://www.chess.com/legal/fair-play"
+        }
+      ],
+      "source": [
+        {
+          "label": "Архив инструкции и пакет",
+          "url": "legacy.html#guide"
+        },
+        {
+          "label": "SHA-256 пакета",
+          "url": "downloads/AstraOS-1.1.0-Chess.zip.sha256"
+        },
+        {
+          "label": "Chess.com Fair Play",
+          "url": "https://www.chess.com/legal/fair-play"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "Архив инструкции и пакет",
+          "url": "legacy.html#guide"
+        },
+        {
+          "label": "SHA-256 пакета",
+          "url": "downloads/AstraOS-1.1.0-Chess.zip.sha256"
+        },
+        {
+          "label": "Chess.com Fair Play",
+          "url": "https://www.chess.com/legal/fair-play"
+        }
+      ],
+      "categoryLabel": "Общие вопросы"
+    },
+    {
+      "id": "qa",
+      "title": "Какие тесты прошли сборки?",
+      "question": "Какие тесты прошли сборки?",
+      "description": "Linux RC8: встроенный браузер 48/48 ожидаемых исходов, ручной вход 31 проверка, голос 42/42 синтетических фраз и 3/3 активаций, отдельный публичный источник и погодный запрос. RC4: 88/100 строгих локальных запросов Qwen3 1.7B, 12 не прошли. Windows beta: прежние 100 запросов и отдельные проверки установки и локального чата. Это не рейтинг общего интеллекта, не тест всех ПК и не гарантия безошибочности.",
+      "answer": "Linux RC8: встроенный браузер 48/48 ожидаемых исходов, ручной вход 31 проверка, голос 42/42 синтетических фраз и 3/3 активаций, отдельный публичный источник и погодный запрос. RC4: 88/100 строгих локальных запросов Qwen3 1.7B, 12 не прошли. Windows beta: прежние 100 запросов и отдельные проверки установки и локального чата. Это не рейтинг общего интеллекта, не тест всех ПК и не гарантия безошибочности.",
+      "category": "qa",
+      "links": [
+        {
+          "label": "RC8 браузер",
+          "url": "qa-browser-rc8.json"
+        },
+        {
+          "label": "RC8 голос",
+          "url": "qa-voice-rc8.json"
+        },
+        {
+          "label": "RC8 источник",
+          "url": "qa-research-rc8.json"
+        },
+        {
+          "label": "RC4 100 запросов",
+          "url": "qa-rc4.json"
+        },
+        {
+          "label": "Windows 100 запросов",
+          "url": "tests-110.txt"
+        },
+        {
+          "label": "Все старые протоколы",
+          "url": "legacy.html#local-ai"
+        }
+      ],
+      "source": [
+        {
+          "label": "RC8 браузер",
+          "url": "qa-browser-rc8.json"
+        },
+        {
+          "label": "RC8 голос",
+          "url": "qa-voice-rc8.json"
+        },
+        {
+          "label": "RC8 источник",
+          "url": "qa-research-rc8.json"
+        },
+        {
+          "label": "RC4 100 запросов",
+          "url": "qa-rc4.json"
+        },
+        {
+          "label": "Windows 100 запросов",
+          "url": "tests-110.txt"
+        },
+        {
+          "label": "Все старые протоколы",
+          "url": "legacy.html#local-ai"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "RC8 браузер",
+          "url": "qa-browser-rc8.json"
+        },
+        {
+          "label": "RC8 голос",
+          "url": "qa-voice-rc8.json"
+        },
+        {
+          "label": "RC8 источник",
+          "url": "qa-research-rc8.json"
+        },
+        {
+          "label": "RC4 100 запросов",
+          "url": "qa-rc4.json"
+        },
+        {
+          "label": "Windows 100 запросов",
+          "url": "tests-110.txt"
+        },
+        {
+          "label": "Все старые протоколы",
+          "url": "legacy.html#local-ai"
+        }
+      ],
+      "categoryLabel": "Испытания"
+    },
+    {
+      "id": "limits",
+      "title": "Какие ограничения остаются?",
+      "question": "Какие ограничения остаются?",
+      "description": "Модель может ошибаться, выдумывать факты или неверно понять запрос; проверяйте важные ответы. RC8 подтверждена в указанных сценариях, а не на всех ПК, аккаунтах или микрофонах. Windows beta, внешние браузеры, Wayland и DRM не сертифицированы этой приёмкой. Обновления после RC8 остаются экспериментальными до завершения испытаний.",
+      "answer": "Модель может ошибаться, выдумывать факты или неверно понять запрос; проверяйте важные ответы. RC8 подтверждена в указанных сценариях, а не на всех ПК, аккаунтах или микрофонах. Windows beta, внешние браузеры, Wayland и DRM не сертифицированы этой приёмкой. Обновления после RC8 остаются экспериментальными до завершения испытаний.",
+      "category": "qa",
+      "links": [
+        {
+          "label": "Релизы и ограничения",
+          "url": "https://github.com/Nikolay123d/astra-os/releases"
+        },
+        {
+          "label": "Windows changelog",
+          "url": "CHANGELOG-1.1.0.md"
+        },
+        {
+          "label": "Сообщить о сбое",
+          "url": "https://github.com/Nikolay123d/astra-os/issues"
+        }
+      ],
+      "source": [
+        {
+          "label": "Релизы и ограничения",
+          "url": "https://github.com/Nikolay123d/astra-os/releases"
+        },
+        {
+          "label": "Windows changelog",
+          "url": "CHANGELOG-1.1.0.md"
+        },
+        {
+          "label": "Сообщить о сбое",
+          "url": "https://github.com/Nikolay123d/astra-os/issues"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "Релизы и ограничения",
+          "url": "https://github.com/Nikolay123d/astra-os/releases"
+        },
+        {
+          "label": "Windows changelog",
+          "url": "CHANGELOG-1.1.0.md"
+        },
+        {
+          "label": "Сообщить о сбое",
+          "url": "https://github.com/Nikolay123d/astra-os/issues"
+        }
+      ],
+      "categoryLabel": "Испытания"
+    },
+    {
+      "id": "source",
+      "title": "Где исходники и юридические условия?",
+      "question": "Где исходники и юридические условия?",
+      "description": "Публичный репозиторий Astra OS содержит релизы, документацию и Issues; официальный GitHub позволяет поставить звезду. Полные исходники Linux RC8 — отдельный ZIP с контрольной суммой. Автор проекта — Nikolaj Yurchik. Использование и условия распространения описаны в пользовательском соглашении.",
+      "answer": "Публичный репозиторий Astra OS содержит релизы, документацию и Issues; официальный GitHub позволяет поставить звезду. Полные исходники Linux RC8 — отдельный ZIP с контрольной суммой. Автор проекта — Nikolaj Yurchik. Использование и условия распространения описаны в пользовательском соглашении.",
+      "category": "help",
+      "links": [
+        {
+          "label": "GitHub и Star",
+          "url": "https://github.com/Nikolay123d/astra-os"
+        },
+        {
+          "label": "Все релизы",
+          "url": "https://github.com/Nikolay123d/astra-os/releases"
+        },
+        {
+          "label": "Issues",
+          "url": "https://github.com/Nikolay123d/astra-os/issues"
+        },
+        {
+          "label": "Linux RC8 исходники",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.0-linux-rc8"
+        },
+        {
+          "label": "SHA-256 ZIP",
+          "url": "downloads/AstraOS-Dot-Linux-1.1.0-rc8.zip.sha256"
+        },
+        {
+          "label": "Условия",
+          "url": "terms.html"
+        },
+        {
+          "label": "Юридическая страница",
+          "url": "legal.html"
+        }
+      ],
+      "source": [
+        {
+          "label": "GitHub и Star",
+          "url": "https://github.com/Nikolay123d/astra-os"
+        },
+        {
+          "label": "Все релизы",
+          "url": "https://github.com/Nikolay123d/astra-os/releases"
+        },
+        {
+          "label": "Issues",
+          "url": "https://github.com/Nikolay123d/astra-os/issues"
+        },
+        {
+          "label": "Linux RC8 исходники",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.0-linux-rc8"
+        },
+        {
+          "label": "SHA-256 ZIP",
+          "url": "downloads/AstraOS-Dot-Linux-1.1.0-rc8.zip.sha256"
+        },
+        {
+          "label": "Условия",
+          "url": "terms.html"
+        },
+        {
+          "label": "Юридическая страница",
+          "url": "legal.html"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "GitHub и Star",
+          "url": "https://github.com/Nikolay123d/astra-os"
+        },
+        {
+          "label": "Все релизы",
+          "url": "https://github.com/Nikolay123d/astra-os/releases"
+        },
+        {
+          "label": "Issues",
+          "url": "https://github.com/Nikolay123d/astra-os/issues"
+        },
+        {
+          "label": "Linux RC8 исходники",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.0-linux-rc8"
+        },
+        {
+          "label": "SHA-256 ZIP",
+          "url": "downloads/AstraOS-Dot-Linux-1.1.0-rc8.zip.sha256"
+        },
+        {
+          "label": "Условия",
+          "url": "terms.html"
+        },
+        {
+          "label": "Юридическая страница",
+          "url": "legal.html"
+        }
+      ],
+      "categoryLabel": "Общие вопросы"
+    },
+    {
+      "id": "art-credit",
+      "title": "Кто создал 3D-персонажа и модели?",
+      "question": "Кто создал 3D-персонажа и модели?",
+      "description": "3D-персонаж Cat-Eared Maid Gunner — Ben Vidal, CC BY 4.0. Для Астры упрощена сетка, сохранена исходная текстура и добавлена анимация. Стол, кресло и компьютер созданы для Astra OS на Three.js. Авторство и сторонние лицензии сохраняются.",
+      "answer": "3D-персонаж Cat-Eared Maid Gunner — Ben Vidal, CC BY 4.0. Для Астры упрощена сетка, сохранена исходная текстура и добавлена анимация. Стол, кресло и компьютер созданы для Astra OS на Three.js. Авторство и сторонние лицензии сохраняются.",
+      "category": "help",
+      "links": [
+        {
+          "label": "Исходная 3D-модель",
+          "url": "https://sketchfab.com/3d-models/cat-eared-maid-gunner-png-to-stl-snapshapy-f5ef3c1dab814f798a510010f5b2022e"
+        },
+        {
+          "label": "Ben Vidal",
+          "url": "https://sketchfab.com/benvidal18"
+        },
+        {
+          "label": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/deed.ru"
+        },
+        {
+          "label": "Шрифт OFL",
+          "url": "art/OFL.txt"
+        }
+      ],
+      "source": [
+        {
+          "label": "Исходная 3D-модель",
+          "url": "https://sketchfab.com/3d-models/cat-eared-maid-gunner-png-to-stl-snapshapy-f5ef3c1dab814f798a510010f5b2022e"
+        },
+        {
+          "label": "Ben Vidal",
+          "url": "https://sketchfab.com/benvidal18"
+        },
+        {
+          "label": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/deed.ru"
+        },
+        {
+          "label": "Шрифт OFL",
+          "url": "art/OFL.txt"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "Исходная 3D-модель",
+          "url": "https://sketchfab.com/3d-models/cat-eared-maid-gunner-png-to-stl-snapshapy-f5ef3c1dab814f798a510010f5b2022e"
+        },
+        {
+          "label": "Ben Vidal",
+          "url": "https://sketchfab.com/benvidal18"
+        },
+        {
+          "label": "CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/deed.ru"
+        },
+        {
+          "label": "Шрифт OFL",
+          "url": "art/OFL.txt"
+        }
+      ],
+      "categoryLabel": "Общие вопросы"
+    }
+  ]
+}

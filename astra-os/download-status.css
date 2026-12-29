@@ -1,0 +1,10 @@
+/* Nonmodal download notice, injected only on the public landing page. */
+.astra-download-status{position:fixed;z-index:90;right:clamp(10px,2.4vw,28px);bottom:clamp(10px,2.4vw,28px);width:min(410px,calc(100vw - 20px));padding:18px;border:1px solid #34717c;border-radius:16px;background:#0b1c28;box-shadow:0 12px 40px #0009;color:#e3f7ff;box-sizing:border-box}
+.astra-download-status[hidden],.astra-download-status [hidden]{display:none!important}
+.astra-download-status h2{font-size:17px;font-weight:700;line-height:1.35;letter-spacing:normal;color:#e7faff;margin:0 0 8px}
+.astra-download-status p{font-size:14px;line-height:1.5;color:#c5d8e2;margin:0 0 14px;overflow-wrap:anywhere}
+.astra-download-status progress{width:100%;height:8px;display:block;margin:0 0 16px;accent-color:#5ce4cf}
+.astra-download-actions{display:flex;flex-wrap:wrap;gap:8px}
+.astra-download-actions button{background:#102e3a;border:1px solid #367784;border-radius:8px;color:#dcfcf8;font:inherit;font-size:13px;font-weight:600;line-height:1.4;padding:9px 12px;cursor:pointer;text-align:left;overflow-wrap:anywhere}
+.astra-download-actions button:hover,.astra-download-actions button:focus-visible{outline:2px solid #7df5e0;outline-offset:2px}
+@media(max-width:480px){.astra-download-status{padding:14px}.astra-download-actions button{flex:1 1 auto}}

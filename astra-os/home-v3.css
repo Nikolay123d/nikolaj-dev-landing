@@ -50,3 +50,31 @@
 .download-card .os-logo img{aspect-ratio:379/270;object-fit:contain;filter:none;border-radius:12px;mask-image:radial-gradient(ellipse at center,#000 58%,#000b 79%,transparent 100%)}
 .download-card{background:linear-gradient(140deg,#102b3cde,#0a1326e6 50%,#211e36df) padding-box,linear-gradient(140deg,#9efaff,#56a5ca 29%,#b49bed 62%,#8dfbfa) border-box}
 @media(max-width:760px){.head-download{border-radius:100px}.head-download svg{display:inline-block;width:15px;height:15px}.head .wordmark small{display:none}.head .wordmark{font-size:16px;letter-spacing:.055em}.menu-button{border:0;background:transparent;padding:5px}}
+/* Reference style: real HTML cards, glass artwork only, unchanged text and six sections. */
+.features .section-label{justify-content:center;letter-spacing:.18em}
+.features .section-label:before,.features .section-label:after{content:"";height:1px;width:42px;background:linear-gradient(90deg,transparent,#80f4ec,transparent);box-shadow:0 0 6px #7cefe7}
+.features .section-label svg{display:none}.features .section-title{text-align:center;display:block}.features .section-title p{margin:8px auto 0}
+.features .feature-grid{gap:16px}
+.features .feature{align-items:center;text-align:center;justify-content:center;position:relative;overflow:hidden;padding:15px 10px 19px;min-height:180px;border:1px solid transparent;border-radius:22px;background:linear-gradient(145deg,#102b3cf2,#0b1729f5 58%,#1d2240ed) padding-box,linear-gradient(135deg,#9efaff,#4b8aa9 38%,#b5a0e9 74%,#81eaf7) border-box;box-shadow:0 0 14px #61e9e83b,inset 0 0 16px #94b9ff20;transition:box-shadow .2s,transform .2s}
+.features .feature:nth-child(even){background:linear-gradient(145deg,#1d2143f0,#0c1729f5 58%,#102b3cec) padding-box,linear-gradient(135deg,#b6a1fb,#536da9 38%,#93e7f2 74%,#bda5fa) border-box;box-shadow:0 0 14px #b199f934,inset 0 0 16px #af95ff25}
+.features .feature:hover,.features .feature:focus-visible{box-shadow:0 0 22px #64f6f08a,inset 0 0 14px #8dfbfa35;transform:translateY(-2px)}
+.features .feature .icon{width:128px;height:95px;background-color:transparent;background-size:contain;background-position:center;background-repeat:no-repeat;border:0;border-radius:0;margin:0 auto 6px}
+.features .feature .icon svg{opacity:0}
+.features .f-voice .icon{background-image:url("art/feature-voice-glass.svg")}
+.features .f-memory .icon{background-image:url("art/feature-memory-glass.svg")}
+.features .f-person .icon{background-image:url("art/feature-character-glass.svg")}
+.features .f-browser .icon{background-image:url("art/feature-browser-glass.svg")}
+.features .feature strong{font-size:19px;line-height:1.2}.features .feature>span:not(.icon){font-size:12px;margin:6px 0 0;line-height:1.35}
+.features .feature b{color:#8ffff3;filter:drop-shadow(0 0 5px #84eee8);font-size:19px}.features .wide,.models .wide{border-color:#80bfe6;box-shadow:0 0 15px #8f9cf13b,inset 0 0 12px #80f3e626;background:linear-gradient(130deg,#142c40cc,#191b35cb)}
+.models .model-art.crystal-art{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px 0 10px;overflow:visible;background:none;max-width:740px}
+.crystal-tile{min-width:0;display:grid;place-items:center;position:relative;overflow:hidden;aspect-ratio:1.12;border:1px solid transparent;border-radius:18px;background:radial-gradient(ellipse at 50% 70%,#1d5e5e6f,transparent 58%),linear-gradient(140deg,#112e3f,#101728) padding-box,linear-gradient(135deg,#a1fdf1,#48718b,#bce6fa) border-box;box-shadow:0 0 13px #67f4dc3b,inset 0 0 13px #77e7e722}
+.crystal-tile.crystal-blue{background:radial-gradient(ellipse at 50% 70%,#26519b70,transparent 58%),linear-gradient(140deg,#172e4a,#101728) padding-box,linear-gradient(135deg,#9bdaff,#3b68ac,#b3baff) border-box;box-shadow:0 0 13px #6cb6fa4c,inset 0 0 13px #77a6e722}
+.crystal-tile.crystal-violet{background:radial-gradient(ellipse at 50% 70%,#6445ad66,transparent 58%),linear-gradient(140deg,#241a43,#101728) padding-box,linear-gradient(135deg,#e1b5ff,#7d5da9,#c4b8f5) border-box;box-shadow:0 0 13px #b698fa4c,inset 0 0 13px #a877e722}
+.crystal-tile img{width:100%;height:auto;object-fit:contain;mask-image:radial-gradient(ellipse at center,#000 42%,#000b 64%,transparent 84%)}
+.models .mode-summary{border:1px solid #a1e8e4;background:linear-gradient(120deg,#0f3040bb,#17213dcc);box-shadow:0 0 14px #7cf5dd4d,inset 0 0 13px #75ebee24;border-radius:19px}
+.models:has([data-mode="cloud"][aria-pressed="true"]) .mode-summary{border-color:#c4a4fd;box-shadow:0 0 14px #b18cf64d,inset 0 0 13px #a580fa24}
+.models .model-chip{background:#112e3daa;border:1px solid #76e3d8;border-radius:13px;padding:8px 12px;box-shadow:inset 0 0 11px #65f2e12d}
+.models .segmented button[aria-pressed="true"]{background:linear-gradient(130deg,#8afce8,#42c9ca);color:#082a32;border-color:#bcfff2}
+.models .segmented button[data-mode="cloud"][aria-pressed="true"]{background:linear-gradient(130deg,#d2b7ff,#9d82e4);color:#19122b;border-color:#e4d7ff}
+@media(max-width:760px){.features .feature-grid{gap:12px}.features .feature{min-height:168px;padding:8px 6px 13px;border-radius:18px}.features .feature .icon{width:108px;height:83px;margin-bottom:4px}.features .feature strong{font-size:15px}.features .feature>span:not(.icon){font-size:11px;margin:5px 0 0}.features .feature b{font-size:15px;top:8px;right:9px}.features .section-title p{margin:5px auto 0}.models .model-art.crystal-art{gap:7px;padding:8px 0}.crystal-tile{border-radius:14px}.models .model-chip{padding:7px 9px}.models .mode-summary{padding:12px}.models .mode-summary p{margin-top:4px}}
+@media(prefers-reduced-motion:reduce){.features .feature:hover,.features .feature:focus-visible{transform:none}}

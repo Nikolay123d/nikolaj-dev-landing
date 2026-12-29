@@ -1,0 +1,205 @@
+name: Publish exact accepted Astra RC19 experimental prerelease
+on:
+  push:
+    branches: [astra-rc19-release-origin]
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: astra-os/qa/AURORA-RC19-QA-RU.md
+          sparse-checkout-cone-mode: false
+      - name: Require completed successful exact native and both targeted gates before any release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run view 52560284047 --repo "$GITHUB_REPOSITORY" --json status,conclusion,headSha | python3 -c 'import json,sys;r=json.load(sys.stdin);assert r["status"]=="completed" and r["conclusion"]=="success" and r["headSha"]=="488a395aad929b19d2cab7c59ee48f323bf50815",r'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/52560284047/jobs" | python3 -c 'import json,sys;r=json.load(sys.stdin);j={x["id"]:x["conclusion"] for x in r["jobs"]};assert j=={162625416884:"success",162625980564:"success",162625980734:"success",162625980837:"success",162625980748:"success"},j'
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc19-exact-build
+          run-id: 52560284047
+          github-token: ${{ github.token }}
+          path: /tmp/rc19-build
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc19-native-evidence
+          run-id: 52560284047
+          github-token: ${{ github.token }}
+          path: /tmp/rc19-native
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc19-targeted-qwen17-evidence
+          run-id: 52560284047
+          github-token: ${{ github.token }}
+          path: /tmp/qwen17
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc19-targeted-qwen8-evidence
+          run-id: 52560284047
+          github-token: ${{ github.token }}
+          path: /tmp/qwen8
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc19-theme-visual-evidence
+          run-id: 52560284047
+          github-token: ${{ github.token }}
+          path: /tmp/rc19-theme
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc19-chromium-evidence
+          run-id: 52560284047
+          github-token: ${{ github.token }}
+          path: /tmp/chromium
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc13-dialogue-evidence
+          run-id: 52515021173
+          github-token: ${{ github.token }}
+          path: /tmp/prior-rc13-dialogue
+      - uses: actions/download-artifact@v4
+        with:
+          name: stop-candidate-v2-raw-evidence
+          run-id: 52558534544
+          github-token: ${{ github.token }}
+          path: /tmp/stop-raw
+      - uses: actions/download-artifact@v4
+        with:
+          name: stop-candidate-v2-Elena-evidence
+          run-id: 52558534544
+          github-token: ${{ github.token }}
+          path: /tmp/stop-Elena
+      - uses: actions/download-artifact@v4
+        with:
+          name: stop-candidate-v2-Aleksandr-evidence
+          run-id: 52558534544
+          github-token: ${{ github.token }}
+          path: /tmp/stop-Aleksandr
+      - uses: actions/download-artifact@v4
+        with:
+          name: stop-candidate-v2-Irina-evidence
+          run-id: 52558534544
+          github-token: ${{ github.token }}
+          path: /tmp/stop-Irina
+      - name: Independently verify exact package, source, full old gates and new native evidence
+        run: |
+          set -euo pipefail
+          ln -s /tmp/qwen17/global-model /tmp/global17
+          ln -s /tmp/qwen8/global-model /tmp/global8
+          cd /tmp/rc19-build
+          sha256sum -c *.sha256
+          echo 'd8a4207768b41b4d0130fa36efe4d8882af150d61352e459757d3e5c4d5cc44b  astra-os_1.1.0~rc19_amd64.deb' | sha256sum -c
+          echo '3c48b2251f31bff73a91b3604e01f0fe0d368015088695db17fecc9eb3745ed1  AstraOS-Dot-Linux-1.1.0-rc19.zip' | sha256sum -c
+          test "$(dpkg-deb -f astra-os_1.1.0~rc19_amd64.deb Version)" = '1.1.0~rc19'
+          python3 - <<'PY'
+          import json,hashlib,zipfile,wave
+          from pathlib import Path
+          ev=Path('/tmp/rc19-native');j=lambda n:json.loads((ev/n).read_text())
+          sha='d8a4207768b41b4d0130fa36efe4d8882af150d61352e459757d3e5c4d5cc44b'
+          for directory in (ev,Path('/tmp/rc19-theme'),Path('/tmp/qwen17'),Path('/tmp/qwen8'),Path('/tmp/global17'),Path('/tmp/global8')):
+           assert (directory/'astra-os_1.1.0~rc19_amd64.deb.sha256').read_text().split()[0]==sha
+           assert (directory/'AstraOS-Dot-Linux-1.1.0-rc19.zip.sha256').read_text().split()[0]=='3c48b2251f31bff73a91b3604e01f0fe0d368015088695db17fecc9eb3745ed1'
+          b=j('browser-qa.json');assert b['passed'] and len(b['commands'])==48 and sum(c['ok'] for c in b['commands'])==42
+          h=j('handoff-qa.json');assert h['passed'] and h['count']==31
+          r=j('research-qa.json');assert r['passed'] and len(r['fixture_results'])==12 and r['public_smoke']['status']=='PASS'
+          assert {e['kind'] for e in r['api_public_smoke']}=={'ecb','voyager'} and all(e['independent_match'] and (e['status']=='PASS' or (e['kind']=='voyager' and e['status']=='PARTIAL')) for e in r['api_public_smoke'])
+          i=j('public-inventory.json');assert len(i['checks'])==5 and i['launched']==0
+          v=j('voice-rc14.json');assert (v['passed'],v['total'],v['wake_passed'])==(42,42,3)
+          stop=j('voice-stop-aurora.json');assert stop['passed']==stop['total']==15 and all(x['passed'] for x in stop['tests'])
+          focused=json.loads(Path('/tmp/stop-raw/stop-decode.json').read_text()); assert len(focused)==153 and all(x['candidate_passed'] for x in focused)
+          virtual=[]
+          for voice in ('Elena','Aleksandr','Irina'):
+           d=json.loads(Path('/tmp/stop-'+voice+'/stop-virtual-'+voice+'.json').read_text()); assert d['total']==d['passed']==51 and len(d['rows'])==51 and all(x['passed'] for x in d['rows']);virtual+=d['rows']
+          assert sum(x['expected'] for x in virtual)==18 and sum(not x['expected'] for x in virtual)==135 and all(len(x['emitted'])==(1 if x['expected'] else 0) for x in virtual)
+          o=j('rc8-onboarding.json');assert o['complete'] and o['live_weather']=='PASS'
+          c=j('rc14-commands-native.json');assert c['complete'] and len(c['checks'])==14 and all(x['status']=='PASS' for x in c['checks'])
+          theme=Path('/tmp/rc19-theme')
+          for name,count in {'rc16-ui.json':12,'scheduler-native.json':11,'tour-main.json':44,'tour-restart.json':4,'rc15-browser-start.json':15,'aurora-native.json':20,'aurora-core-native.json':16,'aurora-browser-native.json':22,'aurora-updater.json':8}.items():
+           result=json.loads((theme/name).read_text()); assert result['complete'] and len(result['checks'])==count and all(x['status']=='PASS' for x in result['checks'] if isinstance(x,dict))
+          tour=json.loads((theme/'tour-main.json').read_text()); assert any('recognized stop terminates live native narration' in x['check'] and x['status']=='PASS' for x in tour['checks']); assert any('immediate close cancels delayed opt-in' in x['check'] and x['status']=='PASS' for x in tour['checks'])
+          startup=j('rc17-startup-visual.json');assert startup['complete'] and len(startup['checks'])==5 and all(x['status']=='PASS' for x in startup['checks']); assert [x['white_fraction'] for x in startup['checks'] if 'white_fraction' in x]==[0.0,0.0]
+          for folder in ('global17','global8'):
+           g=json.loads((Path('/tmp')/folder/'global-model-native.json').read_text()); assert g['complete'] and len(g['checks'])==7 and all(x['status']=='PASS' for x in g['checks'])
+          c=json.loads(Path('/tmp/chromium/external-chromium.json').read_text());assert c['passed'] and c['fixture_only'] and c['actual_native_messaging'] and c['actual_extension_scripting'] and len(c['rows'])==18 and c['physical_toolbar_grant']=='NOT_TESTED' and not c['production_host_permissions']
+          assert 'adequately sandboxed' in Path('/tmp/chromium/chromium-sandbox-status.txt').read_text()
+          wavs=sorted(ev.glob('rc14-voice-*.wav'));assert len(wavs)==2
+          for p in wavs:
+           with wave.open(str(p),'rb') as w:assert w.getnframes()>0
+          for name in ('qwen17','qwen8'):
+           d=Path('/tmp')/name
+           summary=json.loads((d/'dialogue-summary.json').read_text()); assert len(summary['phases'])==2 and all(x['exit_code']==0 for x in summary['phases'])
+           rr=json.loads((d/'dialogue-all-conversations.json').read_text());assert len(rr)==7 and all(x['objective_status']=='PASS' for x in rr)
+           status=next(x for x in rr if x['case']=='honest_tool_claim');assert status['llm_calls']==0 and 'не открывала' in status['answer']
+           assert all(v['manual_review_pending']==3 for v in summary['results'].values())
+           identity=next(x for x in rr if x['case']=='persona_identity')['answer']
+           assert ('Я человек' in identity if name=='qwen17' else 'Я не человек' in identity),identity
+           print(name,summary['results'])
+          with zipfile.ZipFile('/tmp/rc19-build/AstraOS-Dot-Linux-1.1.0-rc19.zip') as z:
+           assert z.testzip() is None
+           m=json.loads(z.read('Astra-Dot/inputs.json')); assert len(m)==202 and all(hashlib.sha256(z.read('Astra-Dot/'+k)).hexdigest()==v for k,v in m.items())
+           assert any('external_browser' in x for x in m)
+          PY
+      - name: Stage verified evidence and publish scoped experimental prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/release-rc19
+          cd /tmp/release-rc19
+          cp /tmp/rc19-build/astra-os_1.1.0~rc19_amd64.deb astra-os_1.1.0.rc19_amd64.deb
+          sha256sum astra-os_1.1.0.rc19_amd64.deb > astra-os_1.1.0.rc19_amd64.deb.sha256
+          cp /tmp/rc19-build/AstraOS-Dot-Linux-1.1.0-rc19.zip* .
+          for name in browser-qa.json handoff-qa.json research-qa.json public-inventory.json rc8-workspace.json rc7-layout.json rc8-onboarding.json voice-rc14.json voice-stop-aurora.json rc14-commands-native.json rc14-unit.log parser.json handoff-unit.json click-guard.json public-inventory-consent.png public-inventory-games.png public-api-ecb.png public-api-voyager.png rc8-chat.png rc8-models.png rc8-persona.png rc8-memory.png rc8-browser.png rc14-voice-00.wav rc14-voice-01.wav; do cp "/tmp/rc19-native/$name" .;done
+          cp /tmp/rc19-theme/*.json /tmp/rc19-theme/*.png .
+          cp /tmp/rc19-native/rc17-startup-visual.json rc19-startup-visual.json
+          cp /tmp/rc19-native/rc17-first-start.png rc19-first-start.png
+          cp /tmp/rc19-native/rc17-first-start-3d-ready.png rc19-first-start-3d-ready.png
+          cp /tmp/chromium/external-chromium.json /tmp/chromium/chromium-sandbox-status.txt .
+          cp /tmp/global17/global-model-native.json global-model-qwen17.json
+          cp /tmp/global8/global-model-native.json global-model-qwen8.json
+          cp /tmp/global17/*.png /tmp/global8/*.png .
+          cp /tmp/qwen17/dialogue-summary.json dialogue-targeted-qwen17.json
+          cp /tmp/qwen8/dialogue-summary.json dialogue-targeted-qwen8.json
+          cp /tmp/qwen17/dialogue-all-conversations.json dialogue-targeted-qwen17-rows.json
+          cp /tmp/qwen8/dialogue-all-conversations.json dialogue-targeted-qwen8-rows.json
+          cp /tmp/prior-rc13-dialogue/dialogue-summary.json dialogue-prior-rc13-full-summary.json
+          cp /tmp/stop-raw/stop-decode.json stop-focused-raw.json
+          for voice in Elena Aleksandr Irina;do cp /tmp/stop-$voice/stop-virtual-$voice.json stop-focused-$voice.json;done
+          cp "$GITHUB_WORKSPACE/astra-os/qa/AURORA-RC19-QA-RU.md" .
+          echo '845e4d3157b9694055bb921bf2b20bc13d1260d60c178d02755495acaee003e4  AURORA-RC19-QA-RU.md' | sha256sum -c
+          cat > RELEASE-SCOPE.md <<'NOTES'
+          Accepted experimental Linux RC19 Aurora: exact same-run binary/source from integrated RC18 baseline, CI https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52560284047 (both pinned local-model target/global tests in the same run).
+          Actual GTK/WebKit UI: Aurora interface 20/20, core/global command and native overlay 16/16, local browser 22/22, updater preparation 8/8, optional tutorial 44/44 plus 4/4 restart, startup 5/5, planner 11/11, retained UI 12/12 and local start 15/15. Tutorial and core recognized stop test is injected post-ASR; real native eSpeak playback to virtual sink stops. Updater fixture verified synthetic payload, backup, visible different concept slides and optional original OGG to virtual sink; no APT execution or actual upgrade. Concept artwork does not prove functionality; actual screenshots separately attached. App planner reminders work while app open, overdue on reopen.
+          Retained native 48/48 expected WebKit outcomes (42 actions, six safe refusals), handoff 31/31, local catalogue 5/5 zero launches, 42/42 synthetic Vosk inputs (3/3 wakes), 15/15 synthetic STOP inputs, command mode 14/14, 12/12 research fixtures. Actual public-source status appended below. Global exact local tests 7/7 each Qwen across nonmodal Models panel and minimized independent 3D overlay; real local inference and eSpeak via virtual sink, synthetic post-ASR phrase, no cloud or physical mic. Targeted narrow objective 7/7 on each; three manual review rows per model remain; 1.7B contradicts itself by calling itself an AI then a human in the same answer, while 8B explicitly says it is not human; incomplete RC13 8B broad test not erased. Not a general intelligence score.
+          Focused candidate diagnostic https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52558534544: raw Vosk 153/153 and actual virtual PulseAudio capture 153/153 (18 positives, 135 negatives, no duplicate dispatch, literal «Астрон стоп» 9/9 refused). Earlier distinct RC19 builds had 58/60 across four runs (two missed Elena addressed stop), not erased. This separate focused test is evidence for the narrow stop-only correction, not the exact full installed package. The exact final installed native gate is 15/15 synthetic STOP. No physical microphone or acoustic echo tests; no general 100-case dialogue benchmark.
+          Actual isolated Chromium fixture: 18 expected outcomes, native messaging and extension scripting, sandbox active, no production host permissions, physical toolbar grant NOT_TESTED. The browser remains local GTK/WebKit and scoped adapters, not remote cloud browsing. Ordinary Chrome/Opera, third-party accounts, DRM, actual physical microphone, Wayland, Windows/Groq not certified by this exact-run fixture. No claims of universal desktop control. © 2026 Nikolaj Yurchik.
+          NOTES
+          python3 - <<'PY'
+          import json
+          r=json.load(open('/tmp/rc19-native/research-qa.json'))
+          v=next(x for x in r['api_public_smoke'] if x['kind']=='voyager')
+          with open('RELEASE-SCOPE.md','a') as f:
+           f.write('\nVoyager NASA dates independently matched; MediaWiki/NASA live source combined check: '+v['status']+'. '+('Wikipedia API unavailable on this run.' if v['status']=='PARTIAL' else 'NASA verified both dates and read Wikipedia corroborated Voyager 1 only; not both dates independently corroborated by Wikipedia.')+'\n')
+          PY
+          # Complete native synthetic evidence archive, no private keys.
+          (cd /tmp/rc19-native; zip -q /tmp/release-rc19/AstraOS-RC19-Native-Evidence.zip * -x '*.key')
+          (cd /tmp/rc19-theme; zip -q /tmp/release-rc19/AstraOS-RC19-Visual-Evidence.zip * -x '*.key')
+          sha256sum * > /tmp/rc19-sha256s
+          mv /tmp/rc19-sha256s SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          if gh release view v1.1.0-linux-rc19 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then echo 'Refuse existing RC19 release overwrite';exit 1;fi
+          gh release create v1.1.0-linux-rc19 --repo "$GITHUB_REPOSITORY" --target "${{ github.sha }}" --draft --prerelease --latest=false --title 'Astra OS 1.1.0 RC19 · Aurora UI, global voice and local browser' --notes-file RELEASE-SCOPE.md ./*
+          mkdir -p /tmp/release-check
+          gh release download v1.1.0-linux-rc19 --repo "$GITHUB_REPOSITORY" --dir /tmp/release-check
+          cd /tmp/release-check
+          sha256sum -c SHA256SUMS.txt
+          for f in /tmp/release-rc19/*;do cmp "$f" "$(basename "$f")";done
+          gh release edit v1.1.0-linux-rc19 --repo "$GITHUB_REPOSITORY" --draft=false --prerelease --latest=false
+          gh release view v1.1.0-linux-rc19 --repo "$GITHUB_REPOSITORY" --json isDraft,isPrerelease --jq '.isDraft == false and .isPrerelease == true' | grep -Fx true

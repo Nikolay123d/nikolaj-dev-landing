@@ -1,0 +1,58 @@
+name: Astra RC12 actual extension and native setup acceptance
+on:
+  push:
+    branches: [astra-rc12-extension-qa]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  chromium-fixture:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 18
+    permissions:
+      contents: read
+      actions: read
+    env:
+      ASTRA_EVIDENCE: ${{ github.workspace }}/chromium-evidence
+      ASTRA_TEST_BROWSER: chromium
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: astra-os/qa/rc12-patch.b64
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc8-native-evidence
+          run-id: 52504713266
+          github-token: ${{ github.token }}
+          path: /tmp/rc8-input
+      - name: Restore exact verified-source-based candidate
+        run: |
+          set -euo pipefail
+          mkdir -p "$ASTRA_EVIDENCE"
+          echo 'ea8119b4c8f0224d8723afae32f6191cbcf1d92f9b6baadde7c933e361d265fe  /tmp/rc8-input/AstraOS-Dot-Linux-1.1.0-rc8.zip' | sha256sum -c
+          unzip -q /tmp/rc8-input/AstraOS-Dot-Linux-1.1.0-rc8.zip
+          python3 -c 'import base64,zlib; print(zlib.decompress(base64.b64decode(open("astra-os/qa/rc12-patch.b64").read())).decode(),end="")' > /tmp/rc12.patch
+          cd Astra-Dot
+          patch -p1 --batch < /tmp/rc12.patch
+      - name: Real isolated Chromium extension with sandbox verified
+        run: |
+          set -euo pipefail
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get -y install python3-gi python3-secretstorage python3-cryptography ffmpeg xvfb xauth
+          npm install --prefix "$RUNNER_TEMP/astra-playwright" playwright@1.58.2
+          export NODE_PATH="$RUNNER_TEMP/astra-playwright/node_modules"
+          "$RUNNER_TEMP/astra-playwright/node_modules/.bin/playwright" install --with-deps chromium
+          export ASTRA_TEST_CHROMIUM=$(node -p "require('playwright').chromium.executablePath()")
+          cd Astra-Dot
+          /usr/bin/python3 -B test_browser_setup_rc12.py
+          timeout 150 node test_external_browser_chromium.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: astra-rc12-chromium-evidence
+          path: chromium-evidence/
+          if-no-files-found: warn
+          retention-days: 10

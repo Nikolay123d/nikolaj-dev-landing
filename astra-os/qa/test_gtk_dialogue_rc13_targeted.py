@@ -152,7 +152,7 @@ def run():
    js('(document.getElementById("browseModels").click(),true)')
    wait(lambda:js('document.querySelector("#modelList")?.textContent.includes('+json.dumps(model.stem)+')'))
    assert js('(()=>{const row=[...document.querySelectorAll("#modelList .modelRow")].find(e=>e.querySelector("strong")?.textContent==='+json.dumps(model.stem)+');if(!row)return false;row.querySelector("button").click();return true})()')
-  wait(lambda:app.local.name==model.stem and app.unlocked and app.local.proc and app.local.proc.poll() is None and js('document.getElementById("gate").hidden&&!document.getElementById("modelDialog").open'),110)
+  # RC20 renders command-only workspace while the saved local model is starting.\n  # Retain the same 110s bound and require the actual local mode before proceeding.\n  wait(lambda:app.local.name==model.stem and app.unlocked and app.mode=='local' and app.local.proc and app.local.proc.poll() is None and js('document.getElementById("gate").hidden&&!document.getElementById("modelDialog").open'),110)
   assert Path(app.local.target['path']).resolve()==model.resolve() and app.mode=='local' and not app.valid
   print('READY',name,phase,round(time.monotonic()-started,2),'s',flush=True)
   if phase=='conversation':

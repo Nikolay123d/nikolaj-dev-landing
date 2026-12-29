@@ -1,18 +1,56 @@
-<!doctype html><html lang="ru"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<title>Astra OS · Статистика</title><link rel="icon" href="../logo.png"><link rel="stylesheet" href="../site.css"><script defer src="../metrics.js?v=1031"></script>
-<style>#stats{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:26px 0}#stats[hidden]{display:none}#token{font:inherit;padding:12px;background:#102231;color:white;border:1px solid #32566a;border-radius:10px;width:min(360px,80vw)}.cards article h2{margin:8px 0 0}.cards{margin:26px 0}#stats button{cursor:pointer}</style>
-<style>.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cards article h2{color:#7ef9ed;font-variant-numeric:tabular-nums}.cards article b{letter-spacing:.1em}#token{max-width:100%}#stats button{font-family:inherit}@media(max-width:560px){.cards{grid-template-columns:1fr}}</style>
-</head><body><header><a class="brand" href="../">✦ ASTRA OS</a><a href="../">К сайту</a></header>
-<main style="padding:60px 0"><span class="label">ЕВРОПА / ПРАГА</span><h2>Сегодня на сайте</h2>
-<p id="status" role="status">Проверяю подключение к счётчику…</p>
-<form hidden id="stats"><input placeholder="Ключ администратора" aria-label="Ключ администратора" type="password" required autocomplete="off" id="token"><button type="submit" class="btn">Обновить</button></form>
-<div class="cards">
-<article><b>ПРОСМОТРЫ</b><h2 id="visit">—</h2><p>Открытия страницы</p></article>
-<article><b>ПОСЕТИТЕЛИ</b><h2 id="unique">—</h2><p>Разные адреса за сутки</p></article>
-<article><b>WINDOWS · EXE</b><h2 id="win">—</h2><p>Уникальные загрузки · всего <strong id="winTotal">—</strong></p></article>
-<article><b>LINUX · DEB</b><h2 id="linux">—</h2><p>Уникальные загрузки · всего <strong id="linuxTotal">—</strong></p></article>
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://astra-os-metrics.nikolay123d-astra.workers.dev; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Astra OS · Статистика</title>
+<link rel="icon" href="../logo.png">
+<link rel="stylesheet" href="admin.css?v=110">
+<script defer src="../metrics.js?v=110d"></script>
+</head>
+<body>
+<header>
+  <a href="../" class="brand"><img src="../logo.png" width="38" height="38" alt=""> ASTRA OS</a>
+  <a href="../#download">К загрузкам ↗</a>
+</header>
+<main>
+<div class="top">
+  <div><small>ПАНЕЛЬ АДМИНИСТРАТОРА</small><h1>Скачивания за сегодня</h1></div>
+  <span class="zone">Прага · с 00:00</span>
 </div>
-<p class="note">Загрузка засчитывается, когда страница получила файл целиком. Сохранение на диск и установку сайт не проверяет. Повторные загрузки учитываются только в общем числе. В каждой системе один IP за день считается один раз. В одной сети может быть несколько человек. Прямые ссылки, блокировщики и режимы отказа от отслеживания могут уменьшить показатели.</p>
-<p class="note">Счётчик хранит суточные метки HMAC без открытых IP. Учитываются события с момента подключения сервера.</p>
-</main></body></html>
+<section class="auth" aria-label="Доступ к статистике">
+  <form hidden id="stats">
+    <label for="token">Ключ администратора</label>
+    <div class="row">
+      <input placeholder="Введите ключ" type="password" maxlength="510" required autocomplete="off" spellcheck="false" id="token">
+      <button type="submit">Обновить</button>
+    </div>
+  </form>
+  <p id="status" role="status">Для просмотра статистики включите JavaScript.</p>
+</section>
+<div class="layout" aria-label="Загрузки">
+  <article class="downloads">
+    <div class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5l20-3v20L2 19zM11 4v16M2 12h20"/></svg>Windows <small>EXE</small></div>
+    <strong id="win">—</strong><p>Загрузки с разных IP</p>
+    <meter id="winBar" min="0" max="1" value="0" hidden aria-label="Доля первых загрузок Windows"></meter>
+    <div class="breakdown"><span>Всего <b id="winTotal">—</b></span><span>Повторно <b id="winRepeat">—</b></span></div>
+  </article>
+  <article class="downloads">
+    <div class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="3" r="2"/><circle cx="4.2" cy="16.5" r="2"/><circle cx="19.8" cy="16.5" r="2"/><path d="M8.8 5a8 8 0 0 0-4.2 8.3M7 18a8 8 0 0 0 10 0m2.5-4.7A8 8 0 0 0 15.2 5"/></svg>Linux <small>DEB</small></div>
+    <strong id="linux">—</strong><p>Загрузки с разных IP</p>
+    <meter id="linuxBar" min="0" max="1" value="0" hidden aria-label="Доля первых загрузок Linux"></meter>
+    <div class="breakdown"><span>Всего <b id="linuxTotal">—</b></span><span>Повторно <b id="linuxRepeat">—</b></span></div>
+  </article>
+</div>
+<details>
+  <summary>Как считаются загрузки?</summary>
+  <p>Считаются только события с согласия посетителя. Для каждой платформы один IP учитывается один раз за сутки по Праге. Несколько человек могут пользоваться одним IP. Один человек с разных адресов попадёт в статистику несколько раз.</p>
+  <p>Загрузка засчитывается, когда браузер получил файл целиком через кнопку сайта. Полоса показывает долю первых загрузок среди всех за день. Сохранение файла и установку сайт не проверяет. Прямые ссылки, блокировщики и режимы отказа от отслеживания могут уменьшать показатели.</p>
+  <p>В базе Cloudflare хранятся суточные метки HMAC без открытых IP. Статистика до подключения счётчика недоступна. Админка не учитывает собственные посещения и не сохраняет ключ в хранилище браузера.</p>
+</details>
+</main>
+</body>
+</html>

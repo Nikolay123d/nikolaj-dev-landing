@@ -1,43 +1,33 @@
 "use strict";
-const shots={
- "linux-desktop":["Отдельная голограмма Astra OS поверх рабочего стола Ubuntu","Astra OS 1.0.2 beta 3 на Ubuntu 24.04 (X11). Отдельное 3D-окно поверх браузера, основное окно чата свёрнуто. Проверка выполнена в тестовом профиле.",1600,1000],
- "linux-chat":["Реальный чат Astra OS в Ubuntu 24.04","Astra OS 1.0.2 beta 3 на Ubuntu 24.04. Подлинный снимок установленного приложения: тестовый ответ имитирован, реальный API-ключ не использован.",1280,800],
- "linux-gate":["Первый запуск Astra OS в Linux","Первый запуск Ubuntu: интерфейс подключения ключа. Реальных секретов на снимке нет.",1280,800],
- "linux-working":["Астра за компьютером в Linux","Подлинная анимация 3D-модели во время тестового запроса: Астра садится за монитор, затем возвращается в положение стоя.",1280,800],
- "linux-browser":["Отдельное окно браузера Astra OS в Linux","Отдельное окно браузера в тесте beta 3: открыта публичная страница Example Domain.",1120,780],
- "chat":["Astra OS в Windows. Чат и 3D-голограмма","Windows 1.0.3 в тестовом профиле. Ответ и задержка смоделированы для проверки интерфейса.",1920,975],
- "gate":["Первое подключение провайдера в Windows","Первый запуск в Windows 1.0.3. Выберите провайдера и проверьте ключ.",1920,975]
-};
-const buttons=document.querySelectorAll("[data-page]");
-const caption=document.querySelector("#caption"),shot=document.querySelector("#shot"),zoom=document.querySelector("#zoom");
-buttons.forEach(b=>b.onclick=()=>{
- const entry=shots[b.dataset.page];if(!entry)return;
- buttons.forEach(el=>el.setAttribute("aria-pressed",String(el===b)));
- shot.width=entry[2];shot.height=entry[3];shot.alt=entry[0];
- zoom.href=b.dataset.page+".png?v=1031";shot.src=zoom.href;
- caption.textContent=entry[1];
-});
-
-function tabs(id,select){
- const all=document.querySelectorAll('#'+id+' button');
- all.forEach((button,index)=>button.onclick=()=>{
-  all.forEach(el=>el.setAttribute('aria-pressed',String(el===button)));
-  select(index);
- });
+function selectTabs(id, action) {
+  const tabs = Array.from(document.querySelectorAll('#' + id + ' button'));
+  for (const [index, button] of tabs.entries()) {
+    button.addEventListener('click', () => {
+      for (const tab of tabs) tab.setAttribute('aria-pressed', String(tab === button));
+      action(button, index);
+    });
+  }
 }
-tabs('preview',i=>{
- const real=document.querySelector('#real'), img=real.querySelector('img');
- real.hidden=!i;document.querySelector('#demo').hidden=!!i;
- if(i){
-  const key=i===1?'linux-gate':'linux-browser';
-  real.href=img.src=key+'.png?v=1023';img.alt=shots[key][0];
- }
- document.querySelectorAll('.dots i').forEach((el,j)=>el.classList.toggle('on',i===j));
- document.querySelector('#gallery summary').textContent=(i?'Ubuntu · ':'Макет чата · ')+'Открыть снимки приложения';
+selectTabs('preview', button => {
+  const shot = document.querySelector('#shot');
+  const data = button.dataset;
+  shot.width = Number(data.width);
+  shot.height = Number(data.height);
+  shot.alt = data.label;
+  document.querySelector('#zoom').href = data.page;
+  document.querySelector('#enlarge').href = data.page;
+  document.querySelector('#screenLabel').textContent = data.label;
+  document.querySelector('#caption').textContent = data.caption;
+  shot.src = data.page;
 });
-document.querySelector('.dots i').classList.add('on');
-tabs('os',i=>{
- document.querySelector('#windows').hidden=!!i;
- document.querySelector('#ubuntu').hidden=!i;
+selectTabs('os', (_, index) => {
+  const win = document.querySelector('#windows');
+  const linux = document.querySelector('#ubuntu');
+  const link = document.querySelector('#help .setup-image');
+  const img = link.querySelector('img');
+  win.hidden = index !== 0;
+  linux.hidden = index === 0;
+  img.alt = 'Первый запуск в ' + (index === 0 ? 'Windows' : 'Ubuntu');
+  link.href = img.src = (index === 0 ? win : linux).dataset.image;
 });
-document.querySelector('#instructions').onclick=()=>document.querySelector('#os button:last-child').click();
+document.querySelector('#instructions').onclick = () => document.querySelector('#os button:last-child').click();

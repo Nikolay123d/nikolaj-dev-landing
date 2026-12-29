@@ -38,7 +38,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: astra-rc19-exact-build
-          run-id: 52549644737
+          run-id: 52553322548
           github-token: ${{ github.token }}
           path: /tmp/exact-rc19
       - name: Verify the exact final candidate and install into disposable runner
@@ -46,8 +46,8 @@ jobs:
           set -euo pipefail
           mkdir -p "$ASTRA_EVIDENCE" "$ASTRA_MODELS"
           cd /tmp/exact-rc19
-          echo '8338f43399ab10afe358a812998bc71719f7859a1fe09ba6ad046b9c334c6d18  AstraOS-Dot-Linux-1.1.0-rc19.zip' | sha256sum -c
-          echo 'b9d7530668c2dfd6a6bc3a62bc89751519b87bdcbdb3d03925b7d0fed33a57ef  astra-os_1.1.0~rc19_amd64.deb' | sha256sum -c
+          echo '063ded652245b99424af561d0173475bb9ffb5bc7ec3b0be419fed81d691d0a0  AstraOS-Dot-Linux-1.1.0-rc19.zip' | sha256sum -c
+          echo '3edf8aee62118da2fd760b0747e8425d45dbba7e1df5dc775ba71d6104f581d7  astra-os_1.1.0~rc19_amd64.deb' | sha256sum -c
           cp *.sha256 "$ASTRA_EVIDENCE/"
           sudo apt-get -o Acquire::Retries=3 update
           sudo apt-get -y install /tmp/exact-rc19/astra-os_1.1.0~rc19_amd64.deb xvfb xauth openbox libgl1-mesa-dri dbus-x11 ffmpeg gstreamer1.0-plugins-good gstreamer1.0-libav python3-psutil pulseaudio

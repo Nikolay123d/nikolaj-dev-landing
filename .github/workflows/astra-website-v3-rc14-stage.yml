@@ -47,6 +47,7 @@ jobs:
           python3 astra-os/qa/check_site_links.py
           git config user.name "Astra release bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f astra-os/qa-commands-rc14-unit.log
           git add astra-os/downloads/*rc14* astra-os/qa-*rc14* astra-os/rc14-* astra-os/previews/rc14-* astra-os/data/
           git diff --cached --stat
           git commit -m "Stage exact accepted Linux RC14 release, evidence and original screenshots"

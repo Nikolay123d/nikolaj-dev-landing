@@ -1,0 +1,81 @@
+name: Astra local voice RC6 A-B
+on:
+  push:
+    branches: [astra-voice-rc6-qa]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [rc5, rc6]
+    env:
+      VERSION: ${{ matrix.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: astra-os/qa/voice-rc6.patch.b64
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-browser-rc5-evidence
+          run-id: 52432057308
+          github-token: ${{ github.token }}
+          path: /tmp/rc5-evidence
+      - name: Verify source and build candidate
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          cd /tmp/rc5-evidence
+          echo '51836a53fc77c7429657f7095ee9b68e33e13c76533c9cf80485f40037b530b9  AstraOS-Dot-Linux-1.1.0-rc5.zip' | sha256sum -c
+          echo 'bc26afe061535e6f6f231deb7754e32518ee3d70b08f81d0c82214139f4b7f8a  astra-os_1.1.0~rc5_amd64.deb' | sha256sum -c
+          cd "$GITHUB_WORKSPACE"
+          unzip -q /tmp/rc5-evidence/AstraOS-Dot-Linux-1.1.0-rc5.zip
+          python3 -c 'import base64,zlib; print(zlib.decompress(base64.b64decode(open("astra-os/qa/voice-rc6.patch.b64").read())).decode(),end="")' > rc6.patch
+          cd Astra-Dot
+          patch -p1 --batch < ../rc6.patch
+          python3 test_voice_correction.py
+          python3 test_browser_commands.py
+          node test_intent.cjs
+          node test_voice.js
+          if [[ "$VERSION" == rc6 ]]; then
+            python3 build.py
+            cp dist/* "$GITHUB_WORKSPACE/evidence/"
+            PACKAGE="./dist/astra-os_1.1.0~rc6_amd64.deb"
+            rm -rf dist
+            find . -type d -name __pycache__ -prune -exec rm -rf '{}' +
+            (cd .. && zip -qr evidence/AstraOS-Dot-Linux-1.1.0-rc6.zip Astra-Dot)
+            (cd ../evidence && sha256sum AstraOS-Dot-Linux-1.1.0-rc6.zip > AstraOS-Dot-Linux-1.1.0-rc6.zip.sha256)
+            PACKAGE="../evidence/astra-os_1.1.0~rc6_amd64.deb"
+          else
+            PACKAGE="/tmp/rc5-evidence/astra-os_1.1.0~rc5_amd64.deb"
+          fi
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get -y install "$PACKAGE" rhvoice rhvoice-russian sox pulseaudio pulseaudio-utils dbus-x11
+          dpkg-query -W astra-os
+          /usr/bin/python3 -B test_regression.py
+          /usr/bin/python3 -B test_memory_hardening.py
+          /usr/bin/python3 -B test_contract.py
+      - name: Compare actual voice pipeline on identical synthetic recordings
+        run: |
+          set -euo pipefail
+          export VOICE_REPORT="$PWD/evidence/voice-$VERSION.json"
+          export XDG_RUNTIME_DIR="$(mktemp -d)"
+          dbus-run-session -- bash -euo pipefail <<'QA'
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=astra_test
+          pactl set-default-source astra_test.monitor
+          /usr/bin/python3 -Bu Astra-Dot/test_voice_candidate.py
+          QA
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: astra-voice-${{ matrix.version }}-ab-evidence
+          path: evidence/
+          retention-days: 10

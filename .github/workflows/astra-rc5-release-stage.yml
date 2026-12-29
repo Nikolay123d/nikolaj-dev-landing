@@ -1,0 +1,66 @@
+name: Stage verified Astra RC5 release
+on:
+  push:
+    branches: [astra-rc5-release-staging]
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish_verified:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Download exact green acceptance artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: astra-browser-rc5-evidence
+          run-id: 52432057308
+          github-token: ${{ github.token }}
+          path: /tmp/rc5-evidence
+      - name: Validate acceptance, files and manifest
+        run: |
+          set -euo pipefail
+          cd /tmp/rc5-evidence
+          sha256sum -c astra-os_1.1.0~rc5_amd64.deb.sha256
+          sha256sum -c AstraOS-Dot-Linux-1.1.0-rc5.zip.sha256
+          echo 'bc26afe061535e6f6f231deb7754e32518ee3d70b08f81d0c82214139f4b7f8a  astra-os_1.1.0~rc5_amd64.deb' | sha256sum -c
+          echo '51836a53fc77c7429657f7095ee9b68e33e13c76533c9cf80485f40037b530b9  AstraOS-Dot-Linux-1.1.0-rc5.zip' | sha256sum -c
+          python3 - <<'PY'
+          import json,hashlib,zipfile
+          with zipfile.ZipFile("AstraOS-Dot-Linux-1.1.0-rc5.zip") as z:
+              assert z.testzip() is None
+              m=json.loads(z.read("Astra-Dot/inputs.json"))
+              assert all(hashlib.sha256(z.read("Astra-Dot/"+k)).hexdigest()==v for k,v in m.items())
+              assert len(m)>100
+          r=json.load(open("browser-qa.json"))
+          assert r["passed"] and len(r["commands"])==46 and len(r["models"])==2 and all(x["llm_calls_for_browser"]==0 for x in r["models"])
+          print(r["models"])
+          PY
+          test "$(dpkg-deb -f astra-os_1.1.0~rc5_amd64.deb Version)" = '1.1.0~rc5'
+      - name: Stage website, preserve previous downloads and legal files
+        run: |
+          set -euo pipefail
+          python3 astra-os/qa/publish_rc5_site.py "$PWD" /tmp/rc5-evidence
+          git add astra-os/index.html astra-os/downloads/*rc5* astra-os/qa-browser-rc5.json astra-os/qa-browser-parser-rc5.json astra-os/rc5-browser.png astra-os/rc5-fullscreen.png
+          git -c user.name='Astra OS release' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Stage verified Linux RC5 with browser evidence and system requirements'
+          git push origin HEAD:astra-rc5-release-staging
+      - name: Publish verified release assets and verify downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          SHA=$(git rev-parse HEAD)
+          cd /tmp/rc5-evidence
+          cp astra-os_1.1.0~rc5_amd64.deb astra-os_1.1.0.rc5_amd64.deb
+          sha256sum astra-os_1.1.0.rc5_amd64.deb > astra-os_1.1.0.rc5_amd64.deb.sha256
+          gh release create v1.1.0-linux-rc5 --repo "$GITHUB_REPOSITORY" --target "$SHA" --prerelease --title 'Astra OS 1.1.0 RC5 · Linux x64' --notes 'Experimental Linux RC5: 46/46 expected browser outcomes on real Qwen3 1.7B Q8 and 8B Q4, including 42 successful actions and four correct safety refusals. Zero model requests for browser commands. See browser-qa.json for measured latencies and memory. Controlled HTTPS fixture, GTK/WebKit X11. Physical microphone, DRM, actual streaming services, external browsers, Wayland and Groq API not tested in this RC. Previous RC4 remains available. © 2026 Nikolaj Yurchik.' astra-os_1.1.0.rc5_amd64.deb astra-os_1.1.0.rc5_amd64.deb.sha256 AstraOS-Dot-Linux-1.1.0-rc5.zip AstraOS-Dot-Linux-1.1.0-rc5.zip.sha256 browser-qa.json parser.json Qwen3-1.7B-Q8_0-browser.png Qwen3-1.7B-Q8_0-fullscreen.png
+          mkdir -p /tmp/rc5-release-check
+          gh release download v1.1.0-linux-rc5 --repo "$GITHUB_REPOSITORY" --dir /tmp/rc5-release-check
+          cd /tmp/rc5-release-check
+          sha256sum -c *.sha256
+          cmp browser-qa.json /tmp/rc5-evidence/browser-qa.json
+          echo "Verified release target $SHA"

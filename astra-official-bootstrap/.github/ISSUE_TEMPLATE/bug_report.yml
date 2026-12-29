@@ -1,0 +1,50 @@
+name: Bug report
+description: Help reproduce a problem in a published Astra OS build
+title: "[Bug]: "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: Do not include personal data, API keys, passwords, cookies or private memory in a public issue. See SECURITY.md for sensitive reports.
+  - type: input
+    id: version
+    attributes:
+      label: Astra version and release tag
+      placeholder: 1.1.0 RC4
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: OS, CPU architecture, RAM
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model name, quantization and local/cloud/hybrid
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety
+      options:
+        - label: I removed private information and secrets from this report.
+          required: true

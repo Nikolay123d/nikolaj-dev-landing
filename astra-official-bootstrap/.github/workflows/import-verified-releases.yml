@@ -1,0 +1,80 @@
+name: Import verified historical releases
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: astra-release-import
+  cancel-in-progress: false
+
+jobs:
+  import:
+    # Never run against the website repository or a different owner.
+    if: github.repository == 'Nikolay123d/astra-os'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      SOURCE_REPO: Nikolay123d/nikolaj-dev-landing
+    steps:
+      - name: Fetch, verify and mirror the original immutable prereleases
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          import_release() {
+            local tag="$1" title="$2"
+            shift 2
+            local work
+            work="$(mktemp -d)"
+            local assets=()
+            local hashes=()
+            while (( $# )); do
+              local filename="$1" digest="$2"
+              shift 2
+              # No GitHub token is passed to the public source URLs.
+              curl --fail --location --retry 3 --silent --show-error \
+                "https://github.com/${SOURCE_REPO}/releases/download/${tag}/${filename}" \
+                --output "${work}/${filename}"
+              printf '%s  %s\n' "$digest" "$filename" | (cd "$work" && sha256sum --check -)
+              # Generate sidecar for the exact release asset name.
+              printf '%s  %s\n' "$digest" "$filename" >"${work}/${filename}.sha256"
+              assets+=("$work/$filename" "$work/$filename.sha256")
+              hashes+=("$digest")
+            done
+
+            if gh release view "$tag" >/dev/null 2>&1; then
+              echo "Release already exists. Verifying without replacement: $tag"
+              gh release view "$tag" --json isDraft,isPrerelease --jq '(.isDraft|not) and .isPrerelease' | grep -qx true
+            else
+              gh release create "$tag" --draft --prerelease --target "$GITHUB_SHA" \
+                --title "$title" --notes "Historical experimental build mirrored byte-for-byte from https://github.com/${SOURCE_REPO}/releases/tag/${tag}. Read the original release, test limitations, user agreement and component notices before use. This is not a stable release." \
+                "${assets[@]}"
+            fi
+
+            # Verify what GitHub actually holds before publishing, or finish a
+            # clean idempotent rerun. A failed draft is left for owner inspection.
+            local verify
+            verify="$(mktemp -d)"
+            gh release download "$tag" --dir "$verify"
+            for asset in "${assets[@]}"; do
+              cmp "$asset" "$verify/$(basename "$asset")"
+            done
+            if gh release view "$tag" --json isDraft --jq '.isDraft' | grep -qx true; then
+              gh release edit "$tag" --draft=false --prerelease
+            fi
+            gh release view "$tag" --json url,isDraft,isPrerelease,assets
+          }
+
+          import_release v1.1.0-linux-rc4 'Astra OS 1.1.0 RC4 · Linux x64' \
+            'astra-os_1.1.0.rc4_amd64.deb' 'cbf8fba6ea8e7227180592a35b208cbe95406705dc552c1c7a7a1cba23c6384c' \
+            'AstraOS-Dot-Linux-1.1.0-rc4.zip' '91997c2c00ff96202a854c676eb52d71758648184a6b6a3e3fa30ea491d8a025' \
+            'bench-summary.json' '1c24c75bebcf31a7f6832f4cd9048d449a42447f4dc84942749c6ad839671b62' \
+            'offline.json' 'c62226473922691933d84c456f193dd933839dbe8955ad891aa530651a375b74' \
+            'real100.jsonl' '57317b77b952c6a96e471792c27480452cb5f1cf2950738b8bd351d06715dbde' \
+            'voice-qa.json' '7baefaa7f454db019ef46d90841d397310138c6922f733f173a6d2677f215628'
+
+          import_release v1.1.0-windows-beta 'Astra OS 1.1.0 beta · Windows x64' \
+            'AstraOS-1.1.0-Windows-x64.exe' '59b80bf449398298ba0035ef27c8c4a25eb7f8f68253e57eb6bbec66f29566d9' \
+            'AstraOS-1.1.0-Chess.zip' '6d333556f9ff5194b1bff253016ef524818f33620902c27e6ce3d570c3433d38'

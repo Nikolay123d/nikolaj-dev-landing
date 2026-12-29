@@ -1,0 +1,18 @@
+# Local state and secrets
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+*.sqlite*
+*.db
+profile/
+profiles/
+memory/
+models/
+*.gguf
+dist/
+build/
+__pycache__/
+*.pyc
+node_modules/

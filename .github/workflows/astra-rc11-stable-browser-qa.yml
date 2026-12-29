@@ -1,0 +1,152 @@
+name: Astra exact Chrome and Opera native X11 acceptance
+on:
+  push:
+    branches: [astra-rc11-stable-browser-qa]
+  workflow_dispatch:
+    inputs:
+      runner:
+        type: choice
+        description: Ubuntu 24.04 packaged app or Ubuntu 22.04 controller-only fallback
+        options: [ubuntu-24.04, ubuntu-22.04]
+        default: ubuntu-24.04
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stable-browser-native:
+    runs-on: ${{ inputs.runner || 'ubuntu-24.04' }}
+    timeout-minutes: 25
+    env:
+      ASTRA_EVIDENCE: ${{ github.workspace }}/stable-browser-evidence
+      ASTRA_MODELS: ${{ github.workspace }}/models-browser
+      LIBGL_ALWAYS_SOFTWARE: 1
+      WEBKIT_DISABLE_DMABUF_RENDERER: 1
+      GDK_BACKEND: x11
+      XDG_SESSION_TYPE: x11
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: astra-os/qa/rc11-patch.b64
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc8-native-evidence
+          run-id: 52504713266
+          github-token: ${{ github.token }}
+          path: /tmp/rc8-input
+      - name: Restore exact verified-source-based candidate
+        run: |
+          set -euo pipefail
+          mkdir -p "$ASTRA_EVIDENCE" "$ASTRA_MODELS"
+          echo 'ea8119b4c8f0224d8723afae32f6191cbcf1d92f9b6baadde7c933e361d265fe  /tmp/rc8-input/AstraOS-Dot-Linux-1.1.0-rc8.zip' | sha256sum -c
+          unzip -q /tmp/rc8-input/AstraOS-Dot-Linux-1.1.0-rc8.zip
+          python3 -c 'import base64,zlib; print(zlib.decompress(base64.b64decode(open("astra-os/qa/rc11-patch.b64").read())).decode(),end="")' > /tmp/rc11.patch
+          cd Astra-Dot
+          patch --batch --forward -p1 < /tmp/rc11.patch
+      - name: Install official Stable browser packages without sandbox changes
+        run: |
+          set -euo pipefail
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get -y install xvfb xauth openbox dbus-x11 x11-utils python3-xlib python3-gi gir1.2-gtk-3.0 python3-secretstorage python3-cryptography libgl1-mesa-dri gpg curl
+          # Stable Chrome installed on standard hosted runner. Never replace
+          # it with Chromium or Chrome for Testing.
+          dpkg-query -W -f='${Package} ${Version} ${Status}\n' google-chrome-stable
+          google-chrome --version
+          test "$(dpkg-query -W -f='${Status}' google-chrome-stable)" = 'install ok installed'
+          # Opera official signed APT repository:
+          # https://deb.opera.com/manual.html (published 2025 key).
+          keydir="$(mktemp -d)"
+          chmod 700 "$keydir"
+          curl -fLSs --retry 3 https://deb.opera.com/archive.key -o "$keydir/archive.key"
+          gpg --homedir "$keydir" --batch --import "$keydir/archive.key"
+          expected=6C86BE214648376680CA957B11EE8C00B693A745
+          gpg --homedir "$keydir" --batch --with-colons --fingerprint "$expected" | grep -Fx "fpr:::::::::$expected:"
+          gpg --homedir "$keydir" --batch --export "$expected" > "$keydir/opera-browser.gpg"
+          test -s "$keydir/opera-browser.gpg"
+          sudo install -m 0644 "$keydir/opera-browser.gpg" /usr/share/keyrings/astra-ci-opera.gpg
+          printf '%s\n' 'deb [arch=amd64 signed-by=/usr/share/keyrings/astra-ci-opera.gpg] https://deb.opera.com/opera-stable/ stable non-free' | sudo tee /etc/apt/sources.list.d/astra-ci-opera.list
+          sudo apt-get -o Acquire::Retries=3 update
+          printf 'opera-stable opera-stable/add-deb-source boolean false\n' | sudo debconf-set-selections
+          sudo env DEBIAN_FRONTEND=noninteractive apt-get -y install opera-stable
+          test "$(dpkg-query -W -f='${Status}' opera-stable)" = 'install ok installed'
+          dpkg-query -W -f='${Package} ${Version} ${Status}\n' google-chrome-stable opera-stable | tee "$ASTRA_EVIDENCE/stable-browser-versions.txt"
+          # Read-only provenance diagnostics; no chmod/chown repair of the
+          # installed browser or disabling AppArmor/userns/seccomp.
+          namei -l /usr/share/applications/google-chrome.desktop /usr/bin/google-chrome-stable /opt/google/chrome/google-chrome /opt/google/chrome/chrome > "$ASTRA_EVIDENCE/chrome-paths.txt" || true
+          dpkg --verify google-chrome-stable opera-stable > "$ASTRA_EVIDENCE/package-verify.txt" 2>&1 || true
+      - name: Actual Gio constructor and installed browser identity regression
+        run: |
+          set -euo pipefail
+          cd Astra-Dot
+          ASTRA_APP_ROOT="$PWD/app" /usr/bin/python3 -Bu test_gio_desktop_lookup.py | tee "$ASTRA_EVIDENCE/gio-null-regression.json"
+          ASTRA_APP_ROOT="$PWD/app" /usr/bin/python3 -Bu diagnose_desktop_browser.py | tee "$ASTRA_EVIDENCE/desktop-discovery.json"
+          python3 - "$ASTRA_EVIDENCE/desktop-discovery.json" <<'PY'
+          import json,sys
+          d=json.load(open(sys.argv[1]))
+          for key in ("chrome","opera"):
+              assert len(d[key]["matches"])==1,(key,d[key]["matches"])
+              print(key,d[key]["matches"][0])
+          PY
+      - name: Build and install packaged candidate, download one pinned local model
+        if: runner.os == 'Linux' && (inputs.runner || 'ubuntu-24.04') == 'ubuntu-24.04'
+        run: |
+          set -euo pipefail
+          cd Astra-Dot
+          python3 build.py
+          sudo apt-get -y install "$PWD/dist/astra-os_1.1.0~rc11_amd64.deb" ffmpeg gstreamer1.0-plugins-good gstreamer1.0-libav
+          dpkg-query -W astra-os
+          curl -fL --retry 3 'https://huggingface.co/Qwen/Qwen3-1.7B-GGUF/resolve/90862c4b9d2787eaed51d12237eafdfe7c5f6077/Qwen3-1.7B-Q8_0.gguf?download=true' -o "$ASTRA_MODELS/Qwen3-1.7B-Q8_0.gguf"
+          (cd "$ASTRA_MODELS"; echo '061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a  Qwen3-1.7B-Q8_0.gguf' | sha256sum -c)
+      - name: Actual separate packaged Chrome and Opera through GTK entrypoint
+        if: (inputs.runner || 'ubuntu-24.04') == 'ubuntu-24.04'
+        run: |
+          set -euo pipefail
+          cd Astra-Dot
+          status=0
+          for browser in chrome opera; do
+            export ASTRA_EXTERNAL_TEST=1 ASTRA_EXTERNAL_BROWSER="$browser"
+            export XDG_DATA_HOME="$GITHUB_WORKSPACE/profile-$browser"
+            export XDG_RUNTIME_DIR="$(mktemp -d)"
+            xvfb-run -a -s '-screen 0 1440x960x24 +extension GLX' dbus-run-session -- bash -euo pipefail <<'QA' || status=1
+          openbox >/dev/null 2>&1 &
+          for i in $(seq 1 50); do
+            xprop -root _NET_SUPPORTING_WM_CHECK | grep -q 'window id #' && break
+            sleep .1
+          done
+          eval "$(printf '%s' test-only | gnome-keyring-daemon --unlock --components=secrets)"
+          timeout 300 /usr/bin/python3 -Bu test_gtk_desktop_apps.py
+          QA
+            rm -rf "$XDG_RUNTIME_DIR"
+          done
+          exit "$status"
+      - name: Actual already-open Chrome and Opera dual-browser fixture
+        if: always() && !cancelled()
+        run: |
+          set -euo pipefail
+          cd Astra-Dot
+          export ASTRA_DUAL_BROWSER_TEST=1
+          export XDG_DATA_HOME="$GITHUB_WORKSPACE/profile-dual"
+          export XDG_RUNTIME_DIR="$(mktemp -d)"
+          # Ubuntu22 fallback tests deterministic controller source only:
+          # no assertion that packaged app/GTK WebKit/model ran there.
+          if [ "${{ inputs.runner || 'ubuntu-24.04' }}" = ubuntu-22.04 ]; then
+            export ASTRA_APP_ROOT="$PWD/app"
+          else
+            export ASTRA_APP_ROOT=/usr/lib/astra-os
+          fi
+          xvfb-run -a -s '-screen 0 1440x960x24 +extension GLX' dbus-run-session -- bash -euo pipefail <<'QA'
+          openbox >/dev/null 2>&1 &
+          for i in $(seq 1 50); do
+            xprop -root _NET_SUPPORTING_WM_CHECK | grep -q 'window id #' && break
+            sleep .1
+          done
+          timeout 180 /usr/bin/python3 -Bu test_native_dual_browser.py
+          QA
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: astra-rc11-stable-browser-evidence
+          path: stable-browser-evidence/
+          if-no-files-found: warn
+          retention-days: 10

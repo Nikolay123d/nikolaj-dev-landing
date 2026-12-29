@@ -1,0 +1,43 @@
+name: Focused Astra stop recognition diagnosis
+on:
+  push:
+    branches: [astra-aurora-stop-diagnostics]
+    paths: ['astra-os/qa/stop-decode.py','.github/workflows/astra-stop-diagnostics.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  focused:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    env:
+      ASTRA_SOURCE: ${{ github.workspace }}/Astra-Dot
+      ASTRA_EVIDENCE: ${{ github.workspace }}/stop-evidence
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: astra-os/qa/stop-decode.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc19-exact-build
+          run-id: 52553322548
+          github-token: ${{ github.token }}
+          path: /tmp/exact-rc19
+      - name: Verify and unpack the exact source
+        run: |
+          echo '063ded652245b99424af561d0173475bb9ffb5bc7ec3b0be419fed81d691d0a0  /tmp/exact-rc19/AstraOS-Dot-Linux-1.1.0-rc19.zip' | sha256sum -c
+          unzip -q /tmp/exact-rc19/AstraOS-Dot-Linux-1.1.0-rc19.zip
+          test -d "$ASTRA_SOURCE/app"
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get install -y rhvoice rhvoice-russian sox pulseaudio
+      - name: Actual focused recognition diagnosis
+        run: /usr/bin/python3 -Bu astra-os/qa/stop-decode.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stop-diagnostic-evidence
+          path: stop-evidence/
+          retention-days: 10

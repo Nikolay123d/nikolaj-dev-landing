@@ -1,0 +1,66 @@
+name: Stage verified Astra RC6 release
+on:
+  push:
+    branches: [astra-rc6-release-staging]
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish_verified:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Fetch exact final acceptance artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: astra-rc6-release-evidence
+          run-id: 52436342304
+          github-token: ${{ github.token }}
+          path: /tmp/rc6-evidence
+      - name: Validate source, package and measured outcomes
+        run: |
+          set -euo pipefail
+          cd /tmp/rc6-evidence
+          sha256sum -c *.sha256
+          echo '3974ff053b1cb8f46765fb3e424c23f1f9137309a4e806007eb40e72194f06c0  astra-os_1.1.0~rc6_amd64.deb' | sha256sum -c
+          echo '80dc071cd803b21d7228c764eca2225901ed7adf5b40c5e4ce383448dc19e61e  AstraOS-Dot-Linux-1.1.0-rc6.zip' | sha256sum -c
+          python3 - <<'PY'
+          import json,hashlib,zipfile
+          with zipfile.ZipFile("AstraOS-Dot-Linux-1.1.0-rc6.zip") as z:
+              assert z.testzip() is None
+              m=json.loads(z.read("Astra-Dot/inputs.json")); assert all(hashlib.sha256(z.read("Astra-Dot/"+k)).hexdigest()==v for k,v in m.items())
+          b=json.load(open("browser-qa.json"));v=json.load(open("voice-rc6.json"));a=json.load(open("voice-rc5-ab.json"))
+          assert b["passed"] and len(b["commands"])==46 and len(b["models"])==2 and all(x["llm_calls_for_browser"]==0 for x in b["models"])
+          assert v["passed"]==v["total"]==42 and a["passed"]==36 and a["total"]==42 and v["negative_passed"]==9 and v["positive_passed"]==33
+          print("Acceptance confirmed",b["models"],v["passed"],a["passed"])
+          PY
+          test "$(dpkg-deb -f astra-os_1.1.0~rc6_amd64.deb Version)" = '1.1.0~rc6'
+      - name: Stage website, leave all previous files intact
+        run: |
+          set -euo pipefail
+          python3 astra-os/qa/publish_rc6_site.py "$PWD" /tmp/rc6-evidence
+          git add astra-os/index.html astra-os/downloads/*rc6* astra-os/qa-browser-rc6.json astra-os/qa-browser-parser-rc6.json astra-os/qa-voice-rc6.json astra-os/qa-voice-rc5-ab.json astra-os/rc6-browser.png astra-os/rc6-fullscreen.png
+          git -c user.name='Astra OS release' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Stage verified RC6 voice and browser evidence'
+          git push origin HEAD:astra-rc6-release-staging
+      - name: Publish RC6 prerelease and re-download its files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          SHA=$(git rev-parse HEAD)
+          cd /tmp/rc6-evidence
+          cp astra-os_1.1.0~rc6_amd64.deb astra-os_1.1.0.rc6_amd64.deb
+          sha256sum astra-os_1.1.0.rc6_amd64.deb > astra-os_1.1.0.rc6_amd64.deb.sha256
+          gh release create v1.1.0-linux-rc6 --repo "$GITHUB_REPOSITORY" --target "$SHA" --prerelease --title 'Astra OS 1.1.0 RC6 · improved local voice control' --notes 'Experimental Linux RC6: 42/42 voice A/B outcomes (33/33 positive, 9/9 negative) versus RC5 36/42, real Vosk and synthetic RHVoice virtual mic. Wake 3/3 vs 1/3. Native GTK/WebKit X11 browser on both real local Qwen3 models repeated: 46/46 expected outcomes (42 actions, 4 safe refusals), no LLM calls for browser actions. Physical mic, DRM, actual streaming services, external browsers, Wayland and Groq API not tested. See raw evidence assets. © 2026 Nikolaj Yurchik.' astra-os_1.1.0.rc6_amd64.deb astra-os_1.1.0.rc6_amd64.deb.sha256 AstraOS-Dot-Linux-1.1.0-rc6.zip AstraOS-Dot-Linux-1.1.0-rc6.zip.sha256 browser-qa.json parser.json voice-rc6.json voice-rc5-ab.json Qwen3-1.7B-Q8_0-browser.png Qwen3-1.7B-Q8_0-fullscreen.png
+          mkdir -p /tmp/rc6-release-check
+          gh release download v1.1.0-linux-rc6 --repo "$GITHUB_REPOSITORY" --dir /tmp/rc6-release-check
+          cd /tmp/rc6-release-check
+          sha256sum -c *.sha256
+          cmp browser-qa.json /tmp/rc6-evidence/browser-qa.json
+          cmp voice-rc6.json /tmp/rc6-evidence/voice-rc6.json
+          cmp voice-rc5-ab.json /tmp/rc6-evidence/voice-rc5-ab.json
+          echo "Verified release target $SHA"

@@ -48,4 +48,8 @@ assert(rc5data.featured&&!rc5data.current&&rc5data.status==='experimental');
 assert.equal(rc5data.download.sha256,'6b76b30cff02718211af362e34dd750e15869b75297041bdb4463892ff27742a');
 assert.equal(rc5data.download.size_bytes,366826545);
 """)
+old="assert.equal(await p.locator('#guide .fold').count(),3);"
+assert s.count(old)==1
+s=s.replace(old,"assert.equal(await p.locator('#guide .fold').count(),4);assert((await p.locator('#guide').innerText()).includes('Как улучшить распознавание в Windows RC5?'));assert((await p.locator('#guide').innerText()).includes('Почему Windows предупреждает?'));")
+s=s.replace("4 feature cards and 3 quick-start steps/FAQ","4 feature cards, 3 quick-start steps and 4 FAQ incl RC5")
 p.write_text(s)

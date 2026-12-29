@@ -1,0 +1,89 @@
+name: Astra RC7 integrated native acceptance
+on:
+  push:
+    branches: [astra-rc7-native-qa]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      XDG_DATA_HOME: ${{ github.workspace }}/profile-browser
+      ASTRA_EVIDENCE: ${{ github.workspace }}/evidence-browser
+      ASTRA_MODELS: ${{ github.workspace }}/models-browser
+      LIBGL_ALWAYS_SOFTWARE: 1
+      WEBKIT_DISABLE_DMABUF_RENDERER: 1
+      GDK_BACKEND: x11
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: astra-os/qa/rc7-patch.b64
+          sparse-checkout-cone-mode: false
+      - name: Fetch and verify official RC6 source
+        run: |
+          set -euo pipefail
+          mkdir -p "$ASTRA_EVIDENCE" "$ASTRA_MODELS"
+          curl -fsSL --retry 3 'https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc6/AstraOS-Dot-Linux-1.1.0-rc6.zip' -o /tmp/rc6.zip
+          echo '80dc071cd803b21d7228c764eca2225901ed7adf5b40c5e4ce383448dc19e61e  /tmp/rc6.zip' | sha256sum -c
+          unzip -q /tmp/rc6.zip
+          python3 -c 'import base64,zlib; print(zlib.decompress(base64.b64decode(open("astra-os/qa/rc7-patch.b64").read())).decode(),end="")' > /tmp/rc7.patch
+          cd Astra-Dot
+          patch --batch --forward -p1 < /tmp/rc7.patch
+          python3 build.py
+          cp dist/* "$ASTRA_EVIDENCE/"
+          rm -rf dist
+          find . -type d -name __pycache__ -prune -exec rm -rf {} +
+          cd ..
+          zip -qr "$ASTRA_EVIDENCE/AstraOS-Dot-Linux-1.1.0-rc7.zip" Astra-Dot
+          cd "$ASTRA_EVIDENCE"
+          sha256sum AstraOS-Dot-Linux-1.1.0-rc7.zip > AstraOS-Dot-Linux-1.1.0-rc7.zip.sha256
+          sha256sum -c *.sha256
+      - name: Install exact candidate and run regressions
+        run: |
+          set -euo pipefail
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get -y install "$ASTRA_EVIDENCE/astra-os_1.1.0~rc7_amd64.deb" xvfb xauth openbox libgl1-mesa-dri dbus-x11 ffmpeg gstreamer1.0-plugins-good gstreamer1.0-libav python3-psutil pulseaudio
+          dpkg-query -W astra-os
+          cd Astra-Dot
+          /usr/bin/python3 -B test_regression.py
+          /usr/bin/python3 -B test_memory_hardening.py
+          /usr/bin/python3 -B test_contract.py
+          /usr/bin/python3 -B test_voice_correction.py
+          /usr/bin/python3 -B test_browser_commands.py | tee "$ASTRA_EVIDENCE/parser.json"
+          node test_intent.cjs
+          node test_voice.js
+          node test_browser_click_guard.cjs | tee "$ASTRA_EVIDENCE/click-guard.json"
+          /usr/bin/python3 -B test_browser_handoff.py | tee "$ASTRA_EVIDENCE/handoff-unit.json"
+          /usr/bin/python3 -B test_web_research.py
+      - name: Download exact local models
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 'https://huggingface.co/Qwen/Qwen3-1.7B-GGUF/resolve/90862c4b9d2787eaed51d12237eafdfe7c5f6077/Qwen3-1.7B-Q8_0.gguf?download=true' -o "$ASTRA_MODELS/Qwen3-1.7B-Q8_0.gguf"
+          curl -fL --retry 3 'https://huggingface.co/Qwen/Qwen3-8B-GGUF/resolve/7c41481f57cb95916b40956ab2f0b139b296d974/Qwen3-8B-Q4_K_M.gguf?download=true' -o "$ASTRA_MODELS/Qwen3-8B-Q4_K_M.gguf"
+          cd "$ASTRA_MODELS"
+          echo '061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a  Qwen3-1.7B-Q8_0.gguf' | sha256sum -c
+          echo 'd98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785  Qwen3-8B-Q4_K_M.gguf' | sha256sum -c
+      - name: Installed native browser acceptance on real local models
+        run: |
+          set -euo pipefail
+          cd Astra-Dot
+          export XDG_RUNTIME_DIR="$(mktemp -d)"
+          xvfb-run -a -s '-screen 0 1440x960x24 +extension GLX' dbus-run-session -- bash -euo pipefail <<'QA'
+          openbox >/dev/null 2>&1 &
+          eval "$(printf '%s' test-only | gnome-keyring-daemon --unlock --components=secrets)"
+          /usr/bin/python3 -B test_bridge.py
+          /usr/bin/python3 -Bu test_gtk_browser.py
+          XDG_DATA_HOME="$GITHUB_WORKSPACE/profile-handoff" timeout 250 /usr/bin/python3 -Bu test_gtk_handoff.py
+          XDG_DATA_HOME="$GITHUB_WORKSPACE/profile-layout" timeout 120 /usr/bin/python3 -Bu test_gtk_layout_rc7.py
+          XDG_DATA_HOME="$GITHUB_WORKSPACE/profile-research" ASTRA_PUBLIC_RESEARCH=1 timeout 450 /usr/bin/python3 -Bu test_gtk_research_rc7.py
+          QA
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: astra-rc7-native-evidence
+          path: evidence-browser/
+          if-no-files-found: warn
+          retention-days: 10

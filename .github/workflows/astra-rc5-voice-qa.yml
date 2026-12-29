@@ -1,0 +1,48 @@
+name: Astra RC5 virtual microphone
+on:
+  push:
+    branches: [astra-rc5-voice-qa]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify_voice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: astra-os/qa/voice-rc5.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-browser-rc5-evidence
+          run-id: 52432057308
+          github-token: ${{ github.token }}
+          path: /tmp/rc5-evidence
+      - name: Install exact verified package and speech test dependencies
+        run: |
+          cd /tmp/rc5-evidence
+          echo 'bc26afe061535e6f6f231deb7754e32518ee3d70b08f81d0c82214139f4b7f8a  astra-os_1.1.0~rc5_amd64.deb' | sha256sum -c
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get -y install './astra-os_1.1.0~rc5_amd64.deb' rhvoice rhvoice-russian sox pulseaudio pulseaudio-utils dbus-x11
+      - name: Test virtual microphone with real Vosk and RC5 parser
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          export VOICE_REPORT="$PWD/evidence/voice-rc5.json"
+          export XDG_RUNTIME_DIR="$(mktemp -d)"
+          dbus-run-session -- bash -euo pipefail <<'QA'
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=astra_test
+          pactl set-default-source astra_test.monitor
+          /usr/bin/python3 -Bu astra-os/qa/voice-rc5.py
+          QA
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: astra-rc5-voice-evidence
+          path: evidence/
+          retention-days: 10

@@ -158,17 +158,529 @@
       ]
     },
     {
+      "id": "rc18-rc18-first-start",
+      "title": "Первый запуск · тёмная загрузка 3D",
+      "caption": "Реальный снимок установленной Linux RC18, полученный в том же нативном тесте. Синтетический профиль.",
+      "description": "Реальный снимок установленной Linux RC18, полученный в том же нативном тесте. Синтетический профиль.",
+      "summary": "Реальный снимок установленной Linux RC18, полученный в том же нативном тесте. Синтетический профиль.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Ubuntu 24.04 X11",
+      "version": "1.1.0 RC18",
+      "status": "verified",
+      "statusLabel": "Реальный снимок",
+      "image": "rc18-rc18-first-start.png",
+      "src": "rc18-rc18-first-start.png",
+      "preview": "previews/rc18-rc18-first-start-view.webp",
+      "thumbnail": "previews/rc18-rc18-first-start-thumb.webp",
+      "width": 1280,
+      "height": 800,
+      "bytes": 206798,
+      "sha256": "b5c89f060a7e37619951e44dc952fd9fd3296f624b73584ccbc3cf00d257c5bc",
+      "hash": "b5c89f060a7e37619951e44dc952fd9fd3296f624b73584ccbc3cf00d257c5bc",
+      "evidence": [
+        {
+          "label": "Нативный CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52541298108"
+        },
+        {
+          "label": "Официальный выпуск",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.0-linux-rc18"
+        }
+      ]
+    },
+    {
+      "id": "rc18-rc18-first-start-3d-ready",
+      "title": "Первый запуск · готовая 3D-модель",
+      "caption": "Реальный снимок установленной Linux RC18, полученный в том же нативном тесте. Синтетический профиль.",
+      "description": "Реальный снимок установленной Linux RC18, полученный в том же нативном тесте. Синтетический профиль.",
+      "summary": "Реальный снимок установленной Linux RC18, полученный в том же нативном тесте. Синтетический профиль.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Ubuntu 24.04 X11",
+      "version": "1.1.0 RC18",
+      "status": "verified",
+      "statusLabel": "Реальный снимок",
+      "image": "rc18-rc18-first-start-3d-ready.png",
+      "src": "rc18-rc18-first-start-3d-ready.png",
+      "preview": "previews/rc18-rc18-first-start-3d-ready-view.webp",
+      "thumbnail": "previews/rc18-rc18-first-start-3d-ready-thumb.webp",
+      "width": 1280,
+      "height": 800,
+      "bytes": 349204,
+      "sha256": "bf335339913d376f5b54f1d3f7ad69bd3a9b1e3b21d9ad247b68b78e2e8fcc34",
+      "hash": "bf335339913d376f5b54f1d3f7ad69bd3a9b1e3b21d9ad247b68b78e2e8fcc34",
+      "evidence": [
+        {
+          "label": "Нативный CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52541298108"
+        },
+        {
+          "label": "Официальный выпуск",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.0-linux-rc18"
+        }
+      ]
+    },
+    {
+      "id": "rc18-rc16-ui-empty",
+      "title": "Пустой чат · интерфейс RC18",
+      "caption": "Реальный снимок установленной Linux RC18, полученный в том же нативном тесте. Синтетический профиль.",
+      "description": "Реальный снимок установленной Linux RC18, полученный в том же нативном тесте. Синтетический профиль.",
+      "summary": "Реальный снимок установленной Linux RC18, полученный в том же нативном тесте. Синтетический профиль.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Ubuntu 24.04 X11",
+      "version": "1.1.0 RC18",
+      "status": "verified",
+      "statusLabel": "Реальный снимок",
+      "image": "rc18-rc16-ui-empty.png",
+      "src": "rc18-rc16-ui-empty.png",
+      "preview": "previews/rc18-rc16-ui-empty-view.webp",
+      "thumbnail": "previews/rc18-rc16-ui-empty-thumb.webp",
+      "width": 1280,
+      "height": 800,
+      "bytes": 325730,
+      "sha256": "6f0ee9817a1010301bc14faaf193d661feb535e434dfd02da5efe0b4660339e2",
+      "hash": "6f0ee9817a1010301bc14faaf193d661feb535e434dfd02da5efe0b4660339e2",
+      "evidence": [
+        {
+          "label": "Нативный CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52541298108"
+        },
+        {
+          "label": "Официальный выпуск",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.0-linux-rc18"
+        }
+      ]
+    },
+    {
+      "id": "rc18-rc16-ui-chat",
+      "title": "Чат · локальная команда",
+      "caption": "Реальный снимок установленной Linux RC18, полученный в том же нативном тесте. Синтетический профиль.",
+      "description": "Реальный снимок установленной Linux RC18, полученный в том же нативном тесте. Синтетический профиль.",
+      "summary": "Реальный снимок установленной Linux RC18, полученный в том же нативном тесте. Синтетический профиль.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Ubuntu 24.04 X11",
+      "version": "1.1.0 RC18",
+      "status": "verified",
+      "statusLabel": "Реальный снимок",
+      "image": "rc18-rc16-ui-chat.png",
+      "src": "rc18-rc16-ui-chat.png",
+      "preview": "previews/rc18-rc16-ui-chat-view.webp",
+      "thumbnail": "previews/rc18-rc16-ui-chat-thumb.webp",
+      "width": 1280,
+      "height": 800,
+      "bytes": 294566,
+      "sha256": "7ce616f38854f70f2c7f52c60f1cca0c565d3ac0cf504f900a38ef4b49ec7c75",
+      "hash": "7ce616f38854f70f2c7f52c60f1cca0c565d3ac0cf504f900a38ef4b49ec7c75",
+      "evidence": [
+        {
+          "label": "Нативный CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52541298108"
+        },
+        {
+          "label": "Официальный выпуск",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.0-linux-rc18"
+        }
+      ]
+    },
+    {
+      "id": "rc18-tour-first-offer",
+      "title": "Необязательный тур",
+      "caption": "Реальный снимок установленной Linux RC18, полученный в том же нативном тесте. Синтетический профиль.",
+      "description": "Реальный снимок установленной Linux RC18, полученный в том же нативном тесте. Синтетический профиль.",
+      "summary": "Реальный снимок установленной Linux RC18, полученный в том же нативном тесте. Синтетический профиль.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Ubuntu 24.04 X11",
+      "version": "1.1.0 RC18",
+      "status": "verified",
+      "statusLabel": "Реальный снимок",
+      "image": "rc18-tour-first-offer.png",
+      "src": "rc18-tour-first-offer.png",
+      "preview": "previews/rc18-tour-first-offer-view.webp",
+      "thumbnail": "previews/rc18-tour-first-offer-thumb.webp",
+      "width": 1280,
+      "height": 800,
+      "bytes": 155836,
+      "sha256": "c2953532ac30390f3a74e7b1822d9337618d5d00806ef1a7ad93a8b503ef4226",
+      "hash": "c2953532ac30390f3a74e7b1822d9337618d5d00806ef1a7ad93a8b503ef4226",
+      "evidence": [
+        {
+          "label": "Нативный CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52541298108"
+        },
+        {
+          "label": "Официальный выпуск",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.0-linux-rc18"
+        }
+      ]
+    },
+    {
+      "id": "rc18-tour-browser",
+      "title": "Тур · локальный браузер",
+      "caption": "Реальный снимок установленной Linux RC18, полученный в том же нативном тесте. Синтетический профиль.",
+      "description": "Реальный снимок установленной Linux RC18, полученный в том же нативном тесте. Синтетический профиль.",
+      "summary": "Реальный снимок установленной Linux RC18, полученный в том же нативном тесте. Синтетический профиль.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Ubuntu 24.04 X11",
+      "version": "1.1.0 RC18",
+      "status": "verified",
+      "statusLabel": "Реальный снимок",
+      "image": "rc18-tour-browser.png",
+      "src": "rc18-tour-browser.png",
+      "preview": "previews/rc18-tour-browser-view.webp",
+      "thumbnail": "previews/rc18-tour-browser-thumb.webp",
+      "width": 1280,
+      "height": 800,
+      "bytes": 322392,
+      "sha256": "35ad4e9cf4320d7a042914cbe77bdca4beb31d4f6e84680974ed04a1f586a15e",
+      "hash": "35ad4e9cf4320d7a042914cbe77bdca4beb31d4f6e84680974ed04a1f586a15e",
+      "evidence": [
+        {
+          "label": "Нативный CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52541298108"
+        },
+        {
+          "label": "Официальный выпуск",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.0-linux-rc18"
+        }
+      ]
+    },
+    {
+      "id": "rc18-tour-planner",
+      "title": "Тур · планировщик",
+      "caption": "Реальный снимок установленной Linux RC18, полученный в том же нативном тесте. Синтетический профиль.",
+      "description": "Реальный снимок установленной Linux RC18, полученный в том же нативном тесте. Синтетический профиль.",
+      "summary": "Реальный снимок установленной Linux RC18, полученный в том же нативном тесте. Синтетический профиль.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Ubuntu 24.04 X11",
+      "version": "1.1.0 RC18",
+      "status": "verified",
+      "statusLabel": "Реальный снимок",
+      "image": "rc18-tour-planner.png",
+      "src": "rc18-tour-planner.png",
+      "preview": "previews/rc18-tour-planner-view.webp",
+      "thumbnail": "previews/rc18-tour-planner-thumb.webp",
+      "width": 1280,
+      "height": 800,
+      "bytes": 354214,
+      "sha256": "4b2d804c7407fb7a457e79af0a650d8b5fecd359e86530a6ee44da54fd7ca6b1",
+      "hash": "4b2d804c7407fb7a457e79af0a650d8b5fecd359e86530a6ee44da54fd7ca6b1",
+      "evidence": [
+        {
+          "label": "Нативный CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52541298108"
+        },
+        {
+          "label": "Официальный выпуск",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.0-linux-rc18"
+        }
+      ]
+    },
+    {
+      "id": "rc18-scheduler-day",
+      "title": "Планировщик · заполненный день",
+      "caption": "Реальный снимок установленной Linux RC18, полученный в том же нативном тесте. Синтетический профиль.",
+      "description": "Реальный снимок установленной Linux RC18, полученный в том же нативном тесте. Синтетический профиль.",
+      "summary": "Реальный снимок установленной Linux RC18, полученный в том же нативном тесте. Синтетический профиль.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Ubuntu 24.04 X11",
+      "version": "1.1.0 RC18",
+      "status": "verified",
+      "statusLabel": "Реальный снимок",
+      "image": "rc18-scheduler-day.png",
+      "src": "rc18-scheduler-day.png",
+      "preview": "previews/rc18-scheduler-day-view.webp",
+      "thumbnail": "previews/rc18-scheduler-day-thumb.webp",
+      "width": 1280,
+      "height": 800,
+      "bytes": 326156,
+      "sha256": "09ed26c18ceb1ea80f40f43038e28e8799eac575c1782c991b1277a41ce5f14c",
+      "hash": "09ed26c18ceb1ea80f40f43038e28e8799eac575c1782c991b1277a41ce5f14c",
+      "evidence": [
+        {
+          "label": "Нативный CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52541298108"
+        },
+        {
+          "label": "Официальный выпуск",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.0-linux-rc18"
+        }
+      ]
+    },
+    {
+      "id": "rc18-scheduler-week",
+      "title": "Планировщик · неделя",
+      "caption": "Реальный снимок установленной Linux RC18, полученный в том же нативном тесте. Синтетический профиль.",
+      "description": "Реальный снимок установленной Linux RC18, полученный в том же нативном тесте. Синтетический профиль.",
+      "summary": "Реальный снимок установленной Linux RC18, полученный в том же нативном тесте. Синтетический профиль.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Ubuntu 24.04 X11",
+      "version": "1.1.0 RC18",
+      "status": "verified",
+      "statusLabel": "Реальный снимок",
+      "image": "rc18-scheduler-week.png",
+      "src": "rc18-scheduler-week.png",
+      "preview": "previews/rc18-scheduler-week-view.webp",
+      "thumbnail": "previews/rc18-scheduler-week-thumb.webp",
+      "width": 1280,
+      "height": 800,
+      "bytes": 329480,
+      "sha256": "a93fea0fd419bc1404a1a2ccf52ec087edaa8ee7333fa23c067a230de70d87b7",
+      "hash": "a93fea0fd419bc1404a1a2ccf52ec087edaa8ee7333fa23c067a230de70d87b7",
+      "evidence": [
+        {
+          "label": "Нативный CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52541298108"
+        },
+        {
+          "label": "Официальный выпуск",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.0-linux-rc18"
+        }
+      ]
+    },
+    {
+      "id": "rc18-scheduler-notification",
+      "title": "Планировщик · уведомление",
+      "caption": "Реальный снимок установленной Linux RC18, полученный в том же нативном тесте. Синтетический профиль.",
+      "description": "Реальный снимок установленной Linux RC18, полученный в том же нативном тесте. Синтетический профиль.",
+      "summary": "Реальный снимок установленной Linux RC18, полученный в том же нативном тесте. Синтетический профиль.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Ubuntu 24.04 X11",
+      "version": "1.1.0 RC18",
+      "status": "verified",
+      "statusLabel": "Реальный снимок",
+      "image": "rc18-scheduler-notification.png",
+      "src": "rc18-scheduler-notification.png",
+      "preview": "previews/rc18-scheduler-notification-view.webp",
+      "thumbnail": "previews/rc18-scheduler-notification-thumb.webp",
+      "width": 1280,
+      "height": 800,
+      "bytes": 329315,
+      "sha256": "ddaecab23f9c7d58e1d9558e52341e822e48df9bc63345d7b0fd3db906e9fa9c",
+      "hash": "ddaecab23f9c7d58e1d9558e52341e822e48df9bc63345d7b0fd3db906e9fa9c",
+      "evidence": [
+        {
+          "label": "Нативный CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52541298108"
+        },
+        {
+          "label": "Официальный выпуск",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.0-linux-rc18"
+        }
+      ]
+    },
+    {
+      "id": "rc18-rc16-ui-models",
+      "title": "Управление моделями",
+      "caption": "Реальный снимок установленной Linux RC18, полученный в том же нативном тесте. Синтетический профиль.",
+      "description": "Реальный снимок установленной Linux RC18, полученный в том же нативном тесте. Синтетический профиль.",
+      "summary": "Реальный снимок установленной Linux RC18, полученный в том же нативном тесте. Синтетический профиль.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Ubuntu 24.04 X11",
+      "version": "1.1.0 RC18",
+      "status": "verified",
+      "statusLabel": "Реальный снимок",
+      "image": "rc18-rc16-ui-models.png",
+      "src": "rc18-rc16-ui-models.png",
+      "preview": "previews/rc18-rc16-ui-models-view.webp",
+      "thumbnail": "previews/rc18-rc16-ui-models-thumb.webp",
+      "width": 1280,
+      "height": 800,
+      "bytes": 278716,
+      "sha256": "7ed501dd58d6ea33d93628a15d4dbfeeab1b8d611d9668e60dfca4c5acbf75ab",
+      "hash": "7ed501dd58d6ea33d93628a15d4dbfeeab1b8d611d9668e60dfca4c5acbf75ab",
+      "evidence": [
+        {
+          "label": "Нативный CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52541298108"
+        },
+        {
+          "label": "Официальный выпуск",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.0-linux-rc18"
+        }
+      ]
+    },
+    {
+      "id": "rc18-rc16-ui-voice",
+      "title": "Настройки голоса",
+      "caption": "Реальный снимок установленной Linux RC18, полученный в том же нативном тесте. Синтетический профиль.",
+      "description": "Реальный снимок установленной Linux RC18, полученный в том же нативном тесте. Синтетический профиль.",
+      "summary": "Реальный снимок установленной Linux RC18, полученный в том же нативном тесте. Синтетический профиль.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Ubuntu 24.04 X11",
+      "version": "1.1.0 RC18",
+      "status": "verified",
+      "statusLabel": "Реальный снимок",
+      "image": "rc18-rc16-ui-voice.png",
+      "src": "rc18-rc16-ui-voice.png",
+      "preview": "previews/rc18-rc16-ui-voice-view.webp",
+      "thumbnail": "previews/rc18-rc16-ui-voice-thumb.webp",
+      "width": 1280,
+      "height": 800,
+      "bytes": 239987,
+      "sha256": "8dc55312f8117fe0669ad8d2c4aeb45d961e1261655f2a7e42c90a58302602ef",
+      "hash": "8dc55312f8117fe0669ad8d2c4aeb45d961e1261655f2a7e42c90a58302602ef",
+      "evidence": [
+        {
+          "label": "Нативный CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52541298108"
+        },
+        {
+          "label": "Официальный выпуск",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.0-linux-rc18"
+        }
+      ]
+    },
+    {
+      "id": "rc18-rc16-ui-memory",
+      "title": "Локальная память",
+      "caption": "Реальный снимок установленной Linux RC18, полученный в том же нативном тесте. Синтетический профиль.",
+      "description": "Реальный снимок установленной Linux RC18, полученный в том же нативном тесте. Синтетический профиль.",
+      "summary": "Реальный снимок установленной Linux RC18, полученный в том же нативном тесте. Синтетический профиль.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Ubuntu 24.04 X11",
+      "version": "1.1.0 RC18",
+      "status": "verified",
+      "statusLabel": "Реальный снимок",
+      "image": "rc18-rc16-ui-memory.png",
+      "src": "rc18-rc16-ui-memory.png",
+      "preview": "previews/rc18-rc16-ui-memory-view.webp",
+      "thumbnail": "previews/rc18-rc16-ui-memory-thumb.webp",
+      "width": 1280,
+      "height": 800,
+      "bytes": 316186,
+      "sha256": "ef57bc68393a59fbb39b8f92fa9ac098d967a3457a096b337750d414920f8368",
+      "hash": "ef57bc68393a59fbb39b8f92fa9ac098d967a3457a096b337750d414920f8368",
+      "evidence": [
+        {
+          "label": "Нативный CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52541298108"
+        },
+        {
+          "label": "Официальный выпуск",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.0-linux-rc18"
+        }
+      ]
+    },
+    {
+      "id": "rc18-rc16-ui-native-browser",
+      "title": "Отдельное окно локального WebKit",
+      "caption": "Реальный снимок установленной Linux RC18, полученный в том же нативном тесте. Синтетический профиль.",
+      "description": "Реальный снимок установленной Linux RC18, полученный в том же нативном тесте. Синтетический профиль.",
+      "summary": "Реальный снимок установленной Linux RC18, полученный в том же нативном тесте. Синтетический профиль.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Ubuntu 24.04 X11",
+      "version": "1.1.0 RC18",
+      "status": "verified",
+      "statusLabel": "Реальный снимок",
+      "image": "rc18-rc16-ui-native-browser.png",
+      "src": "rc18-rc16-ui-native-browser.png",
+      "preview": "previews/rc18-rc16-ui-native-browser-view.webp",
+      "thumbnail": "previews/rc18-rc16-ui-native-browser-thumb.webp",
+      "width": 1120,
+      "height": 780,
+      "bytes": 236778,
+      "sha256": "f26a4eac73e0d125484117b9f6b70e3e4cb36d9244398fa8adeb3c55db0f2275",
+      "hash": "f26a4eac73e0d125484117b9f6b70e3e4cb36d9244398fa8adeb3c55db0f2275",
+      "evidence": [
+        {
+          "label": "Нативный CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52541298108"
+        },
+        {
+          "label": "Официальный выпуск",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.0-linux-rc18"
+        }
+      ]
+    },
+    {
+      "id": "rc18-rc15-browser-new-tab",
+      "title": "Новая вкладка WebKit",
+      "caption": "Реальный снимок установленной Linux RC18, полученный в том же нативном тесте. Синтетический профиль.",
+      "description": "Реальный снимок установленной Linux RC18, полученный в том же нативном тесте. Синтетический профиль.",
+      "summary": "Реальный снимок установленной Linux RC18, полученный в том же нативном тесте. Синтетический профиль.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Ubuntu 24.04 X11",
+      "version": "1.1.0 RC18",
+      "status": "verified",
+      "statusLabel": "Реальный снимок",
+      "image": "rc18-rc15-browser-new-tab.png",
+      "src": "rc18-rc15-browser-new-tab.png",
+      "preview": "previews/rc18-rc15-browser-new-tab-view.webp",
+      "thumbnail": "previews/rc18-rc15-browser-new-tab-thumb.webp",
+      "width": 1024,
+      "height": 640,
+      "bytes": 189810,
+      "sha256": "0fd65e29f3fdb1bcac32572aa9ec777a2635c8e07e01f65e36514f0733a4db53",
+      "hash": "0fd65e29f3fdb1bcac32572aa9ec777a2635c8e07e01f65e36514f0733a4db53",
+      "evidence": [
+        {
+          "label": "Нативный CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52541298108"
+        },
+        {
+          "label": "Официальный выпуск",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.0-linux-rc18"
+        }
+      ]
+    },
+    {
+      "id": "rc18-rc16-ui-browser-workspace",
+      "title": "Браузер · рабочая область",
+      "caption": "Реальный снимок установленной Linux RC18, полученный в том же нативном тесте. Синтетический профиль.",
+      "description": "Реальный снимок установленной Linux RC18, полученный в том же нативном тесте. Синтетический профиль.",
+      "summary": "Реальный снимок установленной Linux RC18, полученный в том же нативном тесте. Синтетический профиль.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Ubuntu 24.04 X11",
+      "version": "1.1.0 RC18",
+      "status": "verified",
+      "statusLabel": "Реальный снимок",
+      "image": "rc18-rc16-ui-browser-workspace.png",
+      "src": "rc18-rc16-ui-browser-workspace.png",
+      "preview": "previews/rc18-rc16-ui-browser-workspace-view.webp",
+      "thumbnail": "previews/rc18-rc16-ui-browser-workspace-thumb.webp",
+      "width": 1280,
+      "height": 800,
+      "bytes": 305346,
+      "sha256": "59555cca179262674e45a8b79ef1f5ad9266581f0fb6ce3665b3901ae5112cda",
+      "hash": "59555cca179262674e45a8b79ef1f5ad9266581f0fb6ce3665b3901ae5112cda",
+      "evidence": [
+        {
+          "label": "Нативный CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52541298108"
+        },
+        {
+          "label": "Официальный выпуск",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.0-linux-rc18"
+        }
+      ]
+    },
+    {
       "id": "rc14-rc8-chat-png",
       "title": "Ubuntu RC14 · Чат",
       "caption": "Реальный снимок установленной Linux RC14. Синтетический профиль или контрольный публичный тест.",
       "description": "Подлинный снимок Linux RC14; не концепция.",
       "summary": "Реальный снимок Linux RC14.",
-      "category": "screenshot",
-      "categoryLabel": "Реальные снимки",
+      "category": "archive",
+      "categoryLabel": "Архив",
       "platform": "Ubuntu 24.04 X11",
       "version": "1.1.0 RC14",
-      "status": "verified",
-      "statusLabel": "Реальный снимок",
+      "status": "legacy",
+      "statusLabel": "Архивный снимок",
       "image": "rc14-rc8-chat.png",
       "src": "rc14-rc8-chat.png",
       "preview": "previews/rc14-rc8-chat-view.webp",
@@ -195,12 +707,12 @@
       "caption": "Реальный снимок установленной Linux RC14. Синтетический профиль или контрольный публичный тест.",
       "description": "Подлинный снимок Linux RC14; не концепция.",
       "summary": "Реальный снимок Linux RC14.",
-      "category": "screenshot",
-      "categoryLabel": "Реальные снимки",
+      "category": "archive",
+      "categoryLabel": "Архив",
       "platform": "Ubuntu 24.04 X11",
       "version": "1.1.0 RC14",
-      "status": "verified",
-      "statusLabel": "Реальный снимок",
+      "status": "legacy",
+      "statusLabel": "Архивный снимок",
       "image": "rc14-rc8-browser.png",
       "src": "rc14-rc8-browser.png",
       "preview": "previews/rc14-rc8-browser-view.webp",
@@ -227,12 +739,12 @@
       "caption": "Реальный снимок установленной Linux RC14. Синтетический профиль или контрольный публичный тест.",
       "description": "Подлинный снимок Linux RC14; не концепция.",
       "summary": "Реальный снимок Linux RC14.",
-      "category": "screenshot",
-      "categoryLabel": "Реальные снимки",
+      "category": "archive",
+      "categoryLabel": "Архив",
       "platform": "Ubuntu 24.04 X11",
       "version": "1.1.0 RC14",
-      "status": "verified",
-      "statusLabel": "Реальный снимок",
+      "status": "legacy",
+      "statusLabel": "Архивный снимок",
       "image": "rc14-rc8-persona.png",
       "src": "rc14-rc8-persona.png",
       "preview": "previews/rc14-rc8-persona-view.webp",
@@ -259,12 +771,12 @@
       "caption": "Реальный снимок установленной Linux RC14. Синтетический профиль или контрольный публичный тест.",
       "description": "Подлинный снимок Linux RC14; не концепция.",
       "summary": "Реальный снимок Linux RC14.",
-      "category": "screenshot",
-      "categoryLabel": "Реальные снимки",
+      "category": "archive",
+      "categoryLabel": "Архив",
       "platform": "Ubuntu 24.04 X11",
       "version": "1.1.0 RC14",
-      "status": "verified",
-      "statusLabel": "Реальный снимок",
+      "status": "legacy",
+      "statusLabel": "Архивный снимок",
       "image": "rc14-rc8-memory.png",
       "src": "rc14-rc8-memory.png",
       "preview": "previews/rc14-rc8-memory-view.webp",
@@ -291,12 +803,12 @@
       "caption": "Реальный снимок установленной Linux RC14. Синтетический профиль или контрольный публичный тест.",
       "description": "Подлинный снимок Linux RC14; не концепция.",
       "summary": "Реальный снимок Linux RC14.",
-      "category": "screenshot",
-      "categoryLabel": "Реальные снимки",
+      "category": "archive",
+      "categoryLabel": "Архив",
       "platform": "Ubuntu 24.04 X11",
       "version": "1.1.0 RC14",
-      "status": "verified",
-      "statusLabel": "Реальный снимок",
+      "status": "legacy",
+      "statusLabel": "Архивный снимок",
       "image": "rc14-rc8-models.png",
       "src": "rc14-rc8-models.png",
       "preview": "previews/rc14-rc8-models-view.webp",
@@ -323,12 +835,12 @@
       "caption": "Реальный снимок установленной Linux RC14. Синтетический профиль или контрольный публичный тест.",
       "description": "Подлинный снимок Linux RC14; не концепция.",
       "summary": "Реальный снимок Linux RC14.",
-      "category": "screenshot",
-      "categoryLabel": "Реальные снимки",
+      "category": "archive",
+      "categoryLabel": "Архив",
       "platform": "Ubuntu 24.04 X11",
       "version": "1.1.0 RC14",
-      "status": "verified",
-      "statusLabel": "Реальный снимок",
+      "status": "legacy",
+      "statusLabel": "Архивный снимок",
       "image": "rc14-public-api-ecb.png",
       "src": "rc14-public-api-ecb.png",
       "preview": "previews/rc14-public-api-ecb-view.webp",
@@ -355,12 +867,12 @@
       "caption": "Реальный снимок установленной Linux RC14. Синтетический профиль или контрольный публичный тест.",
       "description": "Подлинный снимок Linux RC14; не концепция.",
       "summary": "Реальный снимок Linux RC14.",
-      "category": "screenshot",
-      "categoryLabel": "Реальные снимки",
+      "category": "archive",
+      "categoryLabel": "Архив",
       "platform": "Ubuntu 24.04 X11",
       "version": "1.1.0 RC14",
-      "status": "verified",
-      "statusLabel": "Реальный снимок",
+      "status": "legacy",
+      "statusLabel": "Архивный снимок",
       "image": "rc14-public-api-voyager.png",
       "src": "rc14-public-api-voyager.png",
       "preview": "previews/rc14-public-api-voyager-view.webp",
@@ -387,12 +899,12 @@
       "caption": "Реальный снимок установленной Linux RC14. Синтетический профиль или контрольный публичный тест.",
       "description": "Подлинный снимок Linux RC14; не концепция.",
       "summary": "Реальный снимок Linux RC14.",
-      "category": "screenshot",
-      "categoryLabel": "Реальные снимки",
+      "category": "archive",
+      "categoryLabel": "Архив",
       "platform": "Ubuntu 24.04 X11",
       "version": "1.1.0 RC14",
-      "status": "verified",
-      "statusLabel": "Реальный снимок",
+      "status": "legacy",
+      "statusLabel": "Архивный снимок",
       "image": "rc14-public-inventory-consent.png",
       "src": "rc14-public-inventory-consent.png",
       "preview": "previews/rc14-public-inventory-consent-view.webp",
@@ -419,12 +931,12 @@
       "caption": "Реальный снимок установленной Linux RC14. Синтетический профиль или контрольный публичный тест.",
       "description": "Подлинный снимок Linux RC14; не концепция.",
       "summary": "Реальный снимок Linux RC14.",
-      "category": "screenshot",
-      "categoryLabel": "Реальные снимки",
+      "category": "archive",
+      "categoryLabel": "Архив",
       "platform": "Ubuntu 24.04 X11",
       "version": "1.1.0 RC14",
-      "status": "verified",
-      "statusLabel": "Реальный снимок",
+      "status": "legacy",
+      "statusLabel": "Архивный снимок",
       "image": "rc14-public-inventory-games.png",
       "src": "rc14-public-inventory-games.png",
       "preview": "previews/rc14-public-inventory-games-view.webp",

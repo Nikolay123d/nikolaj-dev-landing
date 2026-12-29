@@ -1,0 +1,30 @@
+{
+  "scope": "Installed native GTK/WebKit, real original GLB, actual fresh first-run screenshots, no real accounts/mic/model/network",
+  "checks": [
+    {
+      "check": "fresh optional tour and model/mic remain off",
+      "status": "PASS"
+    },
+    {
+      "check": "iframe visibility only after actual render",
+      "status": "PASS",
+      "state": "loading"
+    },
+    {
+      "check": "first-start actual avatar strip has no white flash",
+      "status": "PASS",
+      "white_fraction": 0.0,
+      "state": "loading"
+    },
+    {
+      "check": "real GLB first rendered frame now visible without white background",
+      "status": "PASS",
+      "white_fraction": 0.0
+    },
+    {
+      "check": "tour remains offered without auto action",
+      "status": "PASS"
+    }
+  ],
+  "complete": true
+}

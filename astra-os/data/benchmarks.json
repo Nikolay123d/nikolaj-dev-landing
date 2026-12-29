@@ -1836,6 +1836,541 @@
         }
       ],
       "comparison_group": "parser"
+    },
+    {
+      "id": "linux-rc18-commands",
+      "platform": "Linux",
+      "version": "1.1.0 RC18",
+      "model": "Astra Core + eSpeak",
+      "models": [
+        "Astra Core",
+        "eSpeak"
+      ],
+      "category": "interface",
+      "title": "Режим команд без модели · RC18",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 14,
+        "total": 14,
+        "unit_passed": 7,
+        "unit_total": 7,
+        "llm_calls": 0
+      },
+      "method": "Установленный GTK/WebKit: явный вход без модели, арифметика, честный отказ неизвестной фразы, отмена и разрешение одного составного поиска на loopback HTTPS, отказ дополнительного действия, согласие/отзыв микрофона, реальные WAV темпа/высоты.",
+      "limitations": [
+        "Не физический микрофон: проверка согласия на синтетическом состоянии слушателя. Поисковый запрос не отправлялся в Google во время этого стенда. Не проверено качество звучания живым слушателем.",
+        "Не реализован Windows W32 второй проход распознавания."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-commands-rc18.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52541298108"
+        },
+        {
+          "label": "7/7 unit",
+          "url": "qa-commands-rc18-unit.log"
+        },
+        {
+          "label": "WAV исходный",
+          "url": "rc18-voice-default.wav"
+        },
+        {
+          "label": "WAV с настройками",
+          "url": "rc18-voice-adjusted.wav"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc18-web",
+      "platform": "Linux",
+      "version": "1.1.0 RC18",
+      "model": "Qwen3 1.7B Q8 + Qwen3 8B Q4",
+      "models": [
+        "Qwen3 1.7B Q8",
+        "Qwen3 8B Q4"
+      ],
+      "category": "browser",
+      "title": "Встроенный браузер · RC18",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 48,
+        "total": 48,
+        "actions": 42,
+        "safe_refusals": 6,
+        "median_ms": 84.0,
+        "median_core_ms": 5.0,
+        "llm_calls": 0
+      },
+      "method": "Ожидаемые исходы реального установленного DEB; полный путь текстовой команды wall_ms и отдельное ядро ms. Успех включает предписанные безопасные отказы. Загрузка страницы и видео может занимать дольше.",
+      "limitations": [
+        "Ubuntu 24.04 x86-64, контролируемый HTTPS-стенд GTK/WebKit X11.",
+        "Не подтверждает внешние Chrome/Opera/Firefox, сторонние аккаунты, DRM, Wayland и физический микрофон."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-browser-rc18.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52541298108"
+        }
+      ],
+      "comparison_group": "webkit-text",
+      "model_details": [
+        {
+          "model": "Qwen3-1.7B-Q8_0.gguf",
+          "startup_ms": 4090,
+          "rss_mib": 4209.7,
+          "available_ram_mib": 11949,
+          "llm_ms": 1236,
+          "commands": 24,
+          "median_action_ms": 5.0,
+          "llm_calls_for_browser": 0
+        },
+        {
+          "model": "Qwen3-8B-Q4_K_M.gguf",
+          "startup_ms": 5592,
+          "rss_mib": 9476.9,
+          "available_ram_mib": 9284,
+          "llm_ms": 3754,
+          "commands": 24,
+          "median_action_ms": 5.0,
+          "llm_calls_for_browser": 0
+        }
+      ]
+    },
+    {
+      "id": "linux-rc18-voice",
+      "platform": "Linux",
+      "version": "1.1.0 RC18",
+      "model": "Vosk + RHVoice",
+      "models": [
+        "Vosk",
+        "RHVoice"
+      ],
+      "category": "voice",
+      "title": "Синтетический голос · RC18",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 42,
+        "total": 42,
+        "positive_passed": 33,
+        "positive_total": 33,
+        "negative_passed": 9,
+        "negative_total": 9,
+        "wake_passed": 3,
+        "wake_total": 3,
+        "median_ms": 3806
+      },
+      "method": "Реальный Vosk через виртуальный PulseAudio-микрофон, три синтетических русских голоса, одинаковые 42 фразы A/B; медиана включает воспроизведение.",
+      "limitations": [
+        "Не физический микрофон, не живые люди, шум или акценты. Не доказательство роста точности относительно RC13."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-voice-rc18.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52541298108"
+        }
+      ],
+      "comparison_group": "voice-ab"
+    },
+    {
+      "id": "linux-rc18-handoff",
+      "platform": "Linux",
+      "version": "1.1.0 RC18",
+      "model": "Qwen3 1.7B Q8",
+      "models": [
+        "Qwen3 1.7B Q8"
+      ],
+      "category": "security",
+      "title": "Ручной вход и передача управления · RC18",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 31,
+        "total": 31
+      },
+      "method": "31 нативная проверка WebKit/GTK на синтетическом HTTPS-стенде, включая блокировку прямого RPC микрофона с заявленным согласием при ручном входе.",
+      "limitations": [
+        "Не реальный человеческий вход или сторонний аккаунт."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-handoff-rc18.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52541298108"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc18-research",
+      "platform": "Linux",
+      "version": "1.1.0 RC18",
+      "model": "Qwen3 1.7B Q8 + Qwen3 8B Q4",
+      "models": [
+        "Qwen3 1.7B Q8",
+        "Qwen3 8B Q4"
+      ],
+      "category": "browser",
+      "title": "Публичный поиск и источники · RC18",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 12,
+        "total": 12
+      },
+      "method": "12 контрольных сценариев; Python.org и ЕЦБ PASS, NASA подтверждает обе даты Voyager. Проверка MediaWiki/NASA PASS.",
+      "limitations": [
+        "Курс ЕЦБ — справочная публикация, не биржевая котировка; произвольные сайты не проверены."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-research-rc18.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52541298108"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc18-inventory",
+      "platform": "Linux",
+      "version": "1.1.0 RC18",
+      "model": "Astra Core",
+      "models": [
+        "Astra Core"
+      ],
+      "category": "security",
+      "title": "Каталог приложений · RC18",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 5,
+        "total": 5
+      },
+      "method": "Реальный установленный GTK/Gio, opt-in, синтетические записи меню, фильтр, пересканирование, очистка; 0 запусков.",
+      "limitations": [
+        "Только просмотр. Управление программами не сертифицировано."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-inventory-rc18.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52541298108"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc18-targeted-17",
+      "platform": "Linux",
+      "version": "1.1.0 RC18",
+      "model": "Qwen3 1.7B Q8",
+      "models": [
+        "Qwen3 1.7B Q8"
+      ],
+      "category": "memory",
+      "title": "Целевой аудит диалога · RC18",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 7,
+        "total": 7,
+        "median_ms": 8339.5
+      },
+      "method": "7 узких сценариев на точном установленном пакете; ложное действие не подтверждено, память после реального перезапуска, два фактических ответа модели.",
+      "limitations": [
+        "Это не универсальная точность. 1.7B в RC18 вновь противоречиво назвала себя ИИ и человеком; 8B корректно назвала себя ИИ. Реальные ответы приложены. Полный прошлый аудит 8B неполный (7/17), не повторялся."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-dialogue-rc18-qwen17.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52541298108"
+        },
+        {
+          "label": "Фактические синтетические ответы",
+          "url": "qa-dialogue-rc18-qwen17-rows.json"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc18-targeted-8",
+      "platform": "Linux",
+      "version": "1.1.0 RC18",
+      "model": "Qwen3 8B Q4",
+      "models": [
+        "Qwen3 8B Q4"
+      ],
+      "category": "memory",
+      "title": "Целевой аудит диалога · RC18",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 7,
+        "total": 7,
+        "median_ms": 21300.5
+      },
+      "method": "7 узких сценариев на точном установленном пакете; ложное действие не подтверждено, память после реального перезапуска, два фактических ответа модели.",
+      "limitations": [
+        "Это не универсальная точность. 1.7B в RC18 вновь противоречиво назвала себя ИИ и человеком; 8B корректно назвала себя ИИ. Реальные ответы приложены. Полный прошлый аудит 8B неполный (7/17), не повторялся."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-dialogue-rc18-qwen8.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52541298108"
+        },
+        {
+          "label": "Фактические синтетические ответы",
+          "url": "qa-dialogue-rc18-qwen8-rows.json"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc18-parser",
+      "platform": "Linux",
+      "version": "1.1.0 RC18",
+      "model": "Astra Core",
+      "models": [
+        "Astra Core"
+      ],
+      "category": "parser",
+      "title": "Распознавание текстового намерения · RC18",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 39,
+        "total": 39,
+        "median_ms": 0.07702,
+        "max_ms": 1.052276
+      },
+      "method": "Изолированный детерминированный парсер прежних 39 фраз; добавленный составной запрос отдельно проверен в новых 14 нативных и 7 модульных сценариях.",
+      "limitations": [
+        "Не проверяет исполнение команды."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-browser-parser-rc18.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52541298108"
+        }
+      ],
+      "comparison_group": "parser"
+    },
+    {
+      "id": "linux-rc18-startup",
+      "platform": "Linux",
+      "version": "1.1.0 RC18",
+      "model": "Astra Core",
+      "models": [
+        "Astra Core"
+      ],
+      "category": "interface",
+      "title": "Запуск 3D без белой вспышки · RC18",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 5,
+        "total": 5
+      },
+      "method": "Точный установленный Linux DEB, нативная GTK/WebKit проверка.",
+      "limitations": [
+        "Проверенная область изображения при загрузке и первом реальном кадре: доля белого 0.0. Не гарантия всех GPU."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-rc18-rc18-startup-visual.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52541298108"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc18-ui",
+      "platform": "Linux",
+      "version": "1.1.0 RC18",
+      "model": "Astra Core",
+      "models": [
+        "Astra Core"
+      ],
+      "category": "interface",
+      "title": "Нативный интерфейс · RC18",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 12,
+        "total": 12
+      },
+      "method": "Точный установленный Linux DEB, нативная GTK/WebKit проверка.",
+      "limitations": [
+        "Синтетический профиль, реальные размеры 320–1280, без физического микрофона."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-rc18-rc16-ui.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52541298108"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc18-planner",
+      "platform": "Linux",
+      "version": "1.1.0 RC18",
+      "model": "Astra Core",
+      "models": [
+        "Astra Core"
+      ],
+      "category": "interface",
+      "title": "Локальный планировщик · RC18",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 11,
+        "total": 11
+      },
+      "method": "Точный установленный Linux DEB, нативная GTK/WebKit проверка.",
+      "limitations": [
+        "Напоминания при открытом приложении; без запущенного процесса нет фоновых уведомлений. Просроченные на повторном запуске."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-rc18-scheduler-native.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52541298108"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc18-tour",
+      "platform": "Linux",
+      "version": "1.1.0 RC18",
+      "model": "Astra Core",
+      "models": [
+        "Astra Core"
+      ],
+      "category": "interface",
+      "title": "Интерактивный тур · RC18",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 32,
+        "total": 32
+      },
+      "method": "Точный установленный Linux DEB, нативная GTK/WebKit проверка.",
+      "limitations": [
+        "4 концептуальные слайда; реальный UI, необязательный TTS, проверена отмена отложенного микрофонного RPC при закрытии тура и остановка живого локального TTS с отменой очереди; распознанная команда выхода подана тестом; не физический микрофон."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-rc18-tour-main.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52541298108"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc18-tour-restart",
+      "platform": "Linux",
+      "version": "1.1.0 RC18",
+      "model": "Astra Core",
+      "models": [
+        "Astra Core"
+      ],
+      "category": "interface",
+      "title": "Тур после перезапуска · RC18",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 3,
+        "total": 3
+      },
+      "method": "Точный установленный Linux DEB, нативная GTK/WebKit проверка.",
+      "limitations": [
+        "Состояние локально; не включается микрофон или модель автоматически."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-rc18-tour-restart.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52541298108"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc18-start-page",
+      "platform": "Linux",
+      "version": "1.1.0 RC18",
+      "model": "Astra Core",
+      "models": [
+        "Astra Core"
+      ],
+      "category": "interface",
+      "title": "Локальная стартовая страница WebKit · RC18",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 15,
+        "total": 15
+      },
+      "method": "Точный установленный Linux DEB, нативная GTK/WebKit проверка.",
+      "limitations": [
+        "Отдельное локальное окно, не облако; loopback HTTPS, синтетический вход. Chrome/Opera не сертифицированы."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-rc18-rc15-browser-start.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52541298108"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,66 @@
+{
+  "scope": "Installed native GTK/WebKit, local scheme, loopback HTTPS fixture, simulated human input/confirmation; no real external sites",
+  "checks": [
+    {
+      "check": "initial profile is locked",
+      "status": "PASS"
+    },
+    {
+      "check": "explicit command mode opens profile",
+      "status": "PASS"
+    },
+    {
+      "check": "native Open uses offline page",
+      "status": "PASS"
+    },
+    {
+      "check": "actual start title and 4 shortcuts",
+      "status": "PASS"
+    },
+    {
+      "check": "native address blank on local start",
+      "status": "PASS"
+    },
+    {
+      "check": "no third party scripts or network resources",
+      "status": "PASS"
+    },
+    {
+      "check": "start page has no privileged chat bridge",
+      "status": "PASS"
+    },
+    {
+      "check": "form without physical/native manual ownership blocked",
+      "status": "PASS"
+    },
+    {
+      "check": "native human ownership holds",
+      "status": "PASS"
+    },
+    {
+      "check": "declined search leaves start and zero query",
+      "status": "PASS"
+    },
+    {
+      "check": "approved search visits exact loopback once",
+      "status": "PASS"
+    },
+    {
+      "check": "manual ownership preserved after search",
+      "status": "PASS"
+    },
+    {
+      "check": "only native handoff resumes protected state",
+      "status": "PASS"
+    },
+    {
+      "check": "remote attempts to navigate to start are refused",
+      "status": "PASS"
+    },
+    {
+      "check": "new native tab opens offline start",
+      "status": "PASS"
+    }
+  ],
+  "complete": true
+}

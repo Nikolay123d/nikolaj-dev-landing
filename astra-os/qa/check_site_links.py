@@ -32,7 +32,7 @@ def check(base,value):
  refs.add((str(path.relative_to(root)),u.fragment))
  if not path.exists():errors.append((str(base.relative_to(root)),value,'missing'));return
  if u.fragment and path.suffix=='.html' and unquote(u.fragment) not in ids(path):errors.append((str(base.relative_to(root)),value,'anchor'))
-for name in ['index.html','benchmarks/index.html']:
+for name in ['index.html','benchmarks/index.html','docs/index.html','tests/index.html','gallery/index.html','archive/index.html','site-v2.html']:
  p=root/name;parsed=parse(p);assert not parsed.duplicates,(name,parsed.duplicates)
  for ref in parsed.refs:check(p,ref)
 # Data assets and evidence paths are defined relative to the Astra root.
@@ -58,6 +58,13 @@ for release in current:
    actual=h.hexdigest()
   assert actual==expected==item['sha256'] and p.stat().st_size==item['size_bytes'],(name,actual,expected)
   print('PASS actual installer/source checksum',name,p.stat().st_size,actual)
+candidate=next(r for r in json.loads((root/'data/releases.json').read_text())['releases'] if r['id']=='windows-rc1-111')
+assert not candidate['current'] and candidate['status']=='experimental' and candidate['download']['size_bytes']==355914747
+assert candidate['download']['sha256']=='d7763b6c20a370d951873953cea0dbe0efc6f731820b7bda7ebee85ae63d0045'
+for x in json.loads((root/'data/gallery.json').read_text())['items']:
+ if x.get('id','').startswith('win111-rc1-'):
+  assert hashlib.sha256((root/x['image']).read_bytes()).hexdigest()==x['sha256']
+print('PASS experimental Windows RC1 metadata and exact public screenshot bytes')
 print('Checked relative references:',len(refs),'distinct external refs preserved:',len(external))
 print('Errors',json.dumps(errors,ensure_ascii=False))
 assert not errors,errors[:30]

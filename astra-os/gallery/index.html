@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Галерея · Astra OS</title>
+<meta name="description" content="Реальные скриншоты Astra OS, архив интерфейсов и художественные концепции с доказательствами.">
+<meta name="theme-color" content="#090e1e"><link rel="icon" href="../favicon-v2.svg" type="image/svg+xml">
+<link rel="stylesheet" href="gallery.css?v=3"><script defer src="gallery.js?v=3"></script>
+</head><body>
+<a class="skip" href="#main">К содержанию</a>
+<header><div class="shell head"><a class="wordmark" href="../" aria-label="Astra OS, главная"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 0q1 14 15 16Q17 17 16 32 14 18 1 16 14 14 16 0Z"/></svg><span>ASTRA <b>OS</b><small>PERSONAL AI</small></span></a><button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="menu" aria-label="Открыть меню">☰</button><nav id="menu" aria-label="Разделы сайта"><a href="../">Главная</a><a href="../docs/">Документация</a><a href="../tests/">Тесты</a><a href="../gallery/" aria-current="page">Галерея</a><a href="../archive/">Архив</a></nav><a class="btn primary head-download" href="../#download">Скачать ↓</a></div></header>
+<main id="main" class="shell">
+<div class="intro"><div class="eyebrow"><span aria-hidden="true">✦</span> ИНТЕРФЕЙС ASTRA OS</div><h1>Астра <em>за работой.</em></h1><p>Настоящие экраны приложения, предыдущие версии и художественные концепции. У каждого материала есть подпись и источник.</p></div>
+<section class="filters" aria-label="Фильтры галереи">
+<div class="filter-grid"><label for="platform">Платформа<select id="platform" disabled><option value="all">Все платформы</option></select></label><label for="category">Тип материала<select id="category" disabled><option value="all">Все материалы</option></select></label></div>
+<p class="totals" id="galleryTotal" role="status">Загружаем галерею…</p>
+</section>
+<section class="gallery" aria-labelledby="galleryTitle" id="gallery">
+<h2 class="sr-only" id="galleryTitle">Просмотр галереи</h2>
+<p id="error" role="alert" hidden>Не удалось загрузить каталог. <button id="retry" type="button">Повторить</button> · <a href="../archive/">Архив</a></p>
+<p id="empty" role="status" hidden></p>
+<div id="viewer" hidden>
+<figure class="frame"><div class="media" id="media" aria-label="Снимок галереи"><img id="shot" alt="" decoding="async" hidden><video id="video" controls preload="metadata" playsinline hidden aria-label="Видео Astra OS"></video><p class="media-error" id="mediaError" hidden>Предпросмотр недоступен. Откройте оригинал по ссылке ниже.</p></div><figcaption><div class="badge-row"><span id="statusBadge" class="badge"></span><span class="counter" id="counter" role="status"></span></div><div class="slide-meta"><div><h3 id="shotTitle"></h3><span id="shotVersion" class="version"></span></div><div class="arrows"><button type="button" id="prev" class="round" aria-label="Предыдущий материал">‹</button><button type="button" id="next" class="round" aria-label="Следующий материал">›</button></div></div><p id="caption" class="caption"></p><div class="slide-actions"><div id="dots" class="dots" role="group" aria-label="Снимки текущей страницы"></div><a id="original" class="btn secondary" target="_blank" rel="noopener noreferrer">Оригинал ↗</a></div></figcaption></figure>
+<details class="proof" id="proof"><summary>Технические доказательства <span aria-hidden="true">＋</span></summary><div id="proofContent"></div></details>
+<div class="thumb-header"><h3>Все материалы</h3><span id="pageCount"></span></div>
+<div class="thumbs" id="thumbs" role="group" aria-label="Миниатюры текущей страницы"></div>
+<div class="page-nav"><button type="button" id="pagePrev" class="btn secondary">← Назад</button><button type="button" id="pageNext" class="btn secondary">Далее →</button></div>
+</div></section>
+<aside class="note"><h2>Как читать галерею</h2><p><strong>Реальный снимок</strong> относится к указанной сборке. <strong>Архив</strong> хранит прежние и неподтверждённые версии. <strong>Концепт</strong> — иллюстрация или дизайн, а не работающая функция. Видео, если опубликовано, отмечается отдельно.</p><a href="../tests/">Проверенные результаты испытаний ↗</a></aside>
+</main><footer><div class="shell"><nav aria-label="Дополнительные ссылки"><a href="../">Главная</a><a href="../docs/">Документация</a><a href="../tests/">Тесты</a><a href="../archive/">Архив</a><a href="../#download">Скачать</a><a href="https://github.com/Nikolay123d/astra-os" rel="noopener">GitHub ↗</a><a href="../terms.html">Условия</a></nav><p>Astra OS · материалы проекта</p></div></footer>
+<noscript><div class="shell">Для интерактивной галереи нужен JavaScript. <a href="../archive/">Открыть архив материалов</a>.</div></noscript>
+</body></html>

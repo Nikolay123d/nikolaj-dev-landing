@@ -1033,8 +1033,8 @@
         "total": 48,
         "actions": 42,
         "safe_refusals": 6,
-        "median_ms": 83.0,
-        "median_core_ms": 5.0,
+        "median_ms": 83,
+        "median_core_ms": 5,
         "llm_calls": 0
       },
       "method": "Ожидаемые исходы реального установленного DEB; полный путь текстовой команды wall_ms и отдельное ядро ms. Успех включает предписанные безопасные отказы. Загрузка страницы и видео может занимать дольше.",
@@ -1061,7 +1061,7 @@
           "available_ram_mib": 14030,
           "llm_ms": 1788,
           "commands": 24,
-          "median_action_ms": 5.0,
+          "median_action_ms": 5,
           "llm_calls_for_browser": 0
         },
         {
@@ -1071,7 +1071,7 @@
           "available_ram_mib": 10619,
           "llm_ms": 4201,
           "commands": 24,
-          "median_action_ms": 5.0,
+          "median_action_ms": 5,
           "llm_calls_for_browser": 0
         }
       ]
@@ -1225,7 +1225,7 @@
       "metrics": {
         "passed": 7,
         "total": 7,
-        "median_ms": 8247.0
+        "median_ms": 8247
       },
       "method": "7 узких сценариев на точном установленном пакете; ложное действие не подтверждено, память после перезапуска, два фактических ответа модели.",
       "limitations": [
@@ -1303,6 +1303,188 @@
         {
           "label": "CI",
           "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52515021173"
+        }
+      ]
+    },
+    {
+      "id": "windows-rc1-webkit",
+      "platform": "Windows",
+      "version": "1.1.1 RC1",
+      "model": "Отчёт Codex · Windows 11",
+      "models": [
+        "Windows 11"
+      ],
+      "category": "browser",
+      "title": "Встроенный WebView2",
+      "status": "reported",
+      "status_label": "ОТЧЁТ CODEX",
+      "metrics": {
+        "passed": 42,
+        "total": 42
+      },
+      "method": "Нативный локальный прогон Codex на Windows 11 в переднем окне.",
+      "limitations": [
+        "Отдельный локальный контрольный сценарий; не подтверждает произвольные сайты/аккаунты. Независимая сверка файлов Dot, нативный прогон Dot не выполнялся."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный отчёт",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc1/BROWSER_COMPATIBILITY.md"
+        },
+        {
+          "label": "Официальный релиз",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.1-windows-rc1"
+        }
+      ]
+    },
+    {
+      "id": "windows-rc1-chrome",
+      "platform": "Windows",
+      "version": "1.1.1 RC1",
+      "model": "Отчёт Codex · Windows 11",
+      "models": [
+        "Windows 11"
+      ],
+      "category": "browser",
+      "title": "Chrome · отдельный профиль",
+      "status": "reported",
+      "status_label": "ОТЧЁТ CODEX",
+      "metrics": {
+        "passed": 42,
+        "total": 42
+      },
+      "method": "Нативный локальный прогон Codex на Windows 11 в переднем окне.",
+      "limitations": [
+        "Отдельный локальный контрольный сценарий; не подтверждает произвольные сайты/аккаунты. Независимая сверка файлов Dot, нативный прогон Dot не выполнялся."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный отчёт",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc1/BROWSER_COMPATIBILITY.md"
+        },
+        {
+          "label": "Официальный релиз",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.1-windows-rc1"
+        }
+      ]
+    },
+    {
+      "id": "windows-rc1-opera",
+      "platform": "Windows",
+      "version": "1.1.1 RC1",
+      "model": "Отчёт Codex · Windows 11",
+      "models": [
+        "Windows 11"
+      ],
+      "category": "browser",
+      "title": "Opera · отдельный профиль",
+      "status": "reported",
+      "status_label": "ОТЧЁТ CODEX",
+      "metrics": {
+        "passed": 42,
+        "total": 42
+      },
+      "method": "Нативный локальный прогон Codex на Windows 11 в переднем окне.",
+      "limitations": [
+        "Отдельный локальный контрольный сценарий; не подтверждает произвольные сайты/аккаунты. Независимая сверка файлов Dot, нативный прогон Dot не выполнялся."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный отчёт",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc1/BROWSER_COMPATIBILITY.md"
+        },
+        {
+          "label": "Официальный релиз",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.1-windows-rc1"
+        }
+      ]
+    },
+    {
+      "id": "windows-rc1-voice",
+      "platform": "Windows",
+      "version": "1.1.1 RC1",
+      "model": "Отчёт Codex · Windows 11",
+      "models": [
+        "Windows 11"
+      ],
+      "category": "voice",
+      "title": "Синтетическое распознавание голоса",
+      "status": "reported",
+      "status_label": "ОТЧЁТ CODEX",
+      "metrics": {
+        "passed": 24,
+        "total": 24
+      },
+      "method": "Синтетические фразы и локальный Vosk.",
+      "limitations": [
+        "Физический микрофон не проверялся; реальное длительное прослушивание не подтверждено."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный отчёт",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc1/VOICE_TEST_REPORT.md"
+        },
+        {
+          "label": "Официальный релиз",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.1-windows-rc1"
+        }
+      ]
+    },
+    {
+      "id": "windows-rc1-physical",
+      "platform": "Windows",
+      "version": "1.1.1 RC1",
+      "model": "Отчёт Codex · Windows 11",
+      "models": [
+        "Windows 11"
+      ],
+      "category": "voice",
+      "title": "Физический микрофон",
+      "status": "not_tested",
+      "status_label": "НЕ ПРОВЕРЕНО",
+      "metrics": {},
+      "method": "Выпуск требует 20 физических обращений при приёмке.",
+      "limitations": [
+        "Не было выполнено ни одного из 20 физических испытаний; это NOT TESTED, не FAIL."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный отчёт",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc1/KNOWN_LIMITATIONS.md"
+        },
+        {
+          "label": "Официальный релиз",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.1-windows-rc1"
+        }
+      ]
+    },
+    {
+      "id": "windows-rc1-setup",
+      "platform": "Windows",
+      "version": "1.1.1 RC1",
+      "model": "Отчёт Codex · Windows 11",
+      "models": [
+        "Windows 11"
+      ],
+      "category": "release",
+      "title": "Проверка установщика",
+      "status": "reported",
+      "status_label": "ОТЧЁТ CODEX",
+      "metrics": {
+        "observations": 1
+      },
+      "method": "Один отчётный прогон --verify на точном финальном EXE; код выхода 0. Измеренное время: 101,67 секунды.",
+      "limitations": [
+        "Однократное время, не медиана серии; чистая установка и реальный профиль не сертифицированы."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный отчёт",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc1/WINDOWS_TEST_REPORT.md"
+        },
+        {
+          "label": "Официальный релиз",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.1-windows-rc1"
         }
       ]
     }

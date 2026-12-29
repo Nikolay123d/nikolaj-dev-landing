@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Испытания и протоколы · Astra OS</title>
+<meta name="description" content="Проверенные результаты Astra OS по платформам, версиям и методикам: нативный браузер, локальные модели, голос, безопасность и архив релизов.">
+<meta name="theme-color" content="#08101c"><link rel="icon" type="image/svg+xml" href="../favicon-v2.svg">
+<link rel="stylesheet" href="tests.css?v=3"><script defer src="tests.js?v=3"></script>
+</head><body>
+<a class="skip" href="#results">Перейти к результатам</a>
+<header class="topbar"><a class="brand" href="../"><img src="../favicon-v2.svg" width="28" height="28" alt=""> ASTRA <span>OS</span></a><nav aria-label="Основная навигация"><a href="../">Главная</a><a href="../docs/">Docs</a><a href="../gallery/">Галерея</a><a href="../archive/">Архив</a><a href="../#download">Скачать</a></nav><a class="top-link" href="https://github.com/Nikolay123d/astra-os" target="_blank" rel="noopener">GitHub ↗</a></header>
+<main>
+<section class="hero" aria-labelledby="page-title"><div class="eyebrow"><span class="dot"></span> ASTRA CORE · ИНЖЕНЕРНАЯ ПРИЁМКА</div><h1 id="page-title">Что <em>проверили.</em></h1><p>Выбери выпуск, затем открой нужную проверку. Полные отчёты сохранены.</p>
+<div class="hero-links"><a class="button primary" href="#results">Изучить протоколы ↓</a><a class="button" href="../data/benchmarks.json">Открыть данные JSON ↗</a></div>
+<div id="version-tabs" class="version-tabs" role="group" aria-label="Версии"></div><div class="score-grid" id="highlights" aria-label="Ключевые результаты выбранной версии"><div class="skeleton">Загружаю проверенные отчёты…</div></div>
+<details class="notice compact-notice"><summary>Как читать результаты и ограничения</summary><p>RC13 — текущий Linux-кандидат; Windows RC1 — отдельный предварительный выпуск из отчёта Codex. Windows beta и эксперимент RC12 имеют отдельные границы. WebKit, текстовые команды, модель и виртуальный микрофон проверяются раздельно.</p></details>
+</section>
+<section class="section" id="comparison" aria-labelledby="chart-title">
+<div class="section-head"><div class="eyebrow">01 / СОПОСТАВИМЫЕ ИЗМЕРЕНИЯ</div><h2 id="chart-title">Движение <em>по версиям</em></h2><p>Сравниваем только связанные серии. Время, полнота ожидаемых исходов и результаты моделей показываются отдельно.</p></div>
+<details class="panel chart-panel"><summary>Сравнить версии и посмотреть графики</summary><div class="chart-toolbar"><div><label for="chart-group">Методика сравнения</label><select id="chart-group"></select></div><div class="chart-note" id="chart-note"></div></div><div id="charts" class="chart-grid" aria-live="polite"></div></details>
+</section>
+<section class="section" id="results" aria-labelledby="results-title">
+<div class="section-head"><div class="eyebrow">02 / БАЗА ИСПЫТАНИЙ</div><h2 id="results-title">Найди <em>нужную проверку</em></h2><p>Фильтры помогают отделить платформы, модели и версии. Открой карточку, чтобы увидеть методику, ограничения и исходный протокол.</p></div>
+<details class="filter-drawer panel"><summary>Дополнительные фильтры</summary><form id="filters" class="filters" aria-label="Фильтры испытаний" onsubmit="return false"><label>Платформа<select id="platform"><option value="">Все платформы</option></select></label><label>Версия<select id="version"><option value="">Все версии</option></select></label><label>Модель / движок<select id="model"><option value="">Все модели</option></select></label><label>Категория<select id="category"><option value="">Все категории</option></select></label><label>Статус<select id="status"><option value="">Все статусы</option></select></label><button class="button" id="reset" type="button">Сбросить</button></form></details>
+<div class="result-meta"><p id="count" role="status">Загружаю результаты…</p><div class="legend"><span><i class="pass-dot"></i> Проверено</span><span><i class="partial-dot"></i> Ограничено</span><span><i class="pending-dot"></i> Не опубликовано</span></div></div>
+<div id="run-list" class="run-list" aria-live="polite"></div><button id="more-runs" class="button" type="button" hidden>Показать ещё проверки</button>
+<noscript><div class="notice"><p>Для фильтров требуется JavaScript. <a href="../data/benchmarks.json">Проверенные данные JSON</a> доступны без него.</p></div></noscript>
+</section>
+<section class="section" id="evidence"><div class="section-head"><div class="eyebrow">03 / ДОКАЗАТЕЛЬСТВА</div><h2>Исходные <em>данные.</em></h2></div><div class="hero-links"><a class="button" href="../data/benchmarks.json">Все отчёты JSON ↗</a><a class="button" href="../archive/">Архив версий и файлы ↗</a></div></section></main><footer><div><a class="brand" href="../">ASTRA <span>OS</span></a><p>Версии и испытания без завышенных обещаний. <span id="updated"></span></p></div><div><a href="../">Главная</a><a href="../#download">Актуальные загрузки</a><a href="https://github.com/Nikolay123d/astra-os/issues" target="_blank" rel="noopener">Сообщить об ошибке ↗</a></div></footer>
+</body></html>

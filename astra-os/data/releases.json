@@ -10,6 +10,60 @@
   "source_of_metadata": "GitHub Releases REST API (official mirror + historical source repository), GitHub Pages checksums and repository tree. Sizes are bytes, not estimates.",
   "releases": [
     {
+      "id": "windows-rc1-111",
+      "platform": "Windows",
+      "version": "1.1.1 RC1",
+      "status": "experimental",
+      "status_label": "RC1 · ТЕСТОВЫЙ ВЫПУСК",
+      "current": false,
+      "arch": "x64",
+      "os": "Windows 11 x64",
+      "published_at": "2026-12-29T12:58:53Z",
+      "download": {
+        "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc1/AstraOS-1.1.1-rc1-Windows-x64.exe",
+        "github_url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc1/AstraOS-1.1.1-rc1-Windows-x64.exe",
+        "filename": "AstraOS-1.1.1-rc1-Windows-x64.exe",
+        "size_bytes": 355914747,
+        "sha256": "d7763b6c20a370d951873953cea0dbe0efc6f731820b7bda7ebee85ae63d0045",
+        "sha256_url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc1/SHA256SUMS.txt"
+      },
+      "source": {
+        "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc1/AstraOS-1.1.1-rc1-Windows-Source.zip",
+        "filename": "AstraOS-1.1.1-rc1-Windows-Source.zip",
+        "size_bytes": 11000420,
+        "sha256": "a8e03104ffa701acc2162a1cb51f19d58ba087ec9f7d441225b2a1216926aac3",
+        "sha256_url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc1/SHA256SUMS.txt"
+      },
+      "notes": [
+        "Отдельный RC1 только для некоммерческого тестирования (Silero CC BY-NC 4.0). Установщик не подписан. Основная Windows beta сохранена.",
+        "Отчёт Codex описывает физически установленную Windows, WebView2 и отдельные профили Chrome/Opera; 42/42 локальных проверок на каждом движке. Это не независимая нативная проверка Dot.",
+        "24/24 синтетических голосовых сценария; физический микрофон, чистая Windows, живой профиль, длительная стабильность, альтернативные LLM и полноценная охота не подтверждены.",
+        "Голос Ксения: новые фразы могут генерироваться 52–110 секунд на тестовом ПК. Точную копию загрузили и проверили 15/15 SHA-256."
+      ],
+      "evidence": [
+        {
+          "label": "Официальный RC1",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.1-windows-rc1"
+        },
+        {
+          "label": "Отчёт Windows",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc1/WINDOWS_TEST_REPORT.md"
+        },
+        {
+          "label": "Ограничения",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc1/KNOWN_LIMITATIONS.md"
+        },
+        {
+          "label": "Передача Dot",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc1/DOT_HANDOFF.md"
+        },
+        {
+          "label": "Источник",
+          "url": "https://github.com/Nikolay123d/astra-os/tree/7f4f0b9f730195171fcffbd7010b152e9c4c05df/windows"
+        }
+      ]
+    },
+    {
       "id": "linux-rc13",
       "platform": "Linux",
       "version": "1.1.0 RC13",

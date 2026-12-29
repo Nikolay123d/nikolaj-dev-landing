@@ -2,6 +2,120 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "win111-rc1-wizard-png",
+      "title": "Windows RC1 · Мастер микрофона",
+      "caption": "Подлинный снимок из официального отчёта Codex. Предварительный Windows RC1; не подтверждает физический микрофон или полный системный контроль.",
+      "description": "Подлинный снимок из отчёта Codex. Предварительный Windows RC1.",
+      "summary": "Официальный снимок Windows RC1.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Windows x64",
+      "version": "1.1.1 RC1",
+      "status": "partial",
+      "statusLabel": "Реальный снимок · тестовый RC1",
+      "image": "win111-rc1-wizard.png",
+      "src": "win111-rc1-wizard.png",
+      "preview": "previews/win111-rc1-wizard-view.webp",
+      "thumbnail": "previews/win111-rc1-wizard-thumb.webp",
+      "width": 1920,
+      "height": 975,
+      "bytes": 404114,
+      "sha256": "29de73a19f97d5bafc1f61bbd2ea6e8493d3418b2817525b11ca6db433788f0b",
+      "hash": "29de73a19f97d5bafc1f61bbd2ea6e8493d3418b2817525b11ca6db433788f0b",
+      "evidence": [
+        {
+          "label": "Оригинал в релизе",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc1/wizard.png"
+        },
+        {
+          "label": "Отчёт Windows",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc1/WINDOWS_TEST_REPORT.md"
+        }
+      ],
+      "source": [
+        {
+          "label": "Оригинал в релизе",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc1/wizard.png"
+        }
+      ]
+    },
+    {
+      "id": "win111-rc1-speech-png",
+      "title": "Windows RC1 · Настройки голоса",
+      "caption": "Подлинный снимок из официального отчёта Codex. Предварительный Windows RC1; не подтверждает физический микрофон или полный системный контроль.",
+      "description": "Подлинный снимок из отчёта Codex. Предварительный Windows RC1.",
+      "summary": "Официальный снимок Windows RC1.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Windows x64",
+      "version": "1.1.1 RC1",
+      "status": "partial",
+      "statusLabel": "Реальный снимок · тестовый RC1",
+      "image": "win111-rc1-speech.png",
+      "src": "win111-rc1-speech.png",
+      "preview": "previews/win111-rc1-speech-view.webp",
+      "thumbnail": "previews/win111-rc1-speech-thumb.webp",
+      "width": 1920,
+      "height": 975,
+      "bytes": 359222,
+      "sha256": "ddd7a15a0b583f7e87130ecfd6d98f35093d8b25910c9f89334582a958056cd4",
+      "hash": "ddd7a15a0b583f7e87130ecfd6d98f35093d8b25910c9f89334582a958056cd4",
+      "evidence": [
+        {
+          "label": "Оригинал в релизе",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc1/speech.png"
+        },
+        {
+          "label": "Отчёт Windows",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc1/WINDOWS_TEST_REPORT.md"
+        }
+      ],
+      "source": [
+        {
+          "label": "Оригинал в релизе",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc1/speech.png"
+        }
+      ]
+    },
+    {
+      "id": "win111-rc1-chat-png",
+      "title": "Windows RC1 · Чат",
+      "caption": "Подлинный снимок из официального отчёта Codex. Предварительный Windows RC1; не подтверждает физический микрофон или полный системный контроль.",
+      "description": "Подлинный снимок из отчёта Codex. Предварительный Windows RC1.",
+      "summary": "Официальный снимок Windows RC1.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Windows x64",
+      "version": "1.1.1 RC1",
+      "status": "partial",
+      "statusLabel": "Реальный снимок · тестовый RC1",
+      "image": "win111-rc1-chat.png",
+      "src": "win111-rc1-chat.png",
+      "preview": "previews/win111-rc1-chat-view.webp",
+      "thumbnail": "previews/win111-rc1-chat-thumb.webp",
+      "width": 1920,
+      "height": 975,
+      "bytes": 391369,
+      "sha256": "69c7fd73710f405467e6d238fd9c1fbfe24c09e648bd65244497af9bbf80d56e",
+      "hash": "69c7fd73710f405467e6d238fd9c1fbfe24c09e648bd65244497af9bbf80d56e",
+      "evidence": [
+        {
+          "label": "Оригинал в релизе",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc1/chat.png"
+        },
+        {
+          "label": "Отчёт Windows",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc1/WINDOWS_TEST_REPORT.md"
+        }
+      ],
+      "source": [
+        {
+          "label": "Оригинал в релизе",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc1/chat.png"
+        }
+      ]
+    },
+    {
       "id": "rc13-public-inventory-consent-png",
       "title": "Ubuntu RC13 · Каталог программ — разрешение",
       "caption": "Реальный снимок установленной Linux RC13; синтетический профиль или публичный тест.",

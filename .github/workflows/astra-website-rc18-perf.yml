@@ -19,10 +19,22 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$ASTRA_EVIDENCE"
-          sudo apt-get -y install python3-pil
-          npm install --prefix "$RUNNER_TEMP/astra-playwright" playwright@1.58.2
-          npm install --prefix "$RUNNER_TEMP/astra-lighthouse" lighthouse@12.8.2
-          "$RUNNER_TEMP/astra-playwright/node_modules/.bin/playwright" install --with-deps chromium
+          timeout 160 sudo apt-get -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 -o Acquire::Retries=1 -y install python3-pil
+          timeout 150 npm install --fetch-retries=1 --fetch-timeout=45000 --prefix "$RUNNER_TEMP/astra-playwright" playwright@1.58.2
+          timeout 150 npm install --fetch-retries=1 --fetch-timeout=45000 --prefix "$RUNNER_TEMP/astra-lighthouse" lighthouse@12.8.2
+          PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT=60000 timeout 180 "$RUNNER_TEMP/astra-playwright/node_modules/.bin/playwright" install chromium
+          export NODE_PATH="$RUNNER_TEMP/astra-playwright/node_modules"
+          browser=$(node -p "require('playwright').chromium.executablePath()")
+          ldd "$browser" | tee "$ASTRA_EVIDENCE/chromium-libs.txt"
+          if grep -F 'not found' "$ASTRA_EVIDENCE/chromium-libs.txt"; then
+            timeout 150 "$RUNNER_TEMP/astra-playwright/node_modules/.bin/playwright" install-deps chromium
+            ldd "$browser" | tee "$ASTRA_EVIDENCE/chromium-libs.txt"
+            ! grep -F 'not found' "$ASTRA_EVIDENCE/chromium-libs.txt"
+          fi
+          node - <<'JS'
+          const {chromium}=require('playwright');
+          (async()=>{const browser=await chromium.launch({executablePath:chromium.executablePath(),headless:true,chromiumSandbox:true,args:['--disable-dev-shm-usage']});try{const p=await browser.newPage();await p.goto('chrome://sandbox');const s=await p.locator('body').innerText();require('assert/strict')(/adequately sandboxed/i.test(s)&&/Seccomp-BPF sandbox\s*Yes/i.test(s));console.log('Pinned Chromium runtime sandbox PASS')}finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});
+          JS
       - name: Actual baseline and candidate paired Lighthouse, original screenshot proofs retained
         run: |
           set -euo pipefail

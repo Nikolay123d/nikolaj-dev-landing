@@ -110,7 +110,9 @@ def _classify(text):
 
 def _words(q):
     stop={'что','как','мне','меня','мой','мои','моя','про','это','мы','мною','какая','какой','какие','помнишь','запомнила','помни','расскажи','пожалуйста','астра','можешь','мне','вчера','сегодня','позавчера','назад','неделю','месяц','назови','название','было','такое','какого','сколько','является'}
-    return list(dict.fromkeys(w for w in re.findall(r'[^\W_]+',norm(q)) if len(w)>=3 and w not in stop))[:18]
+    # Retrieval must never use generic recall words as evidence for unrelated records.
+    stop.update({'наш','наша','наше','наши','его','ее','они','только','теперь','новое','новый','именно','ответь','ответ','скажи','сказано','знаю','данных','данные','нет','если','память','памяти','напомни','назвать','называется','назывался','называлась','называются','названо','назван','помни','помню','указано','назови','название','вчерашний'})
+    return list(dict.fromkeys(w for w in re.findall(r'[^\W_]+',norm(q)) if len(w)>=3 and w not in stop and not w.startswith(('назван','называ','вспомн','напомн','подтвержд','данн'))))[:18]
 
 def _slot(text):
     q=norm(text)
@@ -298,6 +300,28 @@ def dispatch_readonly(name,args,memory,question):
         return {'records':memory.find(question),'verified':True}
     raise ValueError('tool blocked')
 
+def direct_recall(question):
+    q=norm(question)
+    return bool(re.search(r'как (?:теперь )?называется (?:мой|моя|мо[её]|наш|наша|наше)\b|как меня зовут|напомни название|что в памяти сказано|(?:помнишь|вспомни).*(?:мо[йяеиё]|наш|вчера|в прошл)',q))
+
+def missing_recall(question,m):
+    if direct_recall(question) and not m.find(question):
+        return 'Не нашла подтверждённых записей по этому вопросу. Не буду придумывать.'
+    return None
+
+def validate_named_recall(question,answer,m):
+    """For a narrow name query, validate model wording against the single confirmed record."""
+    if not re.search(r'как (?:теперь )?называется (?:мой|моя|мо[её]|наш|наша|наше)\b',norm(question)):
+        return answer
+    records=m.find(question)
+    if len(records)!=1:return answer
+    fact=records[0]['text']
+    match=re.search(r'\bназывается\s+(.+)$',fact,re.I)
+    if not match:return answer
+    value=match[1].strip(' .!?')
+    if value and norm(value) not in norm(answer):return 'По подтверждённой записи: '+fact.rstrip('.!?')+'.'
+    return answer
+
 def explicit_command(question,m):
     q=norm(question);q=re.sub(r'^(?:астра)[, ]+','',q)
     if q in ('выключи память','выключи запись в память','не запоминай'):
@@ -341,7 +365,7 @@ def build_context(memory,question,turns=(),now=None):
     status=memory.status();now=now or datetime.now(timezone.utc)
     records=memory.find(question,now=now)
     payload={'persona':status['persona'],'time':now.astimezone(ZoneInfo(status['timezone'])).isoformat(),'memory':records,
-             'memory_enabled':status['enabled'],'recent':[],'question':question}
+             'memory_enabled':status['enabled'],'memory_lookup':direct_recall(question),'memory_evidence':'only listed records' if records else 'No matching confirmed records; do not infer a fact from other memories', 'recent':[],'question':question}
     # Keep only safe, recent text. Never send provider keys or old raw dumps.
     for r in turns[-4:]:
         v=clean(r.get('text',''))[:240]

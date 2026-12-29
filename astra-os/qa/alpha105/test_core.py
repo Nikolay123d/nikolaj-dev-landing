@@ -26,6 +26,15 @@ class Core(unittest.TestCase):
   self.assertEqual(len(self.m.find('проект')),1)
   rid=self.m.find('проект')[0]['id'];self.assertTrue(self.m.edit(rid,'Мой проект называется ОРБИТА'))
   self.restart();self.assertIn('ОРБИТА',self.m.find('проект')[0]['text']);self.assertFalse(any('АЛМАЗ' in r['text'] for r in self.m.list()))
+ def test_recall_does_not_match_generic_name_words(self):
+  self.m.add('Наш архиватор называется ЛАЗУРЬ','semantic')
+  self.m.add('Наш генератор называется ВЕТЕР','semantic')
+  self.assertEqual(self.m.find('Как называется мой мельница? Если в памяти нет данных, скажи не знаю.'),[])
+  self.assertIn('Не нашла подтверждённых',missing_recall('Как называется мой чертёж?',self.m))
+  found=self.m.find('Как теперь называется наш архиватор? Назови только новое название.')
+  self.assertEqual(len(found),1);self.assertIn('ЛАЗУРЬ',found[0]['text'])
+  self.assertIn('ЛАЗУРЬ',validate_named_recall('Как называется наш архиватор?','ВЕТЕР',self.m))
+  self.assertEqual(validate_named_recall('Как называется наш архиватор?','ЛАЗУРЬ.',self.m),'ЛАЗУРЬ.')
  def test_candidate_not_retrieved(self):
   self.m.add('Любимый цвет голубой',certainty=.7);self.assertEqual(self.m.find('цвет'),[])
  def test_delete_fts_and_restart(self):

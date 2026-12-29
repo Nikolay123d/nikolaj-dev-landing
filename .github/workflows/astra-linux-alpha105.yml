@@ -1,7 +1,7 @@
-name: Astra Linux 1.0.5 Alpha package QA
+name: Astra Linux 1.0.5 Alpha final acceptance
 on:
   push:
-    branches: [astra-local-105-package]
+    branches: [astra-local-105-final]
     paths: ['astra-os/qa/alpha105/**', '.github/workflows/astra-linux-alpha105.yml']
 permissions:
   contents: read
@@ -83,6 +83,55 @@ jobs:
           path: ${{ runner.temp }}/astra-shots/*.png
           if-no-files-found: warn
           retention-days: 7
+  local-qwen:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            astra-os/downloads
+            astra-os/qa/alpha105
+      - name: Download official model and runtime, verify SHA-256
+        run: |
+          set -euxo pipefail
+          python3 astra-os/qa/alpha105/prepare.py
+          mkdir -p "$RUNNER_TEMP/qwen" results
+          cd "$RUNNER_TEMP/qwen"
+          curl --fail --location --retry 2 -o runtime.tar.gz https://github.com/ggml-org/llama.cpp/releases/download/b13792/llama-b13792-bin-ubuntu-x64.tar.gz
+          curl --fail --location --retry 2 -o Qwen3-1.7B-Q8_0.gguf https://huggingface.co/Qwen/Qwen3-1.7B-GGUF/resolve/90862c4b9d2787eaed51d12237eafdfe7c5f6077/Qwen3-1.7B-Q8_0.gguf
+          printf '%s  %s\n' 7529fb6e7737c5cabea88703ca02d604482d3557c81c079ae6a5c9054fac32b5 runtime.tar.gz 061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a Qwen3-1.7B-Q8_0.gguf | sha256sum -c -
+          tar -xzf runtime.tar.gz
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends python3-cryptography
+      - name: Run 50 real model-inference scenarios on CPU; no fallback
+        env:
+          SHARD: ${{ matrix.part }}
+        run: |
+          set -euo pipefail
+          KEY="$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')"
+          echo "::add-mask::$KEY"
+          LLAMA_API_KEY="$KEY" "$RUNNER_TEMP/qwen/llama-b13792/llama-server" --offline -m "$RUNNER_TEMP/qwen/Qwen3-1.7B-Q8_0.gguf" --alias qwen3-1.7b --host 127.0.0.1 --port 19371 -t 4 -c 4096 -np 1 -ngl 0 --no-warmup --no-webui --no-slots --reasoning off > results/llama.log 2>&1 &
+          P=$!; trap 'kill "$P" 2>/dev/null || true' EXIT
+          for i in $(seq 1 90); do if curl -sf -H "Authorization: Bearer $KEY" http://127.0.0.1:19371/health >/dev/null; then break; fi; if ! kill -0 "$P" 2>/dev/null; then tail -20 results/llama.log;exit 1;fi; sleep 1; done
+          START=$((SHARD*50)); END=$((START+50));
+          /usr/bin/python3 -B qa-build/Astra-Dot/test_qwen_real.py --endpoint http://127.0.0.1:19371 --model qwen3-1.7b --output "results/shard-$SHARD.json" --start "$START" --limit "$END" --max-tokens 32 --timeout 120 --key "$KEY"
+          python3 - <<'PY'
+          import os,json,pathlib
+          s=os.environ['SHARD'];x=json.loads(pathlib.Path(f'results/shard-{s}.json').read_text()); assert len(x['model_cases'])==50;print('ACTUAL COMPLETE',x['pass'],x['failed'])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: alpha105-qwen-shard-${{ matrix.part }}
+          path: results/*
+          if-no-files-found: warn
+          retention-days: 7
   stage-package:
     needs: [package]
     runs-on: ubuntu-24.04
@@ -92,7 +141,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: astra-local-105-package
+          ref: astra-local-105-final
           sparse-checkout: astra-os/downloads
       - uses: actions/download-artifact@v4
         with:
@@ -109,4 +158,4 @@ jobs:
           git config user.name 'Astra Linux QA'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m 'Stage verified Astra Linux candidate artifacts on QA branch'
-          git push origin HEAD:astra-local-105-package
+          git push origin HEAD:astra-local-105-final

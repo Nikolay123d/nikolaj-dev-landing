@@ -15,7 +15,9 @@ class Model:
  @contextmanager
  def turn(self,mid):yield
  def generate(self,system,prompt,**kwargs):
-  self.calls.append((system,prompt));kwargs['partial']('Промежуточный текст');return 'Тест маршрута.'
+  self.calls.append((system,prompt));
+  if kwargs['partial']:kwargs['partial']('Промежуточный текст')
+  return 'Тест маршрута.'
  def cancel(self,mid):self.cancelled=mid
 class Test(unittest.TestCase):
  def setUp(self):

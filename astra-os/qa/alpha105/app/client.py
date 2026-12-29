@@ -6,7 +6,7 @@ from types import SimpleNamespace
 import expert_api as api
 import subprocess
 from astra_memory import atomic
-from astra_core import MemoryStore, build_context, explicit_command, SECRET, safe, SKILLS
+from astra_core import MemoryStore, build_context, explicit_command,missing_recall,validate_named_recall,direct_recall, SECRET, safe, SKILLS
 
 HOME=Path(os.environ.get("XDG_DATA_HOME") or Path.home()/".local/share")/"astra-os"
 ROOT=Path(__file__).resolve().parent
@@ -182,6 +182,7 @@ class Client:
         t=time.monotonic()
         try:
             answer=explicit_command(text,self.memory)
+            if answer is None and self.mode=="local":answer=missing_recall(text,self.memory)
             if answer is not None:
                 label="Astra Core · локально"
             elif self.mode=="local":
@@ -191,7 +192,8 @@ class Client:
                 try:system,prompt=build_context(self.memory,text,turns)
                 except ValueError:return dict(error="Слишком длинный запрос для локальной модели. Раздели его на части.")
                 with model.turn(a["i"]):
-                    answer=model.generate(system,prompt,limit=180,partial=lambda text: None if self.cancel.is_set() else self.progress(a["i"],text))
+                    answer=model.generate(system,prompt,limit=180,partial=None if direct_recall(text) else lambda text: None if self.cancel.is_set() else self.progress(a["i"],text))
+                answer=validate_named_recall(text,answer,self.memory)
                 selected=self.local_state().get("selected")
                 label=next((x.get("label",selected) for x in self.local_state().get("available",[]) if x.get("id")==selected),selected or "Qwen")
             else:

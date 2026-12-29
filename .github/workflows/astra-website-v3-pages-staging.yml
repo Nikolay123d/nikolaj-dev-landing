@@ -1,0 +1,41 @@
+name: Stage exact Windows RC1 public screenshot evidence
+on:
+  push:
+    branches: [astra-website-v3-pages-staging]
+permissions:
+  contents: write
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            astra-os
+      - name: Fetch and verify public owner release screenshots
+        run: |
+          set -euo pipefail
+          base=https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc1
+          curl -fLSs --retry 2 --max-time 60 "$base/chat.png" -o astra-os/win111-rc1-chat.png
+          curl -fLSs --retry 2 --max-time 60 "$base/speech.png" -o astra-os/win111-rc1-speech.png
+          curl -fLSs --retry 2 --max-time 60 "$base/wizard.png" -o astra-os/win111-rc1-wizard.png
+          printf '%s\n' '69c7fd73710f405467e6d238fd9c1fbfe24c09e648bd65244497af9bbf80d56e  astra-os/win111-rc1-chat.png' 'ddd7a15a0b583f7e87130ecfd6d98f35093d8b25910c9f89334582a958056cd4  astra-os/win111-rc1-speech.png' '29de73a19f97d5bafc1f61bbd2ea6e8493d3418b2817525b11ca6db433788f0b  astra-os/win111-rc1-wizard.png' | sha256sum -c
+          sudo apt-get -y install python3-pil
+          /usr/bin/python3 - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          p=Path('astra-os')
+          for file in p.glob('win111-rc1-*.png'):
+              original=Image.open(file).convert('RGB')
+              assert original.size==(1920,975)
+              for suffix,maxwidth,quality in [('view',1120,84),('thumb',220,73)]:
+                  im=original.copy(); im.thumbnail((maxwidth,maxwidth),Image.Resampling.LANCZOS)
+                  im.save(p/'previews'/(file.stem+'-'+suffix+'.webp'),'WEBP',quality=quality,method=6)
+          PY
+          python3 astra-os/qa/check_site_links.py
+          git config user.name "Astra release bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add astra-os/win111-rc1-*.png astra-os/previews/win111-rc1-*.webp
+          git commit -m "Add exact Windows RC1 screenshot originals and compact WebP derivatives"
+          git push origin HEAD:astra-website-v3-pages-staging

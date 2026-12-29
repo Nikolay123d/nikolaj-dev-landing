@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090e1e">
+<meta name="description" content="Astra OS: инструкции по установке, голосу, памяти, моделям ИИ и проверенным функциям. Ограничения, источники и официальный репозиторий.">
+<title>Документация — Astra OS</title>
+<link rel="icon" href="../favicon-v2.svg" type="image/svg+xml">
+<link rel="stylesheet" href="docs.css?v=1">
+<script defer src="docs.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#documentation">К документации</a>
+<header class="header"><div class="shell header-inner">
+<a class="brand" href="../" aria-label="Astra OS, главная"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 1q2 13 15 15Q18 18 16 31 14 18 1 16 14 14 16 1M26 2l1.5 4.5L32 8l-4.5 1.5L26 14l-1.5-4.5L20 8l4.5-1.5z"/></svg><span>ASTRA <b>OS</b><small>PERSONAL AI</small></span></a>
+<nav aria-label="Разделы сайта"><a href="../">Главная</a><a href="../tests/">Тесты</a><a href="../gallery/">Галерея</a><a href="../archive/">Архив</a></nav>
+<a class="download" href="../#download">Скачать <span aria-hidden="true">↓</span></a>
+</div></header>
+<main id="documentation" class="shell main">
+<section class="intro" id="docs" aria-labelledby="page-title">
+<div class="eyebrow"><span></span> ДОКУМЕНТАЦИЯ ASTRA OS</div>
+<h1>Твоя Астра.<br><em>Твои возможности.</em></h1>
+<p>Выбери тему, чтобы найти инструкции, требования и реальные доказательства. Возможности зависят от платформы и версии; экспериментальные функции отмечены отдельно.</p>
+<div class="quick-links"><a href="../#download">Актуальные сборки ↗</a><a href="../tests/">Протоколы испытаний ↗</a><a href="https://github.com/Nikolay123d/astra-os">Официальный GitHub ↗</a></div>
+</section>
+<nav class="tab-list" id="tabs" role="tablist" aria-label="Темы документации">
+<button type="button" role="tab" id="tab-help" aria-selected="true" aria-controls="panel-help" data-topic="help"><span class="tab-icon" aria-hidden="true">01</span> Первый запуск</button>
+<button type="button" role="tab" id="tab-voice" aria-selected="false" aria-controls="panel-voice" data-topic="voice"><span class="tab-icon" aria-hidden="true">02</span> Голос и 3D</button>
+<button type="button" role="tab" id="tab-memory" aria-selected="false" aria-controls="panel-memory" data-topic="memory"><span class="tab-icon" aria-hidden="true">03</span> Характер и память</button>
+<button type="button" role="tab" id="tab-local-ai" aria-selected="false" aria-controls="panel-local-ai" data-topic="local-ai"><span class="tab-icon" aria-hidden="true">04</span> Модели ИИ</button>
+<button type="button" role="tab" id="tab-features" aria-selected="false" aria-controls="panel-features" data-topic="features"><span class="tab-icon" aria-hidden="true">05</span> Возможности</button>
+<button type="button" role="tab" id="tab-faq" aria-selected="false" aria-controls="panel-faq" data-topic="faq"><span class="tab-icon" aria-hidden="true">06</span> FAQ</button>
+</nav>
+<section class="topic" id="panel-help" role="tabpanel" aria-labelledby="tab-help" tabindex="0"><span class="anchor-target" id="help" aria-hidden="true"></span>
+<div class="topic-heading"><div><small>01 / ПЕРВЫЙ ЗАПУСК</small><h2>Три шага до знакомства.</h2></div><a href="../#download">К загрузкам ↗</a></div>
+<ol class="steps"><li><span>1</span><strong>Установи приложение</strong><p>Выбери систему, проверь версию и SHA-256.</p></li><li><span>2</span><strong>Подключи модель</strong><p>Локальную GGUF или собственный облачный API.</p></li><li><span>3</span><strong>Начни диалог</strong><p>Чат работает локально после загрузки модели.</p></li></ol>
+<div class="notice"><strong>Обрати внимание.</strong> Сборки Linux и Windows принимаются отдельно. Не используй непроверенные установщики; статус и актуальные файлы находятся на <a href="../#download">главной странице</a>.</div>
+<div class="accordion" id="install-list" aria-live="polite"><p class="loading">Загружаем инструкции…</p></div>
+<div class="accordion" id="features-help"></div>
+</section>
+<section class="topic" id="panel-voice" role="tabpanel" aria-labelledby="tab-voice" tabindex="0" hidden><span class="anchor-target" id="voice" aria-hidden="true"></span><span class="anchor-target" id="guide" aria-hidden="true"></span>
+<div class="topic-heading"><div><small>02 / ГОЛОС И 3D</small><h2>Астра рядом.</h2></div><a href="../gallery/">Реальные снимки ↗</a></div>
+<p class="lead">Включи микрофон только по желанию. Вывод голограммы на рабочий стол сам по себе не должен включать запись звука.</p>
+<div class="accordion" id="features-voice" aria-live="polite"></div>
+<details class="fold"><summary>Быстрые команды: разговор и патруль</summary><div class="fold-content"><ol><li>Включи модель и проверь звук.</li><li>По желанию разреши микрофон и выбери «Режим охоты». Скажи «Привет, Астра».</li><li>После активации используй разговорный режим. Чтобы вернуться к ожиданию, выбери патруль; чтобы полностью остановить прослушивание, отключи микрофон кнопкой.</li></ol><p>Точные названия элементов могут отличаться в сборках. Физический микрофон, разные акценты, шум и Wayland не подтверждены синтетическим тестом. Windows beta имеет самостоятельные ограничения.</p><a href="../legacy.html#guide">Полное архивное руководство ↗</a></div></details>
+</section>
+<section class="topic" id="panel-memory" role="tabpanel" aria-labelledby="tab-memory" tabindex="0" hidden><span class="anchor-target" id="memory" aria-hidden="true"></span><span class="anchor-target" id="personality" aria-hidden="true"></span>
+<div class="topic-heading"><div><small>03 / ХАРАКТЕР И ПАМЯТЬ</small><h2>Не теряй важное.</h2></div><a href="../terms.html#privacy">Данные и cookies ↗</a></div>
+<p class="lead">Характер — управляемый образ. Память — записи, которые можно проверить, исправить или удалить. Биография персонажа не является реальной биографией человека.</p>
+<div class="accordion" id="features-memory" aria-live="polite"></div>
+<details class="fold"><summary>Настройка характера и памяти</summary><div class="fold-content"><p>Открой «Характер и память». Настрой имя, стиль общения и предпочтения. Во вкладке «Память» проверь сохранённые записи; при необходимости исправь, удали или отключи запоминание.</p><p>Локальные предпочтения остаются на ПК. В облачном или гибридном режиме выбранный сервис может получить запрос и допустимый контекст; не отправляй конфиденциальные данные.</p><a href="../legacy.html#personality">Ранее опубликованное руководство ↗</a></div></details>
+</section>
+<section class="topic" id="panel-local-ai" role="tabpanel" aria-labelledby="tab-local-ai" tabindex="0" hidden><span class="anchor-target" id="local-ai" aria-hidden="true"></span>
+<div class="topic-heading"><div><small>04 / МОДЕЛИ ИИ</small><h2>На ПК или в облаке?</h2></div><a href="../tests/">Фактические замеры ↗</a></div>
+<p class="lead">Выбирай модель по доступной памяти. Цифры ниже — инженерные ориентиры, не обещание скорости. Запас памяти нужен ОС, 3D и браузеру.</p>
+<div class="model-summary" id="model-summary" aria-live="polite"><p class="loading">Загружаем данные моделей…</p></div>
+<div class="accordion" id="features-models"></div>
+</section>
+<section class="topic" id="panel-features" role="tabpanel" aria-labelledby="tab-features" tabindex="0" hidden><span class="anchor-target" id="features" aria-hidden="true"></span><span class="anchor-target" id="workstation" aria-hidden="true"></span>
+<div class="topic-heading"><div><small>05 / ВОЗМОЖНОСТИ</small><h2>Что умеет Астра.</h2></div><a href="../tests/">Открыть отчёты испытаний ↗</a></div>
+<p class="lead">Проверенные маршруты встроенного браузера, локальные навыки и каталог приложений не равны полной автоматизации компьютера. Сторонние браузеры, Windows и реальный микрофон оцениваются отдельно.</p>
+<div id="features-list" class="accordion" aria-live="polite"></div>
+</section>
+<section class="topic" id="panel-faq" role="tabpanel" aria-labelledby="tab-faq" tabindex="0" hidden><span class="anchor-target" id="faq" aria-hidden="true"></span>
+<div class="topic-heading"><div><small>06 / FAQ</small><h2>Частые вопросы.</h2></div><a href="https://github.com/Nikolay123d/astra-os/issues">Сообщить о проблеме ↗</a></div>
+<div class="search-row"><label for="faq-search">Поиск по вопросам и ответам</label><div class="search-box"><input id="faq-search" type="search" placeholder="Например: микрофон" autocomplete="off"><button id="clear-search" type="button" hidden>Очистить</button></div></div>
+<div id="faq-categories" class="categories" aria-label="Темы вопросов"></div>
+<p id="faq-count" class="results" aria-live="polite"></p>
+<div id="faq-list" class="accordion"></div>
+</section>
+<noscript><div class="notice">Для вкладок и поиска нужен JavaScript. Все исходные материалы доступны на <a href="../site-v2.html#docs">предыдущей странице</a> и в <a href="../legacy.html">архиве</a>.</div></noscript>
+<section class="resources"><div class="topic-heading"><div><small>РЕСУРСЫ</small><h2>Доказательства и источники.</h2></div></div><div class="resource-grid">
+<a href="../tests/"><strong>Испытания ↗</strong><span>Методики, версии, протоколы и ограничения</span></a>
+<a href="../gallery/"><strong>Галерея ↗</strong><span>Реальные снимки отдельно от концептов</span></a>
+<a href="../site-v2.html"><strong>Подробный сайт ↗</strong><span>Все прежние материалы Website 2.0</span></a>
+<a href="../legacy.html"><strong>Архив ↗</strong><span>Исторические версии, руководства и тесты</span></a>
+<a href="https://github.com/Nikolay123d/astra-os"><strong>GitHub ↗</strong><span>Исходники и официальные релизы</span></a>
+<a href="../terms.html"><strong>Условия ↗</strong><span>Пользовательское соглашение, данные и cookies</span></a>
+</div></section>
+</main>
+<footer class="footer"><div class="shell footer-inner"><div><strong>ASTRA OS</strong><p>© 2026 Nikolaj Yurchik · Astra OS</p></div><nav aria-label="Юридические и технические ресурсы"><a href="../terms.html">Условия</a><a href="../terms.html#privacy">Данные и cookies</a><a href="../CHANGELOG-1.1.0.md">История изменений</a><a href="https://github.com/Nikolay123d/astra-os">GitHub</a></nav><details class="fold credits"><summary>Авторство 3D-модели</summary><div class="fold-content"><p>Cat-Eared Maid Gunner от <a href="https://sketchfab.com/benvidal18">Ben Vidal</a> · <a href="https://creativecommons.org/licenses/by/4.0/deed.ru">CC BY 4.0</a>. <a href="https://sketchfab.com/3d-models/cat-eared-maid-gunner-png-to-stl-snapshapy-f5ef3c1dab814f798a510010f5b2022e">Исходная модель</a>. Сетка упрощена, исходная текстура сохранена, добавлена анимация. Стол, кресло и компьютер созданы для Astra OS на Three.js.</p></div></details></div></footer>
+</body>
+</html>

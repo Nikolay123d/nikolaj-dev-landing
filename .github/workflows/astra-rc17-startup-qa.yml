@@ -1,0 +1,271 @@
+name: Astra RC17 startup visual correction and exact RC16 regressions
+on:
+  push:
+    branches: [astra-rc17-startup-qa]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: astra-os/qa/rc17-patch.b64
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc16-exact-build
+          run-id: 52536590612
+          github-token: ${{ github.token }}
+          path: /tmp/rc16-baseline
+      - name: Verify exact RC16 baseline and narrow RC17 visual diff
+        run: |
+          set -euo pipefail
+          mkdir -p rc17-build
+          cd /tmp/rc16-baseline
+          echo '28528419dbd0dc6550d9d62e150a1c3581706db03dbe7e4795ae4dd7159bfe87  AstraOS-Dot-Linux-1.1.0-rc16.zip' | sha256sum -c
+          echo '5cdd7f8b8670c5fc8d077954fbdac1f456d4b41a918e6b7ed4e9eaea4eb96b3e  astra-os_1.1.0~rc16_amd64.deb' | sha256sum -c
+          cd "$GITHUB_WORKSPACE"
+          unzip -q /tmp/rc16-baseline/AstraOS-Dot-Linux-1.1.0-rc16.zip
+          python3 -c 'import base64,zlib; print(zlib.decompress(base64.b64decode(open("astra-os/qa/rc17-patch.b64").read())).decode(),end="")' > /tmp/rc17.patch
+          echo '2f37fe8a5908e7f9d69d0b674c038b704e6ac60c43a88b759431a435e0f9e375  /tmp/rc17.patch' | sha256sum -c
+          cd Astra-Dot
+          patch --batch --forward -p1 < /tmp/rc17.patch
+          python3 build.py
+          cp dist/* "$GITHUB_WORKSPACE/rc17-build/"
+          rm -rf dist
+          find . -type d -name __pycache__ -prune -exec rm -rf {} +
+          cd ..
+          zip -qr rc17-build/AstraOS-Dot-Linux-1.1.0-rc17.zip Astra-Dot
+          cd rc17-build
+          sha256sum AstraOS-Dot-Linux-1.1.0-rc17.zip > AstraOS-Dot-Linux-1.1.0-rc17.zip.sha256
+          sha256sum -c *.sha256
+          dpkg-deb -f astra-os_1.1.0~rc17_amd64.deb Version | grep -Fx '1.1.0~rc17'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: astra-rc17-exact-build
+          path: rc17-build/
+          if-no-files-found: error
+          retention-days: 10
+  native:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      XDG_DATA_HOME: ${{ github.workspace }}/profile-browser
+      ASTRA_EVIDENCE: ${{ github.workspace }}/evidence-browser
+      ASTRA_MODELS: ${{ github.workspace }}/models-browser
+      LIBGL_ALWAYS_SOFTWARE: 1
+      WEBKIT_DISABLE_DMABUF_RENDERER: 1
+      GDK_BACKEND: x11
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc17-exact-build
+          path: /tmp/rc17-input
+      - name: Install exact same-run RC17 package and unit regressions
+        id: install
+        run: |
+          set -euo pipefail
+          mkdir -p "$ASTRA_EVIDENCE" "$ASTRA_MODELS"
+          cd /tmp/rc17-input
+          sha256sum -c *.sha256
+          cp *.sha256 "$ASTRA_EVIDENCE/"
+          cd "$GITHUB_WORKSPACE"
+          unzip -q /tmp/rc17-input/AstraOS-Dot-Linux-1.1.0-rc17.zip
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get -y install /tmp/rc17-input/astra-os_1.1.0~rc17_amd64.deb xvfb xauth openbox libgl1-mesa-dri dbus-x11 ffmpeg gstreamer1.0-plugins-good gstreamer1.0-libav python3-psutil pulseaudio rhvoice rhvoice-russian sox openssl
+          dpkg-query -W astra-os | tee "$ASTRA_EVIDENCE/installed-package.txt"
+          cd Astra-Dot
+          /usr/bin/python3 -B test_regression.py
+          /usr/bin/python3 -B test_memory_hardening.py
+          /usr/bin/python3 -B test_contract.py
+          /usr/bin/python3 -B test_voice_correction.py
+          /usr/bin/python3 -B test_browser_commands.py | tee "$ASTRA_EVIDENCE/parser.json"
+          node test_intent.cjs
+          node test_voice.js
+          node test_browser_click_guard.cjs | tee "$ASTRA_EVIDENCE/click-guard.json"
+          /usr/bin/python3 -B test_browser_handoff.py | tee "$ASTRA_EVIDENCE/handoff-unit.json"
+          /usr/bin/python3 -B test_web_research.py
+          /usr/bin/python3 -B test_onboarding.py
+          /usr/bin/python3 -B test_public_api_rc11.py
+          /usr/bin/python3 -B test_app_inventory_display.py --gio
+          /usr/bin/python3 -B test_dialogue_honesty_rc11.py
+          /usr/bin/python3 -B test_rc16_greeting.py
+          /usr/bin/python3 -B test_scheduler.py
+          /usr/bin/python3 -B test_tour.py
+          /usr/bin/python3 -B test_browser_start.py 2>&1 | tee "$ASTRA_EVIDENCE/rc15-start-unit.log"
+          /usr/bin/python3 -B test_rc14_commands.py 2>&1 | tee "$ASTRA_EVIDENCE/rc14-unit.log"
+      - name: Installed native RC17 visual, planner, tutorial restart and RC15 theme gate
+        run: |
+          set -euo pipefail
+          cd Astra-Dot
+          export XDG_RUNTIME_DIR="$(mktemp -d)"
+          xvfb-run -a -s '-screen 0 1440x960x24 +extension GLX' dbus-run-session -- bash -euo pipefail <<'QA'
+          openbox >/dev/null 2>&1 &
+          eval "$(printf '%s' test-only | gnome-keyring-daemon --unlock --components=secrets)"
+          status=0
+          run_gate() { "$@" </dev/null || { echo "::error::Gate failed: $*"; status=1; }; }
+          seed() { XDG_DATA_HOME="$1" /usr/bin/python3 -c 'import sys; sys.path.insert(0,"/usr/lib/astra-os"); from client import Client,HOME; c=Client(HOME); assert c.tour_state({"op":"tour-state","action":"decline"})["status"]=="declined"'; }
+          run_gate env XDG_DATA_HOME="$GITHUB_WORKSPACE/profile-rc17-startup" timeout 160 /usr/bin/python3 -Bu test_gtk_rc17_startup.py
+          seed "$GITHUB_WORKSPACE/profile-rc16-planner"
+          run_gate env XDG_DATA_HOME="$GITHUB_WORKSPACE/profile-rc16-planner" timeout 240 /usr/bin/python3 -Bu test_gtk_scheduler.py
+          run_gate env XDG_DATA_HOME="$GITHUB_WORKSPACE/profile-rc16-tour" timeout 430 /usr/bin/python3 -Bu test_gtk_tour_rc14.py
+          run_gate env XDG_DATA_HOME="$GITHUB_WORKSPACE/profile-rc16-ui" timeout 300 /usr/bin/python3 -Bu test_gtk_rc16_ui.py
+          run_gate env XDG_DATA_HOME="$GITHUB_WORKSPACE/profile-rc16-theme" timeout 200 /usr/bin/python3 -Bu test_gtk_rc15_browser_start.py
+          exit "$status"
+          QA
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: astra-rc17-theme-visual-evidence
+          path: |
+            evidence-browser/rc15-browser-*.png
+            evidence-browser/rc15-browser-start.json
+            evidence-browser/rc17-first-start*.png
+            evidence-browser/rc17-startup-visual.json
+            evidence-browser/rc16-ui*.png
+            evidence-browser/rc16-ui.json
+            evidence-browser/scheduler*.png
+            evidence-browser/scheduler*.json
+            evidence-browser/tour*.png
+            evidence-browser/tour*.json
+            evidence-browser/*.sha256
+          if-no-files-found: warn
+          retention-days: 10
+      - name: Download exact local models
+        id: models
+        if: ${{ !cancelled() && steps.install.conclusion == 'success' }}
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 'https://huggingface.co/Qwen/Qwen3-1.7B-GGUF/resolve/90862c4b9d2787eaed51d12237eafdfe7c5f6077/Qwen3-1.7B-Q8_0.gguf?download=true' -o "$ASTRA_MODELS/Qwen3-1.7B-Q8_0.gguf"
+          curl -fL --retry 3 'https://huggingface.co/Qwen/Qwen3-8B-GGUF/resolve/7c41481f57cb95916b40956ab2f0b139b296d974/Qwen3-8B-Q4_K_M.gguf?download=true' -o "$ASTRA_MODELS/Qwen3-8B-Q4_K_M.gguf"
+          cd "$ASTRA_MODELS"
+          echo '061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a  Qwen3-1.7B-Q8_0.gguf' | sha256sum -c
+          echo 'd98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785  Qwen3-8B-Q4_K_M.gguf' | sha256sum -c
+      - name: Installed native command-only and full old RC13 native tests
+        if: ${{ !cancelled() && steps.models.conclusion == 'success' }}
+        run: |
+          set -euo pipefail
+          cd Astra-Dot
+          export XDG_RUNTIME_DIR="$(mktemp -d)"
+          xvfb-run -a -s '-screen 0 1440x960x24 +extension GLX' dbus-run-session -- bash -euo pipefail <<'QA'
+          openbox >/dev/null 2>&1 &
+          eval "$(printf '%s' test-only | gnome-keyring-daemon --unlock --components=secrets)"
+          status=0
+          run_gate() { "$@" </dev/null || { echo "::error::Gate failed: $*"; status=1; }; }
+          seed() { XDG_DATA_HOME="$1" /usr/bin/python3 -c 'import sys; sys.path.insert(0,"/usr/lib/astra-os"); from client import Client,HOME; c=Client(HOME); assert c.tour_state({"op":"tour-state","action":"decline"})["status"]=="declined"'; }
+          for suffix in rc14-command-only handoff layout research workspace onboarding inventory; do seed "$GITHUB_WORKSPACE/profile-$suffix"; done
+          seed "$XDG_DATA_HOME"
+          run_gate env XDG_DATA_HOME="$GITHUB_WORKSPACE/profile-rc14-command-only" timeout 180 /usr/bin/python3 -Bu test_gtk_rc14_commands.py
+          run_gate /usr/bin/python3 -B test_bridge.py
+          run_gate timeout 300 /usr/bin/python3 -Bu test_gtk_browser.py
+          run_gate env XDG_DATA_HOME="$GITHUB_WORKSPACE/profile-handoff" timeout 250 /usr/bin/python3 -Bu test_gtk_handoff.py
+          run_gate env XDG_DATA_HOME="$GITHUB_WORKSPACE/profile-layout" timeout 120 /usr/bin/python3 -Bu test_gtk_layout_rc7.py
+          run_gate env XDG_DATA_HOME="$GITHUB_WORKSPACE/profile-research" ASTRA_PUBLIC_RESEARCH=1 timeout 650 /usr/bin/python3 -Bu test_gtk_research_rc7.py
+          run_gate env XDG_DATA_HOME="$GITHUB_WORKSPACE/profile-workspace" timeout 250 /usr/bin/python3 -Bu test_gtk_workspace_rc8.py
+          run_gate env XDG_DATA_HOME="$GITHUB_WORKSPACE/profile-onboarding" ASTRA_WEATHER_LIVE=1 timeout 250 /usr/bin/python3 -Bu test_gtk_onboarding_rc8.py
+          run_gate env XDG_DATA_HOME="$GITHUB_WORKSPACE/profile-inventory" timeout 270 /usr/bin/python3 -Bu test_gtk_inventory_display.py
+          exit "$status"
+          QA
+      - name: Synthetic voice regressions on real Vosk and virtual microphone
+        if: ${{ !cancelled() && steps.install.conclusion == 'success' }}
+        run: |
+          set -euo pipefail
+          export VOICE_REPORT="$ASTRA_EVIDENCE/voice-rc14.json"
+          export XDG_RUNTIME_DIR="$(mktemp -d)"
+          dbus-run-session -- bash -euo pipefail <<'QA'
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=astra_test
+          pactl set-default-source astra_test.monitor
+          /usr/bin/python3 -Bu Astra-Dot/test_voice_candidate.py </dev/null
+          /usr/bin/python3 -c 'import json,os; r=json.load(open(os.environ["VOICE_REPORT"])); assert (r["passed"],r["total"],r["wake_passed"])==(42,42,3),r'
+          QA
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: astra-rc17-native-evidence
+          path: |
+            evidence-browser/
+            !evidence-browser/*.key
+          if-no-files-found: warn
+          retention-days: 10
+  targeted:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: qwen17
+            model: Qwen3-1.7B-Q8_0.gguf
+            url: https://huggingface.co/Qwen/Qwen3-1.7B-GGUF/resolve/90862c4b9d2787eaed51d12237eafdfe7c5f6077/Qwen3-1.7B-Q8_0.gguf?download=true
+            sha: 061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a
+          - id: qwen8
+            model: Qwen3-8B-Q4_K_M.gguf
+            url: https://huggingface.co/Qwen/Qwen3-8B-GGUF/resolve/7c41481f57cb95916b40956ab2f0b139b296d974/Qwen3-8B-Q4_K_M.gguf?download=true
+            sha: d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785
+    env:
+      XDG_DATA_HOME: ${{ github.workspace }}/profile-targeted
+      ASTRA_EVIDENCE: ${{ github.workspace }}/evidence-targeted
+      ASTRA_MODELS: ${{ github.workspace }}/models-targeted
+      ASTRA_DIALOGUE_TARGET: ${{ matrix.model }}
+      LIBGL_ALWAYS_SOFTWARE: 1
+      WEBKIT_DISABLE_DMABUF_RENDERER: 1
+      GDK_BACKEND: x11
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: astra-os/qa/test_gtk_dialogue_rc13_targeted.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc17-exact-build
+          path: /tmp/rc17-input
+      - name: Install exact same-run RC17 build
+        run: |
+          set -euo pipefail
+          mkdir -p "$ASTRA_EVIDENCE" "$ASTRA_MODELS"
+          cd /tmp/rc17-input
+          sha256sum -c *.sha256
+          cp *.sha256 "$ASTRA_EVIDENCE/"
+          cd "$GITHUB_WORKSPACE"
+          unzip -q /tmp/rc17-input/AstraOS-Dot-Linux-1.1.0-rc17.zip
+          cp astra-os/qa/test_gtk_dialogue_rc13_targeted.py Astra-Dot/
+          sha256sum Astra-Dot/test_gtk_dialogue_rc13_targeted.py > "$ASTRA_EVIDENCE/targeted-test.sha256"
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get -y install /tmp/rc17-input/astra-os_1.1.0~rc17_amd64.deb xvfb xauth openbox libgl1-mesa-dri dbus-x11 ffmpeg gstreamer1.0-plugins-good gstreamer1.0-libav python3-psutil pulseaudio rhvoice rhvoice-russian sox
+          dpkg-query -W astra-os | tee "$ASTRA_EVIDENCE/installed-package.txt"
+      - name: Download one exact pinned local model per job
+        env:
+          URL: ${{ matrix.url }}
+          EXPECTED: ${{ matrix.sha }}
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 "$URL" -o "$ASTRA_MODELS/$ASTRA_DIALOGUE_TARGET"
+          cd "$ASTRA_MODELS"
+          echo "$EXPECTED  $ASTRA_DIALOGUE_TARGET" | tee "$ASTRA_EVIDENCE/model.sha256" | sha256sum -c
+      - name: Repeat accepted narrow local honesty, persona and restart regression
+        run: |
+          set -euo pipefail
+          cd Astra-Dot
+          export XDG_RUNTIME_DIR="$(mktemp -d)"
+          xvfb-run -a -s '-screen 0 1440x960x24 +extension GLX' dbus-run-session -- bash -euo pipefail <<'QA'
+          openbox >/dev/null 2>&1 &
+          eval "$(printf '%s' test-only | gnome-keyring-daemon --unlock --components=secrets)"
+          /usr/bin/python3 -c 'import sys; sys.path.insert(0,"/usr/lib/astra-os"); from client import Client,HOME; c=Client(HOME); assert c.tour_state({"op":"tour-state","action":"decline"})["status"]=="declined"'
+          timeout 740 /usr/bin/python3 -Bu test_gtk_dialogue_rc13_targeted.py </dev/null
+          QA
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: astra-rc17-targeted-${{ matrix.id }}-evidence
+          path: evidence-targeted/
+          if-no-files-found: warn
+          retention-days: 10

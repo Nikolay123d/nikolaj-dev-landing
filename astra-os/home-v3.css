@@ -78,3 +78,32 @@
 .models .segmented button[data-mode="cloud"][aria-pressed="true"]{background:linear-gradient(130deg,#d2b7ff,#9d82e4);color:#19122b;border-color:#e4d7ff}
 @media(max-width:760px){.features .feature-grid{gap:12px}.features .feature{min-height:168px;padding:8px 6px 13px;border-radius:18px}.features .feature .icon{width:108px;height:83px;margin-bottom:4px}.features .feature strong{font-size:15px}.features .feature>span:not(.icon){font-size:11px;margin:5px 0 0}.features .feature b{font-size:15px;top:8px;right:9px}.features .section-title p{margin:5px auto 0}.models .model-art.crystal-art{gap:7px;padding:8px 0}.crystal-tile{border-radius:14px}.models .model-chip{padding:7px 9px}.models .mode-summary{padding:12px}.models .mode-summary p{margin-top:4px}}
 @media(prefers-reduced-motion:reduce){.features .feature:hover,.features .feature:focus-visible{transform:none}}
+/* Three separate alpha WebPs: decorative concept art, never presented as application screenshots. */
+.section-art{position:relative;display:grid;place-items:center;min-width:0;margin:0 auto;overflow:hidden;isolation:isolate;width:100%;max-width:340px}
+.section-art img{height:auto;max-height:420px;max-width:100%;width:auto;object-fit:contain;filter:drop-shadow(0 0 11px #59eade24);animation:astra-float 6.5s ease-in-out infinite;transform-origin:center}
+@keyframes astra-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.section-art:before{content:"";position:absolute;inset:9% 9% 5%;z-index:-1;background:radial-gradient(ellipse at 42% 60%,#26b9b229 0,transparent 58%),radial-gradient(ellipse at 60% 40%,#9469c626,transparent 60%);pointer-events:none}
+.work .showcase,.features .feature,.models .mode-summary,.download-card{border-color:transparent;background-clip:padding-box,border-box}
+.work .showcase{background:linear-gradient(145deg,#102438f2,#11182bed) padding-box,linear-gradient(140deg,#91f7ef,#6993c5,#c6a9f7,#7ee8e0) border-box;box-shadow:0 0 18px #76e8f041,inset 0 0 15px #8f9cf131}
+.quickstart .steps li{border:1px solid transparent;background:linear-gradient(140deg,#142c40e5,#161f36ea) padding-box,linear-gradient(120deg,#80dbde,#536d9c,#9b8ede) border-box;box-shadow:inset 0 0 12px #80f3e61d,0 0 8px #8f9cf125}
+.quickstart .fold{border-color:#6285af}.quickstart .next-link.wide{box-shadow:0 0 12px #72ded82a;border-color:#789ac7}
+@media(min-width:761px){
+ .work .shell,.features .shell,.models .shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(185px,28%);column-gap:23px;align-items:start}
+ .work .section-label,.work .section-title,.features .section-label,.features .section-title,.models .section-label,.models .section-title{grid-column:1/-1;width:100%;max-width:none;margin-left:0;margin-right:0}
+ .work .section-art{grid-column:2;grid-row:3 / span 2;align-self:center}
+ .work .showcase,.work .wide{grid-column:1;min-width:0;width:100%;max-width:none}
+ .features .section-art{grid-column:2;grid-row:3 / span 3;align-self:center}
+ .features .feature-grid{grid-column:1;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .features .disclaimer,.features .wide{grid-column:1;max-width:none;width:100%}
+ .models .section-art{grid-column:2;grid-row:3 / span 5;align-self:center}
+ .models .model-art,.models .segmented,.models .mode-summary,.models .fold,.models .wide{grid-column:1;width:100%;min-width:0;max-width:none}
+ .section-art img{max-height:375px}
+}
+@media(max-width:760px){
+ .section-art{max-width:200px;height:167px;margin:-4px auto 8px;padding:3px 0}
+ .section-art img{max-height:158px;width:auto;max-width:100%}
+ .features .section-art{height:157px}.features .section-art img{max-height:149px}
+ .models .section-art{height:169px}.models .section-art img{max-height:161px}
+ .features .feature{min-height:160px}.features .feature-grid{gap:10px}
+}
+@media(prefers-reduced-motion:reduce){.section-art img{animation:none}}

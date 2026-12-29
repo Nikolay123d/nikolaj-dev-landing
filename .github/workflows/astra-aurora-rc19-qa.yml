@@ -34,7 +34,7 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           unzip -q /tmp/rc18-baseline/AstraOS-Dot-Linux-1.1.0-rc18.zip
           python3 -c 'import base64,zlib; print(zlib.decompress(base64.b64decode(open("astra-os/qa/aurora-rc19-patch.b64").read())).decode(),end="")' > /tmp/rc19.patch
-          echo 'd2ddbbb1717cfd16f1d796d3c439ea25ab91b7a9240e49aefec566983f6f4624  /tmp/rc19.patch' | sha256sum -c
+          echo '97291df2d7cef4e1af895663d32f2e0083ad6858fc11cea25f832c91254b6477  /tmp/rc19.patch' | sha256sum -c
           cd Astra-Dot
           patch --batch --forward -p1 < /tmp/rc19.patch
           cp "$GITHUB_WORKSPACE"/astra-os/qa/aurora-assets/* app/web/

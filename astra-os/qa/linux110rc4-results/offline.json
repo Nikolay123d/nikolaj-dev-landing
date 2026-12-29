@@ -1,0 +1,47 @@
+[
+  {
+    "calls": 1,
+    "lang": "ru",
+    "answer": "Париж",
+    "ms": 850,
+    "ttft_ms": 716,
+    "rss": 2389078016,
+    "cpu_one_core_pct": 192.8
+  },
+  {
+    "calls": 1,
+    "lang": "uk",
+    "answer": "Місто Київ",
+    "ms": 674,
+    "ttft_ms": 413,
+    "rss": 2389180416,
+    "cpu_one_core_pct": 196.3
+  },
+  {
+    "calls": 1,
+    "lang": "en",
+    "answer": "Rome",
+    "ms": 326,
+    "ttft_ms": 238,
+    "rss": 2399723520,
+    "cpu_one_core_pct": 187.8
+  },
+  {
+    "calls": 0,
+    "lang": "switch-same-weights",
+    "answer": "7",
+    "ms": 0,
+    "ttft_ms": null,
+    "rss": 2384142336,
+    "cpu_one_core_pct": 0.0
+  },
+  {
+    "calls": 1,
+    "lang": "switch-generation",
+    "answer": "Madrid",
+    "ms": 757,
+    "ttft_ms": 671,
+    "rss": 2388877312,
+    "cpu_one_core_pct": 195.9
+  }
+]

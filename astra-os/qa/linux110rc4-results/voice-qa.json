@@ -1,0 +1,65 @@
+[
+  {
+    "test": "recognizer",
+    "voice": "aleksandr",
+    "synthetic": true,
+    "transcript": [
+      "привет астра открой браузер"
+    ],
+    "passed": true
+  },
+  {
+    "test": "recognizer",
+    "voice": "elena",
+    "synthetic": true,
+    "transcript": [
+      "привет астра открой браузер"
+    ],
+    "passed": true
+  },
+  {
+    "test": "recognizer",
+    "voice": "irina",
+    "synthetic": true,
+    "transcript": [
+      "привет астра открой браузер"
+    ],
+    "passed": true
+  },
+  {
+    "test": "recognizer",
+    "voice": "espeak-145",
+    "synthetic": true,
+    "transcript": [
+      "по имеет автора открой"
+    ],
+    "passed": false
+  },
+  {
+    "test": "recognizer",
+    "voice": "espeak-130",
+    "synthetic": true,
+    "transcript": [
+      "по имеет автора откинул и"
+    ],
+    "passed": false
+  },
+  {
+    "test": "virtual microphone",
+    "passed": true,
+    "received": {
+      "mode": "talk",
+      "phrase": "открой браузер",
+      "info": ""
+    }
+  },
+  {
+    "test": "microphone stop",
+    "passed": true
+  },
+  {
+    "test": "physical microphone",
+    "status": "NOT_TESTED",
+    "reason": "CI has no physical microphone"
+  }
+]

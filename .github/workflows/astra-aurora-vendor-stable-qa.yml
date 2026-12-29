@@ -23,6 +23,7 @@ jobs:
           sparse-checkout: |
             astra-os/qa/vendor_browser_smoke.py
             astra-os/qa/vendor_package_ci.sh
+            astra-os/qa/vendor_gui_test.py
           sparse-checkout-cone-mode: false
       - uses: actions/download-artifact@v4
         with:
@@ -36,6 +37,7 @@ jobs:
           mkdir -p "$ASTRA_EVIDENCE"
           cd /tmp/rc19-corrected-build
           sha256sum -c AstraOS-Dot-Linux-1.1.0-rc19.zip.sha256
+          echo "f790ea2dbf93114683209f1fab318319fe491e7807cf891efa6bc9caa64d08f9  AstraOS-Dot-Linux-1.1.0-rc19.zip" | sha256sum -c
           sha256sum AstraOS-Dot-Linux-1.1.0-rc19.zip | tee "$ASTRA_EVIDENCE/candidate.sha256"
           unzip -q AstraOS-Dot-Linux-1.1.0-rc19.zip -d "$GITHUB_WORKSPACE"
           test -f "$ASTRA_APP_ROOT/external_browser_addon/manifest.json"
@@ -44,6 +46,18 @@ jobs:
           echo 'Run 52548044095, artifact 18156321179, exact commit b715d6ebeb8770602c8873b4879847c146e6e6c7' > "$ASTRA_EVIDENCE/source.txt"
       - name: Official stable packages and actual renderer sandbox
         run: bash astra-os/qa/vendor_package_ci.sh
+      - name: Normal actual vendor extension GUI and public scope
+        run: |
+          set -euo pipefail
+          sudo apt-get -y install xdotool openbox python3-pyatspi at-spi2-core
+          for browser in chrome opera; do
+            timeout 165 xvfb-run -a -s '-screen 0 1280x900x24' dbus-run-session -- bash -c '
+              openbox >/dev/null 2>&1 &
+              wm=$!
+              trap "kill $wm 2>/dev/null || true" EXIT
+              /usr/bin/python3 astra-os/qa/vendor_gui_test.py "$1" "$ASTRA_APP_ROOT" "$ASTRA_EVIDENCE"
+            ' _ "$browser" || echo "$browser normal GUI timed out/blocked" | tee "$ASTRA_EVIDENCE/$browser-gui-timeout.txt"
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:

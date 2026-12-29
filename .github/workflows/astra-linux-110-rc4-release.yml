@@ -1,0 +1,36 @@
+name: Publish verified Astra Linux RC4 pre-release
+on:
+  push:
+    branches: [astra-dot-110-rc4-release]
+    paths: ['.github/workflows/astra-linux-110-rc4-release.yml']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 6dcf441205d5d5ac5b69409f2a4519f87497b440
+          persist-credentials: false
+          sparse-checkout: |
+            astra-os/downloads
+            astra-os/qa/linux110rc4-results
+      - name: Verify release assets and publish prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euxo pipefail
+          cd astra-os/downloads
+          sha256sum --check astra-os_1.1.0~rc4_amd64.deb.sha256
+          sha256sum --check AstraOS-Dot-Linux-1.1.0-rc4.zip.sha256
+          echo 'cbf8fba6ea8e7227180592a35b208cbe95406705dc552c1c7a7a1cba23c6384c  astra-os_1.1.0~rc4_amd64.deb' | sha256sum -c
+          echo 'd43a699891d907d92b52c4fbcabe4d64d4175b8fa92714be150006b7a3836bcb  AstraOS-Dot-Linux-1.1.0-rc4.zip' | sha256sum -c
+          dpkg-deb --info astra-os_1.1.0~rc4_amd64.deb
+          if gh release view v1.1.0-linux-rc4 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then echo 'Existing release; refusing overwrite'; exit 1; fi
+          cat > /tmp/notes.md <<'NOTES'
+          Experimental Linux RC4, Ubuntu 24.04 amd64. Built from the official RC3 kit with improvements to encrypted memory, compact prompts and safe model switching. Qwen3 1.7B Q8 local-only: 88/100 strict real queries, zero external connections, median 424.5 ms. Complete upgrade, deterministic calculator, native graphical interface and virtual microphone checks passed. Three RHVoice synthetic samples recognized; two eSpeak samples failed. Real physical microphone, Wayland and external chess automation are not tested. No model weights included. Windows unchanged. Back up your profile and system keyring before installing. Author of original Astra OS shell: © 2026 Nikolaj Yurchik (Nikolay123d). Third-party licenses preserved in source archive.
+          CI and evidence: https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52426641089
+          NOTES
+          gh release create v1.1.0-linux-rc4 --repo "$GITHUB_REPOSITORY" --target 6dcf441205d5d5ac5b69409f2a4519f87497b440 --prerelease --title 'Astra OS 1.1.0 RC4 · Linux' --notes-file /tmp/notes.md astra-os_1.1.0~rc4_amd64.deb astra-os_1.1.0~rc4_amd64.deb.sha256 AstraOS-Dot-Linux-1.1.0-rc4.zip AstraOS-Dot-Linux-1.1.0-rc4.zip.sha256 ../qa/linux110rc4-results/bench-summary.json ../qa/linux110rc4-results/voice-qa.json ../qa/linux110rc4-results/real100.jsonl ../qa/linux110rc4-results/offline.json

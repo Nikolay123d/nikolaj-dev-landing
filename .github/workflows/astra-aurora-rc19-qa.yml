@@ -34,7 +34,7 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           unzip -q /tmp/rc18-baseline/AstraOS-Dot-Linux-1.1.0-rc18.zip
           python3 -c 'import base64,zlib; print(zlib.decompress(base64.b64decode(open("astra-os/qa/aurora-rc19-patch.b64").read())).decode(),end="")' > /tmp/rc19.patch
-          echo '998fe130887de334aca698f03becae3e96e08404769f3bcc191933341eed01f0  /tmp/rc19.patch' | sha256sum -c
+          echo '966156d1a77deb765ef81b74312fbc33ec224b14212e050d517306e3854404f6  /tmp/rc19.patch' | sha256sum -c
           cd Astra-Dot
           patch --batch --forward -p1 < /tmp/rc19.patch
           cp "$GITHUB_WORKSPACE"/astra-os/qa/aurora-assets/* app/web/
@@ -81,7 +81,7 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           unzip -q /tmp/rc19-input/AstraOS-Dot-Linux-1.1.0-rc19.zip
           sudo apt-get -o Acquire::Retries=3 update
-          sudo apt-get -y install /tmp/rc19-input/astra-os_1.1.0~rc19_amd64.deb xvfb xauth openbox libgl1-mesa-dri dbus-x11 ffmpeg gstreamer1.0-plugins-good gstreamer1.0-libav python3-psutil pulseaudio rhvoice rhvoice-russian sox openssl
+          sudo apt-get -y install /tmp/rc19-input/astra-os_1.1.0~rc19_amd64.deb xvfb xauth openbox libgl1-mesa-dri dbus-x11 ffmpeg gstreamer1.0-plugins-good gstreamer1.0-libav gir1.2-gstreamer-1.0 gstreamer1.0-plugins-base gstreamer1.0-pulseaudio python3-psutil pulseaudio rhvoice rhvoice-russian sox openssl
           dpkg-query -W astra-os | tee "$ASTRA_EVIDENCE/installed-package.txt"
           cd Astra-Dot
           /usr/bin/python3 -B test_regression.py

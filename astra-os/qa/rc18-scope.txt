@@ -1,0 +1,2 @@
+Isolated QA: RC18 tutorial microphone cancellation and active narration stop, exact RC17 source baseline.
+No publication.

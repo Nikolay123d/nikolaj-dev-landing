@@ -1,0 +1,92 @@
+name: Paired baseline versus exact RC7 candidate mobile Lighthouse
+on:
+  push:
+    branches: [astra-rc7-paired-perf-qa]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 18
+    env:
+      ASTRA_EVIDENCE: ${{ github.workspace }}/website-evidence
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b4928bfc49045f99897e8c316412ce9ef3419e5e
+          sparse-checkout: |
+            astra-os
+      - name: Materialize exact baseline without modifying candidate
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = b4928bfc49045f99897e8c316412ce9ef3419e5e
+          git fetch --depth=1 origin 9a82e11716c59a862ec07a2c04882fa7da9397e6
+          mkdir -p "$RUNNER_TEMP/astra-perf/base" "$ASTRA_EVIDENCE"
+          cp -al astra-os "$RUNNER_TEMP/astra-perf/base/astra-os"
+          git diff --name-only 9a82e11716c59a862ec07a2c04882fa7da9397e6 HEAD -- astra-os | while IFS= read -r p; do
+            dst="$RUNNER_TEMP/astra-perf/base/$p"
+            if git cat-file -e "9a82e11716c59a862ec07a2c04882fa7da9397e6:$p" 2>/dev/null; then
+              tmp=$(mktemp "$RUNNER_TEMP/astra-perf/restore.XXXXXX")
+              git show "9a82e11716c59a862ec07a2c04882fa7da9397e6:$p" > "$tmp"
+              mkdir -p "$(dirname "$dst")"
+              mv "$tmp" "$dst"
+              test "$(git hash-object "$dst")" = "$(git rev-parse "9a82e11716c59a862ec07a2c04882fa7da9397e6:$p")"
+            else
+              rm -f "$dst"
+              test ! -f "$dst"
+            fi
+          done
+          git diff --exit-code
+          test "$(git hash-object "$RUNNER_TEMP/astra-perf/base/astra-os/index.html")" = '583f2b1967ae8d6c74e311b079f2746073e5ef1d'
+          test "$(git hash-object "$RUNNER_TEMP/astra-perf/base/astra-os/data/releases.json")" = '47bf11039a4c9643309a24369099da64df2cc37a'
+      - name: Same pinned browser and measurement tool
+        run: |
+          set -euo pipefail
+          timeout 180 npm install --prefix "$RUNNER_TEMP/astra-playwright" playwright@1.58.2 --fetch-retries=1 --fetch-timeout=90000
+          export NODE_PATH="$RUNNER_TEMP/astra-playwright/node_modules"
+          timeout 300 "$RUNNER_TEMP/astra-playwright/node_modules/.bin/playwright" install --with-deps chromium
+          timeout 180 npm install --prefix "$RUNNER_TEMP/astra-lighthouse" lighthouse@12.8.2 --fetch-retries=1 --fetch-timeout=90000
+          export CHROME_PATH=$(node -p "require('playwright').chromium.executablePath()")
+          "$CHROME_PATH" --version | tee "$ASTRA_EVIDENCE/chromium-version.txt"
+          "$RUNNER_TEMP/astra-lighthouse/node_modules/.bin/lighthouse" --version | tee "$ASTRA_EVIDENCE/lighthouse-version.txt"
+      - name: Cold process ABBA measurement, same runner
+        run: |
+          set -euo pipefail
+          export NODE_PATH="$RUNNER_TEMP/astra-playwright/node_modules"
+          export CHROME_PATH=$(node -p "require('playwright').chromium.executablePath()")
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/astra-perf/base" >/tmp/astra-base-http.log 2>&1 &
+          p1=$!
+          python3 -m http.server 8766 --bind 127.0.0.1 --directory "$GITHUB_WORKSPACE" >/tmp/astra-candidate-http.log 2>&1 &
+          p2=$!
+          trap 'kill "$p1" "$p2" 2>/dev/null || true' EXIT
+          for pair in baseline-1:8765 candidate-1:8766 candidate-2:8766 baseline-2:8765; do
+            name=${pair%:*};port=${pair#*:}
+            timeout 180 "$RUNNER_TEMP/astra-lighthouse/node_modules/.bin/lighthouse" "http://127.0.0.1:$port/astra-os/" --chrome-flags="--headless --disable-dev-shm-usage" --only-categories=performance,accessibility,seo --output=json --output-path="$ASTRA_EVIDENCE/$name.json" --quiet
+            sleep 3
+          done
+          python3 - <<'PY'
+          import json,statistics,os
+          from pathlib import Path
+          p=Path(os.environ['ASTRA_EVIDENCE'])
+          report={}
+          for group in ('baseline','candidate'):
+           runs=[]
+           for i in (1,2):
+            r=json.loads((p/f'{group}-{i}.json').read_text())
+            a=r['audits'];nets=a['network-requests']['details']['items'];tasks=a.get('long-tasks',{}).get('details',{}).get('items',[])
+            values={'scores':{k:v['score'] for k,v in r['categories'].items()},'LCP_ms':a['largest-contentful-paint']['numericValue'],'TBT_ms':a['total-blocking-time']['numericValue'],'FCP_ms':a['first-contentful-paint']['numericValue'],'CLS':a['cumulative-layout-shift']['numericValue'],'total_network_bytes':sum(n.get('transferSize',0) or 0 for n in nets),'image_network_bytes':sum(n.get('transferSize',0) or 0 for n in nets if n.get('resourceType')=='Image'),'long_task_count':len(tasks),'long_task_max_ms':max((t.get('duration',0) for t in tasks),default=0),'cpu_benchmark':r['environment'].get('benchmarkIndex')}
+            runs.append(values)
+           report[group]={'runs':runs,'median':{k:statistics.median(v[k] for v in runs) for k in ('LCP_ms','TBT_ms','FCP_ms','CLS','total_network_bytes','image_network_bytes','long_task_count','long_task_max_ms','cpu_benchmark')}}
+           report[group]['median']['performance']=statistics.median(v['scores']['performance'] for v in runs)
+          report['scope']='ABBA, same runner, exact candidate b4928bfc and pinned baseline9a82e117; mobile Lighthouse default, no speed threshold or guarantee'
+          (p/'paired-summary.json').write_text(json.dumps(report,indent=2))
+          print(json.dumps(report,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: astra-rc7-paired-perf-evidence
+          path: website-evidence/
+          if-no-files-found: warn
+          retention-days: 10

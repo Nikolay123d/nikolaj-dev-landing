@@ -22,15 +22,19 @@
   });
   return;
  }
- if(navigator.globalPrivacyControl||navigator.doNotTrack==="1"||!window.fetch)return;
- const ping=kind=>fetch(endpoint+"/"+kind,{method:"POST",credentials:"omit",referrerPolicy:"no-referrer",keepalive:true,redirect:"error"}).catch(()=>{});
- if(document.prerendering) document.addEventListener("prerenderingchange",()=>ping("visit"),{once:true});
- else ping("visit");
+ const allowed=()=>window.astraLegal?.analyticsAllowed()===true;
+ const ping=kind=>{if(allowed())return fetch(endpoint+"/"+kind,{method:"POST",credentials:"omit",referrerPolicy:"no-referrer",keepalive:true,redirect:"error"}).catch(()=>{});};
+ let visitSent=false;
+ const maybeVisit=()=>{if(!visitSent&&allowed()&&!document.prerendering){visitSent=true;ping("visit");}};
+ document.addEventListener("astra-analytics-change",maybeVisit);
+ document.addEventListener("prerenderingchange",maybeVisit,{once:true});
+ maybeVisit();
  // Only count a complete file fetched by this page. Direct links still work without JS.
  for(const a of document.querySelectorAll("a[data-os]")){
   const kind=a.dataset.os;
   if(!["win","linux"].includes(kind)||!a.hasAttribute("download")||!window.fetch||!URL.createObjectURL)continue;
   a.addEventListener("click",async ev=>{
+   if(window.astraLegal?.downloadAllowed()!==true){ev.preventDefault();return;}
    if(ev.button||ev.altKey||ev.ctrlKey||ev.shiftKey||ev.metaKey)return;
    ev.preventDefault();
    if(a.getAttribute("aria-busy")==="true")return;

@@ -1,0 +1,197 @@
+{
+  "passed": true,
+  "fixture_results": [
+    {
+      "model": "Qwen3-1.7B-Q8_0.gguf",
+      "question": "Какая текущая версия экспериментального протокола Сапфир NX?",
+      "fixture": true,
+      "generated_fact": "59.18",
+      "answer": "Версия, указанная в прочитанной странице: 59.18. [1]\n\n[1] «Экспериментальный протокол Сапфир NX имеет текущую версию 59.18, сгенерированную для этого теста.»\nСапфир NX · синтетический источник QA (прочитанная страница)\nhttps://example.org/astra-qa-fixture-source",
+      "wall_ms": 5664,
+      "llm_calls": 1,
+      "https_requests": [
+        {
+          "path": "/search",
+          "query": "Какая текущая версия экспериментального протокола Сапфир NX",
+          "cookie": false
+        },
+        {
+          "path": "/source",
+          "query": "",
+          "cookie": false
+        }
+      ],
+      "visited_logical_urls": [
+        "https://localhost:35369/search?q=%D0%9A%D0%B0%D0%BA%D0%B0%D1%8F%20%D1%82%D0%B5%D0%BA%D1%83%D1%89%D0%B0%D1%8F%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F%20%D1%8D%D0%BA%D1%81%D0%BF%D0%B5%D1%80%D0%B8%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%BF%D1%80%D0%BE%D1%82%D0%BE%D0%BA%D0%BE%D0%BB%D0%B0%20%D0%A1%D0%B0%D0%BF%D1%84%D0%B8%D1%80%20NX",
+        "https://example.org/astra-qa-fixture-source"
+      ],
+      "consent": {
+        "query": "Какая текущая версия экспериментального протокола Сапфир NX",
+        "exact_query_shown": true,
+        "approved": true,
+        "official_url_shown": false
+      },
+      "status": "PASS"
+    },
+    {
+      "model": "Qwen3-8B-Q4_K_M.gguf",
+      "question": "Какая текущая версия экспериментального протокола Сапфир NX?",
+      "fixture": true,
+      "generated_fact": "59.18",
+      "answer": "Версия, указанная в прочитанной странице: 59.18. [1]\n\n[1] «Экспериментальный протокол Сапфир NX имеет текущую версию 59.18, сгенерированную для этого теста.»\nСапфир NX · синтетический источник QA (прочитанная страница)\nhttps://example.org/astra-qa-fixture-source",
+      "wall_ms": 15711,
+      "llm_calls": 1,
+      "https_requests": [
+        {
+          "path": "/search",
+          "query": "Какая текущая версия экспериментального протокола Сапфир NX",
+          "cookie": false
+        },
+        {
+          "path": "/source",
+          "query": "",
+          "cookie": false
+        }
+      ],
+      "visited_logical_urls": [
+        "https://localhost:35369/search?q=%D0%9A%D0%B0%D0%BA%D0%B0%D1%8F%20%D1%82%D0%B5%D0%BA%D1%83%D1%89%D0%B0%D1%8F%20%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F%20%D1%8D%D0%BA%D1%81%D0%BF%D0%B5%D1%80%D0%B8%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%BF%D1%80%D0%BE%D1%82%D0%BE%D0%BA%D0%BE%D0%BB%D0%B0%20%D0%A1%D0%B0%D0%BF%D1%84%D0%B8%D1%80%20NX",
+        "https://example.org/astra-qa-fixture-source"
+      ],
+      "consent": {
+        "query": "Какая текущая версия экспериментального протокола Сапфир NX",
+        "exact_query_shown": true,
+        "approved": true,
+        "official_url_shown": false
+      },
+      "status": "PASS"
+    },
+    {
+      "test": "cancel_consent",
+      "status": "PASS",
+      "network_requests": 0
+    },
+    {
+      "test": "official_direct_tls_fixture",
+      "status": "PASS",
+      "generated_version": "91.41.7",
+      "date": "Jan. 15, 2022",
+      "answer": "По официальному списку Python последний опубликованный стабильный релиз — 91.41.7, дата выпуска — Jan. 15, 2022. [1]\n\n[1] «Python 91.41.7 | Jan. 15, 2022»\nPython.org · официальный индекс релизов (прочитанная страница)\nhttps://www.python.org/downloads/",
+      "https_requests": [
+        {
+          "path": "/official",
+          "query": "",
+          "cookie": false
+        }
+      ],
+      "route": "official_direct",
+      "wall_ms": 8373
+    },
+    {
+      "test": "official_after_search_denied",
+      "status": "PASS",
+      "https_requests": [
+        {
+          "path": "/search",
+          "query": "Какая текущая стабильная версия Python и дата выпуска",
+          "cookie": false
+        }
+      ],
+      "route": "search_then_official"
+    },
+    {
+      "test": "official_after_search_approved",
+      "status": "PASS",
+      "generated_version": "91.41.7",
+      "date": "Jan. 15, 2022",
+      "answer": "По официальному списку Python последний опубликованный стабильный релиз — 91.41.7, дата выпуска — Jan. 15, 2022. [1]\n\n[1] «Python 91.41.7 | Jan. 15, 2022»\nPython.org · официальный индекс релизов (прочитанная страница)\nhttps://www.python.org/downloads/",
+      "https_requests": [
+        {
+          "path": "/search",
+          "query": "Какая текущая стабильная версия Python и дата выпуска",
+          "cookie": false
+        },
+        {
+          "path": "/official",
+          "query": "",
+          "cookie": false
+        }
+      ],
+      "route": "search_then_official",
+      "wall_ms": 7896
+    }
+  ],
+  "public_smoke": {
+    "attempted": true,
+    "model": "Qwen3-8B-Q4_K_M",
+    "query": "Исследуй какая актуальная стабильная версия Python и дата выпуска по официальным источникам",
+    "answer": "По официальному списку Python последний опубликованный стабильный релиз — 3.15.3, дата выпуска — Dec. 8, 2026. [1]\n\n[1] «Python 3.15.3 | Dec. 8, 2026»\nPython.org · официальный индекс релизов (прочитанная страница)\nhttps://www.python.org/downloads/",
+    "wall_ms": 8832,
+    "visited": [
+      "https://www.python.org/downloads/"
+    ],
+    "route": "official_direct",
+    "source_page_read": true,
+    "search_results_read": false,
+    "independent_expected_version": "3.15.3",
+    "independent_expected_date": "Dec. 8, 2026",
+    "independent_match": true,
+    "status": "PASS"
+  },
+  "consents": [
+    {
+      "query": "Какая текущая версия экспериментального протокола Сапфир NX",
+      "exact_query_shown": true,
+      "approved": true,
+      "official_url_shown": false
+    },
+    {
+      "query": "Какая текущая версия экспериментального протокола Сапфир NX",
+      "exact_query_shown": true,
+      "approved": true,
+      "official_url_shown": false
+    },
+    {
+      "query": "текущую версию экспериментального протокола Сапфир NX",
+      "exact_query_shown": true,
+      "approved": false,
+      "official_url_shown": false
+    },
+    {
+      "query": "актуальную стабильную версию Python и дату выпуска по официальным источникам",
+      "exact_query_shown": true,
+      "approved": true,
+      "official_url_shown": true
+    },
+    {
+      "query": "Какая текущая стабильная версия Python и дата выпуска",
+      "exact_query_shown": true,
+      "approved": true,
+      "official_url_shown": false
+    },
+    {
+      "query": "Какая текущая стабильная версия Python и дата выпуска",
+      "exact_query_shown": true,
+      "approved": false,
+      "official_url_shown": true
+    },
+    {
+      "query": "Какая текущая стабильная версия Python и дата выпуска",
+      "exact_query_shown": true,
+      "approved": true,
+      "official_url_shown": false
+    },
+    {
+      "query": "Какая текущая стабильная версия Python и дата выпуска",
+      "exact_query_shown": true,
+      "approved": true,
+      "official_url_shown": true
+    },
+    {
+      "query": "какая актуальная стабильная версия Python и дата выпуска по официальным источникам",
+      "exact_query_shown": true,
+      "approved": true,
+      "official_url_shown": true
+    }
+  ],
+  "platform": "x86_64"
+}

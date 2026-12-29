@@ -40,7 +40,7 @@ jobs:
           python3 build.py
           cd dist
           sha256sum --check "$PACKAGE.sha256"
-          echo "775a101c62a08cdcf0c8bb78f3fad15caee51d64a69db30a0e15ee65bd79b020  $PACKAGE" | sha256sum --check
+          echo "636795e19a4edf3bc21fd7f18826f77f9e0afb0442e84d6c0d10196c30e7787d  $PACKAGE" | sha256sum --check
           dpkg-deb --info "$PACKAGE"
           if dpkg-query -W astra-os >/dev/null 2>&1; then exit 1; fi
           sudo apt-get -o Acquire::Retries=3 update
@@ -49,7 +49,7 @@ jobs:
           LD_LIBRARY_PATH=/usr/lib/astra-os/engine /usr/lib/astra-os/engine/llama-server --version
           test "$(dpkg-query -W -f='${Version}' astra-os)" = '1.1.0~rc3'
           for module in preferences.py skills_core.py local_engine.py; do
-            cmp "$GITHUB_WORKSPACE/$module" "/usr/lib/astra-os/$module"
+            cmp "$GITHUB_WORKSPACE/astra-os/downloads/Astra-Dot/app/$module" "/usr/lib/astra-os/$module"
           done
           cp "$PACKAGE" "$PACKAGE.sha256" "$ASTRA_EVIDENCE/"
           cd ..

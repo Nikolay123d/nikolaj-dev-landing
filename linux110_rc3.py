@@ -18,6 +18,7 @@ pins={
    "skills_core.py":"7c797ae7f185aa24a1d845016c8d5286f1d1ee7734337afb57486d7c9b3bb2bd"}
 intro="""Astra OS · Ubuntu 24.04 amd64 · 1.1.0~rc3
 Кандидат для проверки Dot. Финальную публикацию Linux выполняет Dot после испытаний.
+В Linux добавлено распознавание запросов к калькулятору с вводными и заключительными фразами на русском, украинском и английском языках. Первая проверка после переключения вернула «4» на «What is 4 + 3? Answer with the digit.». Теперь тест должен подтвердить ответ 7 без генерации и отдельный реальный ответ новой модели.
 Состав RC3 отличается от RC2 тремя модулями обработки контекста из 16e5adc. Файлы local_engine.py, preferences.py и skills_core.py проверяются по SHA-256. Сохранены Linux GTK, WebKit, голос Vosk, eSpeak-ng, 3D-персонаж, RPC, разрешения и менеджер моделей. Загрузка Qwen3 1.7B Q8_0 добровольная. Для запуска локального чата не нужны регистрация и ключ. Требуется открытая системная связка ключей.
 """
 guide="""Проверки до сборки RC3
@@ -29,6 +30,67 @@ https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52423151751
 https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52421082294
 Отдельная синтетическая голосовая диагностика eSpeak-ng → Vosk не распознала «Привет Астра открой браузер» на пяти скоростях. Проверь живую русскую речь и виртуальный микрофон, ложные активации и возврат в патруль. Не добавляй шум и ошибочные транскрипции в список фраз активации. Чистая установка проверяется в CI, обновление поверх старого пакета, Wayland, реальный GPU и управление внешней доской требуют отдельной проверки.
 """
+math_route=r'''
+def arithmetic_text(text):
+    """Keep mathematical data separate from optional polite and formatting phrases."""
+    s=" ".join(text.casefold().split()).replace("ё","е").replace("’","'")
+    if len(s)>340:return text
+    s=re.sub(r"^(?:(?:astra|астра)[, ]+)?(?:(?:please|пожалуйста|будь ласка)[, ]+)?"
+             r"(?:(?:what is|what's|how much is|how much does|calculate|compute|evaluate|"
+             r"сколько будет|сколько получится|чему равно|вычисли|посчитай|"
+             r"скільки буде|чому дорівнює|порахуй|обчисли)\s*:?\s+)?","",s)
+    s=re.sub(r"[\s.,!?=:;]+(?:(?:answer|respond|reply)(?: with| in| using)? (?:only )?(?:(?:a|the|one|just a|just the) )?(?:digits?|numbers?|numerals?)"
+             r"|(?:just|only) (?:the |a )?(?:digits?|numbers?|answer)|(?:digits?|numbers?) only"
+             r"|(?:ответь|ответ|напиши) (?:только |одн(?:ой|им) )?(?:числом|цифрой|цифрами)"
+             r"|только (?:число|цифра|цифры|ответ)|(?:відповідай|відповідь) (?:лише )?(?:числом|цифрою|цифрами)"
+             r"|(?:лише|тільки) (?:цифра|число|відповідь)|equal)[.!?]*$","",s)
+    s=s.rstrip("?! .=").translate(str.maketrans("−×÷","-*/"))
+    signs={"plus":"+","плюс":"+","minus":"-","минус":"-","мінус":"-","times":"*","multiplied by":"*","умножить на":"*","помножити на":"*","divided by":"/","разделить на":"/","поділити на":"/"}
+    expr=re.sub(r"\b(?:"+"|".join(signs)+r")\b",lambda m:signs[m[0]],s)
+    return expr if re.fullmatch(SKILLS["calculator"].argument,expr) else text
+'''
+math_tests='''from skills_core import deterministic
+def answer(text):return deterministic(text,{},lambda:None)
+for prompt,want in (
+    ("What is 4 + 3? Answer with the digit.","7"),
+    ("What's 15 minus 9? Just the number.","6"),
+    ("Please compute: 4 × (7 − 2)!","20"),
+    ("How much is 7 divided by 2? Only the answer.","3.5"),
+    ("Астра, сколько будет 8 плюс 12? Ответь числом.","20"),
+    ("Чему равно 18 ÷ 3? Только цифра.","6"),
+    ("Скільки буде 5 помножити на 3? Лише число.","15"),
+    ("Посчитай 23 * 17","391")):
+    assert answer(prompt)==("calculator",want),(prompt,answer(prompt))
+for text in ("2026-12-29","What is 2 + 3? Open a browser","4 + 3 and then restart","please run code 4 + 3"):
+    assert not answer(text),text
+for text in ("1/0","2**10000"):
+    assert answer(text)[1].startswith("Проверь"),text
+print("Arithmetic route: 8 exact calculations, 4 exclusions, 2 invalid expressions")
+'''
+def calculator(members):
+    name="app/skills_core.py"
+    code=members[name].decode()
+    before="def deterministic(text,settings,save):"
+    check(code.count(before)==1,before)
+    code=code.replace(before,math_route+"\n"+before)
+    marker='    m=re.fullmatch(r"(?:(?:сколько будет'
+    check(code.count(marker)==1,marker)
+    code=code.replace(marker,"    p=arithmetic_text(p)\n"+marker)
+    compile(code,name,"exec")
+    members[name]=code.encode()
+    members["test_contract.py"]+=("\n"+math_tests).encode()
+    test=members["test_engine.py"].decode()
+    test=test.replace("def ask(lang,text,expected):","def ask(lang,text,expected):\n                before_calls=app.local.generations")
+    test=test.replace('row=dict(lang=lang,','calls=app.local.generations-before_calls\n                row=dict(calls=calls,lang=lang,')
+    test=test.replace('ttft_ms=app.local.ttft,','ttft_ms=app.local.ttft if calls else None,')
+    before='            assert len(app.settings["sessions"][0]["messages"])==8'
+    check(test.count(before)==1,before)
+    test=test.replace(before,'''            assert stats[-1]["calls"]==0 and stats[-1]["answer"]=="7"
+            ask("switch-generation","What is the capital of Spain? One word in English.","Madrid")
+            assert stats[-1]["calls"]==1 and stats[-1]["ttft_ms"] is not None
+            assert len(app.settings["sessions"][0]["messages"])==10''')
+    compile(test,"test_engine.py","exec")
+    members["test_engine.py"]=test.encode()
 def sha(data):return hashlib.sha256(data).hexdigest()
 def digest(path):
     with path.open("rb") as file:return hashlib.file_digest(file,"sha256").hexdigest()
@@ -50,6 +112,7 @@ def source():
         check(sha(b)==h,filename)
         compile(b,filename,"exec")
         members["app/"+filename]=b
+    calculator(members)
     for filename in ("build.py","ubuntu-qa.yml"):
         check(b"rc2" in members[filename],filename)
         members[filename]=members[filename].replace(b"rc2",b"rc3")

@@ -1,0 +1,91 @@
+name: Astra genuine Chrome and Opera isolated GUI QA
+on:
+  push:
+    branches: [astra-real-browser-qa]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  installed-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chrome, opera]
+    env:
+      ASTRA_TEST_BROWSER: ${{ matrix.browser }}
+      ASTRA_TEST_ISOLATED_X11: 1
+      ASTRA_EVIDENCE: ${{ github.workspace }}/evidence
+      LIBGL_ALWAYS_SOFTWARE: 1
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            astra-os/qa/rc9-patch.b64
+            astra-os/qa/real-browser-gui.cjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc8-native-evidence
+          run-id: 52504713266
+          github-token: ${{ github.token }}
+          path: /tmp/rc8-input
+      - name: Restore exact current external adapter candidate
+        run: |
+          set -euo pipefail
+          echo 'ea8119b4c8f0224d8723afae32f6191cbcf1d92f9b6baadde7c933e361d265fe  /tmp/rc8-input/AstraOS-Dot-Linux-1.1.0-rc8.zip' | sha256sum -c
+          unzip -q /tmp/rc8-input/AstraOS-Dot-Linux-1.1.0-rc8.zip
+          python3 -c 'import base64,zlib; print(zlib.decompress(base64.b64decode(open("astra-os/qa/rc9-patch.b64").read())).decode(),end="")' > /tmp/rc9.patch
+          cd Astra-Dot
+          patch -p1 --batch < /tmp/rc9.patch
+          cp ../astra-os/qa/real-browser-gui.cjs test_external_browser_real_gui.cjs
+          mkdir -p "$ASTRA_EVIDENCE"
+      - name: Install ordinary desktop test dependencies
+        run: |
+          set -euo pipefail
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get -y install xvfb xauth xdotool openbox imagemagick python3-secretstorage python3-cryptography ffmpeg
+          npm install --prefix "$RUNNER_TEMP/astra-playwright" playwright@1.58.2
+      - name: Install genuine signed Opera stable from official repository
+        if: matrix.browser == 'opera'
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --silent --show-error https://deb.opera.com/archive.key -o /tmp/opera-archive.key
+          gpg --batch --show-keys --with-colons /tmp/opera-archive.key | awk -F: '$1=="fpr"{print $10}' | grep -Fx '6C86BE214648376680CA957B11EE8C00B693A745'
+          keyhome=$(mktemp -d); chmod 700 "$keyhome"
+          gpg --batch --homedir "$keyhome" --import /tmp/opera-archive.key
+          gpg --batch --homedir "$keyhome" --export 6C86BE214648376680CA957B11EE8C00B693A745 > /tmp/opera-archive.gpg
+          test -s /tmp/opera-archive.gpg
+          sudo install -m 0644 /tmp/opera-archive.gpg /usr/share/keyrings/astra-opera-qa.gpg
+          printf '%s\n' 'deb [arch=amd64 signed-by=/usr/share/keyrings/astra-opera-qa.gpg] https://deb.opera.com/opera-stable/ stable non-free' | sudo tee /etc/apt/sources.list.d/astra-opera-qa.list >/dev/null
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y opera-stable
+          dpkg-query -W -f='${Package} ${Version}\n' opera-stable | tee "$ASTRA_EVIDENCE/browser-package.txt"
+          opera --version
+      - name: Verify genuine installed Chrome stable
+        if: matrix.browser == 'chrome'
+        run: |
+          set -euo pipefail
+          dpkg-query -W -f='${Package} ${Version}\n' google-chrome-stable | tee "$ASTRA_EVIDENCE/browser-package.txt"
+          google-chrome --version
+      - name: Actual documented GUI extension grant on clean profile
+        run: |
+          set -euo pipefail
+          export NODE_PATH="$RUNNER_TEMP/astra-playwright/node_modules"
+          if [[ "$ASTRA_TEST_BROWSER" == chrome ]]; then
+            export ASTRA_TEST_BROWSER_BIN=/usr/bin/google-chrome
+          else
+            export ASTRA_TEST_BROWSER_BIN=/usr/bin/opera
+          fi
+          cd Astra-Dot
+          xvfb-run -a -s '-screen 0 1440x1000x24 +extension GLX' bash -c 'openbox >/dev/null 2>&1 & exec node test_external_browser_real_gui.cjs'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: real-installed-${{ matrix.browser }}-qa
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 10

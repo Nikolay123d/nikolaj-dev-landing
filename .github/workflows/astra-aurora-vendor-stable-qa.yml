@@ -1,0 +1,53 @@
+name: Aurora RC19 genuine stable vendor browser QA
+on:
+  push:
+    branches: [astra-aurora-vendor-stable-qa]
+    paths:
+      - '.github/workflows/astra-aurora-vendor-stable-qa.yml'
+      - 'astra-os/qa/vendor_*'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stable-vendor:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 18
+    env:
+      ASTRA_EVIDENCE: ${{ github.workspace }}/vendor-stable-evidence
+      ASTRA_APP_ROOT: ${{ github.workspace }}/Astra-Dot/app
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            astra-os/qa/vendor_browser_smoke.py
+            astra-os/qa/vendor_package_ci.sh
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc19-exact-build
+          run-id: 52548044095
+          github-token: ${{ github.token }}
+          path: /tmp/rc19-corrected-build
+      - name: Verify corrected source from exact RC19 run
+        run: |
+          set -euo pipefail
+          mkdir -p "$ASTRA_EVIDENCE"
+          cd /tmp/rc19-corrected-build
+          sha256sum -c AstraOS-Dot-Linux-1.1.0-rc19.zip.sha256
+          sha256sum AstraOS-Dot-Linux-1.1.0-rc19.zip | tee "$ASTRA_EVIDENCE/candidate.sha256"
+          unzip -q AstraOS-Dot-Linux-1.1.0-rc19.zip -d "$GITHUB_WORKSPACE"
+          test -f "$ASTRA_APP_ROOT/external_browser_addon/manifest.json"
+          cd "$GITHUB_WORKSPACE"
+          PYTHONPATH="$ASTRA_APP_ROOT" /usr/bin/python3 -B -c 'from external_browser_install import verify_bundle; print(verify_bundle())'
+          echo 'Run 52548044095, artifact 18156321179, exact commit b715d6ebeb8770602c8873b4879847c146e6e6c7' > "$ASTRA_EVIDENCE/source.txt"
+      - name: Official stable packages and actual renderer sandbox
+        run: bash astra-os/qa/vendor_package_ci.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: astra-rc19-stable-vendor-evidence
+          path: vendor-stable-evidence/
+          retention-days: 10
+          if-no-files-found: warn

@@ -1555,7 +1555,7 @@
         "actions": 42,
         "safe_refusals": 6,
         "median_ms": 82.5,
-        "median_core_ms": 5.0,
+        "median_core_ms": 5,
         "llm_calls": 0
       },
       "method": "Ожидаемые исходы реального установленного DEB; полный путь текстовой команды wall_ms и отдельное ядро ms. Успех включает предписанные безопасные отказы. Загрузка страницы и видео может занимать дольше.",
@@ -1582,7 +1582,7 @@
           "available_ram_mib": 14033,
           "llm_ms": 934,
           "commands": 24,
-          "median_action_ms": 5.0,
+          "median_action_ms": 5,
           "llm_calls_for_browser": 0
         },
         {
@@ -1903,8 +1903,8 @@
         "total": 48,
         "actions": 42,
         "safe_refusals": 6,
-        "median_ms": 84.0,
-        "median_core_ms": 5.0,
+        "median_ms": 84,
+        "median_core_ms": 5,
         "llm_calls": 0
       },
       "method": "Ожидаемые исходы реального установленного DEB; полный путь текстовой команды wall_ms и отдельное ядро ms. Успех включает предписанные безопасные отказы. Загрузка страницы и видео может занимать дольше.",
@@ -1931,7 +1931,7 @@
           "available_ram_mib": 11949,
           "llm_ms": 1236,
           "commands": 24,
-          "median_action_ms": 5.0,
+          "median_action_ms": 5,
           "llm_calls_for_browser": 0
         },
         {
@@ -1941,7 +1941,7 @@
           "available_ram_mib": 9284,
           "llm_ms": 3754,
           "commands": 24,
-          "median_action_ms": 5.0,
+          "median_action_ms": 5,
           "llm_calls_for_browser": 0
         }
       ]
@@ -2438,8 +2438,8 @@
         "total": 48,
         "actions": 42,
         "safe_refusals": 6,
-        "median_ms": 84.0,
-        "median_core_ms": 5.0,
+        "median_ms": 84,
+        "median_core_ms": 5,
         "llm_calls": 0
       },
       "method": "Ожидаемые исходы реального установленного DEB; полный путь текстовой команды wall_ms и отдельное ядро ms. Успех включает предписанные безопасные отказы. Загрузка страницы и видео может занимать дольше.",
@@ -2466,7 +2466,7 @@
           "available_ram_mib": 13970,
           "llm_ms": 1217,
           "commands": 24,
-          "median_action_ms": 6.0,
+          "median_action_ms": 6,
           "llm_calls_for_browser": 0
         },
         {
@@ -2476,7 +2476,7 @@
           "available_ram_mib": 10612,
           "llm_ms": 4103,
           "commands": 24,
-          "median_action_ms": 5.0,
+          "median_action_ms": 5,
           "llm_calls_for_browser": 0
         }
       ]
@@ -2630,7 +2630,7 @@
       "metrics": {
         "passed": 7,
         "total": 7,
-        "median_ms": 12410.0
+        "median_ms": 12410
       },
       "method": "7 узких сценариев на точном установленном пакете; ложное действие не подтверждено, память после реального перезапуска, два фактических ответа модели.",
       "limitations": [
@@ -2666,7 +2666,7 @@
       "metrics": {
         "passed": 7,
         "total": 7,
-        "median_ms": 14640.0
+        "median_ms": 14640
       },
       "method": "7 узких сценариев на точном установленном пакете; ложное действие не подтверждено, память после реального перезапуска, два фактических ответа модели.",
       "limitations": [
@@ -3169,6 +3169,291 @@
         {
           "label": "CI",
           "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52560284047"
+        }
+      ]
+    },
+    {
+      "id": "windows-rc6-web",
+      "platform": "Windows",
+      "version": "1.1.1 RC6",
+      "model": "Отчёт Codex · Windows 11",
+      "models": [
+        "Windows 11"
+      ],
+      "category": "browser",
+      "title": "WebView2 159 · локальный стенд",
+      "status": "reported",
+      "status_label": "ОТЧЁТ CODEX",
+      "metrics": {
+        "passed": 18,
+        "total": 18,
+        "actions": 14,
+        "safe_refusals": 4
+      },
+      "method": "14 VERIFIED, три уточнения NEEDS_CLARIFICATION, один UNSUPPORTED.",
+      "limitations": [
+        "Изолированные локальные страницы; не подтверждает сторонние сайты и реальные аккаунты.",
+        "Отчёт издателя; Dot независимо проверил файлы, не запускал Windows."
+      ],
+      "evidence": [
+        {
+          "label": "Публичный отчёт",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc6/TESTS.md"
+        },
+        {
+          "label": "Исходные доказательства",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc6/AstraOS-1.1.1-rc6-Windows-Evidence.zip"
+        }
+      ]
+    },
+    {
+      "id": "windows-rc6-chrome",
+      "platform": "Windows",
+      "version": "1.1.1 RC6",
+      "model": "Отчёт Codex · Windows 11",
+      "models": [
+        "Windows 11"
+      ],
+      "category": "browser",
+      "title": "Chrome 159 · headless",
+      "status": "reported",
+      "status_label": "ОТЧЁТ CODEX",
+      "metrics": {
+        "passed": 18,
+        "total": 18,
+        "actions": 14,
+        "safe_refusals": 4
+      },
+      "method": "Локальный Chrome без графического окна; 14 VERIFIED, три уточнения, один UNSUPPORTED.",
+      "limitations": [
+        "Изолированные локальные страницы; не подтверждает сторонние сайты и реальные аккаунты.",
+        "Отчёт издателя; Dot независимо проверил файлы, не запускал Windows."
+      ],
+      "evidence": [
+        {
+          "label": "Публичный отчёт",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc6/TESTS.md"
+        },
+        {
+          "label": "Исходные доказательства",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc6/AstraOS-1.1.1-rc6-Windows-Evidence.zip"
+        }
+      ]
+    },
+    {
+      "id": "windows-rc6-opera",
+      "platform": "Windows",
+      "version": "1.1.1 RC6",
+      "model": "Отчёт Codex · Windows 11",
+      "models": [
+        "Windows 11"
+      ],
+      "category": "browser",
+      "title": "Opera 142 · выделенное окно",
+      "status": "reported",
+      "status_label": "ОТЧЁТ CODEX",
+      "metrics": {
+        "passed": 18,
+        "total": 18,
+        "actions": 14,
+        "safe_refusals": 4
+      },
+      "method": "14 VERIFIED, три уточнения, один UNSUPPORTED. Новая вкладка 528 мс; выбор по имени 11 мс. Время действия, не произнесение или загрузка сайта.",
+      "limitations": [
+        "Изолированные локальные страницы; не подтверждает сторонние сайты и реальные аккаунты.",
+        "Отчёт издателя; Dot независимо проверил файлы, не запускал Windows."
+      ],
+      "evidence": [
+        {
+          "label": "Публичный отчёт",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc6/TESTS.md"
+        },
+        {
+          "label": "Исходные доказательства",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc6/AstraOS-1.1.1-rc6-Windows-Evidence.zip"
+        }
+      ]
+    },
+    {
+      "id": "windows-rc6-voice",
+      "platform": "Windows",
+      "version": "1.1.1 RC6",
+      "model": "Отчёт Codex · Windows 11",
+      "models": [
+        "Windows 11"
+      ],
+      "category": "voice",
+      "title": "GigaAM · синтетические сценарии",
+      "status": "reported",
+      "status_label": "ОТЧЁТ CODEX",
+      "metrics": {
+        "passed": 22,
+        "total": 22
+      },
+      "method": "22 синтетических русских сценария, четыре шумовых сигнала не вызвали распознавание; отдельный реальный listener с синтетическим PCM вместо WinMM.",
+      "limitations": [
+        "Физический микрофон и живые голоса не проверялись.",
+        "Это ожидаемые исходы конкретных команд, не точность диктовки."
+      ],
+      "evidence": [
+        {
+          "label": "Публичный отчёт",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc6/TESTS.md"
+        },
+        {
+          "label": "Исходные доказательства",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc6/AstraOS-1.1.1-rc6-Windows-Evidence.zip"
+        }
+      ]
+    },
+    {
+      "id": "windows-rc6-vosk",
+      "platform": "Windows",
+      "version": "1.1.1 RC6",
+      "model": "Отчёт Codex · Windows 11",
+      "models": [
+        "Windows 11"
+      ],
+      "category": "voice",
+      "title": "Vosk · синтетическая регрессия",
+      "status": "reported",
+      "status_label": "ОТЧЁТ CODEX",
+      "metrics": {
+        "passed": 45,
+        "total": 45
+      },
+      "method": "45 сценариев на синтетических WAV.",
+      "limitations": [
+        "Физический микрофон не проверялся."
+      ],
+      "evidence": [
+        {
+          "label": "Публичный отчёт",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc6/TESTS.md"
+        },
+        {
+          "label": "Исходные доказательства",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc6/AstraOS-1.1.1-rc6-Windows-Evidence.zip"
+        }
+      ]
+    },
+    {
+      "id": "windows-rc6-pace",
+      "platform": "Windows",
+      "version": "1.1.1 RC6",
+      "model": "Отчёт Codex · Windows 11",
+      "models": [
+        "Windows 11"
+      ],
+      "category": "voice",
+      "title": "Темп, паузы и уровень",
+      "status": "reported",
+      "status_label": "ОТЧЁТ CODEX",
+      "metrics": {
+        "passed": 37,
+        "total": 37
+      },
+      "method": "37 проверок темпа, пауз и уровня.",
+      "limitations": [
+        "Синтетические проверки, не живое прослушивание."
+      ],
+      "evidence": [
+        {
+          "label": "Публичный отчёт",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc6/TESTS.md"
+        },
+        {
+          "label": "Исходные доказательства",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc6/AstraOS-1.1.1-rc6-Windows-Evidence.zip"
+        }
+      ]
+    },
+    {
+      "id": "windows-rc6-research",
+      "platform": "Windows",
+      "version": "1.1.1 RC6",
+      "model": "Отчёт Codex · Windows 11",
+      "models": [
+        "Windows 11"
+      ],
+      "category": "research",
+      "title": "Справки и ограниченные публичные запросы",
+      "status": "reported",
+      "status_label": "ОТЧЁТ CODEX",
+      "metrics": {
+        "passed": 25,
+        "total": 25
+      },
+      "method": "25 проверок правил и запросов; реальные Open-Meteo, ЕЦБ и ссылки по научному вопросу в режиме команд без ключей.",
+      "limitations": [
+        "Не универсальный поиск; произвольные сайты не проверялись."
+      ],
+      "evidence": [
+        {
+          "label": "Публичный отчёт",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc6/TESTS.md"
+        },
+        {
+          "label": "Исходные доказательства",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc6/AstraOS-1.1.1-rc6-Windows-Evidence.zip"
+        }
+      ]
+    },
+    {
+      "id": "windows-rc6-installer",
+      "platform": "Windows",
+      "version": "1.1.1 RC6",
+      "model": "Отчёт Codex · Windows 11",
+      "models": [
+        "Windows 11"
+      ],
+      "category": "release",
+      "title": "Проверка распаковки --verify",
+      "status": "reported",
+      "status_label": "ОТЧЁТ CODEX",
+      "metrics": {
+        "observations": 5315
+      },
+      "method": "Изолированный --verify 96,35 с/код0; 4727 файлов приложения и 588 шахмат, SHA/CRC.",
+      "limitations": [
+        "Не полноценная чистая установка или переход RC5→RC6; EXE в Linux не выполнялся."
+      ],
+      "evidence": [
+        {
+          "label": "Публичный отчёт",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc6/TESTS.md"
+        },
+        {
+          "label": "Исходные доказательства",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc6/AstraOS-1.1.1-rc6-Windows-Evidence.zip"
+        }
+      ]
+    },
+    {
+      "id": "windows-rc6-darkness",
+      "platform": "Windows",
+      "version": "1.1.1 RC6",
+      "model": "Отчёт Codex · Windows 11",
+      "models": [
+        "Windows 11"
+      ],
+      "category": "interface",
+      "title": "Слишком тёмная 3D при нагрузке",
+      "status": "fail",
+      "status_label": "FAIL · ОТЧЁТ CODEX",
+      "metrics": {},
+      "method": "Один ранний запуск: 3D слишком тёмная при высокой нагрузке; повторная чистая проверка нормальная.",
+      "limitations": [
+        "Причина окончательно не установлена. Не утверждаем устранение сбоя."
+      ],
+      "evidence": [
+        {
+          "label": "Публичный отчёт",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc6/TESTS.md"
+        },
+        {
+          "label": "Исходные доказательства",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc6/AstraOS-1.1.1-rc6-Windows-Evidence.zip"
         }
       ]
     }

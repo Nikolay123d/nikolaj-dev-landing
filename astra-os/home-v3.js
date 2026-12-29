@@ -60,9 +60,9 @@ function appendCandidate(card,d){
   card.id=panel.id;card.classList.add("featured-win");
   action.className="btn primary";
   info.className="rc6-note";
-  const older=arr(d.releases).find(x=>x.id==="windows-rc5-111")?.download;
+  const older=arr(d.releases).find(x=>x.id==="windows-rc5-111"&&x.current===false&&x.status==="experimental"&&x.featured!==true)?.download;
   const prior=el("details","win-rollback previous-rc5");
-  if(older?.sha256==="6b76b30cff02718211af362e34dd750e15869b75297041bdb4463892ff27742a" && older.url==="https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc5/AstraOS-1.1.1-rc5-Windows-x64.exe"){
+  if(older?.size_bytes===366826545&&older?.sha256==="6b76b30cff02718211af362e34dd750e15869b75297041bdb4463892ff27742a" && older.url==="https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc5/AstraOS-1.1.1-rc5-Windows-x64.exe"){
    const back=action.cloneNode(false);
    back.className="btn primary";back.dataset.astraDownload=older.url;
    back.append(svg("win"),document.createTextNode("Скачать Windows RC5"));

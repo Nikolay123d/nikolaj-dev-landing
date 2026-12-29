@@ -1,0 +1,91 @@
+name: Astra RC6 final native acceptance
+on:
+  push:
+    branches: [astra-rc6-native-final]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      XDG_DATA_HOME: ${{ github.workspace }}/profile-browser
+      ASTRA_EVIDENCE: ${{ github.workspace }}/evidence-browser
+      ASTRA_MODELS: ${{ github.workspace }}/models-browser
+      LIBGL_ALWAYS_SOFTWARE: 1
+      WEBKIT_DISABLE_DMABUF_RENDERER: 1
+      GDK_BACKEND: x11
+    steps:
+      - name: Fetch exact RC6 from green A-B workflow
+        uses: actions/download-artifact@v4
+        with:
+          name: astra-voice-rc6-ab-evidence
+          run-id: 52434412546
+          github-token: ${{ github.token }}
+          path: /tmp/rc6
+      - name: Fetch baseline A-B evidence
+        uses: actions/download-artifact@v4
+        with:
+          name: astra-voice-rc5-ab-evidence
+          run-id: 52434412546
+          github-token: ${{ github.token }}
+          path: /tmp/rc5
+      - name: Verify candidate and identical voice results
+        run: |
+          set -euo pipefail
+          mkdir -p "$ASTRA_EVIDENCE" "$ASTRA_MODELS"
+          cd /tmp/rc6
+          sha256sum -c *.sha256
+          echo '3974ff053b1cb8f46765fb3e424c23f1f9137309a4e806007eb40e72194f06c0  astra-os_1.1.0~rc6_amd64.deb' | sha256sum -c
+          cat *.sha256
+          python3 - <<'PY'
+          import json,hashlib,zipfile
+          q=json.load(open("voice-rc6.json"));b=json.load(open("/tmp/rc5/voice-rc5.json"))
+          assert q["total"]==b["total"]==42 and q["passed"]==42 and q["negative_passed"]==q["negative_total"]==9 and q["positive_passed"]==33 and b["positive_passed"]==27
+          with zipfile.ZipFile("AstraOS-Dot-Linux-1.1.0-rc6.zip") as z:
+              assert z.testzip() is None
+              m=json.loads(z.read("Astra-Dot/inputs.json")); assert all(hashlib.sha256(z.read("Astra-Dot/"+k)).hexdigest()==v for k,v in m.items())
+          print("Voice A/B verified:",b["passed"],q["passed"])
+          PY
+          cp AstraOS-Dot-Linux-1.1.0-rc6.zip* astra-os_1.1.0~rc6_amd64.deb* voice-rc6.json "$ASTRA_EVIDENCE/"
+          cp /tmp/rc5/voice-rc5.json "$ASTRA_EVIDENCE/voice-rc5-ab.json"
+          cd "$GITHUB_WORKSPACE"
+          unzip -q /tmp/rc6/AstraOS-Dot-Linux-1.1.0-rc6.zip
+          cd Astra-Dot
+          python3 test_voice_correction.py
+          python3 test_browser_commands.py | tee "$ASTRA_EVIDENCE/parser.json"
+          node test_intent.cjs
+          node test_voice.js
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get -y install /tmp/rc6/astra-os_1.1.0~rc6_amd64.deb xvfb xauth openbox libgl1-mesa-dri dbus-x11 ffmpeg gstreamer1.0-plugins-good gstreamer1.0-libav python3-psutil pulseaudio
+          /usr/bin/python3 -B test_regression.py
+          /usr/bin/python3 -B test_memory_hardening.py
+          /usr/bin/python3 -B test_contract.py
+      - name: Download exact local models
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 'https://huggingface.co/Qwen/Qwen3-1.7B-GGUF/resolve/90862c4b9d2787eaed51d12237eafdfe7c5f6077/Qwen3-1.7B-Q8_0.gguf?download=true' -o "$ASTRA_MODELS/Qwen3-1.7B-Q8_0.gguf"
+          curl -fL --retry 3 'https://huggingface.co/Qwen/Qwen3-8B-GGUF/resolve/7c41481f57cb95916b40956ab2f0b139b296d974/Qwen3-8B-Q4_K_M.gguf?download=true' -o "$ASTRA_MODELS/Qwen3-8B-Q4_K_M.gguf"
+          cd "$ASTRA_MODELS"
+          echo '061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a  Qwen3-1.7B-Q8_0.gguf' | sha256sum -c
+          echo 'd98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785  Qwen3-8B-Q4_K_M.gguf' | sha256sum -c
+      - name: Installed native browser smoke on both real local models
+        run: |
+          set -euo pipefail
+          cd Astra-Dot
+          export XDG_RUNTIME_DIR="$(mktemp -d)"
+          xvfb-run -a -s '-screen 0 1440x960x24 +extension GLX' dbus-run-session -- bash -euo pipefail <<'QA'
+          openbox >/dev/null 2>&1 &
+          eval "$(printf '%s' test-only | gnome-keyring-daemon --unlock --components=secrets)"
+          /usr/bin/python3 -B test_bridge.py
+          /usr/bin/python3 -Bu test_gtk_browser.py
+          QA
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: astra-rc6-release-evidence
+          path: evidence-browser/
+          if-no-files-found: warn
+          retention-days: 10

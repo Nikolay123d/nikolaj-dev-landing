@@ -9,7 +9,7 @@ const menu=$("#menu"),toggle=$("#menuToggle");
 function setMenu(open){toggle.setAttribute("aria-expanded",String(open));toggle.setAttribute("aria-label",open?"Закрыть меню":"Открыть меню");menu.dataset.open=String(open)}
 toggle.onclick=()=>setMenu(toggle.getAttribute("aria-expanded")!=="true");menu.addEventListener("click",e=>{if(e.target.closest("a"))setMenu(false)});document.addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
 let gallery=[],index=0,touch=0;
-const slideIds=[["rc14-rc8-chat-png","Чат"],["rc14-rc8-browser-png","Браузер"],["rc14-rc8-persona-png","Характер"],["rc14-rc8-memory-png","Память"],["win111-rc1-chat-png","Windows RC1 · Чат"],["win111-rc1-wizard-png","Windows RC1 · Мастер голоса"]];
+const slideIds=[["rc18-rc16-ui-chat","Чат"],["rc18-rc16-ui-native-browser","Браузер"],["rc18-scheduler-day","Планировщик"],["rc18-rc16-ui-memory","Память"],["win111-rc1-chat-png","Windows RC1 · Чат"],["win111-rc1-wizard-png","Windows RC1 · Мастер голоса"]];
 function showSlide(i){if(!gallery.length)return;index=(i+gallery.length)%gallery.length;const x=gallery[index];$("#shot").src=x.preview||x.image;$("#shot").alt=x.label+" — реальный интерфейс";$("#shotFull").href=x.image;$("#shotTitle").textContent=x.label;$("#shotVersion").textContent=x.version||x.platform||"Реальный интерфейс";$("#slideCount").textContent=String(index+1).padStart(2,"0")+" / "+String(gallery.length).padStart(2,"0");[...$("#dots").children].forEach((b,j)=>b.setAttribute("aria-pressed",String(j===index)))}
 function renderGallery(d){
 const recent=arr(d.items).filter(x=>x.version==="1.1.1 RC2"&&x.category==="screenshot"&&x.status==="verified"&&x.platform?.startsWith("Windows")&&x.id?.startsWith("win111-rc2-")&&local(x.image)&&local(x.preview||x.image)).slice(0,4);
@@ -25,7 +25,7 @@ function appendCandidate(card,d){
  const release=arr(d.releases).find(x=>x.id==="windows-rc2-111"&&x.current===false&&x.status==="experimental");
  const dl=release?.download;
  if(dl?.url!=="https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc2/AstraOS-1.1.1-rc2-Windows-x64.exe"||
-    !Number.isSafeInteger(dl.size_bytes)||dl.size_bytes<=0||!/^[a-f0-9]{64}$/i.test(dl.sha256))return;
+    dl.size_bytes!==362138905||dl.sha256!=="c77f555226ee19f22bbbd1335addd29cfc3015c4bb9fa61f337736cf88338162")return;
  const build="1.1.1 RC2",heading=el("div","win-rc-heading");
  const panel=el("section","win-rc");
  panel.id="windows-rc2";
@@ -37,7 +37,7 @@ function appendCandidate(card,d){
  action.dataset.os="win";action.dataset.directOnly="true";action.dataset.experimental="true";
  action.setAttribute("role","button");action.setAttribute("tabindex","0");action.setAttribute("aria-haspopup","dialog");
  const size=(dl.size_bytes/1000000).toLocaleString("ru-RU",{maximumFractionDigits:1})+" МБ";
- const info=el("p",null,size+" · EXE без подписи. Только для некоммерческого тестирования.");
+ const info=el("p",null,size+" · EXE без подписи. Silero — только некоммерческое тестирование. Микрофон, чистая установка и длительная стабильность ещё не подтверждены.");
  const row=el("div","release-proof-row"),proof=el("details","fold"),summary=el("summary",null,"SHA-256");
  summary.append(el("span",null,"+"));
  proof.append(summary,el("code",null,dl.sha256));

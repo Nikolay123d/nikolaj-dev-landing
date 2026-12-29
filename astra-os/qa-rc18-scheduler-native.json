@@ -1,0 +1,17 @@
+{
+  "scope": "Installed native GTK/WebKit; actual encrypted synthetic profile; commands-only, no LLM/physical mic; app running",
+  "checks": [
+    "actual commands-mode local planner, seven real dates and genuine empty state",
+    "real date/time task persisted to encrypted profile through native RPC",
+    "week view uses actual task/date grouping",
+    "edit, done and reopen operate on stored task",
+    "independent Client restart reads same persisted task",
+    "explicit two-step delete works without creating hidden duplicates",
+    "actual command-generated due reminder displayed and acknowledged once on planner screen",
+    "planner fits resized 800x650",
+    "planner fits resized 720x600",
+    "planner fits resized 390x640",
+    "planner fits resized 320x480"
+  ],
+  "complete": true
+}

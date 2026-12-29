@@ -15,7 +15,7 @@
    const rc=file==="AstraOS-1.1.1-rc2-Windows-x64.exe"?"RC2":"RC1";
    build.textContent=preview?'Windows 1.1.1 '+rc+' · EXE · тест':({win:"Windows x64 · EXE",linux:"Ubuntu 24.04 · DEB"})[a.dataset.os]||
      (file.endsWith(".deb")?"Ubuntu · RC3 для Dot":file.includes("Chess")?"Шахматы · ZIP":"Исходники Linux · ZIP");
-   if(info)info.textContent=preview?'Windows '+rc+' — предварительная версия без цифровой подписи для некоммерческого тестирования. Файл загружается напрямую с GitHub без отправки события в счётчик сайта.':standardInfo;choice.hidden=preview||a.dataset.directOnly==='true'||!a.dataset.os||!!privateMode()||!window.fetch||!URL.createObjectURL||!window.ReadableStream;
+   if(info)info.textContent=preview?'Windows '+rc+' — предварительная версия без цифровой подписи. Silero CC BY-NC 4.0: только некоммерческое тестирование. Физический микрофон, чистая установка и длительная стабильность не подтверждены. Файл загружается напрямую с GitHub без отправки события в счётчик сайта.':standardInfo;choice.hidden=preview||a.dataset.directOnly==='true'||!a.dataset.os||!!privateMode()||!window.fetch||!URL.createObjectURL||!window.ReadableStream;
    modal.showModal();terms.focus();
  }
  // Delegate so release cards loaded from a manifest use the same gate.

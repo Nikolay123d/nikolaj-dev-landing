@@ -1,0 +1,22 @@
+[
+  {
+    "file": "app/web/tour-concept-browser.webp",
+    "sha256": "3a4c01a1e1e30f6387d85a7a655ab311350ddf304818343c13c4d48571f231c6",
+    "bytes": 35074
+  },
+  {
+    "file": "app/web/tour-concept-memory.webp",
+    "sha256": "0da8f64791d0de7f2098e8d34b83e98bc865e097b05b95eb491221c6961b2d64",
+    "bytes": 31624
+  },
+  {
+    "file": "app/web/tour-concept-models.webp",
+    "sha256": "f6194f1542d4b5c2e3314a80a8f15846222701db23a823f3cf220866e9b88168",
+    "bytes": 36836
+  },
+  {
+    "file": "app/web/tour-concept-voice.webp",
+    "sha256": "1cc0f0c668be77961ca04ab8f6fd77afe69e6ebde306ee7c1db0f731f802d9a4",
+    "bytes": 34950
+  }
+]

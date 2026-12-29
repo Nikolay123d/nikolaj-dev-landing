@@ -1,0 +1,127 @@
+{
+  "scope": "actual Vosk, synthetic RHVoice via virtual mic, no physical echo proof",
+  "total": 15,
+  "passed": 15,
+  "tests": [
+    {
+      "voice": "Aleksandr",
+      "text": "стоп",
+      "addressed_only": false,
+      "expected_stop": true,
+      "recognized": "астра стоп",
+      "passed": true
+    },
+    {
+      "voice": "Aleksandr",
+      "text": "астра стоп",
+      "addressed_only": true,
+      "expected_stop": true,
+      "recognized": "астра стоп",
+      "passed": true
+    },
+    {
+      "voice": "Aleksandr",
+      "text": "открой браузер",
+      "addressed_only": false,
+      "expected_stop": false,
+      "recognized": "",
+      "passed": true
+    },
+    {
+      "voice": "Aleksandr",
+      "text": "не стоп",
+      "addressed_only": false,
+      "expected_stop": false,
+      "recognized": "",
+      "passed": true
+    },
+    {
+      "voice": "Aleksandr",
+      "text": "стоп",
+      "addressed_only": true,
+      "expected_stop": false,
+      "recognized": "",
+      "passed": true
+    },
+    {
+      "voice": "Elena",
+      "text": "стоп",
+      "addressed_only": false,
+      "expected_stop": true,
+      "recognized": "астра стоп",
+      "passed": true
+    },
+    {
+      "voice": "Elena",
+      "text": "астра стоп",
+      "addressed_only": true,
+      "expected_stop": true,
+      "recognized": "астра стоп",
+      "passed": true
+    },
+    {
+      "voice": "Elena",
+      "text": "открой браузер",
+      "addressed_only": false,
+      "expected_stop": false,
+      "recognized": "",
+      "passed": true
+    },
+    {
+      "voice": "Elena",
+      "text": "не стоп",
+      "addressed_only": false,
+      "expected_stop": false,
+      "recognized": "",
+      "passed": true
+    },
+    {
+      "voice": "Elena",
+      "text": "стоп",
+      "addressed_only": true,
+      "expected_stop": false,
+      "recognized": "",
+      "passed": true
+    },
+    {
+      "voice": "Irina",
+      "text": "стоп",
+      "addressed_only": false,
+      "expected_stop": true,
+      "recognized": "астра стоп",
+      "passed": true
+    },
+    {
+      "voice": "Irina",
+      "text": "астра стоп",
+      "addressed_only": true,
+      "expected_stop": true,
+      "recognized": "астра стоп",
+      "passed": true
+    },
+    {
+      "voice": "Irina",
+      "text": "открой браузер",
+      "addressed_only": false,
+      "expected_stop": false,
+      "recognized": "",
+      "passed": true
+    },
+    {
+      "voice": "Irina",
+      "text": "не стоп",
+      "addressed_only": false,
+      "expected_stop": false,
+      "recognized": "",
+      "passed": true
+    },
+    {
+      "voice": "Irina",
+      "text": "стоп",
+      "addressed_only": true,
+      "expected_stop": false,
+      "recognized": "",
+      "passed": true
+    }
+  ]
+}

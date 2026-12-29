@@ -1,0 +1,26 @@
+{
+  "complete": true,
+  "checks": [
+    {
+      "check": "completed marker survives actual separate GTK process",
+      "status": "PASS",
+      "scope": "installed native UI"
+    },
+    {
+      "check": "setup name and stage survive independent restart",
+      "status": "PASS",
+      "scope": "installed native UI"
+    },
+    {
+      "check": "restart requires no automatic mic or model",
+      "status": "PASS",
+      "scope": "installed native UI"
+    },
+    {
+      "check": "training can be replayed after restart",
+      "status": "PASS",
+      "scope": "installed native UI"
+    }
+  ],
+  "limitations": "No physical microphone, no model, no network. Actual GTK panels, actual local TTS WAV; recognized stop intentionally injected."
+}

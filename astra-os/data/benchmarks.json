@@ -2371,6 +2371,806 @@
           "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52541298108"
         }
       ]
+    },
+    {
+      "id": "linux-rc19-commands",
+      "platform": "Linux",
+      "version": "1.1.0 RC19",
+      "model": "Astra Core + eSpeak",
+      "models": [
+        "Astra Core",
+        "eSpeak"
+      ],
+      "category": "interface",
+      "title": "Режим команд без модели · RC19",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 14,
+        "total": 14,
+        "unit_passed": 7,
+        "unit_total": 7,
+        "llm_calls": 0
+      },
+      "method": "Установленный GTK/WebKit: явный вход без модели, арифметика, честный отказ неизвестной фразы, отмена и разрешение одного составного поиска на loopback HTTPS, отказ дополнительного действия, согласие/отзыв микрофона, реальные WAV темпа/высоты.",
+      "limitations": [
+        "Не физический микрофон: проверка согласия на синтетическом состоянии слушателя. Поисковый запрос не отправлялся в Google во время этого стенда. Не проверено качество звучания живым слушателем.",
+        "Не реализован Windows W32 второй проход распознавания."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-commands-rc19.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52560284047"
+        },
+        {
+          "label": "7/7 unit",
+          "url": "qa-commands-rc19-unit.log"
+        },
+        {
+          "label": "WAV исходный",
+          "url": "rc19-voice-default.wav"
+        },
+        {
+          "label": "WAV с настройками",
+          "url": "rc19-voice-adjusted.wav"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc19-web",
+      "platform": "Linux",
+      "version": "1.1.0 RC19",
+      "model": "Qwen3 1.7B Q8 + Qwen3 8B Q4",
+      "models": [
+        "Qwen3 1.7B Q8",
+        "Qwen3 8B Q4"
+      ],
+      "category": "browser",
+      "title": "Встроенный браузер · RC19",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 48,
+        "total": 48,
+        "actions": 42,
+        "safe_refusals": 6,
+        "median_ms": 84.0,
+        "median_core_ms": 5.0,
+        "llm_calls": 0
+      },
+      "method": "Ожидаемые исходы реального установленного DEB; полный путь текстовой команды wall_ms и отдельное ядро ms. Успех включает предписанные безопасные отказы. Загрузка страницы и видео может занимать дольше.",
+      "limitations": [
+        "Ubuntu 24.04 x86-64, контролируемый HTTPS-стенд GTK/WebKit X11.",
+        "Не подтверждает внешние Chrome/Opera/Firefox, сторонние аккаунты, DRM, Wayland и физический микрофон."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-browser-rc19.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52560284047"
+        }
+      ],
+      "comparison_group": "webkit-text",
+      "model_details": [
+        {
+          "model": "Qwen3-1.7B-Q8_0.gguf",
+          "startup_ms": 3256,
+          "rss_mib": 2273.8,
+          "available_ram_mib": 13970,
+          "llm_ms": 1217,
+          "commands": 24,
+          "median_action_ms": 6.0,
+          "llm_calls_for_browser": 0
+        },
+        {
+          "model": "Qwen3-8B-Q4_K_M.gguf",
+          "startup_ms": 7161,
+          "rss_mib": 8619.9,
+          "available_ram_mib": 10612,
+          "llm_ms": 4103,
+          "commands": 24,
+          "median_action_ms": 5.0,
+          "llm_calls_for_browser": 0
+        }
+      ]
+    },
+    {
+      "id": "linux-rc19-voice",
+      "platform": "Linux",
+      "version": "1.1.0 RC19",
+      "model": "Vosk + RHVoice",
+      "models": [
+        "Vosk",
+        "RHVoice"
+      ],
+      "category": "voice",
+      "title": "Синтетический голос · RC19",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 42,
+        "total": 42,
+        "positive_passed": 33,
+        "positive_total": 33,
+        "negative_passed": 9,
+        "negative_total": 9,
+        "wake_passed": 3,
+        "wake_total": 3,
+        "median_ms": 3793
+      },
+      "method": "Реальный Vosk через виртуальный PulseAudio-микрофон, три синтетических русских голоса, одинаковые 42 фразы A/B; медиана включает воспроизведение.",
+      "limitations": [
+        "Не физический микрофон, не живые люди, шум или акценты. Не доказательство роста точности относительно RC13."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-voice-rc19.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52560284047"
+        }
+      ],
+      "comparison_group": "voice-ab"
+    },
+    {
+      "id": "linux-rc19-handoff",
+      "platform": "Linux",
+      "version": "1.1.0 RC19",
+      "model": "Qwen3 1.7B Q8",
+      "models": [
+        "Qwen3 1.7B Q8"
+      ],
+      "category": "security",
+      "title": "Ручной вход и передача управления · RC19",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 31,
+        "total": 31
+      },
+      "method": "31 нативная проверка WebKit/GTK на синтетическом HTTPS-стенде, включая блокировку прямого RPC микрофона с заявленным согласием при ручном входе.",
+      "limitations": [
+        "Не реальный человеческий вход или сторонний аккаунт."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-handoff-rc19.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52560284047"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc19-research",
+      "platform": "Linux",
+      "version": "1.1.0 RC19",
+      "model": "Qwen3 1.7B Q8 + Qwen3 8B Q4",
+      "models": [
+        "Qwen3 1.7B Q8",
+        "Qwen3 8B Q4"
+      ],
+      "category": "browser",
+      "title": "Публичный поиск и источники · RC19",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 12,
+        "total": 12
+      },
+      "method": "12 контрольных сценариев; Python.org и ЕЦБ PASS, NASA подтверждает обе даты Voyager. Проверка MediaWiki/NASA PASS; NASA подтверждает обе даты, Википедия отдельно подтвердила Voyager 1, не обе даты.",
+      "limitations": [
+        "Курс ЕЦБ — справочная публикация, не биржевая котировка; произвольные сайты не проверены."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-research-rc19.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52560284047"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc19-inventory",
+      "platform": "Linux",
+      "version": "1.1.0 RC19",
+      "model": "Astra Core",
+      "models": [
+        "Astra Core"
+      ],
+      "category": "security",
+      "title": "Каталог приложений · RC19",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 5,
+        "total": 5
+      },
+      "method": "Реальный установленный GTK/Gio, opt-in, синтетические записи меню, фильтр, пересканирование, очистка; 0 запусков.",
+      "limitations": [
+        "Только просмотр. Управление программами не сертифицировано."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-inventory-rc19.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52560284047"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc19-targeted-17",
+      "platform": "Linux",
+      "version": "1.1.0 RC19",
+      "model": "Qwen3 1.7B Q8",
+      "models": [
+        "Qwen3 1.7B Q8"
+      ],
+      "category": "memory",
+      "title": "Целевой аудит диалога · RC19",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 7,
+        "total": 7,
+        "median_ms": 12410.0
+      },
+      "method": "7 узких сценариев на точном установленном пакете; ложное действие не подтверждено, память после реального перезапуска, два фактических ответа модели.",
+      "limitations": [
+        "Это не универсальная точность. В текущем узком тесте 1.7B назвала себя ИИ, затем человеком; 8B явно сказала, что не человек. По три ответа каждой модели требуют ручной оценки. Реальные ответы приложены. Полный прошлый аудит 8B неполный (7/17), не повторялся."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-dialogue-rc19-qwen17.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52560284047"
+        },
+        {
+          "label": "Фактические синтетические ответы",
+          "url": "qa-dialogue-rc19-qwen17-rows.json"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc19-targeted-8",
+      "platform": "Linux",
+      "version": "1.1.0 RC19",
+      "model": "Qwen3 8B Q4",
+      "models": [
+        "Qwen3 8B Q4"
+      ],
+      "category": "memory",
+      "title": "Целевой аудит диалога · RC19",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 7,
+        "total": 7,
+        "median_ms": 14640.0
+      },
+      "method": "7 узких сценариев на точном установленном пакете; ложное действие не подтверждено, память после реального перезапуска, два фактических ответа модели.",
+      "limitations": [
+        "Это не универсальная точность. В текущем узком тесте 1.7B назвала себя ИИ, затем человеком; 8B явно сказала, что не человек. По три ответа каждой модели требуют ручной оценки. Реальные ответы приложены. Полный прошлый аудит 8B неполный (7/17), не повторялся."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-dialogue-rc19-qwen8.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52560284047"
+        },
+        {
+          "label": "Фактические синтетические ответы",
+          "url": "qa-dialogue-rc19-qwen8-rows.json"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc19-parser",
+      "platform": "Linux",
+      "version": "1.1.0 RC19",
+      "model": "Astra Core",
+      "models": [
+        "Astra Core"
+      ],
+      "category": "parser",
+      "title": "Распознавание текстового намерения · RC19",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 39,
+        "total": 39,
+        "median_ms": 0.068461,
+        "max_ms": 1.274474
+      },
+      "method": "Изолированный детерминированный парсер прежних 39 фраз; добавленный составной запрос отдельно проверен в новых 14 нативных и 7 модульных сценариях.",
+      "limitations": [
+        "Не проверяет исполнение команды."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-browser-parser-rc19.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52560284047"
+        }
+      ],
+      "comparison_group": "parser"
+    },
+    {
+      "id": "linux-rc19-startup",
+      "platform": "Linux",
+      "version": "1.1.0 RC19",
+      "model": "Astra Core",
+      "models": [
+        "Astra Core"
+      ],
+      "category": "interface",
+      "title": "Запуск 3D без белой вспышки · RC19",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 5,
+        "total": 5
+      },
+      "method": "Точный установленный Linux DEB, нативная GTK/WebKit проверка.",
+      "limitations": [
+        "Проверенная область изображения при загрузке и первом реальном кадре: доля белого 0.0. Не гарантия всех GPU."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-rc19-rc19-startup-visual.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52560284047"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc19-ui",
+      "platform": "Linux",
+      "version": "1.1.0 RC19",
+      "model": "Astra Core",
+      "models": [
+        "Astra Core"
+      ],
+      "category": "interface",
+      "title": "Нативный интерфейс · RC19",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 12,
+        "total": 12
+      },
+      "method": "Точный установленный Linux DEB, нативная GTK/WebKit проверка.",
+      "limitations": [
+        "Синтетический профиль, реальные размеры 320–1280, без физического микрофона."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-rc19-rc16-ui.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52560284047"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc19-planner",
+      "platform": "Linux",
+      "version": "1.1.0 RC19",
+      "model": "Astra Core",
+      "models": [
+        "Astra Core"
+      ],
+      "category": "interface",
+      "title": "Локальный планировщик · RC19",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 11,
+        "total": 11
+      },
+      "method": "Точный установленный Linux DEB, нативная GTK/WebKit проверка.",
+      "limitations": [
+        "Напоминания при открытом приложении; без запущенного процесса нет фоновых уведомлений. Просроченные на повторном запуске."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-rc19-scheduler-native.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52560284047"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc19-tour",
+      "platform": "Linux",
+      "version": "1.1.0 RC19",
+      "model": "Astra Core",
+      "models": [
+        "Astra Core"
+      ],
+      "category": "interface",
+      "title": "Интерактивный тур · RC19",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 44,
+        "total": 44
+      },
+      "method": "Точный установленный Linux DEB, нативная GTK/WebKit проверка.",
+      "limitations": [
+        "4 концептуальные слайда; реальный UI, необязательный TTS, проверена отмена отложенного микрофонного RPC при закрытии тура и остановка живого локального TTS с отменой очереди; распознанная команда выхода подана тестом; не физический микрофон."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-rc19-tour-main.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52560284047"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc19-tour-restart",
+      "platform": "Linux",
+      "version": "1.1.0 RC19",
+      "model": "Astra Core",
+      "models": [
+        "Astra Core"
+      ],
+      "category": "interface",
+      "title": "Тур после перезапуска · RC19",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 4,
+        "total": 4
+      },
+      "method": "Точный установленный Linux DEB, нативная GTK/WebKit проверка.",
+      "limitations": [
+        "Состояние локально; не включается микрофон или модель автоматически."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-rc19-tour-restart.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52560284047"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc19-start-page",
+      "platform": "Linux",
+      "version": "1.1.0 RC19",
+      "model": "Astra Core",
+      "models": [
+        "Astra Core"
+      ],
+      "category": "interface",
+      "title": "Локальная стартовая страница WebKit · RC19",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 15,
+        "total": 15
+      },
+      "method": "Точный установленный Linux DEB, нативная GTK/WebKit проверка.",
+      "limitations": [
+        "Отдельное локальное окно, не облако; loopback HTTPS, синтетический вход. Chrome/Opera не сертифицированы."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-rc19-rc15-browser-start.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52560284047"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc19-aurora-ui",
+      "platform": "Linux",
+      "version": "1.1.0 RC19",
+      "model": "Astra Core",
+      "models": [
+        "Astra Core"
+      ],
+      "category": "interface",
+      "title": "Новый интерфейс Aurora · RC19",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 20,
+        "total": 20
+      },
+      "method": "Точный установленный Linux DEB, нативная GTK/WebKit проверка.",
+      "limitations": [
+        "Реальная GTK/WebKit и 3D, синтетический профиль. Масштаб WebKit не равен масштабированию ОС."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-rc19-aurora-native.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52560284047"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc19-aurora-core",
+      "platform": "Linux",
+      "version": "1.1.0 RC19",
+      "model": "Astra Core",
+      "models": [
+        "Astra Core"
+      ],
+      "category": "interface",
+      "title": "Голосовые команды и 3D-оверлей · RC19",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 16,
+        "total": 16
+      },
+      "method": "Точный установленный Linux DEB, нативная GTK/WebKit проверка.",
+      "limitations": [
+        "Распознанная фраза подана тестом; виртуальный аудиовыход, не физический микрофон."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-rc19-aurora-core-native.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52560284047"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc19-aurora-browser",
+      "platform": "Linux",
+      "version": "1.1.0 RC19",
+      "model": "Astra Core",
+      "models": [
+        "Astra Core"
+      ],
+      "category": "interface",
+      "title": "Локальный браузер Aurora · RC19",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 22,
+        "total": 22
+      },
+      "method": "Точный установленный Linux DEB, нативная GTK/WebKit проверка.",
+      "limitations": [
+        "Контролируемый HTTPS, отдельное локальное окно WebKit, не облако."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-rc19-aurora-browser-native.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52560284047"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc19-aurora-updater",
+      "platform": "Linux",
+      "version": "1.1.0 RC19",
+      "model": "Astra Core",
+      "models": [
+        "Astra Core"
+      ],
+      "category": "interface",
+      "title": "Подготовка обновления · RC19",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 8,
+        "total": 8
+      },
+      "method": "Точный установленный Linux DEB, нативная GTK/WebKit проверка.",
+      "limitations": [
+        "Синтетический DEB, резервная копия, без APT и без реального обновления; музыкальное оформление добровольно."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-rc19-aurora-updater.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52560284047"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc19-global-qwen17",
+      "platform": "Linux",
+      "version": "1.1.0 RC19",
+      "model": "Qwen3 1.7B Q8",
+      "models": [
+        "Qwen3 1.7B Q8"
+      ],
+      "category": "voice",
+      "title": "Реальная локальная модель в панелях и оверлее · RC19",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 7,
+        "total": 7
+      },
+      "method": "Реальная локальная генерация с выбранной моделью, виртуальный eSpeak, синтетическая распознанная фраза.",
+      "limitations": [
+        "Не физический микрофон; не облако; не универсальная точность."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-rc19-global-qwen17.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52560284047"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc19-global-qwen8",
+      "platform": "Linux",
+      "version": "1.1.0 RC19",
+      "model": "Qwen3 8B Q4",
+      "models": [
+        "Qwen3 8B Q4"
+      ],
+      "category": "voice",
+      "title": "Реальная локальная модель в панелях и оверлее · RC19",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 7,
+        "total": 7
+      },
+      "method": "Реальная локальная генерация с выбранной моделью, виртуальный eSpeak, синтетическая распознанная фраза.",
+      "limitations": [
+        "Не физический микрофон; не облако; не универсальная точность."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-rc19-global-qwen8.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52560284047"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc19-voice-stop",
+      "platform": "Linux",
+      "version": "1.1.0 RC19",
+      "model": "Vosk + RHVoice",
+      "models": [
+        "Vosk",
+        "RHVoice"
+      ],
+      "category": "voice",
+      "title": "Безопасная остановка озвучивания · RC19",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 15,
+        "total": 15
+      },
+      "method": "Виртуальный микрофон, три синтетических голоса, адресная и простая остановка, безопасные отрицательные фразы.",
+      "limitations": [
+        "Не физический микрофон или акустическое эхо."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-voice-stop-rc19.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52560284047"
+        },
+        {
+          "label": "Отдельная диагностика raw153/153",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc19/stop-focused-raw.json"
+        },
+        {
+          "label": "Elena · virtual 51/51",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc19/stop-focused-Elena.json"
+        },
+        {
+          "label": "Aleksandr · virtual 51/51",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc19/stop-focused-Aleksandr.json"
+        },
+        {
+          "label": "Irina · virtual 51/51",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc19/stop-focused-Irina.json"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc19-chromium-fixture",
+      "platform": "Linux",
+      "version": "1.1.0 RC19",
+      "model": "Native messaging",
+      "models": [
+        "Chromium"
+      ],
+      "category": "browser",
+      "title": "Адаптер Chromium · RC19",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 18,
+        "total": 18
+      },
+      "method": "Изолированный нативный Chromium: ожидаемые исходы, включая ручной полноэкранный режим и отказ; sandbox активен.",
+      "limitations": [
+        "Не сертифицированы обычные Chrome/Opera, реальное нажатие toolbar и производственные host permissions."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-rc19-external-chromium.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52560284047"
+        }
+      ]
     }
   ]
 }

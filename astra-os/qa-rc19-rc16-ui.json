@@ -1,0 +1,54 @@
+{
+  "scope": "Installed native UI; synthetic explicit test name; actual 3D model, command-only deterministic arithmetic and offline browser; no physical mic, no LLM claim",
+  "checks": [
+    {
+      "check": "genuine existing 3D scene loaded, initial profile locked",
+      "status": "PASS"
+    },
+    {
+      "check": "actual explicit profile name, real welcome actions",
+      "status": "PASS"
+    },
+    {
+      "check": "planner only visible when actual module available",
+      "status": "PASS"
+    },
+    {
+      "check": "ordinary quick browser uses installed local start",
+      "status": "PASS"
+    },
+    {
+      "check": "actual core answer rendered, no model generation",
+      "status": "PASS"
+    },
+    {
+      "check": "actual stored profile record visible in memory",
+      "status": "PASS"
+    },
+    {
+      "check": "planner welcome action uses real integrated planner",
+      "status": "PASS"
+    },
+    {
+      "check": "responsive controls and aligned genuine avatar 1280",
+      "status": "PASS"
+    },
+    {
+      "check": "responsive controls and aligned genuine avatar 800",
+      "status": "PASS"
+    },
+    {
+      "check": "responsive controls and aligned genuine avatar 720",
+      "status": "PASS"
+    },
+    {
+      "check": "responsive controls and aligned genuine avatar 390",
+      "status": "PASS"
+    },
+    {
+      "check": "responsive controls and aligned genuine avatar 320",
+      "status": "PASS"
+    }
+  ],
+  "complete": true
+}

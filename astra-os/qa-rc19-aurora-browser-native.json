@@ -1,0 +1,94 @@
+{
+  "scope": "Installed native GTK/WebKit, actual user command entry, loopback HTTPS, no real external pages/browser/microphone",
+  "checks": [
+    {
+      "check": "explicit command profile",
+      "status": "PASS"
+    },
+    {
+      "check": "real local start page",
+      "status": "PASS"
+    },
+    {
+      "check": "packaged orbit image decoded",
+      "status": "PASS"
+    },
+    {
+      "check": "actual start viewport contains search and all four shortcuts without overlap",
+      "status": "PASS"
+    },
+    {
+      "check": "actual loopback GET replaces active start tab",
+      "status": "PASS"
+    },
+    {
+      "check": "explicit GET query",
+      "status": "PASS"
+    },
+    {
+      "check": "second explicit GET",
+      "status": "PASS"
+    },
+    {
+      "check": "back command and actual URI",
+      "status": "PASS"
+    },
+    {
+      "check": "forward command and actual URI",
+      "status": "PASS"
+    },
+    {
+      "check": "reload signal and actual request",
+      "status": "PASS"
+    },
+    {
+      "check": "scroll down native DOM",
+      "status": "PASS"
+    },
+    {
+      "check": "scroll top native DOM",
+      "status": "PASS"
+    },
+    {
+      "check": "native second tab",
+      "status": "PASS"
+    },
+    {
+      "check": "native previous tab",
+      "status": "PASS"
+    },
+    {
+      "check": "native ordinal tab",
+      "status": "PASS"
+    },
+    {
+      "check": "native close tab",
+      "status": "PASS"
+    },
+    {
+      "check": "actual authorized navigation activates seated work pose",
+      "status": "PASS"
+    },
+    {
+      "check": "verified completion restores standing 3D",
+      "status": "PASS"
+    },
+    {
+      "check": "native stop cancels in-flight navigation and no late success",
+      "status": "PASS"
+    },
+    {
+      "check": "manual takeover",
+      "status": "PASS"
+    },
+    {
+      "check": "protected resume without automation",
+      "status": "PASS"
+    },
+    {
+      "check": "protected history denied",
+      "status": "PASS"
+    }
+  ],
+  "complete": true
+}

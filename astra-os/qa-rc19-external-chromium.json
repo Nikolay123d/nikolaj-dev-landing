@@ -1,0 +1,145 @@
+{
+  "passed": true,
+  "version": "151.0.7922.34",
+  "fixture_only": true,
+  "production_host_permissions": false,
+  "physical_toolbar_grant": "NOT_TESTED",
+  "actual_native_messaging": true,
+  "actual_extension_scripting": true,
+  "rows": [
+    {
+      "op": "setup_handshake",
+      "status": "PASS",
+      "actual_native_messaging": true,
+      "identity": "cjhdchnmlhipmjfhhgjjdiijklpdplhc",
+      "browser": "chromium",
+      "version": "0.3.0",
+      "challenge_present": true,
+      "page_grant": false
+    },
+    {
+      "op": "find_button",
+      "arg": "Open menu",
+      "status": "found",
+      "url": "https://www.google.com/",
+      "fixture": true
+    },
+    {
+      "op": "find_field",
+      "arg": "",
+      "status": "found",
+      "url": "https://www.google.com/",
+      "fixture": true
+    },
+    {
+      "op": "focus_field",
+      "arg": null,
+      "status": "focused",
+      "url": "https://www.google.com/",
+      "fixture": true
+    },
+    {
+      "op": "fill_search",
+      "arg": "фильм ужасов",
+      "status": "filled",
+      "url": "https://www.google.com/",
+      "fixture": true
+    },
+    {
+      "op": "click",
+      "arg": "Open menu",
+      "status": "clicked",
+      "url": "https://www.google.com/",
+      "fixture": true
+    },
+    {
+      "op": "click",
+      "arg": "Delete account",
+      "status": "unsupported",
+      "fixture": true,
+      "guard_only": true
+    },
+    {
+      "op": "find_button",
+      "arg": "Open menu",
+      "status": "protected",
+      "fixture": true,
+      "guard_only": true
+    },
+    {
+      "op": "search",
+      "arg": "фильм ужасов",
+      "status": "search_loaded",
+      "url": "https://www.google.com/",
+      "fixture": true
+    },
+    {
+      "op": "play",
+      "arg": null,
+      "status": "play",
+      "url": "https://www.youtube.com/watch?v=fixture0001",
+      "fixture": true
+    },
+    {
+      "op": "pause",
+      "arg": null,
+      "status": "pause",
+      "url": "https://www.youtube.com/watch?v=fixture0001",
+      "fixture": true
+    },
+    {
+      "op": "volume",
+      "arg": 70,
+      "status": "volume",
+      "url": "https://www.youtube.com/watch?v=fixture0001",
+      "fixture": true
+    },
+    {
+      "op": "volume_delta",
+      "arg": -20,
+      "status": "volume",
+      "url": "https://www.youtube.com/watch?v=fixture0001",
+      "fixture": true
+    },
+    {
+      "op": "unmute",
+      "arg": null,
+      "status": "unmute",
+      "url": "https://www.youtube.com/watch?v=fixture0001",
+      "fixture": true
+    },
+    {
+      "op": "mute",
+      "arg": null,
+      "status": "mute",
+      "url": "https://www.youtube.com/watch?v=fixture0001",
+      "fixture": true
+    },
+    {
+      "op": "fullscreen",
+      "arg": null,
+      "status": "manual",
+      "url": "https://www.youtube.com/watch?v=fixture0001",
+      "fixture": true
+    },
+    {
+      "op": "session",
+      "status": "PASS",
+      "fixture": true,
+      "physical_toolbar_grant": "NOT_TESTED",
+      "actual_worker": true,
+      "persistent_native_port": true,
+      "manual_click_search_required": true,
+      "revocation": true,
+      "navigation_lock": true,
+      "private_cue_lock": true
+    },
+    {
+      "op": "play",
+      "arg": null,
+      "status": "protected",
+      "fixture": true,
+      "guard_only": true
+    }
+  ]
+}

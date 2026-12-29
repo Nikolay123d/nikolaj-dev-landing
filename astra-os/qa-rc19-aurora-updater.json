@@ -1,0 +1,39 @@
+{
+  "complete": true,
+  "checks": [
+    {
+      "check": "native GUI starts without music or install command",
+      "status": "PASS"
+    },
+    {
+      "check": "actual bundled concept WebP is decoded into visible GTK pixbuf",
+      "status": "PASS"
+    },
+    {
+      "check": "second genuinely different bundled concept frame visibly rendered",
+      "status": "PASS"
+    },
+    {
+      "check": "optional original OGG actually plays to virtual sink",
+      "status": "PASS"
+    },
+    {
+      "check": "music stops when switched off",
+      "status": "PASS"
+    },
+    {
+      "check": "honest readable waiting status without fake completion percent",
+      "status": "PASS"
+    },
+    {
+      "check": "native prepare verifies payload and creates backup; no automatic APT",
+      "status": "PASS"
+    },
+    {
+      "check": "actual backup excludes model weights and preserves local profile",
+      "status": "PASS"
+    }
+  ],
+  "error": "",
+  "limitations": "Synthetic newer DEB and profile; real native GTK/GStreamer virtual sink; no APT execution or update performed."
+}

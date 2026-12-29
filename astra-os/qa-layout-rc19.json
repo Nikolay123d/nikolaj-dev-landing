@@ -1,0 +1,436 @@
+{
+  "scope": "synthetic native chat layout only; no model/auth test",
+  "real_3d_scene_loaded": true,
+  "checks": [
+    {
+      "width": 1280,
+      "height": 800,
+      "bodyOverflow": 0,
+      "composer": {
+        "x": 246.125,
+        "y": 692.625,
+        "w": 663.53125,
+        "h": 82.375,
+        "right": 909.65625,
+        "bottom": 775
+      },
+      "draft": {
+        "x": 257.125,
+        "y": 702.625,
+        "w": 360.53125,
+        "h": 62.375,
+        "right": 617.65625,
+        "bottom": 765
+      },
+      "submit": {
+        "x": 853.65625,
+        "y": 714.3125,
+        "w": 45,
+        "h": 39,
+        "right": 898.65625,
+        "bottom": 753.3125
+      },
+      "messages": {
+        "x": 246.125,
+        "y": 119,
+        "w": 663.53125,
+        "h": 494.625,
+        "right": 909.65625,
+        "bottom": 613.625
+      },
+      "article": {
+        "x": 230.125,
+        "y": 61,
+        "width": 695.53125,
+        "height": 730,
+        "top": 61,
+        "right": 925.65625,
+        "bottom": 791,
+        "left": 230.125
+      },
+      "nav": {
+        "x": 9,
+        "y": 61,
+        "width": 211.125,
+        "height": 730,
+        "top": 61,
+        "right": 220.125,
+        "bottom": 791,
+        "left": 9
+      },
+      "aside": {
+        "x": 935.65625,
+        "y": 61,
+        "width": 335.328125,
+        "height": 730,
+        "top": 61,
+        "right": 1270.984375,
+        "bottom": 791,
+        "left": 935.65625
+      },
+      "avatar": {
+        "x": 946.65625,
+        "y": 115,
+        "w": 313.328125,
+        "h": 429,
+        "right": 1259.984375,
+        "bottom": 544
+      },
+      "anchor": {
+        "x": 946.65625,
+        "y": 115,
+        "w": 313.328125,
+        "h": 429,
+        "right": 1259.984375,
+        "bottom": 544
+      },
+      "micName": "Включить или выключить микрофон",
+      "localBrowser": "Встроенный браузер",
+      "stopIdle": true
+    },
+    {
+      "width": 800,
+      "height": 650,
+      "bodyOverflow": 0,
+      "composer": {
+        "x": 159.53125,
+        "y": 491,
+        "w": 404.71875,
+        "h": 139,
+        "right": 564.25,
+        "bottom": 630
+      },
+      "draft": {
+        "x": 173.53125,
+        "y": 503,
+        "w": 376.71875,
+        "h": 56.375,
+        "right": 550.25,
+        "bottom": 559.375
+      },
+      "submit": {
+        "x": 423.890625,
+        "y": 576.5,
+        "w": 45,
+        "h": 39,
+        "right": 468.890625,
+        "bottom": 615.5
+      },
+      "messages": {
+        "x": 159.53125,
+        "y": 114,
+        "w": 404.71875,
+        "h": 277,
+        "right": 564.25,
+        "bottom": 391
+      },
+      "article": {
+        "x": 148.53125,
+        "y": 61,
+        "width": 426.71875,
+        "height": 580,
+        "top": 61,
+        "right": 575.25,
+        "bottom": 641,
+        "left": 148.53125
+      },
+      "nav": {
+        "x": 9,
+        "y": 61,
+        "width": 129.53125,
+        "height": 580,
+        "top": 61,
+        "right": 138.53125,
+        "bottom": 641,
+        "left": 9
+      },
+      "aside": {
+        "x": 585.25,
+        "y": 61,
+        "width": 205.75,
+        "height": 580,
+        "top": 61,
+        "right": 791,
+        "bottom": 641,
+        "left": 585.25
+      },
+      "avatar": {
+        "x": 594.25,
+        "y": 104,
+        "w": 187.75,
+        "h": 344,
+        "right": 782,
+        "bottom": 448
+      },
+      "anchor": {
+        "x": 594.25,
+        "y": 104,
+        "w": 187.75,
+        "h": 344,
+        "right": 782,
+        "bottom": 448
+      },
+      "micName": "Включить или выключить микрофон",
+      "localBrowser": "Встроенный браузер",
+      "stopIdle": true
+    },
+    {
+      "width": 720,
+      "height": 600,
+      "bodyOverflow": 0,
+      "composer": {
+        "x": 9,
+        "y": 349,
+        "w": 702,
+        "h": 134,
+        "right": 711,
+        "bottom": 483
+      },
+      "draft": {
+        "x": 23,
+        "y": 361,
+        "w": 674,
+        "h": 50.59375,
+        "right": 697,
+        "bottom": 411.59375
+      },
+      "submit": {
+        "x": 422,
+        "y": 429.5,
+        "w": 45,
+        "h": 39,
+        "right": 467,
+        "bottom": 468.5
+      },
+      "messages": {
+        "x": 9,
+        "y": 162,
+        "w": 702,
+        "h": 117,
+        "right": 711,
+        "bottom": 279
+      },
+      "article": {
+        "x": 0,
+        "y": 120,
+        "width": 720,
+        "height": 372,
+        "top": 120,
+        "right": 720,
+        "bottom": 492,
+        "left": 0
+      },
+      "nav": {
+        "x": 0,
+        "y": 52,
+        "width": 720,
+        "height": 68,
+        "top": 52,
+        "right": 720,
+        "bottom": 120,
+        "left": 0
+      },
+      "aside": {
+        "x": 0,
+        "y": 492,
+        "width": 720,
+        "height": 108,
+        "top": 492,
+        "right": 720,
+        "bottom": 600,
+        "left": 0
+      },
+      "avatar": {
+        "x": 95,
+        "y": 500,
+        "w": 78,
+        "h": 92,
+        "right": 173,
+        "bottom": 592
+      },
+      "anchor": {
+        "x": 95,
+        "y": 500,
+        "w": 78,
+        "h": 92,
+        "right": 173,
+        "bottom": 592
+      },
+      "micName": "Включить или выключить микрофон",
+      "localBrowser": "Встроенный браузер",
+      "stopIdle": true
+    },
+    {
+      "width": 390,
+      "height": 640,
+      "bodyOverflow": 0,
+      "composer": {
+        "x": 7,
+        "y": 443,
+        "w": 376,
+        "h": 104,
+        "right": 383,
+        "bottom": 547
+      },
+      "draft": {
+        "x": 16,
+        "y": 450,
+        "w": 358,
+        "h": 44,
+        "right": 374,
+        "bottom": 494
+      },
+      "submit": {
+        "x": 340,
+        "y": 505,
+        "w": 34,
+        "h": 30,
+        "right": 374,
+        "bottom": 535
+      },
+      "messages": {
+        "x": 7,
+        "y": 157,
+        "w": 376,
+        "h": 220,
+        "right": 383,
+        "bottom": 377
+      },
+      "article": {
+        "x": 0,
+        "y": 120,
+        "width": 390,
+        "height": 434,
+        "top": 120,
+        "right": 390,
+        "bottom": 554,
+        "left": 0
+      },
+      "nav": {
+        "x": 0,
+        "y": 52,
+        "width": 390,
+        "height": 68,
+        "top": 52,
+        "right": 390,
+        "bottom": 120,
+        "left": 0
+      },
+      "aside": {
+        "x": 0,
+        "y": 554,
+        "width": 390,
+        "height": 86,
+        "top": 554,
+        "right": 390,
+        "bottom": 640,
+        "left": 0
+      },
+      "avatar": {
+        "x": 95,
+        "y": 561,
+        "w": 62,
+        "h": 72,
+        "right": 157,
+        "bottom": 633
+      },
+      "anchor": {
+        "x": 95,
+        "y": 561,
+        "w": 62,
+        "h": 72,
+        "right": 157,
+        "bottom": 633
+      },
+      "micName": "Включить или выключить микрофон",
+      "localBrowser": "Встроенный браузер",
+      "stopIdle": true
+    },
+    {
+      "width": 320,
+      "height": 480,
+      "bodyOverflow": 0,
+      "composer": {
+        "x": 7,
+        "y": 283,
+        "w": 306,
+        "h": 104,
+        "right": 313,
+        "bottom": 387
+      },
+      "draft": {
+        "x": 16,
+        "y": 290,
+        "w": 288,
+        "h": 44,
+        "right": 304,
+        "bottom": 334
+      },
+      "submit": {
+        "x": 270,
+        "y": 345,
+        "w": 34,
+        "h": 30,
+        "right": 304,
+        "bottom": 375
+      },
+      "messages": {
+        "x": 7,
+        "y": 157,
+        "w": 306,
+        "h": 60,
+        "right": 313,
+        "bottom": 217
+      },
+      "article": {
+        "x": 0,
+        "y": 120,
+        "width": 320,
+        "height": 274,
+        "top": 120,
+        "right": 320,
+        "bottom": 394,
+        "left": 0
+      },
+      "nav": {
+        "x": 0,
+        "y": 52,
+        "width": 320,
+        "height": 68,
+        "top": 52,
+        "right": 320,
+        "bottom": 120,
+        "left": 0
+      },
+      "aside": {
+        "x": 0,
+        "y": 394,
+        "width": 320,
+        "height": 86,
+        "top": 394,
+        "right": 320,
+        "bottom": 480,
+        "left": 0
+      },
+      "avatar": {
+        "x": 95,
+        "y": 401,
+        "w": 62,
+        "h": 72,
+        "right": 157,
+        "bottom": 473
+      },
+      "anchor": {
+        "x": 95,
+        "y": 401,
+        "w": 62,
+        "h": 72,
+        "right": 157,
+        "bottom": 473
+      },
+      "micName": "Включить или выключить микрофон",
+      "localBrowser": "Встроенный браузер",
+      "stopIdle": true
+    }
+  ]
+}

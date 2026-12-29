@@ -1,0 +1,71 @@
+{
+  "scope": "Installed native GTK/WebKit, real original GLB, actual virtual sink espeak playback; synthetic recognized phrases, no physical mic, no model, no real external sites",
+  "checks": [
+    {
+      "check": "models tab does not seat the 3D avatar",
+      "status": "PASS"
+    },
+    {
+      "check": "voice command works while inline models panel remains selected",
+      "status": "PASS"
+    },
+    {
+      "check": "voice command works while inline memory panel remains selected",
+      "status": "PASS"
+    },
+    {
+      "check": "voice command works while planner remains selected",
+      "status": "PASS"
+    },
+    {
+      "check": "single native listener remains active across all nonmodal pages",
+      "status": "PASS"
+    },
+    {
+      "check": "ordinary voice not dispatched in actual modal",
+      "status": "PASS"
+    },
+    {
+      "check": "no automatic overlay before explicit opt-in",
+      "status": "PASS"
+    },
+    {
+      "check": "actual native 3D overlay shown on minimized window only after opt-in",
+      "status": "PASS"
+    },
+    {
+      "check": "authorized voice command completes while main GTK window is minimized",
+      "status": "PASS"
+    },
+    {
+      "check": "restoring main window does not duplicate microphone listener",
+      "status": "PASS"
+    },
+    {
+      "check": "closing real desktop overlay releases native mic",
+      "status": "PASS"
+    },
+    {
+      "check": "normal speech uses real native TTS and standing avatar",
+      "status": "PASS"
+    },
+    {
+      "check": "ordinary command during TTS is not dispatched",
+      "status": "PASS"
+    },
+    {
+      "check": "bare stop terminates live speech and releases microphone",
+      "status": "PASS"
+    },
+    {
+      "check": "addressed stop terminates live speech and releases microphone",
+      "status": "PASS"
+    },
+    {
+      "check": "main loop shutdown rejects delayed native mic opt-in",
+      "status": "PASS"
+    }
+  ],
+  "complete": true,
+  "error": ""
+}

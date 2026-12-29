@@ -2,6 +2,34 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "rc14-command-mode",
+      "title": "Команды без модели",
+      "category": "product",
+      "categoryLabel": "Приложение",
+      "summary": "Режим разрешённых команд работает без загрузки модели или API-ключа.",
+      "description": "Режим разрешённых команд работает без загрузки модели или API-ключа.",
+      "details": [
+        "Linux RC14: 14/14 нативных проверок режима команд, 7/7 модульных.",
+        "Составное открытие WebKit и поиск требуют подтверждения. Нативный контрольный сценарий не проверял произвольный Google или внешний Chrome/Opera.",
+        "Микрофон: отдельное согласие, проверка виртуального состояния, физическое устройство не проверено."
+      ],
+      "platform": "Ubuntu 24.04 · Linux RC14",
+      "status": "verified",
+      "statusLabel": "Проверено в стенде",
+      "evidence": [
+        {
+          "label": "Нативные проверки RC14",
+          "url": "qa-commands-rc14.json"
+        }
+      ],
+      "source": [
+        {
+          "label": "Официальный RC14",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.0-linux-rc14"
+        }
+      ]
+    },
+    {
       "id": "persona",
       "title": "Твой характер, твоя Астра",
       "category": "persona",
@@ -272,8 +300,8 @@
       "title": "Внешние браузеры: в разработке",
       "category": "browser",
       "categoryLabel": "Браузер и поиск",
-      "summary": "Отдельный эксперимент для Chrome, Opera и взаимодействия с приложениями; не функция публичной RC13.",
-      "description": "Отдельный эксперимент для Chrome, Opera и взаимодействия с приложениями; не функция публичной RC13.",
+      "summary": "Отдельный эксперимент для Chrome, Opera и взаимодействия с приложениями; не функция публичной RC14.",
+      "description": "Отдельный эксперимент для Chrome, Opera и взаимодействия с приложениями; не функция публичной RC14.",
       "details": [
         "RC12: экспериментальные проверки Chromium в стенде; это не подтверждение работы настоящих Chrome Stable и Opera Stable на компьютере пользователя.",
         "RC13 не включает экспериментальное управление внешними браузерами и окнами; их реальная приёмка отдельно не завершена.",
@@ -645,20 +673,20 @@
       "title": "Скачать, проверить, обновить",
       "category": "product",
       "categoryLabel": "Приложение",
-      "summary": "Windows beta и установленный Linux RC13 остаются отдельными сборками.",
-      "description": "Windows beta и установленный Linux RC13 остаются отдельными сборками.",
+      "summary": "Windows beta и установленный Linux RC14 остаются отдельными сборками.",
+      "description": "Windows beta и установленный Linux RC14 остаются отдельными сборками.",
       "details": [
         "Windows x64: EXE пока без цифровой подписи, возможен WebView2; сверяйте SHA-256. Для обновления закройте Астру и запустите скачанный установщик.",
         "Ubuntu 24.04 amd64: DEB, графическая сессия X11, Universe и системная связка ключей; установите через apt.",
-        "Полные Linux-исходники и предыдущие релизы доступны отдельно. RC13 — текущая проверенная Linux RC; внешние браузеры остаются экспериментом RC12."
+        "RC14 — текущая Linux RC. Windows 1.1.1 RC1 — отдельный неподписанный тестовый выпуск, некоммерческое тестирование; основная beta сохранена."
       ],
-      "platform": "Linux RC13 · Windows beta",
+      "platform": "Linux RC14 · Windows beta",
       "status": "available",
       "statusLabel": "Доступно в указанной сборке",
       "evidence": [
         {
           "label": "Linux Release",
-          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.0-linux-rc13"
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.0-linux-rc14"
         },
         {
           "label": "Windows beta",
@@ -676,7 +704,7 @@
       "source": [
         {
           "label": "Linux Release",
-          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.0-linux-rc13"
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.0-linux-rc14"
         },
         {
           "label": "Windows beta",

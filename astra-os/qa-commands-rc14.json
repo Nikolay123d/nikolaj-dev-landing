@@ -1,0 +1,76 @@
+{
+  "scope": "Installed GTK/WebKit, real espeak WAV, no physical mic, no model inference, loopback HTTPS fixture only",
+  "checks": [
+    {
+      "check": "initial profile and microphone locked",
+      "status": "PASS",
+      "scope": "native"
+    },
+    {
+      "check": "declined commands leaves gate locked",
+      "status": "PASS",
+      "scope": "native"
+    },
+    {
+      "check": "default real espeak WAV",
+      "status": "PASS",
+      "scope": "native"
+    },
+    {
+      "check": "command mode started no model, no mic, no persisted mode",
+      "status": "PASS",
+      "scope": "native"
+    },
+    {
+      "check": "deterministic arithmetic via actual UI",
+      "status": "PASS",
+      "scope": "native"
+    },
+    {
+      "check": "unrecognized prompt has honest no-model notice",
+      "status": "PASS",
+      "scope": "native"
+    },
+    {
+      "check": "declined compound search makes zero HTTPS fixture queries",
+      "status": "PASS",
+      "scope": "native"
+    },
+    {
+      "check": "accepted search makes exactly one fixture query; no model",
+      "status": "PASS",
+      "scope": "native"
+    },
+    {
+      "check": "compound extra action refused",
+      "status": "PASS",
+      "scope": "native"
+    },
+    {
+      "check": "microphone consent decline",
+      "status": "PASS",
+      "scope": "native"
+    },
+    {
+      "check": "microphone consent permits local listener state",
+      "status": "PASS",
+      "scope": "native"
+    },
+    {
+      "check": "typed exact stop revokes consent",
+      "status": "PASS",
+      "scope": "native"
+    },
+    {
+      "check": "reopening mic requires new consent",
+      "status": "PASS",
+      "scope": "native"
+    },
+    {
+      "check": "changed settings use actual native TTS",
+      "status": "PASS",
+      "scope": "native"
+    }
+  ],
+  "complete": true
+}

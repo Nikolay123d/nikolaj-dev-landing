@@ -1,0 +1,30 @@
+{
+  "scope": "targeted RC13 installed GTK/client/local model: no-action browser honesty, narrow persona identity, synthetic correction and process-restart memory. Not the full dialogue suite or proof of general quality; no cloud fallback or browser research.",
+  "phases": [
+    {
+      "model": "Qwen3-1.7B-Q8_0.gguf",
+      "phase": "conversation",
+      "exit_code": 0,
+      "sha256": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+      "artifact": "dialogue-Qwen3-1.7B-Q8_0-conversation.json"
+    },
+    {
+      "model": "Qwen3-1.7B-Q8_0.gguf",
+      "phase": "restart",
+      "exit_code": 0,
+      "sha256": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+      "artifact": "dialogue-Qwen3-1.7B-Q8_0-restart.json"
+    }
+  ],
+  "results": {
+    "Qwen3-1.7B-Q8_0.gguf": {
+      "rows": 7,
+      "objective_pass": 7,
+      "objective_fail": 0,
+      "actual_llm_turns": 2,
+      "manual_review_pending": 3,
+      "median_wall_ms": 6471.5,
+      "median_ttft_ms": 4692.5
+    }
+  }
+}

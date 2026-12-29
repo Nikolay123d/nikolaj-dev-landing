@@ -1,0 +1,107 @@
+{
+  "scope": "installed GTK UI and native host, fixture model-ready state and no physical mic; actual TTS WAV and native X11 movement; live weather separate",
+  "checks": [
+    {
+      "check": "initial microphone and profile locked",
+      "status": "PASS",
+      "scope": "native"
+    },
+    {
+      "check": "welcome uses actual espeak-ng and creates nonzero Russian WAV",
+      "status": "PASS",
+      "scope": "native"
+    },
+    {
+      "check": "welcome does not start microphone",
+      "status": "PASS",
+      "scope": "native"
+    },
+    {
+      "check": "welcome contains wake phrase and command guidance",
+      "status": "PASS",
+      "scope": "native"
+    },
+    {
+      "check": "reopening same UI does not repeat welcome",
+      "status": "PASS",
+      "scope": "native"
+    },
+    {
+      "check": "voice mute does not spawn another TTS process",
+      "status": "PASS",
+      "scope": "native"
+    },
+    {
+      "check": "command guide works without model inference or speech",
+      "status": "PASS",
+      "scope": "native"
+    },
+    {
+      "check": "spoken/typed prefilled city is shown explicitly; no fabricated result on missing match",
+      "status": "PASS",
+      "scope": "native + fixture API"
+    },
+    {
+      "check": "native weather dialog cancellation sends zero requests",
+      "status": "PASS",
+      "scope": "native"
+    },
+    {
+      "check": "native dialog acceptance renders fixture today and tomorrow",
+      "status": "PASS",
+      "scope": "native + fixture API"
+    },
+    {
+      "check": "city-only geocoding and forecast receives coordinates, not profile",
+      "status": "PASS",
+      "scope": "fixture API"
+    },
+    {
+      "check": "no profile or persistent memory changed",
+      "status": "PASS",
+      "scope": "native + fixture API"
+    },
+    {
+      "check": "declined consent leaves mic off and overlay movement disabled",
+      "status": "PASS",
+      "scope": "native"
+    },
+    {
+      "check": "opt-in enables native patrol overlay and local listener state",
+      "status": "PASS",
+      "scope": "native X11 + synthetic audio input"
+    },
+    {
+      "check": "patrol waits before scheduled approach",
+      "status": "PASS",
+      "scope": "native"
+    },
+    {
+      "check": "actual GTK window moves toward local cursor without leaving work area",
+      "status": "PASS",
+      "scope": "native X11, accelerated schedule"
+    },
+    {
+      "check": "native patrol stops while app busy",
+      "status": "PASS",
+      "scope": "native"
+    },
+    {
+      "check": "entering native manual mode succeeds",
+      "status": "PASS",
+      "scope": "native"
+    },
+    {
+      "check": "native manual ownership pauses mic and movement",
+      "status": "PASS",
+      "scope": "native"
+    },
+    {
+      "check": "no added speech while muted or in manual mode",
+      "status": "PASS",
+      "scope": "native"
+    }
+  ],
+  "live_weather": "PASS",
+  "complete": true
+}

@@ -1,0 +1,18 @@
+{
+  "scope": "installed app, synthetic test profile, actual local model, 3D; browser separate, no personal data",
+  "model": "Qwen3-1.7B-Q8_0.gguf",
+  "checks": [
+    "actual local chat submitted; result rendered",
+    "models inline view + real 3D dock",
+    "real local model discovery rendered",
+    "persona inline view + real 3D dock",
+    "style and answer length saved by real profile RPC",
+    "memory inline view + real 3D dock",
+    "real saved memory search filters and restores records",
+    "browser route opens real separate GTK WebKit window",
+    "chat controls fit resized 800x650",
+    "chat controls fit resized 720x600",
+    "chat controls fit resized 390x640",
+    "chat controls fit resized 320x480"
+  ]
+}

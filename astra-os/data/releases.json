@@ -64,12 +64,83 @@
       ]
     },
     {
-      "id": "linux-rc13",
+      "id": "linux-rc14",
       "platform": "Linux",
-      "version": "1.1.0 RC13",
+      "version": "1.1.0 RC14",
       "status": "published",
       "status_label": "ОПУБЛИКОВАН · RC",
       "current": true,
+      "arch": "amd64",
+      "os": "Ubuntu 24.04 / X11",
+      "published_at": "2026-12-29T13:31:01Z",
+      "download": {
+        "url": "downloads/astra-os_1.1.0~rc14_amd64.deb",
+        "filename": "astra-os_1.1.0~rc14_amd64.deb",
+        "size_bytes": 64401260,
+        "sha256": "ecd0b2d4099960680b80b7271fc17209aed75a2b17962d3ab3e9867beefeaea3",
+        "sha256_url": "downloads/astra-os_1.1.0~rc14_amd64.deb.sha256",
+        "github_url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc14/astra-os_1.1.0.rc14_amd64.deb"
+      },
+      "source": {
+        "url": "downloads/AstraOS-Dot-Linux-1.1.0-rc14.zip",
+        "filename": "AstraOS-Dot-Linux-1.1.0-rc14.zip",
+        "size_bytes": 81377534,
+        "sha256": "d5d2a549065b18790d61c7e0203a1fb6a1370b0fbe4e6a3d8747157370c3b5f7",
+        "sha256_url": "downloads/AstraOS-Dot-Linux-1.1.0-rc14.zip.sha256",
+        "github_url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc14/AstraOS-Dot-Linux-1.1.0-rc14.zip"
+      },
+      "evidence": [
+        {
+          "label": "Официальный RC14",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.0-linux-rc14"
+        },
+        {
+          "label": "Native CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52529035967"
+        },
+        {
+          "label": "Новые проверки команд · 14/14",
+          "url": "qa-commands-rc14.json"
+        },
+        {
+          "label": "Нативный архив доказательств",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc14/AstraOS-RC14-Native-Evidence.zip"
+        },
+        {
+          "label": "Границы проверки",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc14/RELEASE-SCOPE.md"
+        },
+        {
+          "label": "Контрольные суммы",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc14/SHA256SUMS.txt"
+        },
+        {
+          "label": "Исходники голосовых тестов",
+          "url": "qa-voice-rc14.json"
+        },
+        {
+          "label": "Целевой аудит 1.7B",
+          "url": "qa-dialogue-rc14-qwen17.json"
+        },
+        {
+          "label": "Целевой аудит 8B",
+          "url": "qa-dialogue-rc14-qwen8.json"
+        }
+      ],
+      "notes": [
+        "Текущий экспериментальный Linux RC14. Режим команд без модели и API-ключа, отдельное согласие на микрофон, составная команда открытия WebKit и поиска с подтверждением, темп и высота локального eSpeak.",
+        "14/14 нативных проверок нового режима, 7/7 модульных; повторены прежние WebKit, безопасность передачи управления, синтетическая голосовая серия, публичные источники, погода и каталог только для просмотра.",
+        "Не подтверждены физический микрофон, реальные аккаунты, сторонние Chrome/Opera, управление рабочим столом, Wayland, DRM, Windows или Groq. Синтетическая озвучка — не измерение физической разборчивости. Нет Silero/W32 второго прохода.",
+        "Целевые 7/7 на каждой модели не означают общую точность: Qwen3 1.7B всё ещё противоречиво описывает свою личность. Полная предыдущая серия 8B прервана после 7/17."
+      ]
+    },
+    {
+      "id": "linux-rc13",
+      "platform": "Linux",
+      "version": "1.1.0 RC13",
+      "status": "archived",
+      "status_label": "АРХИВ · RC",
+      "current": false,
       "arch": "amd64",
       "os": "Ubuntu 24.04 / X11",
       "published_at": "2026-12-29",
@@ -112,7 +183,7 @@
         }
       ],
       "notes": [
-        "Текущая проверенная Linux RC; отдельная экспериментальная сборка.",
+        "Предыдущая проверенная Linux RC; сохранена в архиве.",
         "Проверенный встроенный WebKit, публичные источники Python.org/ЕЦБ/MediaWiki+NASA, каталог приложений только для просмотра, целевое исправление честности действий.",
         "Внешние Chrome/Opera, управление окнами, физический микрофон и Windows не подтверждены этим выпуском. Полный разговорный аудит 8B неполный."
       ]

@@ -39,7 +39,7 @@ for name in ['index.html','benchmarks/index.html']:
 def walk(x):
  if isinstance(x,dict):
   for key,val in x.items():
-   if key in ['url','href','image','src','github_url','sha256_url','link'] and isinstance(val,str):check(root/'index.html',val)
+   if key in ['url','href','image','src','github_url','sha256_url','link','thumbnail','preview'] and isinstance(val,str):check(root/'index.html',val)
    else:walk(val)
  elif isinstance(x,list):
   for item in x:walk(item)

@@ -74,11 +74,14 @@ jobs:
           xvfb-run -a -s '-screen 0 1440x960x24 +extension GLX' dbus-run-session -- bash -euo pipefail <<'QA'
           openbox >/dev/null 2>&1 &
           eval "$(printf '%s' test-only | gnome-keyring-daemon --unlock --components=secrets)"
-          /usr/bin/python3 -B test_bridge.py
-          /usr/bin/python3 -Bu test_gtk_browser.py
-          XDG_DATA_HOME="$GITHUB_WORKSPACE/profile-handoff" timeout 250 /usr/bin/python3 -Bu test_gtk_handoff.py
-          XDG_DATA_HOME="$GITHUB_WORKSPACE/profile-layout" timeout 120 /usr/bin/python3 -Bu test_gtk_layout_rc7.py
-          XDG_DATA_HOME="$GITHUB_WORKSPACE/profile-research" ASTRA_PUBLIC_RESEARCH=1 timeout 450 /usr/bin/python3 -Bu test_gtk_research_rc7.py
+          status=0
+          run_gate() { "$@" || { echo "::error::Gate failed: $*"; status=1; }; }
+          run_gate /usr/bin/python3 -B test_bridge.py
+          run_gate timeout 300 /usr/bin/python3 -Bu test_gtk_browser.py
+          run_gate env XDG_DATA_HOME="$GITHUB_WORKSPACE/profile-handoff" timeout 250 /usr/bin/python3 -Bu test_gtk_handoff.py
+          run_gate env XDG_DATA_HOME="$GITHUB_WORKSPACE/profile-layout" timeout 120 /usr/bin/python3 -Bu test_gtk_layout_rc7.py
+          run_gate env XDG_DATA_HOME="$GITHUB_WORKSPACE/profile-research" ASTRA_PUBLIC_RESEARCH=1 timeout 450 /usr/bin/python3 -Bu test_gtk_research_rc7.py
+          exit "$status"
           QA
       - uses: actions/upload-artifact@v4
         if: always()

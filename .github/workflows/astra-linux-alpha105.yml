@@ -1,0 +1,156 @@
+name: Astra Linux 1.0.5 Alpha candidate QA
+on:
+  push:
+    branches: [astra-local-105-alpha1]
+    paths: ['astra-os/qa/alpha105/**', '.github/workflows/astra-linux-alpha105.yml']
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            astra-os/downloads
+            astra-os/qa/alpha105
+      - name: Reconstruct exact candidate and check regressions
+        run: |
+          set -euxo pipefail
+          python3 astra-os/qa/alpha105/prepare.py
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends python3-secretstorage python3-cryptography
+          cd qa-build/Astra-Dot
+          /usr/bin/python3 -B test_core.py
+          /usr/bin/python3 -B test_local_client.py
+          /usr/bin/python3 -B test_regression.py
+          /usr/bin/python3 -B test_bridge.py
+          /usr/bin/python3 -B test_voice.py
+          node test_voice.js
+          node test_intent.cjs
+          /usr/bin/python3 -B build.py
+          cd dist
+          sha256sum -c *.sha256
+      - name: Install exact candidate and native GUI capture
+        run: |
+          set -euxo pipefail
+          sudo apt-get install -y --no-install-recommends ./qa-build/Astra-Dot/dist/astra-os_1.0.5~alpha1_amd64.deb xvfb xauth dbus-x11 fonts-dejavu openbox xcompmgr x11-xserver-utils
+          dpkg-query -W astra-os
+          export HOME="$RUNNER_TEMP/qa-vault"
+          export XDG_RUNTIME_DIR="$HOME/run"
+          export XDG_DATA_HOME="$HOME/.local/share"
+          export ASTRA_SHOTS="$RUNNER_TEMP/astra-shots"
+          export LIBGL_ALWAYS_SOFTWARE=1
+          mkdir -pm700 "$HOME" "$XDG_RUNTIME_DIR" "$ASTRA_SHOTS"
+          timeout 150 xvfb-run -a -s '-screen 0 1600x1000x24' dbus-run-session -- bash -ec '
+            head -c 48 /dev/urandom | base64 | tr -d "\n" | gnome-keyring-daemon --unlock --components=secrets
+            openbox --sm-disable &
+            xcompmgr &
+            xsetroot -solid "#253449"
+            sleep 2
+            /usr/bin/python3 -B astra-os/qa/alpha105/capture_linux.py
+          '
+      - name: Create reproducible source archive
+        run: |
+          set -euxo pipefail
+          mkdir -p stage
+          cp qa-build/Astra-Dot/dist/*.deb* stage/
+          cd qa-build
+          python3 - <<'PY'
+          from pathlib import Path
+          import zipfile,hashlib
+          target=Path('../stage/AstraOS-Dot-Linux-1.0.5-alpha1.zip')
+          base=Path('Astra-Dot')
+          with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED,compresslevel=5) as z:
+            for f in sorted(base.rglob('*')):
+              if f.is_file() and not any(x in ('dist','__pycache__') for x in f.relative_to(base).parts):
+                info=zipfile.ZipInfo(str(f));info.date_time=(2026,12,29,0,0,0);info.compress_type=zipfile.ZIP_DEFLATED;z.writestr(info,f.read_bytes(),compresslevel=5)
+          target.with_suffix('.zip.sha256').write_text(hashlib.sha256(target.read_bytes()).hexdigest()+'  '+target.name+'\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: alpha105-package-and-screenshots
+          path: |
+            stage/*
+            ${{ runner.temp }}/astra-shots/*.png
+          if-no-files-found: warn
+          retention-days: 7
+  local-qwen:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            astra-os/downloads
+            astra-os/qa/alpha105
+      - name: Download official model and runtime, verify SHA-256
+        run: |
+          set -euxo pipefail
+          python3 astra-os/qa/alpha105/prepare.py
+          mkdir -p "$RUNNER_TEMP/qwen" results
+          cd "$RUNNER_TEMP/qwen"
+          curl --fail --location --retry 2 -o runtime.tar.gz https://github.com/ggml-org/llama.cpp/releases/download/b13792/llama-b13792-bin-ubuntu-x64.tar.gz
+          curl --fail --location --retry 2 -o Qwen3-1.7B-Q8_0.gguf https://huggingface.co/Qwen/Qwen3-1.7B-GGUF/resolve/90862c4b9d2787eaed51d12237eafdfe7c5f6077/Qwen3-1.7B-Q8_0.gguf
+          printf '%s  %s\n' 7529fb6e7737c5cabea88703ca02d604482d3557c81c079ae6a5c9054fac32b5 runtime.tar.gz 061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a Qwen3-1.7B-Q8_0.gguf | sha256sum -c -
+          tar -xzf runtime.tar.gz
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends python3-cryptography
+      - name: Run 50 real model-inference scenarios on CPU; no fallback
+        env:
+          SHARD: ${{ matrix.part }}
+        run: |
+          set -euo pipefail
+          KEY="$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')"
+          echo "::add-mask::$KEY"
+          LLAMA_API_KEY="$KEY" "$RUNNER_TEMP/qwen/llama-b13792/llama-server" --offline -m "$RUNNER_TEMP/qwen/Qwen3-1.7B-Q8_0.gguf" --alias qwen3-1.7b --host 127.0.0.1 --port 19371 -t 4 -c 4096 -np 1 -ngl 0 --no-warmup --no-webui --no-slots --reasoning off > results/llama.log 2>&1 &
+          P=$!; trap 'kill "$P" 2>/dev/null || true' EXIT
+          for i in $(seq 1 90); do if curl -sf -H "Authorization: Bearer $KEY" http://127.0.0.1:19371/health >/dev/null; then break; fi; if ! kill -0 "$P" 2>/dev/null; then tail -20 results/llama.log;exit 1;fi; sleep 1; done
+          START=$((SHARD*50)); END=$((START+50));
+          /usr/bin/python3 -B qa-build/Astra-Dot/test_qwen_real.py --endpoint http://127.0.0.1:19371 --model qwen3-1.7b --output "results/shard-$SHARD.json" --start "$START" --limit "$END" --max-tokens 32 --timeout 120 --key "$KEY"
+          python3 - <<'PY'
+          import os,json,pathlib
+          s=os.environ['SHARD'];x=json.loads(pathlib.Path(f'results/shard-{s}.json').read_text()); assert len(x['model_cases'])==50;print('ACTUAL COMPLETE',x['pass'],x['failed'])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: alpha105-qwen-shard-${{ matrix.part }}
+          path: results/*
+          if-no-files-found: warn
+          retention-days: 7
+  stage-package:
+    needs: [package]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: astra-local-105-alpha1
+          sparse-checkout: astra-os/downloads
+      - uses: actions/download-artifact@v4
+        with:
+          name: alpha105-package-and-screenshots
+          path: candidate-artifact
+      - name: Stage tested binary and source on QA branch only
+        run: |
+          set -euxo pipefail
+          cd candidate-artifact/stage
+          sha256sum -c *.sha256
+          cd ../..
+          cp candidate-artifact/stage/* astra-os/downloads/
+          git add astra-os/downloads/astra-os_1.0.5~alpha1_amd64.deb* astra-os/downloads/AstraOS-Dot-Linux-1.0.5-alpha1.zip*
+          git config user.name 'Astra Linux QA'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Stage verified Astra Linux candidate artifacts on QA branch'
+          git push origin HEAD:astra-local-105-alpha1

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self' data:; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Astra OS</title><link rel="stylesheet" href="app.css"><script defer src="browser_intent.js"></script><script defer src="bridge.js"></script><script defer src="app.js"></script>
+</head><body>
+<div class="brand"><img src="logo.png" alt=""> ASTRA OS <button class="link" id="credits">О модели</button><i></i><small id="status">Запускаю локальный модуль…</small></div>
+<main id="gate">
+<section id="card">
+<div id="setup">
+<small id="first">ПЕРВЫЙ ЗАПУСК</small><h1>Подключите API-ключ</h1>
+<p>Используйте локальную модель без API-ключа или подключите облачный сервис. Ключи нужны только для облачного режима.</p>
+<div class="row"><button id="localSetup" type="button">Локальная модель · без ключа</button><button id="enterLocal" class="primary" type="button" disabled>Войти локально</button></div><small id="localReady" role="status">Проверяю установленные модели…</small>
+<div id="signups" aria-label="Создать ключ у провайдера"></div>
+<small id="tip"></small>
+<div id="count" role="status">Ключи ещё не проверены</div>
+<label>Провайдер</label><div class="row"><select id="provider"></select><button title="Добавить ещё один ключ" id="nextKey">＋</button></div>
+<div class="row meta"><span id="model"></span><button class="link" id="issue">Создать ключ ↗</button></div>
+<label for="key">API-ключ</label>
+<div class="row"><input type="password" id="key" autocomplete="off" placeholder="Вставьте ключ" spellcheck="false"><button id="remove" title="Удалить ключ с этого компьютера">Удалить</button></div>
+<div id="checks"></div>
+<p class="fine">Выбирайте тариф Free без оплаты. Проверка расходует квоту. Условия зависят от сервиса. Ключи шифруются в связке ключей Linux.</p>
+<div class="row"><button id="test">Тест ключа</button><button id="enter" class="primary" disabled>Подключить и войти в чат</button></div>
+<div class="row meta"><button id="priority" class="link">Сделать основным ↑</button><button class="link" id="back" hidden>Вернуться в чат</button></div>
+</div>
+<div id="intro"><div class="orbit"></div></div>
+</section>
+</main>
+<div id="avatar"><iframe src="astra_gideon_3d_overlay.html" title="3D Астра"></iframe></div>
+<main id="chat" hidden>
+<nav><button class="accent" id="new">＋　Новый чат</button>
+<small>ИСТОРИЯ</small><div id="history"></div>
+<small>ИНСТРУМЕНТЫ</small>
+<button id="web">◎　Браузер</button><button id="chess">♞　Шахматы</button>
+<button id="keys">⚿　Управление ключами</button>
+<button id="localModels">Локальные модели</button><button id="memory">Память и характер</button><button id="reminders">Напоминания</button><button id="quota">◷　Квоты</button><button id="backup">↓　Копия профиля</button>
+</nav>
+<article>
+<div class="row"><h2>Astra OS</h2><span id="latency"></span></div>
+<div id="messages" role="log"></div>
+<div id="notice" role="status"></div>
+<div class="row" id="security"><strong id="permission">◇　Только чат</strong><button id="access">Полный доступ</button></div>
+<form id="send">
+<textarea id="draft" rows="2" placeholder="Введите сообщение или команду…" aria-label="Сообщение"></textarea>
+<div class="row"><button type="button" id="mic" title="Начать разговор">◉</button><select id="active" aria-label="Основной провайдер"></select>
+<button class="primary" id="submit">Отправить　➤</button><button type="button" id="stop" hidden>■ Стоп</button></div>
+</form>
+</article>
+<aside><h3>Астра</h3><div id="anchor"><div class="orbit"></div></div>
+<div class="row"><i></i><span id="phase">Готова</span></div>
+<label class="row"><input type="checkbox" id="voice" checked> Озвучивать ответы</label>
+<button id="patrol">На рабочий стол　↗</button>
+<button id="hunt">Режим охоты</button>
+<button id="mute" hidden>Отключить микрофон</button>
+<small id="ears" aria-live="polite">Микрофон выключен</small>
+<button id="see">◉　Посмотреть окно</button>
+</aside>
+</main>
+<div id="bar" hidden><button id="closeweb">← Чат</button><input id="url" aria-label="Поиск или адрес"><button id="go">Открыть</button><button id="webmic" title="Диктовка">◉</button><button id="give">Взять управление</button><button id="resume" hidden>Вернуть управление Астре</button></div>
+<dialog id="modal"><div class="row"><h2 id="modalTitle"></h2><button id="closemodal">Закрыть</button></div><div id="inside"></div></dialog>
+</body></html>

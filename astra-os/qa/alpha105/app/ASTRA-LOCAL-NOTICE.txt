@@ -1,0 +1,11 @@
+Astra OS · © 2026 Николай Юрчик (Nikolay123d), автор оригинальной программной оболочки.
+Сторонние компоненты сохраняют собственных правообладателей и лицензии.
+Условия использования и политика данных: https://nikolay123d.github.io/nikolaj-dev-landing/astra-os/legal.html
+
+Qwen3 1.7B Q8_0 and Qwen3 4B Q4_K_M: Apache License 2.0; downloaded only upon user request from official Qwen Hugging Face repositories.
+https://huggingface.co/Qwen/Qwen3-1.7B-GGUF (revision 90862c4b9d2787eaed51d12237eafdfe7c5f6077)
+https://huggingface.co/Qwen/Qwen3-4B-GGUF (revision bc640142c66e1fdd12af0bd68f40445458f3869b)
+https://www.apache.org/licenses/LICENSE-2.0
+llama.cpp b13792, MIT license: https://github.com/ggml-org/llama.cpp/tree/b13792
+The original weights and runtime are downloaded separately and are not included in this Debian package.
+Other notices: ASTRA-CREDITS.txt, THREE-LICENSE.txt, MESHOPT-LICENSE.txt, fflate-license.txt, Vosk-LICENSE.txt and Vosk-NOTICE.txt.

@@ -1,0 +1,71 @@
+name: Astra OS Ubuntu local Qwen3 8B
+on:
+  workflow_dispatch:
+  push:
+    branches: [astra-strong-110-qa]
+permissions:
+  contents: read
+jobs:
+  ubuntu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      ARCHIVE: AstraOS-Dot-Linux-1.1.0-rc2.zip
+      PACKAGE: astra-os_1.1.0~rc2_amd64.deb
+      ASTRA_EVIDENCE: ${{ github.workspace }}/strong-evidence
+      XDG_DATA_HOME: ${{ github.workspace }}/strong-test-profile
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /astra-os/downloads/*1.1.0*rc2*
+            /strong_linux.py
+            /linux110_voice.py
+      - name: Verify and install pinned Debian release candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$ASTRA_EVIDENCE" "$XDG_DATA_HOME"
+          cd astra-os/downloads
+          if [[ ! -f "$PACKAGE" ]]; then
+            echo "41e798319deb2a3126f659f4933739c8122e73917c18f625741454f31dc3193b  $ARCHIVE" | sha256sum --check
+            unzip -q "$ARCHIVE"
+            (cd Astra-Dot && /usr/bin/python3 -B build.py)
+            cp "Astra-Dot/dist/$PACKAGE" .
+          fi
+          echo "4a9c23d447a2d66c3054f87c3153af8971f539266c61de35c01ff0fb73f35600  $PACKAGE" | sha256sum --check
+          if dpkg-query -W astra-os >/dev/null 2>&1; then exit 1; fi
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get -y install "./$PACKAGE" dbus-x11 python3-psutil sox
+          test -x /usr/lib/astra-os/engine/llama-server
+          dpkg-query -W astra-os
+          free -h
+          df -h .
+      - name: Download verified Qwen weights from Qwen Hugging Face repositories
+        run: /usr/bin/python3 -Bu strong_linux.py download
+      - name: Offline manager, two model sizes, tools, encrypted memory and restart
+        shell: bash
+        run: |
+          set -euo pipefail
+          export XDG_RUNTIME_DIR="$(mktemp -d)"
+          sudo unshare --net bash -c 'ip link set lo up; exec runuser -u "$1" -- env XDG_DATA_HOME="$2" ASTRA_EVIDENCE="$3" XDG_RUNTIME_DIR="$4" LC_ALL=C.UTF-8 dbus-run-session -- bash -euo pipefail' _ "$USER" "$XDG_DATA_HOME" "$ASTRA_EVIDENCE" "$XDG_RUNTIME_DIR" <<'OFFLINE'
+          eval "$(printf '%s' test-only | gnome-keyring-daemon --unlock --components=secrets)"
+          /usr/bin/python3 -Bu strong_linux.py test
+          OFFLINE
+      - name: Optional synthetic voice diagnostic on installed Vosk
+        if: always() && hashFiles('linux110_voice.py') != ''
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          /usr/bin/python3 -Bu linux110_voice.py | tee "$ASTRA_EVIDENCE/voice.txt"
+      - name: Save synthetic metrics only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: strong-ubuntu-evidence
+          path: strong-evidence
+          if-no-files-found: warn
+          retention-days: 10

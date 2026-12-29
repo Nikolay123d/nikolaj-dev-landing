@@ -1,0 +1,84 @@
+--- a/app/listener.py
++++ b/app/listener.py
+@@ -24,6 +24,27 @@
+     rows=result.get("alternatives",[])
+     if isinstance(rows,list) and rows and isinstance(rows[0],dict):return rows[0].get("text","")
+     return result.get("text","")
++
++def global_stop_result(result,addressed=False):
++    """Stop-only ASR name disambiguation; never a general command route."""
++    primary=primary_phrase(result)
++    if global_stop_phrase(primary,addressed):return True
++    if not addressed or not isinstance(result,dict):return False
++    rows=result.get("alternatives",[])
++    # Vosk RU 0.22 sometimes ranks the two-word name confusion "астрон
++    # стоп" above literal "астра стоп". Admit only that exact ranked pair
++    # or the same pair with the observed split-name alternate in-between.
++    # Raw Vosk scores are not probabilities; this small difference is a
++    # secondary guard, not a confidence guarantee. No tool/action authority.
++    def raw_text(row):
++        return " ".join(str(row.get("text","")).lower().split()) if isinstance(row,dict) else ""
++    if not isinstance(rows,list) or len(rows)<2 or raw_text(rows[0])!="астрон стоп":return False
++    i=2 if len(rows)>=3 and raw_text(rows[1])=="а стран стоп" else 1
++    if raw_text(rows[i])!="астра стоп":return False
++    try:
++        delta=float(rows[0]["confidence"])-float(rows[i]["confidence"])
++    except (TypeError,ValueError,KeyError):return False
++    return 0<=delta<=3.0
+ 
+ def decide(mode,text):
+     text=" ".join(text.lower().replace("ё","е").split()).strip(" .!?,")
+@@ -140,7 +161,7 @@
+                             # exit control, never a browser/model command route.
+                             continue
+                         if self.global_stop_only:
+-                            if global_stop_phrase(primary_phrase(result),self.stop_addressed):
++                            if global_stop_result(result,self.stop_addressed):
+                                 self.pending="астра стоп"
+                             # While muted, never dispatch other recognized words.
+                             continue
+--- a/test_aurora_core.py
++++ b/test_aurora_core.py
+@@ -3,7 +3,7 @@
+ from pathlib import Path
+ ROOT=Path(__file__).parent
+ sys.path.insert(0,str(ROOT/'app'))
+-from listener import global_stop_phrase,Listener
++from listener import global_stop_phrase,global_stop_result,Listener
+ try:
+  from client import Client
+ except ModuleNotFoundError as e:
+@@ -22,6 +22,13 @@
+   for p in ['стоп','Астра, стоп!','остановись','отключи микрофон']:self.assertTrue(global_stop_phrase(p),p)
+   for p in ['не стоп','стоп и открой браузер','останови фильм','как остановить','открой браузер','Астра не стоп']:self.assertFalse(global_stop_phrase(p),p)
+   self.assertFalse(global_stop_phrase('стоп',True));self.assertTrue(global_stop_phrase('Астра, стоп',True))
++ def test_addressed_stop_ranked_name_confusion(self):
++  def result(*rows):return {"alternatives":[{"text":t,"confidence":c} for t,c in rows]}
++  pos=[result(("астра стоп",90)),result(("астрон стоп",90),("астра стоп",88)),result(("астрон стоп",90),("а стран стоп",88.2),("астра стоп",88))]
++  neg=[result(("астрон стоп",90)),result(("астрон стоп",90),("астра стоп",85)),result(("астрон стоп",90),("не стоп",89),("астра стоп",88)),result(("не стоп",90),("астра стоп",89)),result(("астра стоп музыка",90),("астра стоп",89)),result(("астрон стоп музыка",90),("астра стоп",89)),result(("стоп",90)),{"alternatives":[{"text":"астрон стоп"},{"text":"астра стоп"}]}]
++  self.assertTrue(all(global_stop_result(x,True) for x in pos))
++  self.assertFalse(any(global_stop_result(x,True) for x in neg))
++  self.assertFalse(global_stop_result(pos[1],False))
+  def test_overlay_permission(self):
+   c=self.client();self.assertIn('error',c.overlay_settings({'enabled':True}));self.assertNotIn('desktopOverlayAuto',c.settings)
+   self.assertTrue(c.overlay_settings({'enabled':True,'consent':True})['enabled']);self.assertFalse(c.mic_consent)
+--- a/inputs.json
++++ b/inputs.json
+@@ -62,7 +62,7 @@
+   "app/external_browser_native.py": "1dd14f456e1832d5aba1bde8ab70461d4d86ba788f36e159d8cefe780fc90c27",
+   "app/fflate-license.txt": "0a1df3a083d0c010560aa342e87959c8c1070e6fd54545741f083f22d0c8b551",
+   "app/knowledge.py": "764c46cea541260221b6f4a34b3f810109b3bf50fa46de2a6eab4cd6afac3fd5",
+-  "app/listener.py": "f598e0117dc5d51b8ec45606d1033c46e278f9cc6e7819dcb06e339d2c59996c",
++  "app/listener.py": "6fef9035577e50374d2ed79d48bd0773670145ef3d1cd179f2060685df88bf62",
+   "app/local_engine.py": "7e6425e81f40579b984cd91dfd0facf64710321bf14852c1c9e337a31c33c8ff",
+   "app/local_qwen.py": "190fdfc4ed630f703cfa8355189e955c21fba5d6c51458fd04909829e37d452f",
+   "app/memory_store.py": "7c94a86d956a6356a05615e144aab241d4b9847129577dc60759ed4b6742ec1f",
+@@ -150,7 +150,7 @@
+   "test_app_inventory_display.py": "dda1b4c75a48039abd8e762ff7b9a9643aec13bbf889e137dd99eb7998906e86",
+   "test_appearance.py": "7e4312af5b00d1f5faa1f737b3812a67c80aa6fdfbf936805bf5ed827df89de3",
+   "test_aurora_browser_guard.py": "9a75706f66a16d2c8bd55372f36f7dc6a30c0000cc58e59e1e771e92eb5cf69a",
+-  "test_aurora_core.py": "9c029cfce8be33c5c4505bc26cc31b8a7a6ddaff80b89b92a6750ae81cb15a1d",
++  "test_aurora_core.py": "28fa2d80b5e28039adcb8a70d9f40ac5defcb91214b915a661330f2e216f0c05",
+   "test_bridge.py": "3bb54a45959faab9e15c61c931a973cc55fe9fa606aeb908c7aa63e3533f4391",
+   "test_browser_click_guard.cjs": "3810a81ba0dcb9e4d6c7a50a0b5b1408add7eff98ae9d6ea788e83ee333ee212",
+   "test_browser_commands.py": "52096f11b5498bd4da0db7ccb929ceb281d84f2feeb264c02af50c0a229b0f36",

@@ -4,7 +4,7 @@ const $=s=>document.querySelector(s),el=(tag,cls,text)=>{const a=document.create
 const arr=x=>Array.isArray(x)?x:[];
 const svg=id=>{const s=document.createElementNS("http://www.w3.org/2000/svg","svg"),use=document.createElementNS("http://www.w3.org/2000/svg","use");s.setAttribute("aria-hidden","true");use.setAttribute("href","#"+id);s.append(use);return s};
 const local=u=>{if(typeof u!=="string"||!u)return null;try{const p=new URL(u,location.href);return p.origin===location.origin&&p.pathname.startsWith(new URL("./",location.href).pathname)?p.href:null}catch{return null}};
-const fetchData=async file=>{const r=await fetch("data/"+file+".json",{credentials:"same-origin",cache:"no-cache"});if(!r.ok)throw Error("Data unavailable");return r.json()};
+const fetchData=async file=>{const r=await fetch("data/"+file+".json",{credentials:"same-origin",cache:"no-cache",priority:file==="releases"?"auto":"low"});if(!r.ok)throw Error("Data unavailable");return r.json()};
 const menu=$("#menu"),toggle=$("#menuToggle");
 function setMenu(open){toggle.setAttribute("aria-expanded",String(open));toggle.setAttribute("aria-label",open?"Закрыть меню":"Открыть меню");menu.dataset.open=String(open)}
 toggle.onclick=()=>setMenu(toggle.getAttribute("aria-expanded")!=="true");menu.addEventListener("click",e=>{if(e.target.closest("a"))setMenu(false)});document.addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});

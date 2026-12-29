@@ -1,0 +1,96 @@
+name: Astra OS Linux 1.1.0 RC
+on:
+  workflow_dispatch:
+  push:
+    branches: [astra-linux-110-qa, 'astra-linux-110-qa-*']
+permissions:
+  contents: read
+jobs:
+  ubuntu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      ARCHIVE: AstraOS-Dot-Linux-1.1.0-rc1.zip
+      PACKAGE: astra-os_1.1.0~rc1_amd64.deb
+      ASTRA_EVIDENCE: ${{ github.workspace }}/evidence
+      XDG_DATA_HOME: ${{ github.workspace }}/qa-profile
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /astra-os/downloads/*1.1.0*
+      - name: Validate source, reproduce package and install
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$ASTRA_EVIDENCE"
+          cd astra-os/downloads
+          sha256sum --check "$ARCHIVE.sha256"
+          unzip -q "$ARCHIVE"
+          cd Astra-Dot
+          python3 build.py
+          cd dist
+          sha256sum --check "$PACKAGE.sha256"
+          if [[ -f "../../$PACKAGE" ]]; then
+            (cd ../.. && sha256sum --check "$PACKAGE.sha256")
+            # Compression versions vary. Check the actual package members.
+            for action in --ctrl-tarfile --fsys-tarfile; do
+              cmp <(dpkg-deb "$action" "$PACKAGE") <(dpkg-deb "$action" "../../$PACKAGE")
+            done
+            cp "../../$PACKAGE" "./$PACKAGE"
+            cp "../../$PACKAGE.sha256" "./$PACKAGE.sha256"
+          fi
+          dpkg-deb --info "$PACKAGE"
+          ! dpkg-query -W astra-os
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get -y install "./$PACKAGE" xvfb xauth openbox libgl1-mesa-dri dbus-x11 sox pulseaudio python3-psutil
+          test -x /usr/lib/astra-os/engine/llama-server
+          /usr/lib/astra-os/engine/llama-server --version
+          dpkg-query -W astra-os
+          cp "$PACKAGE" "$PACKAGE.sha256" "$ASTRA_EVIDENCE/"
+          cd ..
+          node test_intent.cjs
+          node test_voice.js
+          /usr/bin/python3 -B test_voice.py
+          /usr/bin/python3 -B test_regression.py
+      - name: Download Qwen from the original repository and test pause and resume
+        run: |
+          cd astra-os/downloads/Astra-Dot
+          /usr/bin/python3 -Bu test_engine.py download
+      - name: Run installed client without access to the Internet
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd astra-os/downloads/Astra-Dot
+          export XDG_RUNTIME_DIR="$(mktemp -d)"
+          sudo unshare --net bash -c 'ip link set lo up; exec runuser -u "$1" -- env XDG_DATA_HOME="$2" ASTRA_EVIDENCE="$3" XDG_RUNTIME_DIR="$4" LC_ALL=C.UTF-8 dbus-run-session -- bash -euo pipefail' _ "$USER" "$XDG_DATA_HOME" "$ASTRA_EVIDENCE" "$XDG_RUNTIME_DIR" <<'OFFLINE'
+          eval "$(printf '%s' test-only | gnome-keyring-daemon --unlock --components=secrets)"
+          /usr/bin/python3 -Bu test_engine.py offline
+          OFFLINE
+      - name: Exercise installed GTK and WebKit UI, desktop overlay and browser
+        env:
+          LIBGL_ALWAYS_SOFTWARE: 1
+          WEBKIT_DISABLE_DMABUF_RENDERER: 1
+          GDK_BACKEND: x11
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd astra-os/downloads/Astra-Dot
+          export XDG_RUNTIME_DIR="$(mktemp -d)"
+          xvfb-run -a -s '-screen 0 1440x960x24 +extension GLX' dbus-run-session -- bash -euo pipefail <<'QA'
+          openbox > /dev/null 2>&1 &
+          eval "$(printf '%s' test-only | gnome-keyring-daemon --unlock --components=secrets)"
+          /usr/bin/python3 -B test_linux.py
+          /usr/bin/python3 -B test_bridge.py
+          timeout 110 astra-os --smoke --smoke-scene
+          timeout 240 /usr/bin/python3 -Bu test_gtk.py
+          QA
+      - name: Evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ubuntu-evidence
+          path: evidence
+          if-no-files-found: warn
+          retention-days: 10

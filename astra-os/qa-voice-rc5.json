@@ -1,0 +1,217 @@
+{
+  "synthetic_virtual_microphone": true,
+  "tests": [
+    {
+      "voice": "Aleksandr",
+      "input": "привет астра открой браузер",
+      "recognized": "",
+      "operation": null,
+      "expected": "open",
+      "passed": false,
+      "ms": 7002,
+      "mode": "patrol"
+    },
+    {
+      "voice": "Aleksandr",
+      "input": "открой новую вкладку",
+      "recognized": "открой новую вкладку",
+      "operation": "new",
+      "expected": "new",
+      "passed": true,
+      "ms": 3901,
+      "mode": "talk"
+    },
+    {
+      "voice": "Aleksandr",
+      "input": "нажми синюю кнопку",
+      "recognized": "нажми синюю кнопку",
+      "operation": "click_color",
+      "expected": "click_color",
+      "passed": true,
+      "ms": 3814,
+      "mode": "talk"
+    },
+    {
+      "voice": "Aleksandr",
+      "input": "включи видео",
+      "recognized": "включи видя",
+      "operation": null,
+      "expected": "play",
+      "passed": false,
+      "ms": 3249,
+      "mode": "talk"
+    },
+    {
+      "voice": "Aleksandr",
+      "input": "убавь громкость",
+      "recognized": "убавь громкость",
+      "operation": "volume_delta",
+      "expected": "volume_delta",
+      "passed": true,
+      "ms": 3293,
+      "mode": "talk"
+    },
+    {
+      "voice": "Aleksandr",
+      "input": "поставь на паузу видео",
+      "recognized": "поставь на паузу видео",
+      "operation": "pause",
+      "expected": "pause",
+      "passed": true,
+      "ms": 3982,
+      "mode": "talk"
+    },
+    {
+      "voice": "Aleksandr",
+      "input": "сделай видео на весь экран",
+      "recognized": "сделай видео на весь экран",
+      "operation": "fullscreen",
+      "expected": "fullscreen",
+      "passed": true,
+      "ms": 4150,
+      "mode": "talk"
+    },
+    {
+      "voice": "Elena",
+      "input": "привет астра открой браузер",
+      "recognized": "открой браузер",
+      "operation": "open",
+      "expected": "open",
+      "passed": true,
+      "ms": 4396,
+      "mode": "talk"
+    },
+    {
+      "voice": "Elena",
+      "input": "открой новую вкладку",
+      "recognized": "открой новую вкладку",
+      "operation": "new",
+      "expected": "new",
+      "passed": true,
+      "ms": 3467,
+      "mode": "talk"
+    },
+    {
+      "voice": "Elena",
+      "input": "нажми синюю кнопку",
+      "recognized": "наш не синюю кнопку",
+      "operation": null,
+      "expected": "click_color",
+      "passed": false,
+      "ms": 3260,
+      "mode": "talk"
+    },
+    {
+      "voice": "Elena",
+      "input": "включи видео",
+      "recognized": "включи видео",
+      "operation": "play",
+      "expected": "play",
+      "passed": true,
+      "ms": 2899,
+      "mode": "talk"
+    },
+    {
+      "voice": "Elena",
+      "input": "убавь громкость",
+      "recognized": "убавь громкость",
+      "operation": "volume_delta",
+      "expected": "volume_delta",
+      "passed": true,
+      "ms": 3000,
+      "mode": "talk"
+    },
+    {
+      "voice": "Elena",
+      "input": "поставь на паузу видео",
+      "recognized": "поставь на паузу видео",
+      "operation": "pause",
+      "expected": "pause",
+      "passed": true,
+      "ms": 3430,
+      "mode": "talk"
+    },
+    {
+      "voice": "Elena",
+      "input": "сделай видео на весь экран",
+      "recognized": "сделай видео на весь экран",
+      "operation": "fullscreen",
+      "expected": "fullscreen",
+      "passed": true,
+      "ms": 3650,
+      "mode": "talk"
+    },
+    {
+      "voice": "Irina",
+      "input": "привет астра открой браузер",
+      "recognized": "",
+      "operation": null,
+      "expected": "open",
+      "passed": false,
+      "ms": 7030,
+      "mode": "patrol"
+    },
+    {
+      "voice": "Irina",
+      "input": "открой новую вкладку",
+      "recognized": "открой новое вкладку",
+      "operation": null,
+      "expected": "new",
+      "passed": false,
+      "ms": 3609,
+      "mode": "talk"
+    },
+    {
+      "voice": "Irina",
+      "input": "нажми синюю кнопку",
+      "recognized": "нажми синюю кнопку",
+      "operation": "click_color",
+      "expected": "click_color",
+      "passed": true,
+      "ms": 3556,
+      "mode": "talk"
+    },
+    {
+      "voice": "Irina",
+      "input": "включи видео",
+      "recognized": "включи виде",
+      "operation": null,
+      "expected": "play",
+      "passed": false,
+      "ms": 2987,
+      "mode": "talk"
+    },
+    {
+      "voice": "Irina",
+      "input": "убавь громкость",
+      "recognized": "убавь громкость",
+      "operation": "volume_delta",
+      "expected": "volume_delta",
+      "passed": true,
+      "ms": 3206,
+      "mode": "talk"
+    },
+    {
+      "voice": "Irina",
+      "input": "поставь на паузу видео",
+      "recognized": "поставь на паузу виде",
+      "operation": null,
+      "expected": "pause",
+      "passed": false,
+      "ms": 3700,
+      "mode": "talk"
+    },
+    {
+      "voice": "Irina",
+      "input": "сделай видео на весь экран",
+      "recognized": "сделай виде она весь экран",
+      "operation": null,
+      "expected": "fullscreen",
+      "passed": false,
+      "ms": 3811,
+      "mode": "talk"
+    }
+  ],
+  "passed": 13,
+  "total": 21
+}

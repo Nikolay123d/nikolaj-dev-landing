@@ -1,0 +1,103 @@
+name: Stage RC18 Linux and verified Windows RC2 metadata with mobile QA
+on:
+  push:
+    branches: [astra-website-v3-rc18-combined-stage]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  verify-stage:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 22
+    env:
+      ASTRA_EVIDENCE: ${{ github.workspace }}/website-evidence
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            astra-os
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc18-exact-build
+          run-id: 52541298108
+          github-token: ${{ github.token }}
+          path: /tmp/rc18-build
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc18-native-evidence
+          run-id: 52541298108
+          github-token: ${{ github.token }}
+          path: /tmp/rc18-native
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc18-targeted-qwen17-evidence
+          run-id: 52541298108
+          github-token: ${{ github.token }}
+          path: /tmp/qwen17
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc18-targeted-qwen8-evidence
+          run-id: 52541298108
+          github-token: ${{ github.token }}
+          path: /tmp/qwen8
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc18-theme-visual-evidence
+          run-id: 52541298108
+          github-token: ${{ github.token }}
+          path: /tmp/rc18-theme
+      - name: Require official exact published RC and stage data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$ASTRA_EVIDENCE"
+          gh release view v1.1.0-linux-rc18 --repo Nikolay123d/astra-os --json isDraft,isPrerelease,publishedAt > /tmp/rc18-release.json
+          published=$(python3 -c 'import json;r=json.load(open("/tmp/rc18-release.json"));assert not r["isDraft"] and r["isPrerelease"];print(r["publishedAt"])')
+          gh api repos/Nikolay123d/astra-os/releases/tags/v1.1.0-linux-rc18 | python3 -c 'import json,sys;r=json.load(sys.stdin);a={x["name"]:x for x in r["assets"]};assert a["astra-os_1.1.0.rc18_amd64.deb"]["digest"]=="sha256:7de6ad27c4d6c7754cebddc6082fd00e9cc360630b2004b9867a0eb8e0f6ced5";assert a["AstraOS-Dot-Linux-1.1.0-rc18.zip"]["digest"]=="sha256:e311bd82358cd054e5a87034ca7936a1823bfd2f252a8f781cdaa1f40358a7f5"'
+          sudo apt-get -y install python3-pil
+          /usr/bin/python3 astra-os/qa/stage_rc18.py astra-os /tmp/rc18-build /tmp/rc18-native /tmp/qwen17 /tmp/qwen8 /tmp/rc18-theme "$published"
+          mkdir -p /tmp/rc2-evidence
+          gh release download v1.1.1-windows-rc2 --repo Nikolay123d/astra-os --dir /tmp/rc2-evidence --pattern SHA256SUMS.txt --pattern AstraOS-1.1.1-rc2-Windows-Source.zip --pattern AstraOS-1.1.1-rc2-Windows-Evidence.zip
+          gh api repos/Nikolay123d/astra-os/releases/tags/v1.1.1-windows-rc2 | python3 -c 'import json,sys;r=json.load(sys.stdin);a={x["name"]:x for x in r["assets"]};assert a["AstraOS-1.1.1-rc2-Windows-x64.exe"]["digest"]=="sha256:c77f555226ee19f22bbbd1335addd29cfc3015c4bb9fa61f337736cf88338162" and a["AstraOS-1.1.1-rc2-Windows-x64.exe"]["size"]==362138905'
+          python3 astra-os/qa/merge_windows_rc2_ci.py . /tmp/rc2-evidence
+          python3 astra-os/qa/finish_combined_stage.py
+          test "$(git hash-object astra-os/legacy.html)" = '2665bb99482a3d54b57c895fd04c89bd67ae78b6'
+          python3 astra-os/qa/check_site_links.py | tee "$ASTRA_EVIDENCE/site-static.txt"
+          node --check astra-os/home-v3.js
+          python3 astra-os/qa/adapt_rc18_site_qa_combined.py
+      - name: Real isolated Chromium mobile homepage checks
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/astra-playwright" playwright@1.58.2
+          export NODE_PATH="$RUNNER_TEMP/astra-playwright/node_modules"
+          "$RUNNER_TEMP/astra-playwright/node_modules/.bin/playwright" install --with-deps chromium
+          export ASTRA_TEST_CHROMIUM=$(node -p "require('playwright').chromium.executablePath()")
+          timeout 300 node astra-os/qa/test_home_v3.cjs
+      - name: Lighthouse actual mobile measurement
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/astra-lighthouse" lighthouse@12.8.2
+          export NODE_PATH="$RUNNER_TEMP/astra-playwright/node_modules"
+          export CHROME_PATH=$(node -p "require('playwright').chromium.executablePath()")
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/astra-site-http.log 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          "$RUNNER_TEMP/astra-lighthouse/node_modules/.bin/lighthouse" http://127.0.0.1:8765/astra-os/ --chrome-flags="--headless --disable-dev-shm-usage" --only-categories=performance,accessibility,seo --output=json --output-path="$ASTRA_EVIDENCE/lighthouse.json" --quiet
+      - name: Commit only QA-verified stage assets to named stage branch
+        run: |
+          set -euo pipefail
+          git config user.name "Astra release bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f astra-os/qa-commands-rc18-unit.log
+          git add astra-os/downloads/*rc18* astra-os/qa-*rc18* astra-os/rc18-* astra-os/previews/rc18-* astra-os/data/ astra-os/home-v3.js astra-os/home-v3.css astra-os/legal.js astra-os/archive/archive.js astra-os/qa/check_site_links.py astra-os/qa/test_home_v3.cjs
+          git diff --cached --stat
+          git commit -m "Stage exact accepted experimental RC18 Linux release and actual native screenshots"
+          git push origin HEAD:astra-website-v3-rc18-combined-stage
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: astra-website-v3-rc18-combined-stage-evidence
+          path: website-evidence/
+          if-no-files-found: warn
+          retention-days: 10

@@ -1,0 +1,5 @@
+import sys,zipfile,hashlib,shutil,json,pathlib
+old,upstream,out=map(pathlib.Path,sys.argv[1:]);assert hashlib.sha256(old.read_bytes()).hexdigest()=='d43a699891d907d92b52c4fbcabe4d64d4175b8fa92714be150006b7a3836bcb';assert hashlib.sha256(upstream.read_bytes()).hexdigest()=='a3193a64c859f6308c50e013038280c31eced9911197dde919683c0ce49fa456';shutil.copyfile(old,out)
+with zipfile.ZipFile(out,'a') as z,zipfile.ZipFile(upstream) as src:
+ m=json.loads(z.read('Astra-Dot/inputs.json'));names=set(z.namelist());missing=[n for n in m if 'Astra-Dot/'+n not in names];assert missing==['port/chess_lib/package/dist/detect.js'];name='Astra-Dot/'+missing[0];data=src.read(name);assert hashlib.sha256(data).hexdigest()==m[missing[0]];info=zipfile.ZipInfo(name);info.date_time=(2026,12,29,0,0,0);info.compress_type=zipfile.ZIP_STORED;z.writestr(info,data);assert all(hashlib.sha256(z.read('Astra-Dot/'+n)).hexdigest()==sha for n,sha in m.items());assert z.testzip() is None;print('All',len(m),'manifest inputs verified')
+h=hashlib.sha256(out.read_bytes()).hexdigest();out.with_suffix('.zip.sha256').write_text(h+'  '+out.name+'\n');print(h,out.stat().st_size)

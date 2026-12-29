@@ -1,0 +1,37 @@
+name: Complete RC4 source archive with unchanged upstream chess helper
+on:
+  push:
+    branches: [astra-dot-110-rc4-source-complete]
+    paths: ['.github/workflows/astra-linux-110-rc4-source-complete.yml']
+permissions:
+  contents: write
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: astra-dot-110-rc4-source-complete
+          sparse-checkout: |
+            astra-os/downloads
+            astra-os/qa/linux110rc4-source-complete
+      - name: Restore one omitted upstream source file and verify all inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euxo pipefail
+          mkdir -p repaired
+          curl --fail --location --retry 3 -o upstream.zip https://github.com/Nikolay123d/nikolaj-dev-landing/releases/download/v1.1.0-linux-rc3/AstraOS-Dot-Linux-1.1.0-rc3.zip
+          python3 astra-os/qa/linux110rc4-source-complete/repair.py astra-os/downloads/AstraOS-Dot-Linux-1.1.0-rc4.zip upstream.zip repaired/AstraOS-Dot-Linux-1.1.0-rc4.zip
+          (cd repaired && sha256sum -c AstraOS-Dot-Linux-1.1.0-rc4.zip.sha256)
+          echo '91997c2c00ff96202a854c676eb52d71758648184a6b6a3e3fa30ea491d8a025  repaired/AstraOS-Dot-Linux-1.1.0-rc4.zip' | sha256sum -c
+          test "$(gh release view v1.1.0-linux-rc4 --repo "$GITHUB_REPOSITORY" --json targetCommitish --jq .targetCommitish)" = '6dcf441205d5d5ac5b69409f2a4519f87497b440'
+          # Retain exact prior archive as a historical Git blob; replace only our own RC4 source assets.
+          gh release upload v1.1.0-linux-rc4 --repo "$GITHUB_REPOSITORY" --clobber repaired/AstraOS-Dot-Linux-1.1.0-rc4.zip repaired/AstraOS-Dot-Linux-1.1.0-rc4.zip.sha256
+          cp repaired/* astra-os/downloads/
+          git add astra-os/downloads/AstraOS-Dot-Linux-1.1.0-rc4.zip*
+          git config user.name 'Astra Linux QA'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Restore exact unchanged chess helper to RC4 source ZIP'
+          git push origin HEAD:astra-dot-110-rc4-source-complete

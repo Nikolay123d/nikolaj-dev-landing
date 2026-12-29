@@ -10,6 +10,58 @@
   "source_of_metadata": "GitHub Releases REST API (official mirror + historical source repository), GitHub Pages checksums and repository tree. Sizes are bytes, not estimates.",
   "releases": [
     {
+      "id": "windows-rc5-111",
+      "platform": "Windows",
+      "version": "1.1.1 RC5",
+      "status": "experimental",
+      "status_label": "RC5 · ТЕСТОВЫЙ ВЫПУСК",
+      "current": false,
+      "featured": true,
+      "arch": "x64",
+      "os": "Windows 11 x64",
+      "download": {
+        "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc5/AstraOS-1.1.1-rc5-Windows-x64.exe",
+        "filename": "AstraOS-1.1.1-rc5-Windows-x64.exe",
+        "size_bytes": 366826545,
+        "sha256": "6b76b30cff02718211af362e34dd750e15869b75297041bdb4463892ff27742a",
+        "sha256_url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc5/SHA256SUMS.txt",
+        "github_url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc5/AstraOS-1.1.1-rc5-Windows-x64.exe"
+      },
+      "source": {
+        "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc5/AstraOS-1.1.1-rc5-Windows-Source.zip",
+        "filename": "AstraOS-1.1.1-rc5-Windows-Source.zip",
+        "size_bytes": 18975792,
+        "sha256": "69c4d386cec298c4c684e1236ffc8578733465284143903cf14d8109485cab92",
+        "sha256_url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc5/SHA256SUMS.txt"
+      },
+      "extras": [
+        {
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc5/AstraOS-1.1.1-rc5-Windows-Evidence.zip",
+          "filename": "AstraOS-1.1.1-rc5-Windows-Evidence.zip",
+          "size_bytes": 27602656,
+          "sha256": "15948b04cfee352ed9006a2bf9044db536647fcd1bdeb77d0a470f78d68e9a00",
+          "sha256_url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc5/SHA256SUMS.txt"
+        }
+      ],
+      "published_at": "2026-12-29T16:27:21Z",
+      "notes": [
+        "Проверочная версия. Установщик без цифровой подписи. Silero CC BY-NC 4.0 допускает только некоммерческое использование.",
+        "Офлайн-распознавание в разделе «Настройки → Голос → Распознавание». Vosk RU встроен. Whisper Base и Small поддерживают русский, украинский и английский. Для русского также доступен GigaAM v3 int8. Дополнительные модели скачиваются по выбору. Приветствие может сработать не с первого раза.",
+        "Предыдущая Windows beta остаётся доступной отдельно.",
+        "Исправлена обработка голосовых фрагментов."
+      ],
+      "evidence": [
+        {
+          "label": "Windows 1.1.1 RC5 на GitHub",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.1-windows-rc5"
+        },
+        {
+          "label": "Отчёты и результаты тестов",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc5/AstraOS-1.1.1-rc5-Windows-Evidence.zip"
+        }
+      ]
+    },
+    {
       "id": "windows-rc2-111",
       "platform": "Windows",
       "version": "1.1.1 RC2",

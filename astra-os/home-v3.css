@@ -111,6 +111,16 @@
 /* Keep the verified beta controls separate from the direct GitHub preview. */
 .hero-win-preview{display:block;width:fit-content;color:#b8c5ff;margin-top:12px;font-size:14px;text-decoration:underline;text-underline-offset:4px}
 .hero-win-preview:hover,.hero-win-preview:focus-visible{color:#8ef2e7}
+.download-card.featured-win{scroll-margin:88px;box-shadow:0 0 0 1px #51e4d897,0 8px 36px #28d6be19}
+#download .section-title>p{margin-inline:auto;text-align:center;max-width:100%;width:fit-content}
+.featured-win .status-badge.rc5{color:#c6fff7;background:#07413f;white-space:normal;font-weight:700}
+.featured-win .rc5-note{font-size:13px;line-height:1.45;color:#d4e5f4;margin-top:8px}
+.featured-win .win-rollback{border-top:1px solid #6c89a56b;margin-top:10px;padding-top:5px}
+.win-rollback>summary{cursor:pointer;color:#bdcbff;font-size:14px;padding:8px 0}
+.win-rollback>small{font-size:12px;color:#c7d7e5}
+.featured-win .win-rollback .btn.primary{background:#192949;border:1px solid #8294d4;box-shadow:none;color:white}
+@media(max-width:430px){.hero .platform-actions #heroWin[data-experimental]{font-size:13px;padding-inline:5px;gap:6px}.featured-win .rc5-note{font-size:12px}.win-rollback>summary{font-size:13px}}
+@media(max-width:370px){#heroWin[data-experimental] .download-arrow{display:none}}
 .win-rc{scroll-margin:90px 0 25px;margin-top:8px;padding:14px 0 0;border-top:1px solid #6c89a56b}
 .win-rc-heading{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-size:15px}
 .win-rc-heading span{font-size:11px;font-weight:600;letter-spacing:.04em;border:1px solid #bc9dff90;color:#dfcfff;background:#60489642;padding:3px 8px;border-radius:20px}

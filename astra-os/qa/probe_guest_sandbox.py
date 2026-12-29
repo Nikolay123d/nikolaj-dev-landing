@@ -13,7 +13,11 @@ while time.monotonic()<end:
     for p in Path("/proc").iterdir():
         if not p.name.isdigit():continue
         try:
-            if p.stat().st_uid!=uid:continue
+            # Non-dumpable renderers can have a root-owned proc directory;
+            # identify the dedicated unprivileged user by kernel UID fields.
+            fields=dict((k,v.strip()) for k,v in (line.split(":",1) for line in (p/"status").read_text().splitlines() if ":" in line))
+            ids=fields.get("Uid","").split()
+            if len(ids)<2 or int(ids[0])!=uid or int(ids[1])!=uid:continue
             argv=(p/"cmdline").read_bytes().split(b"\0")
             exe=trusted_file(p/"exe",EXE_ROOTS)
             if not exe:continue
@@ -22,7 +26,6 @@ while time.monotonic()<end:
             if any(a.split(b"=",1)[0] in forbidden for a in argv):
                 raise SystemExit("forbidden sandbox disable switch in dedicated browser process")
             if b"--type=renderer" not in argv:continue
-            fields=dict((k,v.strip()) for k,v in (line.split(":",1) for line in (p/"status").read_text().splitlines() if ":" in line))
             if fields.get("Seccomp")=="2" and fields.get("NoNewPrivs")=="1" and int(fields.get("Seccomp_filters","0"))>=1:
                 found[browser]=dict(exe=str(exe),seccomp=2,no_new_privs=1,seccomp_filters=int(fields["Seccomp_filters"]),nspid_depth=len(fields.get("NSpid","").split()))
         except (OSError,ValueError):continue

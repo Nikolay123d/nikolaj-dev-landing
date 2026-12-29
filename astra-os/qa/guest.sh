@@ -27,7 +27,7 @@ for n in ("/","/usr","/usr/share","/usr/share/applications","/usr/bin","/usr/lib
  assert s.st_uid==0 and not s.st_mode&0o022
 PY
 apt-get -o Acquire::Retries=3 update
-apt-get -y install --no-install-recommends ca-certificates curl gpg xvfb xauth openbox dbus-x11 x11-utils python3-xlib python3-gi gir1.2-gtk-3.0 python3-secretstorage python3-cryptography libgl1-mesa-dri mousepad
+apt-get -y install --no-install-recommends ca-certificates curl gpg gpg-agent xvfb xauth openbox dbus-x11 x11-utils python3-xlib python3-gi gir1.2-gtk-3.0 python3-secretstorage python3-cryptography libgl1-mesa-dri mousepad
 pin_repo() {
   local url="$1" fpr="$2" ring="$3" tmp
   tmp="$(mktemp -d)"

@@ -2,10 +2,25 @@
 
 | Version | Status | Evidence |
 | --- | --- | --- |
+| Linux 1.1.0 RC5 | Experimental release candidate | [GitHub assets and test report](https://github.com/Nikolay123d/nikolaj-dev-landing/releases/tag/v1.1.0-linux-rc5) |
 | Linux 1.1.0 RC4 | Experimental release candidate | [GitHub assets](https://github.com/Nikolay123d/nikolaj-dev-landing/releases/tag/v1.1.0-linux-rc4), [CI log](https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52426641089), [report](https://nikolay123d.github.io/nikolaj-dev-landing/astra-os/qa-rc4.json) |
 | Windows x64 1.1.0 beta | Experimental release | [GitHub assets](https://github.com/Nikolay123d/nikolaj-dev-landing/releases/tag/v1.1.0-windows-beta) |
 
-## RC4 local benchmark
+## RC5 browser command verification
+
+Real Qwen3 1.7B Q8 and 8B Q4_K_M model configurations, native WebKit browser fixture:
+
+- **46/46 expected outcomes**, 23 per configuration.
+- 42 successful actions, four safe refusals; these are capability-and-safety tests, not language-model accuracy tests.
+- Browser actions made zero language-model calls.
+- Median deterministic core command time: **5 ms**. Median end-to-end command time: **81.5 ms**.
+- Measured RSS: **4209.7 MiB** and **9477.0 MiB**, respectively.
+- One ordinary model-response probe per configuration: 875 ms / 3118 ms. Do not extrapolate this to all requests.
+- Verify the observed page state; safe refusal is a successful test outcome when the expected behavior is refusal.
+
+See `browser-qa.json`, `parser.json` and the real browser/fullscreen screenshots in the [RC5 release assets](https://github.com/Nikolay123d/nikolaj-dev-landing/releases/tag/v1.1.0-linux-rc5). Results concern the controlled fixture; actual websites may use other DOMs, access controls, or players. Physical audio hardware and real Groq calls are not covered by this suite.
+
+## RC4 historical local benchmark
 
 Qwen3 1.7B Q8, real 100-request test, no cloud or API key:
 - 88/100 strictly accepted; 12 incorrect.
@@ -18,7 +33,7 @@ Qwen3 8B Q4_K_M was separately smoke-tested in a model-switch sequence. On the a
 
 ## Not verified by this report
 
-Physical microphone, Wayland, a real GPU, external Linux chessboard integration, GPT-OSS 120B/Groq API calls, server-side unique-IP counts, and Windows installation on the current Linux test machine are not verified. Some synthetic voices also fail recognition. Browser and voice interactions vary by site, hardware and permissions. Do not advertise complete support based only on screenshots.
+Physical microphone, Wayland, a real GPU, external Linux chessboard integration, GPT-OSS 120B/Groq API calls, server-side unique-IP counts, arbitrary real websites, and Windows installation on the current Linux test machine are not verified. Some synthetic voices also fail recognition. Browser and voice interactions vary by site, hardware and permissions. Do not advertise complete support based only on screenshots.
 
 ## Release gate
 

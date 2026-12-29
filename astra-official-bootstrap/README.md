@@ -4,7 +4,7 @@
 
 **A desktop AI companion: local models, voice, persistent personality and deterministic computer actions.**
 
-[![Linux](https://img.shields.io/badge/Linux-1.1.0%20RC4-2ea44f)](https://github.com/Nikolay123d/nikolaj-dev-landing/releases/tag/v1.1.0-linux-rc4) [![Windows](https://img.shields.io/badge/Windows-1.1.0%20beta-0078D4)](https://github.com/Nikolay123d/nikolaj-dev-landing/releases/tag/v1.1.0-windows-beta) [![Status](https://img.shields.io/badge/status-experimental-orange)](docs/testing.md)
+[![Linux](https://img.shields.io/badge/Linux-1.1.0%20RC5-2ea44f)](https://github.com/Nikolay123d/nikolaj-dev-landing/releases/tag/v1.1.0-linux-rc5) [![Windows](https://img.shields.io/badge/Windows-1.1.0%20beta-0078D4)](https://github.com/Nikolay123d/nikolaj-dev-landing/releases/tag/v1.1.0-windows-beta) [![Status](https://img.shields.io/badge/status-experimental-orange)](docs/testing.md)
 
 [Official website](https://nikolay123d.github.io/nikolaj-dev-landing/astra-os/) · [Downloads and setup](https://nikolay123d.github.io/nikolaj-dev-landing/astra-os/#help) · [Русский](README.ru.md) · [Terms and privacy](https://nikolay123d.github.io/nikolaj-dev-landing/astra-os/terms.html)
 
@@ -29,10 +29,10 @@ The current release files are preserved from the original publication. Before do
 
 | Platform | Channel | Download |
 | --- | --- | --- |
-| Ubuntu 24.04 amd64 | 1.1.0 RC4, experimental | [Linux release](https://github.com/Nikolay123d/nikolaj-dev-landing/releases/tag/v1.1.0-linux-rc4) · [Official website](https://nikolay123d.github.io/nikolaj-dev-landing/astra-os/) |
+| Ubuntu 24.04 amd64 | 1.1.0 RC5, experimental | [Linux release](https://github.com/Nikolay123d/nikolaj-dev-landing/releases/tag/v1.1.0-linux-rc5) · [Official website](https://nikolay123d.github.io/nikolaj-dev-landing/astra-os/) |
 | Windows x64 | 1.1.0 beta, experimental | [Windows release](https://github.com/Nikolay123d/nikolaj-dev-landing/releases/tag/v1.1.0-windows-beta) · [Official website](https://nikolay123d.github.io/nikolaj-dev-landing/astra-os/) |
 
-The release pages contain checksums; see [installation](docs/installation.md) for verification. The current Linux package is approximately 64.4 MB, with model weights downloaded separately on request. The Windows installer is approximately 102.6 MB.
+The release pages contain checksums; see [installation](docs/installation.md) for verification. Linux model weights are downloaded separately on request. The Windows installer is approximately 102.6 MB.
 
 ## Inside Astra
 
@@ -46,20 +46,22 @@ The release pages contain checksums; see [installation](docs/installation.md) fo
 <img alt="Astra browser" src="https://raw.githubusercontent.com/Nikolay123d/nikolaj-dev-landing/98a61dc1c8f0345fc54171449b52dded21c84f25/astra-os/rc4-browser.png" width="470">
 </p>
 
-Screenshots above are genuine public RC4 Linux test captures. They are not conceptual renders.
+Screenshots above are genuine public RC4 Linux test captures. They are not conceptual renders. For RC5, see the [real browser](https://github.com/Nikolay123d/nikolaj-dev-landing/releases/download/v1.1.0-linux-rc5/Qwen3-1.7B-Q8_0-browser.png) and [full-screen playback](https://github.com/Nikolay123d/nikolaj-dev-landing/releases/download/v1.1.0-linux-rc5/Qwen3-1.7B-Q8_0-fullscreen.png) screenshots from the native test.
 
 ## Hardware guidance
 
-| Configuration | Planning recommendation |
-| --- | --- |
-| Linux + Qwen3 1.7B Q8 | 8 GB RAM, 64-bit CPU, 4 GB available disk space; 4 CPU threads or more recommended |
-| Linux + Qwen3 8B Q4_K_M | 16 GB RAM, modern CPU, 10 GB available disk space; 8 threads helpful |
+| Configuration | Planning minimum | Comfortable target |
+| --- | --- | --- |
+| Linux + Qwen3 1.7B Q8 | 8 GB RAM | 12–16 GB RAM |
+| Linux + Qwen3 8B Q4_K_M | 16 GB RAM | 24–32 GB RAM |
 
-These are **estimates** based on measured model memory and payload size, not guaranteed compatibility thresholds. Operating system, browser tabs and other processes add overhead. Actual model support depends on architecture and inference backend. Windows-specific hardware minimums are not yet established by comparable measurements.
+Use a modern 64-bit CPU; four or more CPU threads are a reasonable starting point for 1.7B, and eight or more for 8B. Allow at least 4 GB / 10 GB of free storage respectively. GPU acceleration may help with a supported inference backend; exact GPU requirements and VRAM compatibility have not been independently verified. These are planning estimates, not certified minimums. RC5 measured RSS of 4209.7 / 9477.0 MiB in the two native runs, respectively. Leave headroom for the operating system, browser tabs and other processes. Comparable Windows requirements remain unverified.
 
 ## Evidence, not promises
 
-RC4 scored **88/100** in a strict 100-request local benchmark using Qwen3 1.7B without cloud fallback. Median response latency was **425 ms** on the test runner. This number is not a speed guarantee on other devices, and 12 prompts were answered incorrectly. [Full report](https://nikolay123d.github.io/nikolaj-dev-landing/astra-os/qa-rc4.json) · [Test notes and limitations](docs/testing.md).
+RC5 passed **46/46 expected native WebKit outcomes** (42 successful actions and four safe refusals), 23 per real Qwen3 1.7B / 8B model configuration. Browser actions invoked the language model **zero times**. Median core command time was **5 ms** and median complete command time **81.5 ms** in the fixture. The real LLM probe took 875 ms / 3118 ms respectively; these are single ordinary probes, not an accuracy benchmark.
+
+[RC5 release evidence](https://github.com/Nikolay123d/nikolaj-dev-landing/releases/tag/v1.1.0-linux-rc5) · [Test notes and limitations](docs/testing.md). Some actions, physical microphones, real third-party sites, and the Groq API have not been verified by this suite. Historical RC4 scored **88/100** in a separate strict 100-request local benchmark, not a directly comparable test of browser skills.
 
 ## Start here
 

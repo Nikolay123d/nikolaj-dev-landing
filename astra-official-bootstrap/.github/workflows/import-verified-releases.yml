@@ -75,6 +75,14 @@ jobs:
             'real100.jsonl' '57317b77b952c6a96e471792c27480452cb5f1cf2950738b8bd351d06715dbde' \
             'voice-qa.json' '7baefaa7f454db019ef46d90841d397310138c6922f733f173a6d2677f215628'
 
+          import_release v1.1.0-linux-rc5 'Astra OS 1.1.0 RC5 · Linux x64' \
+            'astra-os_1.1.0.rc5_amd64.deb' 'bc26afe061535e6f6f231deb7754e32518ee3d70b08f81d0c82214139f4b7f8a' \
+            'AstraOS-Dot-Linux-1.1.0-rc5.zip' '51836a53fc77c7429657f7095ee9b68e33e13c76533c9cf80485f40037b530b9' \
+            'browser-qa.json' '525bdb7bc410e1ea33bad14ef4f720255035579f6c9207881fff6433df6b3557' \
+            'parser.json' '691d6fb347fb1903f45efefe72bd4d8a1c5187b2815bbab53dfb0a98922c05a6' \
+            'Qwen3-1.7B-Q8_0-browser.png' 'b6d10c17e8df126d669ffeff2f6f48559bf1ea8beb1b8407f9433059c9ce274e' \
+            'Qwen3-1.7B-Q8_0-fullscreen.png' '52c92bfd68de960939b8b5cd4372b2ad8eadee7eedae734fb94c663567e494a4'
+
           import_release v1.1.0-windows-beta 'Astra OS 1.1.0 beta · Windows x64' \
             'AstraOS-1.1.0-Windows-x64.exe' '59b80bf449398298ba0035ef27c8c4a25eb7f8f68253e57eb6bbec66f29566d9' \
             'AstraOS-1.1.0-Chess.zip' '6d333556f9ff5194b1bff253016ef524818f33620902c27e6ce3d570c3433d38'

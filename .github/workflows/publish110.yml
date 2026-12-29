@@ -1,0 +1,27 @@
+name: Publish Astra OS 1.1.0 beta
+on:
+  push:
+    branches: [astra-publish-110-beta]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /astra-os/downloads/*1.1.0*
+            /astra-os/CHANGELOG-1.1.0.md
+      - name: Verify the tested artifacts and create a prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd astra-os/downloads
+          files=(AstraOS-1.1.0-Windows-x64.exe AstraOS-1.1.0-Chess.zip)
+          for f in "${files[@]}"; do sha256sum --check "$f.sha256"; done
+          gh release create v1.1.0-windows-beta --prerelease --target "$GITHUB_SHA" --title "Astra OS 1.1.0 beta · Windows x64" --notes-file ../CHANGELOG-1.1.0.md "${files[@]}" "${files[@]/%/.sha256}"

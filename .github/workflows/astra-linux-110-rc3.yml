@@ -1,0 +1,155 @@
+name: Astra OS Linux 1.1.0 RC3 acceptance
+on:
+  push:
+    branches: [astra-dot-110-rc3]
+    paths: ['astra-os/qa/linux110rc3/**','.github/workflows/astra-linux-110-rc3.yml']
+permissions:
+  contents: read
+jobs:
+  ubuntu:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      ASTRA_EVIDENCE: ${{ github.workspace }}/evidence
+      XDG_DATA_HOME: ${{ github.workspace }}/qa-profile
+      ASTRA_UPGRADE_HOME: ${{ github.workspace }}/qa-upgrade-profile
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            astra-os/downloads
+            astra-os/qa/linux110rc3
+      - name: Reconstruct exact source and build Debian package
+        run: |
+          set -euxo pipefail
+          mkdir -p "$ASTRA_EVIDENCE"
+          python3 astra-os/qa/linux110rc3/prepare.py
+          cd qa-build/Astra-Dot
+          python3 build.py
+          cd dist
+          sha256sum --check astra-os_1.1.0~rc3_amd64.deb.sha256
+          dpkg-deb --info astra-os_1.1.0~rc3_amd64.deb
+      - name: Real Debian upgrade on synthetic profile
+        run: |
+          set -euxo pipefail
+          (cd astra-os/downloads && sha256sum -c astra-os_1.0.2~beta3_all.deb.sha256 && sha256sum -c astra-os_1.1.0~rc2_amd64.deb.sha256)
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get -y install ./astra-os/downloads/astra-os_1.0.2~beta3_all.deb xvfb xauth openbox libgl1-mesa-dri dbus-x11 sox pulseaudio python3-psutil xcompmgr x11-xserver-utils
+          mkdir -pm700 "$ASTRA_UPGRADE_HOME"
+          export XDG_RUNTIME_DIR="$(mktemp -d)"
+          dbus-run-session -- bash -euo pipefail <<'QA'
+          eval "$(printf '%s' test-only | gnome-keyring-daemon --unlock --components=secrets)"
+          /usr/bin/python3 -B astra-os/qa/linux110rc3/upgrade_qa.py old
+          sudo apt-get -y install ./astra-os/downloads/astra-os_1.1.0~rc2_amd64.deb
+          /usr/bin/python3 -B astra-os/qa/linux110rc3/upgrade_qa.py rc2
+          sudo apt-get -y install ./qa-build/Astra-Dot/dist/astra-os_1.1.0~rc3_amd64.deb
+          /usr/bin/python3 -B astra-os/qa/linux110rc3/upgrade_qa.py rc3
+          QA
+          dpkg-query -W astra-os
+          LD_LIBRARY_PATH=/usr/lib/astra-os/engine /usr/lib/astra-os/engine/llama-server --version
+      - name: Regression tests, privacy contract, and model download pause/resume
+        run: |
+          set -euxo pipefail
+          cd qa-build/Astra-Dot
+          node test_intent.cjs
+          node test_voice.js
+          /usr/bin/python3 -B test_voice.py
+          /usr/bin/python3 -B test_regression.py
+          /usr/bin/python3 -B test_contract.py
+          for f in test_memory_rc3.py test_core_rc3.py test_memory_hardening.py; do if [[ -f "$f" ]]; then /usr/bin/python3 -B "$f"; fi; done
+          /usr/bin/python3 -Bu test_engine.py download
+      - name: Real local model with network physically isolated; 100 strict scenarios
+        run: |
+          set -euxo pipefail
+          cd qa-build/Astra-Dot
+          cp ../../astra-os/qa/linux110rc3/perf110.py .
+          export XDG_RUNTIME_DIR="$(mktemp -d)"
+          sudo unshare --net bash -c 'ip link set lo up; exec runuser -u "$1" -- env XDG_DATA_HOME="$2" ASTRA_EVIDENCE="$3" XDG_RUNTIME_DIR="$4" LC_ALL=C.UTF-8 dbus-run-session -- bash -euo pipefail' _ "$USER" "$XDG_DATA_HOME" "$ASTRA_EVIDENCE" "$XDG_RUNTIME_DIR" <<'OFFLINE'
+          eval "$(printf '%s' test-only | gnome-keyring-daemon --unlock --components=secrets)"
+          /usr/bin/python3 -Bu test_engine.py offline
+          /usr/bin/python3 -Bu perf110.py
+          OFFLINE
+      - name: Installed X11 graphical interface with genuine local Qwen
+        env:
+          LIBGL_ALWAYS_SOFTWARE: 1
+          WEBKIT_DISABLE_DMABUF_RENDERER: 1
+          GDK_BACKEND: x11
+        run: |
+          set -euxo pipefail
+          cd qa-build/Astra-Dot
+          cp ../../astra-os/qa/linux110rc3/test_gtk_rc3.py .
+          export XDG_RUNTIME_DIR="$(mktemp -d)"
+          xvfb-run -a -s '-screen 0 1600x1000x24 +extension GLX' dbus-run-session -- bash -euo pipefail <<'QA'
+          openbox > /dev/null 2>&1 &
+          xcompmgr &
+          eval "$(printf '%s' test-only | gnome-keyring-daemon --unlock --components=secrets)"
+          /usr/bin/python3 -B test_linux.py
+          /usr/bin/python3 -B test_bridge.py
+          timeout 110 astra-os --smoke --smoke-scene
+          timeout 240 /usr/bin/python3 -Bu test_gtk_rc3.py
+          QA
+      - name: Synthetic speech and virtual microphone diagnostic (not physical mic)
+        continue-on-error: true
+        run: |
+          sudo apt-get -y install rhvoice rhvoice-russian || true
+          export XDG_RUNTIME_DIR="$(mktemp -d)"
+          dbus-run-session -- /usr/bin/python3 -Bu astra-os/qa/linux110rc3/voice_qa.py
+      - name: Stage candidate Debian and complete source archive
+        run: |
+          set -euxo pipefail
+          mkdir -p stage
+          cp qa-build/Astra-Dot/dist/*.deb* stage/
+          cd qa-build
+          python3 - <<'PY'
+          from pathlib import Path
+          import zipfile,hashlib
+          target=Path('../stage/AstraOS-Dot-Linux-1.1.0-rc3.zip')
+          base=Path('Astra-Dot')
+          with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED,compresslevel=5) as z:
+            for f in sorted(base.rglob('*')):
+              if f.is_file() and not any(x in ('dist','__pycache__') for x in f.relative_to(base).parts):
+                info=zipfile.ZipInfo(str(f));info.date_time=(2026,12,29,0,0,0);info.compress_type=zipfile.ZIP_DEFLATED;z.writestr(info,f.read_bytes(),compresslevel=5)
+          target.with_suffix('.zip.sha256').write_text(hashlib.sha256(target.read_bytes()).hexdigest()+'  '+target.name+'\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rc3-evidence
+          path: evidence/*
+          if-no-files-found: warn
+          retention-days: 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rc3-package
+          path: stage/*
+          if-no-files-found: warn
+          retention-days: 10
+  stage-package:
+    needs: [ubuntu]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: astra-dot-110-rc3
+          sparse-checkout: astra-os/downloads
+      - uses: actions/download-artifact@v4
+        with:
+          name: rc3-package
+          path: candidate-artifact
+      - name: Stage exact verified assets on QA branch only
+        run: |
+          set -euxo pipefail
+          cd candidate-artifact
+          sha256sum -c *.sha256
+          cd ..
+          cp candidate-artifact/* astra-os/downloads/
+          git add astra-os/downloads/astra-os_1.1.0~rc3_amd64.deb* astra-os/downloads/AstraOS-Dot-Linux-1.1.0-rc3.zip*
+          git config user.name 'Astra Linux QA'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Stage validated Astra 1.1.0 RC3 Linux assets on QA branch'
+          git push origin HEAD:astra-dot-110-rc3

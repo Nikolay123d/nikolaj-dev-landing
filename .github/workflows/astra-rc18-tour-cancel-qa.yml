@@ -32,7 +32,7 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           unzip -q /tmp/rc17-baseline/AstraOS-Dot-Linux-1.1.0-rc17.zip
           python3 -c 'import base64,zlib; print(zlib.decompress(base64.b64decode(open("astra-os/qa/rc18-patch.b64").read())).decode(),end="")' > /tmp/rc18.patch
-          echo '2c6317c958f42ec4092709f91e5e30df43a230f49c29eaaae7cd43751ded9f79  /tmp/rc18.patch' | sha256sum -c
+          echo '81abd148f5b4213db027fc5b7f88a0b2accda77e4e41247f6dcaa802905fb1eb  /tmp/rc18.patch' | sha256sum -c
           cd Astra-Dot
           patch --batch --forward -p1 < /tmp/rc18.patch
           python3 build.py

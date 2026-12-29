@@ -10,8 +10,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 55
     env:
-      ARCHIVE: AstraOS-Dot-Linux-1.1.0-rc1.zip
-      PACKAGE: astra-os_1.1.0~rc1_amd64.deb
+      ARCHIVE: AstraOS-Dot-Linux-1.1.0-rc2.zip
+      PACKAGE: astra-os_1.1.0~rc2_amd64.deb
       ASTRA_EVIDENCE: ${{ github.workspace }}/evidence
       XDG_DATA_HOME: ${{ github.workspace }}/qa-profile
     steps:
@@ -19,7 +19,9 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout-cone-mode: false
-          sparse-checkout: /astra-os/downloads/*1.1.0*
+          sparse-checkout: |
+            /astra-os/downloads/*1.1.0*rc2*
+            /perf110.py
       - name: Validate source, reproduce package and install
         shell: bash
         run: |
@@ -46,7 +48,7 @@ jobs:
           sudo apt-get -o Acquire::Retries=3 update
           sudo apt-get -y install "./$PACKAGE" xvfb xauth openbox libgl1-mesa-dri dbus-x11 sox pulseaudio python3-psutil
           test -x /usr/lib/astra-os/engine/llama-server
-          /usr/lib/astra-os/engine/llama-server --version
+          LD_LIBRARY_PATH=/usr/lib/astra-os/engine /usr/lib/astra-os/engine/llama-server --version
           dpkg-query -W astra-os
           cp "$PACKAGE" "$PACKAGE.sha256" "$ASTRA_EVIDENCE/"
           cd ..
@@ -54,6 +56,7 @@ jobs:
           node test_voice.js
           /usr/bin/python3 -B test_voice.py
           /usr/bin/python3 -B test_regression.py
+          if [[ -f test_contract.py ]]; then /usr/bin/python3 -B test_contract.py; fi
       - name: Download Qwen from the original repository and test pause and resume
         run: |
           cd astra-os/downloads/Astra-Dot
@@ -86,6 +89,17 @@ jobs:
           timeout 110 astra-os --smoke --smoke-scene
           timeout 240 /usr/bin/python3 -Bu test_gtk.py
           QA
+      - name: 100 local model calls on the installed client without networking
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          export XDG_RUNTIME_DIR="$(mktemp -d)"
+          sudo unshare --net bash -c 'ip link set lo up; exec runuser -u "$1" -- env XDG_DATA_HOME="$2" ASTRA_EVIDENCE="$3" XDG_RUNTIME_DIR="$4" LC_ALL=C.UTF-8 dbus-run-session -- bash -euo pipefail' _ "$USER" "$XDG_DATA_HOME" "$ASTRA_EVIDENCE" "$XDG_RUNTIME_DIR" <<'OFFLINE'
+          eval "$(printf '%s' test-only | gnome-keyring-daemon --unlock --components=secrets)"
+          /usr/bin/python3 -Bu perf110.py
+          OFFLINE
+          cat "$ASTRA_EVIDENCE/bench-summary.json" >> "$GITHUB_STEP_SUMMARY"
       - name: Evidence
         if: always()
         uses: actions/upload-artifact@v4

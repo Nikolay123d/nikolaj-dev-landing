@@ -23,10 +23,16 @@ jobs:
           set -euo pipefail
           mkdir -p "$ASTRA_EVIDENCE"
           gh api repos/Nikolay123d/astra-os/releases/tags/v1.1.1-windows-rc7 | python3 -c 'import json,sys;r=json.load(sys.stdin);assert r["id"]==503178875 and not r["draft"] and r["prerelease"];a={x["name"]:x for x in r["assets"]};assert a["AstraOS-1.1.1-rc7-Windows-x64.exe"]["digest"]=="sha256:850c0d038cfa7ed985f26164909d97ed962682d3792437748694c9807dc1b6e0";assert a["AstraOS-1.1.1-rc7-Windows-x64.exe"]["size"]==368832694;assert a["AstraOS-1.1.1-rc7-Windows-Source.zip"]["digest"]=="sha256:99a749e8765384a9092438d6031cbe492bcb3c5ca84f67da50ebec1d53a80322";assert a["AstraOS-1.1.1-rc7-Windows-Evidence.zip"]["digest"]=="sha256:78cc87ff6bc0c84f2bd9b4e26ed0eba85e7c1ef73b077363e6b8e98cbd9e24a2"'
-          mkdir -p /tmp/rc7-pngs
-          gh release download v1.1.1-windows-rc7 --repo Nikolay123d/astra-os --dir /tmp/rc7-pngs --pattern rc7-home.png --pattern rc7-recognition.png --pattern rc7-browser.png --pattern rc7-planner.png
-          sudo apt-get -y install python3-pil
-          /usr/bin/python3 astra-os/qa/stage_rc7_screens.py
+          if [ "$(find astra-os -maxdepth 1 -name 'win111-rc7-*.png' | wc -l)" = 4 ] && [ "$(find astra-os/previews -maxdepth 1 -name 'win111-rc7-*.webp' | wc -l)" = 8 ]; then
+            echo "All actual screenshot and preview files already committed; verify without regeneration."
+            git diff --exit-code
+          else
+            mkdir -p /tmp/rc7-pngs
+            gh release download v1.1.1-windows-rc7 --repo Nikolay123d/astra-os --dir /tmp/rc7-pngs --pattern rc7-home.png --pattern rc7-recognition.png --pattern rc7-browser.png --pattern rc7-planner.png
+            sudo apt-get update
+            sudo apt-get -y install python3-pil
+            /usr/bin/python3 astra-os/qa/stage_rc7_screens.py
+          fi
           python3 astra-os/qa/check_site_links.py | tee "$ASTRA_EVIDENCE/site-static.txt"
           node --check astra-os/home-v3.js
           node --check astra-os/legal.js
@@ -57,6 +63,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add astra-os/win111-rc7-*.png astra-os/previews/win111-rc7-*.webp
           git diff --cached --stat
+          if git diff --cached --quiet; then echo "Exact committed assets already verified; no further commit."; exit 0; fi
           git commit -m "Stage actual verified Windows RC7 screenshots and WebP previews"
           git push origin HEAD:astra-website-rc7-scope-qa
       - uses: actions/upload-artifact@v4

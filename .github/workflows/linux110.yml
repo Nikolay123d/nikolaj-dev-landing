@@ -22,6 +22,9 @@ jobs:
           sparse-checkout: |
             /astra-os/downloads/*1.1.0*rc2*
             /perf110.py
+            /preferences.py
+            /skills_core.py
+            /local_engine.py
       - name: Validate source, reproduce package and install
         shell: bash
         run: |
@@ -89,7 +92,9 @@ jobs:
           timeout 110 astra-os --smoke --smoke-scene
           timeout 240 /usr/bin/python3 -Bu test_gtk.py
           QA
-      - name: 100 local model calls on the installed client without networking
+      - name: Install new Astra Core modules for the Windows candidate on the Linux bench
+        run: sudo install -m 644 preferences.py skills_core.py local_engine.py /usr/lib/astra-os/
+      - name: Repeat the same 100 local model calls without networking
         if: always() && !cancelled()
         shell: bash
         run: |
@@ -108,3 +113,4 @@ jobs:
           path: evidence
           if-no-files-found: warn
           retention-days: 10
+

@@ -2,116 +2,116 @@
   "schemaVersion": 1,
   "items": [
     {
-      "id": "win111-rc5-home-png",
-      "title": "Windows RC5 · Новый чат",
-      "caption": "Быстрые команды, выбор модели и 3D-помощница в теме Aurora. Снимок тестового профиля Windows 1.1.1 RC5.",
-      "description": "Быстрые команды, выбор модели и 3D-помощница в теме Aurora. Снимок тестового профиля Windows 1.1.1 RC5.",
-      "summary": "Быстрые команды, выбор модели и 3D-помощница в теме Aurora. Снимок тестового профиля Windows 1.1.1 RC5.",
+      "id": "win111-rc6-home-png",
+      "title": "Windows RC6 · Новый чат",
+      "caption": "Быстрые команды, выбор модели и 3D-помощница в теме Aurora. Снимок тестового профиля Windows 1.1.1 RC6.",
+      "description": "Быстрые команды, выбор модели и 3D-помощница в теме Aurora. Снимок тестового профиля Windows 1.1.1 RC6.",
+      "summary": "Быстрые команды, выбор модели и 3D-помощница в теме Aurora. Снимок тестового профиля Windows 1.1.1 RC6.",
       "category": "screenshot",
       "categoryLabel": "Реальные снимки",
       "platform": "Windows x64",
-      "version": "1.1.1 RC5",
+      "version": "1.1.1 RC6",
       "status": "verified",
       "statusLabel": "Снимок тестового интерфейса",
-      "image": "win111-rc5-home.png",
-      "src": "win111-rc5-home.png",
+      "image": "win111-rc6-home.png",
+      "src": "win111-rc6-home.png",
       "width": 1280,
       "height": 800,
-      "bytes": 1152570,
-      "sha256": "7e0dfdeeace6d2bf64cc87c1245ce2e3a10f9bdc5ac9b8e242729a127ee46ddf",
-      "hash": "7e0dfdeeace6d2bf64cc87c1245ce2e3a10f9bdc5ac9b8e242729a127ee46ddf",
+      "bytes": 1151995,
+      "sha256": "7e5d6aa1c0618bd5afab23e7e7ac1cb7904a6433a7ee9c6c6cdf8429846cb3c7",
+      "hash": "7e5d6aa1c0618bd5afab23e7e7ac1cb7904a6433a7ee9c6c6cdf8429846cb3c7",
       "evidence": [
         {
           "label": "Оригинальный PNG",
-          "url": "win111-rc5-home.png"
+          "url": "win111-rc6-home.png"
         }
       ],
-      "preview": "previews/win111-rc5-home-view.webp",
-      "thumbnail": "previews/win111-rc5-home-thumb.webp"
+      "preview": "previews/win111-rc6-home-view.webp",
+      "thumbnail": "previews/win111-rc6-home-thumb.webp"
     },
     {
-      "id": "win111-rc5-recognition-png",
-      "title": "Windows RC5 · Распознавание речи",
-      "caption": "Язык Whisper, выбор Vosk, GigaAM, Whisper Base или Small и кнопки скачивания. На снимке активен встроенный Vosk RU. Снимок тестового профиля Windows 1.1.1 RC5.",
-      "description": "Язык Whisper, выбор Vosk, GigaAM, Whisper Base или Small и кнопки скачивания. На снимке активен встроенный Vosk RU. Снимок тестового профиля Windows 1.1.1 RC5.",
-      "summary": "Язык Whisper, выбор Vosk, GigaAM, Whisper Base или Small и кнопки скачивания. На снимке активен встроенный Vosk RU. Снимок тестового профиля Windows 1.1.1 RC5.",
+      "id": "win111-rc6-recognition-png",
+      "title": "Windows RC6 · Распознавание речи",
+      "caption": "Выбор движка и языка распознавания в тестовом профиле Windows 1.1.1 RC6. Запись с микрофона не проверялась.",
+      "description": "Выбор движка и языка распознавания в тестовом профиле Windows 1.1.1 RC6. Запись с микрофона не проверялась.",
+      "summary": "Выбор движка и языка распознавания в тестовом профиле Windows 1.1.1 RC6. Запись с микрофона не проверялась.",
       "category": "screenshot",
       "categoryLabel": "Реальные снимки",
       "platform": "Windows x64",
-      "version": "1.1.1 RC5",
+      "version": "1.1.1 RC6",
       "status": "verified",
       "statusLabel": "Снимок тестового интерфейса",
-      "image": "win111-rc5-recognition.png",
-      "src": "win111-rc5-recognition.png",
+      "image": "win111-rc6-recognition.png",
+      "src": "win111-rc6-recognition.png",
       "width": 1280,
       "height": 800,
-      "bytes": 918183,
-      "sha256": "4a028f41c044b0e92db6216f1edc2fdddb5d703ff68ae495e9b4a801ab92d9de",
-      "hash": "4a028f41c044b0e92db6216f1edc2fdddb5d703ff68ae495e9b4a801ab92d9de",
+      "bytes": 935548,
+      "sha256": "7de2cddaa0f25807c31b13e9ae6167a9c364f2c3b2aba9c64e6b52a35f3b204d",
+      "hash": "7de2cddaa0f25807c31b13e9ae6167a9c364f2c3b2aba9c64e6b52a35f3b204d",
       "evidence": [
         {
           "label": "Оригинальный PNG",
-          "url": "win111-rc5-recognition.png"
+          "url": "win111-rc6-recognition.png"
         }
       ],
-      "preview": "previews/win111-rc5-recognition-view.webp",
-      "thumbnail": "previews/win111-rc5-recognition-thumb.webp"
+      "preview": "previews/win111-rc6-recognition-view.webp",
+      "thumbnail": "previews/win111-rc6-recognition-thumb.webp"
     },
     {
-      "id": "win111-rc5-browser-png",
-      "title": "Windows RC5 · Браузер",
-      "caption": "Новая вкладка, быстрые ссылки и поле «Спросить Астру». Снимок тестового профиля Windows 1.1.1 RC5.",
-      "description": "Новая вкладка, быстрые ссылки и поле «Спросить Астру». Снимок тестового профиля Windows 1.1.1 RC5.",
-      "summary": "Новая вкладка, быстрые ссылки и поле «Спросить Астру». Снимок тестового профиля Windows 1.1.1 RC5.",
+      "id": "win111-rc6-browser-png",
+      "title": "Windows RC6 · Браузер",
+      "caption": "Новая вкладка, быстрые ссылки и поле «Спросить Астру». Снимок тестового профиля Windows 1.1.1 RC6.",
+      "description": "Новая вкладка, быстрые ссылки и поле «Спросить Астру». Снимок тестового профиля Windows 1.1.1 RC6.",
+      "summary": "Новая вкладка, быстрые ссылки и поле «Спросить Астру». Снимок тестового профиля Windows 1.1.1 RC6.",
       "category": "screenshot",
       "categoryLabel": "Реальные снимки",
       "platform": "Windows x64",
-      "version": "1.1.1 RC5",
+      "version": "1.1.1 RC6",
       "status": "verified",
       "statusLabel": "Снимок тестового интерфейса",
-      "image": "win111-rc5-browser.png",
-      "src": "win111-rc5-browser.png",
+      "image": "win111-rc6-browser.png",
+      "src": "win111-rc6-browser.png",
       "width": 1280,
       "height": 800,
-      "bytes": 1007691,
-      "sha256": "84e23af5ddb96628409cd569a683b3ee3c6ff075c276a86474a783719b871a40",
-      "hash": "84e23af5ddb96628409cd569a683b3ee3c6ff075c276a86474a783719b871a40",
+      "bytes": 1007455,
+      "sha256": "bce12c0e0a8680cc977e68f4bc0176cce7794538d372c26df7d1b718a9fa721c",
+      "hash": "bce12c0e0a8680cc977e68f4bc0176cce7794538d372c26df7d1b718a9fa721c",
       "evidence": [
         {
           "label": "Оригинальный PNG",
-          "url": "win111-rc5-browser.png"
+          "url": "win111-rc6-browser.png"
         }
       ],
-      "preview": "previews/win111-rc5-browser-view.webp",
-      "thumbnail": "previews/win111-rc5-browser-thumb.webp"
+      "preview": "previews/win111-rc6-browser-view.webp",
+      "thumbnail": "previews/win111-rc6-browser-thumb.webp"
     },
     {
-      "id": "win111-rc5-planner-png",
-      "title": "Windows RC5 · Планировщик",
-      "caption": "Дневное расписание с примером задачи и переключателем недели. Снимок тестового профиля Windows 1.1.1 RC5.",
-      "description": "Дневное расписание с примером задачи и переключателем недели. Снимок тестового профиля Windows 1.1.1 RC5.",
-      "summary": "Дневное расписание с примером задачи и переключателем недели. Снимок тестового профиля Windows 1.1.1 RC5.",
+      "id": "win111-rc6-planner-png",
+      "title": "Windows RC6 · Планировщик",
+      "caption": "Дневное расписание с примером задачи и переключателем недели. Снимок тестового профиля Windows 1.1.1 RC6.",
+      "description": "Дневное расписание с примером задачи и переключателем недели. Снимок тестового профиля Windows 1.1.1 RC6.",
+      "summary": "Дневное расписание с примером задачи и переключателем недели. Снимок тестового профиля Windows 1.1.1 RC6.",
       "category": "screenshot",
       "categoryLabel": "Реальные снимки",
       "platform": "Windows x64",
-      "version": "1.1.1 RC5",
+      "version": "1.1.1 RC6",
       "status": "verified",
       "statusLabel": "Снимок тестового интерфейса",
-      "image": "win111-rc5-planner.png",
-      "src": "win111-rc5-planner.png",
+      "image": "win111-rc6-planner.png",
+      "src": "win111-rc6-planner.png",
       "width": 1280,
       "height": 800,
-      "bytes": 817314,
-      "sha256": "844c0958c1d442984a2178817164742a4e2bb5e242d0be6dc01edbe6275269c3",
-      "hash": "844c0958c1d442984a2178817164742a4e2bb5e242d0be6dc01edbe6275269c3",
+      "bytes": 842551,
+      "sha256": "13744c7a8b7b1fa3e1b36dcb4391a09cc47c93937a0d54891c28357b007747e5",
+      "hash": "13744c7a8b7b1fa3e1b36dcb4391a09cc47c93937a0d54891c28357b007747e5",
       "evidence": [
         {
           "label": "Оригинальный PNG",
-          "url": "win111-rc5-planner.png"
+          "url": "win111-rc6-planner.png"
         }
       ],
-      "preview": "previews/win111-rc5-planner-view.webp",
-      "thumbnail": "previews/win111-rc5-planner-thumb.webp"
+      "preview": "previews/win111-rc6-planner-view.webp",
+      "thumbnail": "previews/win111-rc6-planner-thumb.webp"
     },
     {
       "id": "win111-rc2-home-png",

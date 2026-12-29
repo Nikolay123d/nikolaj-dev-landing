@@ -10,13 +10,66 @@
   "source_of_metadata": "GitHub Releases REST API (official mirror + historical source repository), GitHub Pages checksums and repository tree. Sizes are bytes, not estimates.",
   "releases": [
     {
+      "id": "windows-rc6-111",
+      "platform": "Windows",
+      "version": "1.1.1 RC6",
+      "status": "experimental",
+      "status_label": "RC6 · ТЕСТОВЫЙ ВЫПУСК",
+      "current": false,
+      "featured": true,
+      "arch": "x64",
+      "os": "Windows 11 x64",
+      "download": {
+        "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc6/AstraOS-1.1.1-rc6-Windows-x64.exe",
+        "filename": "AstraOS-1.1.1-rc6-Windows-x64.exe",
+        "size_bytes": 368793679,
+        "sha256": "eb2f2727a03dd26076071552dac940a97df3f21db216d7da315559442df31bc6",
+        "sha256_url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc6/SHA256SUMS.txt",
+        "github_url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc6/AstraOS-1.1.1-rc6-Windows-x64.exe"
+      },
+      "source": {
+        "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc6/AstraOS-1.1.1-rc6-Windows-Source.zip",
+        "filename": "AstraOS-1.1.1-rc6-Windows-Source.zip",
+        "size_bytes": 20966689,
+        "sha256": "e40b122a316f98c0a7a2d0e6d04e0b58f372b531c95aba914e4e2abeea886545",
+        "sha256_url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc6/SHA256SUMS.txt"
+      },
+      "extras": [
+        {
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc6/AstraOS-1.1.1-rc6-Windows-Evidence.zip",
+          "filename": "AstraOS-1.1.1-rc6-Windows-Evidence.zip",
+          "size_bytes": 24608121,
+          "sha256": "bbd6ba8f72447ccec5688b33a6ffdcbe47fd00d64d9613dd0b34abfd76336778",
+          "sha256_url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc6/SHA256SUMS.txt"
+        }
+      ],
+      "published_at": "2026-12-29T22:36:53Z",
+      "notes": [
+        "Проверочная версия. Установщик без цифровой подписи. Silero CC BY-NC 4.0 допускает только некоммерческое использование.",
+        "При установке или обновлении Windows RC6 по умолчанию загружается GigaAM v3 int8 для русского языка (ещё около 246 МБ). Загрузку можно отключить или пропустить. Если уже выбран другой движок, Астра сохранит выбор.",
+        "Встроенный Vosk распознаёт «Привет, Астра». С GigaAM фильтр Silero VAD отсеивает шум, а модель распознаёт фразу целиком. Микрофон включается отдельно. Проверка проводилась на синтетических записях. Физический микрофон не проверялся.",
+        "Для настройки микрофона откройте «Настройки → Голос → Калибровка». Две секунды помолчите, затем произнесите три фразы. Проверьте переключение вкладок командой «В Опере открой новую вкладку». Для прогноза включите интернет и спросите «Какая погода в Праге вечером?».",
+        "Для возврата к предыдущему выпуску доступна Windows RC5."
+      ],
+      "evidence": [
+        {
+          "label": "Windows 1.1.1 RC6 на GitHub",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.1-windows-rc6"
+        },
+        {
+          "label": "Отчёты и результаты тестов",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc6/AstraOS-1.1.1-rc6-Windows-Evidence.zip"
+        }
+      ]
+    },
+    {
       "id": "windows-rc5-111",
       "platform": "Windows",
       "version": "1.1.1 RC5",
       "status": "experimental",
       "status_label": "RC5 · ТЕСТОВЫЙ ВЫПУСК",
       "current": false,
-      "featured": true,
+      "featured": false,
       "arch": "x64",
       "os": "Windows 11 x64",
       "download": {

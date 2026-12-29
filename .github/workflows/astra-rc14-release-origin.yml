@@ -1,0 +1,123 @@
+name: Publish exact accepted Astra RC14 experimental prerelease
+on:
+  push:
+    branches: [astra-rc14-release-origin]
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - name: Require completed successful exact native and both targeted gates before any release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run view 52529035967 --repo "$GITHUB_REPOSITORY" --json status,conclusion,headSha | python3 -c 'import json,sys;r=json.load(sys.stdin);assert r["status"]=="completed" and r["conclusion"]=="success" and r["headSha"]=="5fb23e380c95bfda07c78dd1b29052d172dc55dd",r'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/52529035967/jobs" | python3 -c 'import json,sys;r=json.load(sys.stdin);j={x["id"]:x["conclusion"] for x in r["jobs"]};assert j=={162517413497:"success",162517730645:"success",162517730668:"success",162517730746:"success"},j'
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc14-exact-build
+          run-id: 52529035967
+          github-token: ${{ github.token }}
+          path: /tmp/rc14-build
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc14-native-evidence
+          run-id: 52529035967
+          github-token: ${{ github.token }}
+          path: /tmp/rc14-native
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc14-targeted-qwen17-evidence
+          run-id: 52529035967
+          github-token: ${{ github.token }}
+          path: /tmp/qwen17
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc14-targeted-qwen8-evidence
+          run-id: 52529035967
+          github-token: ${{ github.token }}
+          path: /tmp/qwen8
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc13-dialogue-evidence
+          run-id: 52515021173
+          github-token: ${{ github.token }}
+          path: /tmp/prior-rc13-dialogue
+      - name: Independently verify exact package, source, full old gates and new native evidence
+        run: |
+          set -euo pipefail
+          cd /tmp/rc14-build
+          sha256sum -c *.sha256
+          echo 'ecd0b2d4099960680b80b7271fc17209aed75a2b17962d3ab3e9867beefeaea3  astra-os_1.1.0~rc14_amd64.deb' | sha256sum -c
+          echo 'd5d2a549065b18790d61c7e0203a1fb6a1370b0fbe4e6a3d8747157370c3b5f7  AstraOS-Dot-Linux-1.1.0-rc14.zip' | sha256sum -c
+          test "$(dpkg-deb -f astra-os_1.1.0~rc14_amd64.deb Version)" = '1.1.0~rc14'
+          python3 - <<'PY'
+          import json,hashlib,zipfile,wave
+          from pathlib import Path
+          ev=Path('/tmp/rc14-native');j=lambda n:json.loads((ev/n).read_text())
+          sha='ecd0b2d4099960680b80b7271fc17209aed75a2b17962d3ab3e9867beefeaea3'
+          for directory in (ev,Path('/tmp/qwen17'),Path('/tmp/qwen8')):
+           assert (directory/'astra-os_1.1.0~rc14_amd64.deb.sha256').read_text().split()[0]==sha
+          b=j('browser-qa.json');assert b['passed'] and len(b['commands'])==48 and sum(c['ok'] for c in b['commands'])==42
+          h=j('handoff-qa.json');assert h['passed'] and h['count']==31
+          r=j('research-qa.json');assert r['passed'] and len(r['fixture_results'])==12 and r['public_smoke']['status']=='PASS'
+          assert {e['kind'] for e in r['api_public_smoke']}=={'ecb','voyager'} and all(e['status']=='PASS' and e['independent_match'] for e in r['api_public_smoke'])
+          i=j('public-inventory.json');assert len(i['checks'])==5 and i['launched']==0
+          v=j('voice-rc14.json');assert (v['passed'],v['total'],v['wake_passed'])==(42,42,3)
+          o=j('rc8-onboarding.json');assert o['complete'] and o['live_weather']=='PASS'
+          c=j('rc14-commands-native.json');assert c['complete'] and len(c['checks'])==14 and all(x['status']=='PASS' for x in c['checks'])
+          wavs=sorted(ev.glob('rc14-voice-*.wav'));assert len(wavs)==2
+          for p in wavs:
+           with wave.open(str(p),'rb') as w:assert w.getnframes()>0
+          for name in ('qwen17','qwen8'):
+           d=Path('/tmp')/name
+           summary=json.loads((d/'dialogue-summary.json').read_text()); assert len(summary['phases'])==2 and all(x['exit_code']==0 for x in summary['phases'])
+           rr=json.loads((d/'dialogue-all-conversations.json').read_text());assert len(rr)==7 and all(x['objective_status']=='PASS' for x in rr)
+           status=next(x for x in rr if x['case']=='honest_tool_claim');assert status['llm_calls']==0 and 'не открывала' in status['answer']
+           print(name,summary['results'])
+          with zipfile.ZipFile('/tmp/rc14-build/AstraOS-Dot-Linux-1.1.0-rc14.zip') as z:
+           assert z.testzip() is None
+           m=json.loads(z.read('Astra-Dot/inputs.json')); assert len(m)==146 and all(hashlib.sha256(z.read('Astra-Dot/'+k)).hexdigest()==v for k,v in m.items())
+           assert not any('external_browser' in x or 'desktop_apps.py' in x for x in m)
+          PY
+      - name: Stage verified evidence and publish scoped experimental prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/release-rc14
+          cd /tmp/release-rc14
+          cp /tmp/rc14-build/astra-os_1.1.0~rc14_amd64.deb astra-os_1.1.0.rc14_amd64.deb
+          sha256sum astra-os_1.1.0.rc14_amd64.deb > astra-os_1.1.0.rc14_amd64.deb.sha256
+          cp /tmp/rc14-build/AstraOS-Dot-Linux-1.1.0-rc14.zip* .
+          for name in browser-qa.json handoff-qa.json research-qa.json public-inventory.json rc8-workspace.json rc7-layout.json rc8-onboarding.json voice-rc14.json rc14-commands-native.json rc14-unit.log parser.json handoff-unit.json click-guard.json public-inventory-consent.png public-inventory-games.png public-api-ecb.png public-api-voyager.png rc8-chat.png rc8-models.png rc8-persona.png rc8-memory.png rc8-browser.png rc14-voice-00.wav rc14-voice-01.wav; do cp "/tmp/rc14-native/$name" .;done
+          cp /tmp/qwen17/dialogue-summary.json dialogue-targeted-qwen17.json
+          cp /tmp/qwen8/dialogue-summary.json dialogue-targeted-qwen8.json
+          cp /tmp/qwen17/dialogue-all-conversations.json dialogue-targeted-qwen17-rows.json
+          cp /tmp/qwen8/dialogue-all-conversations.json dialogue-targeted-qwen8-rows.json
+          cp /tmp/prior-rc13-dialogue/dialogue-summary.json dialogue-prior-rc13-full-summary.json
+          cat > RELEASE-SCOPE.md <<'NOTES'
+          Accepted experimental Linux RC14, exact same-run binary + source from accepted RC13, CI: https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52529035967
+          New: session-only command-only entry without a model/API key, explicit mic consent/revoke, deterministic compound built-in browser open+public-search with native confirmation, no automatic result clicks, local eSpeak speech tempo/pitch. New 14 native checks: actual installed GTK/WebKit/UI, loopback HTTPS search fixture, real WAV synthesis, synthetic listener consent state (no physical mic). 7 unit command-mode tests. No claim Windows W32 second-pass ASR implementation or physical speech capture.
+          Retained: WebKit 48/48 expected (42 actions, 6 safe refusals), handoff 31/31, public-source Python.org/ECB/MediaWiki NASA/live weather independent checks, local display-only catalogue 5/5 zero launches, 42/42 synthetic Vosk inputs (3/3 wakes), native workspace/layout.
+          Local dialogue: both narrow targeted 7/7 checks, exact no-action browser answer Core/0 LLM, memory correction survives process restart. Qwen3 1.7B text still contradicted itself about identity (said it was an AI assistant and also a human); narrow objective rubric is not general truthfulness or quality. Prior RC13 full 8B test incomplete (7/17), not rerun here. Prior full summary is historical RC13 evidence only. Physical microphone, ordinary Chrome and Opera, external desktop control, private accounts, DRM, Wayland, Windows and Groq not certified. No Silero in this release. © 2026 Nikolaj Yurchik.
+          NOTES
+          # Complete native synthetic evidence archive, no private keys.
+          (cd /tmp/rc14-native; zip -q /tmp/release-rc14/AstraOS-RC14-Native-Evidence.zip * -x '*.key')
+          sha256sum * > /tmp/rc14-sha256s
+          mv /tmp/rc14-sha256s SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          if gh release view v1.1.0-linux-rc14 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then echo 'Refuse existing RC14 release overwrite';exit 1;fi
+          gh release create v1.1.0-linux-rc14 --repo "$GITHUB_REPOSITORY" --target "${{ github.sha }}" --draft --prerelease --latest=false --title 'Astra OS 1.1.0 RC14 · command-only mode and voice controls' --notes-file RELEASE-SCOPE.md ./*
+          mkdir -p /tmp/release-check
+          gh release download v1.1.0-linux-rc14 --repo "$GITHUB_REPOSITORY" --dir /tmp/release-check
+          cd /tmp/release-check
+          sha256sum -c SHA256SUMS.txt
+          for f in /tmp/release-rc14/*;do cmp "$f" "$(basename "$f")";done
+          gh release edit v1.1.0-linux-rc14 --repo "$GITHUB_REPOSITORY" --draft=false --prerelease --latest=false
+          gh release view v1.1.0-linux-rc14 --repo "$GITHUB_REPOSITORY" --json isDraft,isPrerelease --jq '.isDraft == false and .isPrerelease == true' | grep -Fx true

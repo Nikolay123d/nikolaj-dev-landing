@@ -2,6 +2,134 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "win111-rc7-home-png",
+      "title": "Windows RC7 · Новый чат",
+      "caption": "Быстрые команды, выбор модели и 3D-помощница. Снимок изолированного тестового профиля.",
+      "description": "Быстрые команды, выбор модели и 3D-помощница. Снимок изолированного тестового профиля.",
+      "summary": "Быстрые команды, выбор модели и 3D-помощница. Снимок изолированного тестового профиля.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Windows x64",
+      "version": "1.1.1 RC7",
+      "status": "verified",
+      "statusLabel": "Снимок тестового интерфейса",
+      "image": "win111-rc7-home.png",
+      "src": "win111-rc7-home.png",
+      "width": 1280,
+      "height": 800,
+      "bytes": 1156903,
+      "sha256": "c29dd4a8abff7d0e22079d171b7d4215a7a6e22b36ee1e220bdb3fe0a06d75ce",
+      "hash": "c29dd4a8abff7d0e22079d171b7d4215a7a6e22b36ee1e220bdb3fe0a06d75ce",
+      "evidence": [
+        {
+          "label": "Оригинальный PNG",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/rc7-home.png"
+        },
+        {
+          "label": "Отчёт и ограничения",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/TESTS.md"
+        }
+      ],
+      "preview": "previews/win111-rc7-home-view.webp",
+      "thumbnail": "previews/win111-rc7-home-thumb.webp"
+    },
+    {
+      "id": "win111-rc7-recognition-png",
+      "title": "Windows RC7 · Распознавание речи",
+      "caption": "Выбор распознавателя и языка; физический микрофон не проверялся.",
+      "description": "Выбор распознавателя и языка; физический микрофон не проверялся.",
+      "summary": "Выбор распознавателя и языка; физический микрофон не проверялся.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Windows x64",
+      "version": "1.1.1 RC7",
+      "status": "verified",
+      "statusLabel": "Снимок тестового интерфейса",
+      "image": "win111-rc7-recognition.png",
+      "src": "win111-rc7-recognition.png",
+      "width": 1280,
+      "height": 800,
+      "bytes": 941347,
+      "sha256": "10660b10af804867e86163a234d9493f6f2a7196ecf19433ef5cc12bde1d5c9e",
+      "hash": "10660b10af804867e86163a234d9493f6f2a7196ecf19433ef5cc12bde1d5c9e",
+      "evidence": [
+        {
+          "label": "Оригинальный PNG",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/rc7-recognition.png"
+        },
+        {
+          "label": "Отчёт и ограничения",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/TESTS.md"
+        }
+      ],
+      "preview": "previews/win111-rc7-recognition-view.webp",
+      "thumbnail": "previews/win111-rc7-recognition-thumb.webp"
+    },
+    {
+      "id": "win111-rc7-browser-png",
+      "title": "Windows RC7 · Локальный браузер",
+      "caption": "Интерфейс браузера; живые сторонние аккаунты и удалённая сессия не проверялись.",
+      "description": "Интерфейс браузера; живые сторонние аккаунты и удалённая сессия не проверялись.",
+      "summary": "Интерфейс браузера; живые сторонние аккаунты и удалённая сессия не проверялись.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Windows x64",
+      "version": "1.1.1 RC7",
+      "status": "verified",
+      "statusLabel": "Снимок тестового интерфейса",
+      "image": "win111-rc7-browser.png",
+      "src": "win111-rc7-browser.png",
+      "width": 1280,
+      "height": 800,
+      "bytes": 1015736,
+      "sha256": "849b48526af6526f6d13a7fa807d4dda6daf6fd9a1b1b166b5f2da86596a959a",
+      "hash": "849b48526af6526f6d13a7fa807d4dda6daf6fd9a1b1b166b5f2da86596a959a",
+      "evidence": [
+        {
+          "label": "Оригинальный PNG",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/rc7-browser.png"
+        },
+        {
+          "label": "Отчёт и ограничения",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/TESTS.md"
+        }
+      ],
+      "preview": "previews/win111-rc7-browser-view.webp",
+      "thumbnail": "previews/win111-rc7-browser-thumb.webp"
+    },
+    {
+      "id": "win111-rc7-planner-png",
+      "title": "Windows RC7 · Планировщик",
+      "caption": "Дневное расписание с тестовой задачей.",
+      "description": "Дневное расписание с тестовой задачей.",
+      "summary": "Дневное расписание с тестовой задачей.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Windows x64",
+      "version": "1.1.1 RC7",
+      "status": "verified",
+      "statusLabel": "Снимок тестового интерфейса",
+      "image": "win111-rc7-planner.png",
+      "src": "win111-rc7-planner.png",
+      "width": 1280,
+      "height": 800,
+      "bytes": 848720,
+      "sha256": "23b3dc5b3f437b7974d6d4b80671a8ee697d9bd8f39f97e4759d5eeed90b9007",
+      "hash": "23b3dc5b3f437b7974d6d4b80671a8ee697d9bd8f39f97e4759d5eeed90b9007",
+      "evidence": [
+        {
+          "label": "Оригинальный PNG",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/rc7-planner.png"
+        },
+        {
+          "label": "Отчёт и ограничения",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/TESTS.md"
+        }
+      ],
+      "preview": "previews/win111-rc7-planner-view.webp",
+      "thumbnail": "previews/win111-rc7-planner-thumb.webp"
+    },
+    {
       "id": "win111-rc6-home-png",
       "title": "Windows RC6 · Новый чат",
       "caption": "Быстрые команды, выбор модели и 3D-помощница в теме Aurora. Снимок тестового профиля Windows 1.1.1 RC6.",

@@ -32,7 +32,7 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           unzip -q /tmp/rc14-baseline/AstraOS-Dot-Linux-1.1.0-rc14.zip
           python3 -c 'import base64,zlib; print(zlib.decompress(base64.b64decode(open("astra-os/qa/rc15-patch.b64").read())).decode(),end="")' > /tmp/rc15.patch
-          echo '9731a583264f081048632ce6854065166b032a2ce2fc246b8cd6e939b5a5e54d  /tmp/rc15.patch' | sha256sum -c
+          echo '98cb089583f55968ecef82cbe389bdea0dff6af01bbe023a055e6c93e01ba182  /tmp/rc15.patch' | sha256sum -c
           cd Astra-Dot
           patch --batch --forward -p1 < /tmp/rc15.patch
           python3 build.py
@@ -97,6 +97,26 @@ jobs:
           /usr/bin/python3 -B test_dialogue_honesty_rc11.py
           /usr/bin/python3 -B test_browser_start.py 2>&1 | tee "$ASTRA_EVIDENCE/rc15-start-unit.log"
           /usr/bin/python3 -B test_rc14_commands.py 2>&1 | tee "$ASTRA_EVIDENCE/rc14-unit.log"
+      - name: Installed native theme visual gate (before model downloads)
+        run: |
+          set -euo pipefail
+          cd Astra-Dot
+          export XDG_RUNTIME_DIR="$(mktemp -d)"
+          xvfb-run -a -s '-screen 0 1440x960x24 +extension GLX' dbus-run-session -- bash -euo pipefail <<'QA'
+          openbox >/dev/null 2>&1 &
+          eval "$(printf '%s' test-only | gnome-keyring-daemon --unlock --components=secrets)"
+          env XDG_DATA_HOME="$GITHUB_WORKSPACE/profile-rc15-theme" timeout 200 /usr/bin/python3 -Bu test_gtk_rc15_browser_start.py
+          QA
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: astra-rc15-theme-visual-evidence
+          path: |
+            evidence-browser/rc15-browser-*.png
+            evidence-browser/rc15-browser-start.json
+            evidence-browser/*.sha256
+          if-no-files-found: warn
+          retention-days: 10
       - name: Download exact local models
         run: |
           set -euo pipefail
@@ -115,7 +135,6 @@ jobs:
           eval "$(printf '%s' test-only | gnome-keyring-daemon --unlock --components=secrets)"
           status=0
           run_gate() { "$@" </dev/null || { echo "::error::Gate failed: $*"; status=1; }; }
-          run_gate env XDG_DATA_HOME="$GITHUB_WORKSPACE/profile-rc15-theme" timeout 200 /usr/bin/python3 -Bu test_gtk_rc15_browser_start.py
           run_gate env XDG_DATA_HOME="$GITHUB_WORKSPACE/profile-rc14-command-only" timeout 180 /usr/bin/python3 -Bu test_gtk_rc14_commands.py
           run_gate /usr/bin/python3 -B test_bridge.py
           run_gate timeout 300 /usr/bin/python3 -Bu test_gtk_browser.py

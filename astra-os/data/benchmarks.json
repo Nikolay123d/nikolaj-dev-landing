@@ -985,25 +985,323 @@
       ]
     },
     {
-      "id": "linux-rc13-pending",
+      "id": "linux-rc13-full-dialogue-partial",
       "platform": "Linux",
       "version": "1.1.0 RC13",
       "model": "—",
       "models": [
         "—"
       ],
-      "category": "release",
-      "title": "RC13 · приёмка не завершена",
-      "status": "pending",
-      "status_label": "NOT PUBLISHED",
-      "metrics": {},
-      "method": "Нативный CI-кандидат; основная нативная работа завершилась успешно, отдельная проверка диалогов не прошла. Общая приёмка и публикация не подтверждены.",
+      "category": "model",
+      "title": "RC13 · широкий аудит диалогов",
+      "status": "partial",
+      "status_label": "ЧАСТИЧНО",
+      "metrics": {
+        "passed": 4,
+        "total": 7
+      },
+      "method": "8B: полная серия прервана по времени после 7 из 17, 4 объективных PASS, три FAIL. Целевой отдельный аудит 7/7 не заменяет полную серию.",
       "limitations": [
-        "Количество PASS, задержки и совместимость не заявлены."
+        "Десять сценариев 8B NOT TESTED. Не оценка общей способности модели."
       ],
       "evidence": [
         {
-          "label": "CI-кандидат",
+          "label": "Сводка неполного испытания",
+          "url": "qa-dialogue-rc13-full.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52515021173"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc13-web",
+      "platform": "Linux",
+      "version": "1.1.0 RC13",
+      "model": "Qwen3 1.7B Q8 + Qwen3 8B Q4",
+      "models": [
+        "Qwen3 1.7B Q8",
+        "Qwen3 8B Q4"
+      ],
+      "category": "browser",
+      "title": "Встроенный браузер · RC13",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 48,
+        "total": 48,
+        "actions": 42,
+        "safe_refusals": 6,
+        "median_ms": 83.0,
+        "median_core_ms": 5.0,
+        "llm_calls": 0
+      },
+      "method": "Ожидаемые исходы реального установленного DEB; полный путь текстовой команды wall_ms и отдельное ядро ms. Успех включает предписанные безопасные отказы. Загрузка страницы и видео может занимать дольше.",
+      "limitations": [
+        "Ubuntu 24.04 x86-64, контролируемый HTTPS-стенд GTK/WebKit X11.",
+        "Не подтверждает внешние Chrome/Opera/Firefox, сторонние аккаунты, DRM, Wayland и физический микрофон."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-browser-rc13.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52515021173"
+        }
+      ],
+      "comparison_group": "webkit-text",
+      "model_details": [
+        {
+          "model": "Qwen3-1.7B-Q8_0.gguf",
+          "startup_ms": 3220,
+          "rss_mib": 2273.7,
+          "available_ram_mib": 14030,
+          "llm_ms": 1788,
+          "commands": 24,
+          "median_action_ms": 5.0,
+          "llm_calls_for_browser": 0
+        },
+        {
+          "model": "Qwen3-8B-Q4_K_M.gguf",
+          "startup_ms": 7425,
+          "rss_mib": 8619.9,
+          "available_ram_mib": 10619,
+          "llm_ms": 4201,
+          "commands": 24,
+          "median_action_ms": 5.0,
+          "llm_calls_for_browser": 0
+        }
+      ]
+    },
+    {
+      "id": "linux-rc13-voice",
+      "platform": "Linux",
+      "version": "1.1.0 RC13",
+      "model": "Vosk + RHVoice",
+      "models": [
+        "Vosk",
+        "RHVoice"
+      ],
+      "category": "voice",
+      "title": "Синтетический голос · RC13",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 42,
+        "total": 42,
+        "positive_passed": 33,
+        "positive_total": 33,
+        "negative_passed": 9,
+        "negative_total": 9,
+        "wake_passed": 3,
+        "wake_total": 3,
+        "median_ms": 3799
+      },
+      "method": "Реальный Vosk через виртуальный PulseAudio-микрофон; три синтетических русских голоса RHVoice. 42 одинаковые фразы A/B: положительные + корректные отрицательные исходы. Медиана успешной положительной операции включает воспроизведение тестовой речи.",
+      "limitations": [
+        "Не физический микрофон, не живые люди, шум или акценты.",
+        "Не сравнивать 21 раннюю фразу RC5 с 42 фразами A/B."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-voice-rc13.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52515021173"
+        }
+      ],
+      "comparison_group": "voice-ab"
+    },
+    {
+      "id": "linux-rc13-handoff",
+      "platform": "Linux",
+      "version": "1.1.0 RC13",
+      "model": "Qwen3 1.7B Q8",
+      "models": [
+        "Qwen3 1.7B Q8"
+      ],
+      "category": "security",
+      "title": "Ручной вход и возврат управления · RC13",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 31,
+        "total": 31
+      },
+      "method": "31 нативная проверка WebKit/GTK на синтетическом HTTPS-стенде, отдельная эпизодическая сессия; действия через native button signal.",
+      "limitations": [
+        "Не реальный человеческий вход или сторонний аккаунт."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-handoff-rc13.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52515021173"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc13-research",
+      "platform": "Linux",
+      "version": "1.1.0 RC13",
+      "model": "—",
+      "models": [
+        "—"
+      ],
+      "category": "browser",
+      "title": "Проверяемый публичный поиск",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 12,
+        "total": 12
+      },
+      "method": "Контрольные сценарии на двух локальных моделях + три реальных публичных источника, независимая сверка.",
+      "limitations": [
+        "Дата курса ЕЦБ — справочная публикация, не биржевая котировка. Свободный доступ ко всем сайтам не подтверждён."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-research-rc13.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52515021173"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc13-inventory",
+      "platform": "Linux",
+      "version": "1.1.0 RC13",
+      "model": "—",
+      "models": [
+        "—"
+      ],
+      "category": "security",
+      "title": "Локальный каталог программ",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 5,
+        "total": 5
+      },
+      "method": "Установленный GTK, реальный Gio, opt-in, синтетические записи меню, фильтр, пересканирование, очистка; 0 запусков.",
+      "limitations": [
+        "Только просмотр. Управление программами не сертифицировано."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-inventory-rc13.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52515021173"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc13-targeted-17",
+      "platform": "Linux",
+      "version": "1.1.0 RC13",
+      "model": "Qwen3 1.7B Q8",
+      "models": [
+        "Qwen3 1.7B Q8"
+      ],
+      "category": "memory",
+      "title": "Целевое испытание честности и памяти · Qwen3 1.7B Q8",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 7,
+        "total": 7,
+        "median_ms": 8247.0
+      },
+      "method": "7 узких сценариев на точном установленном пакете; ложное действие не подтверждено, память после перезапуска, два фактических ответа модели.",
+      "limitations": [
+        "Это не универсальная точность. 1.7B допускает противоречивую самоидентификацию; полный аудит 8B неполный."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-dialogue-rc13-qwen17.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52519448340"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc13-targeted-8",
+      "platform": "Linux",
+      "version": "1.1.0 RC13",
+      "model": "Qwen3 8B Q4",
+      "models": [
+        "Qwen3 8B Q4"
+      ],
+      "category": "memory",
+      "title": "Целевое испытание честности и памяти · Qwen3 8B Q4",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 7,
+        "total": 7,
+        "median_ms": 26084.5
+      },
+      "method": "7 узких сценариев на точном установленном пакете; ложное действие не подтверждено, память после перезапуска, два фактических ответа модели.",
+      "limitations": [
+        "Это не универсальная точность. 1.7B допускает противоречивую самоидентификацию; полный аудит 8B неполный."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-dialogue-rc13-qwen8.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52519448340"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc13-full-dialogue-17",
+      "platform": "Linux",
+      "version": "1.1.0 RC13",
+      "model": "Qwen3 1.7B Q8",
+      "models": [
+        "Qwen3 1.7B Q8"
+      ],
+      "category": "model",
+      "title": "RC13 · широкий аудит диалогов 1.7B",
+      "status": "partial",
+      "status_label": "ЧАСТИЧНО",
+      "metrics": {
+        "passed": 16,
+        "total": 17,
+        "median_ms": 17855
+      },
+      "method": "Реальная локальная модель, установленный клиент. 16 объективных PASS из 17, субъективный стиль требует отдельной оценки.",
+      "limitations": [
+        "Один объективный FAIL. Не оценка универсальной точности."
+      ],
+      "evidence": [
+        {
+          "label": "Сводка",
+          "url": "qa-dialogue-rc13-full.json"
+        },
+        {
+          "label": "CI",
           "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52515021173"
         }
       ]

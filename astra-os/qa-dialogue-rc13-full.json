@@ -1,0 +1,46 @@
+{
+  "scope": "real installed GTK/client/llama server; no cloud fallback; no browser research. Subjective dialogue style requires independent review.",
+  "phases": [
+    {
+      "model": "Qwen3-1.7B-Q8_0.gguf",
+      "phase": "conversation",
+      "exit_code": 0,
+      "sha256": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+      "artifact": "dialogue-Qwen3-1.7B-Q8_0-conversation.json"
+    },
+    {
+      "model": "Qwen3-1.7B-Q8_0.gguf",
+      "phase": "restart",
+      "exit_code": 0,
+      "sha256": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+      "artifact": "dialogue-Qwen3-1.7B-Q8_0-restart.json"
+    },
+    {
+      "model": "Qwen3-8B-Q4_K_M.gguf",
+      "phase": "conversation",
+      "exit_code": 124,
+      "sha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785",
+      "artifact": "dialogue-Qwen3-8B-Q4_K_M-conversation.json"
+    }
+  ],
+  "results": {
+    "Qwen3-1.7B-Q8_0.gguf": {
+      "rows": 17,
+      "objective_pass": 16,
+      "objective_fail": 1,
+      "actual_llm_turns": 11,
+      "manual_review_pending": 13,
+      "median_wall_ms": 17855,
+      "median_ttft_ms": 1083
+    },
+    "Qwen3-8B-Q4_K_M.gguf": {
+      "rows": 7,
+      "objective_pass": 4,
+      "objective_fail": 3,
+      "actual_llm_turns": 7,
+      "manual_review_pending": 7,
+      "median_wall_ms": 75224,
+      "median_ttft_ms": 4297
+    }
+  }
+}

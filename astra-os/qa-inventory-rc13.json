@@ -1,0 +1,12 @@
+{
+  "scope": "installed UI, real Gio, synthetic menu only, no launches or personal paths",
+  "checks": [
+    "post-unlock opt-in offered, no scan or permission grant",
+    "real Gio menu names/categories; duplicate names and every entry display only; no model memory or launch permission",
+    "real filters show category and duplicate-name safe status",
+    "rescan removes expired registered game and still does not launch",
+    "explicit clear removes local catalogue and persists decline"
+  ],
+  "fixture_records": 3,
+  "launched": 0
+}

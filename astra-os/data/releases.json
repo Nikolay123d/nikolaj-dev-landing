@@ -10,12 +10,66 @@
   "source_of_metadata": "GitHub Releases REST API (official mirror + historical source repository), GitHub Pages checksums and repository tree. Sizes are bytes, not estimates.",
   "releases": [
     {
-      "id": "linux-rc8",
+      "id": "linux-rc13",
       "platform": "Linux",
-      "version": "1.1.0 RC8",
+      "version": "1.1.0 RC13",
       "status": "published",
       "status_label": "ОПУБЛИКОВАН · RC",
       "current": true,
+      "arch": "amd64",
+      "os": "Ubuntu 24.04 / X11",
+      "published_at": "2026-12-29",
+      "download": {
+        "url": "downloads/astra-os_1.1.0~rc13_amd64.deb",
+        "filename": "astra-os_1.1.0~rc13_amd64.deb",
+        "size_bytes": 64399456,
+        "sha256": "170cf0fa8a5cc3b4fd8409978f3802c9a56d48b3ea9cdbef6e1c08478574d9d9",
+        "sha256_url": "downloads/astra-os_1.1.0~rc13_amd64.deb.sha256",
+        "github_url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc13/astra-os_1.1.0.rc13_amd64.deb"
+      },
+      "source": {
+        "url": "downloads/AstraOS-Dot-Linux-1.1.0-rc13.zip",
+        "filename": "AstraOS-Dot-Linux-1.1.0-rc13.zip",
+        "size_bytes": 81369325,
+        "sha256": "4891267d128bc04868093412b889f57d0faa60cea4977b352a479dcbbc2c36d9",
+        "sha256_url": "downloads/AstraOS-Dot-Linux-1.1.0-rc13.zip.sha256",
+        "github_url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc13/AstraOS-Dot-Linux-1.1.0-rc13.zip"
+      },
+      "evidence": [
+        {
+          "label": "GitHub Release",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.0-linux-rc13"
+        },
+        {
+          "label": "Native CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52515021173"
+        },
+        {
+          "label": "Целевой аудит диалога",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52519448340"
+        },
+        {
+          "label": "Публичные источники",
+          "url": "qa-research-rc13.json"
+        },
+        {
+          "label": "Каталог",
+          "url": "qa-inventory-rc13.json"
+        }
+      ],
+      "notes": [
+        "Текущая проверенная Linux RC; отдельная экспериментальная сборка.",
+        "Проверенный встроенный WebKit, публичные источники Python.org/ЕЦБ/MediaWiki+NASA, каталог приложений только для просмотра, целевое исправление честности действий.",
+        "Внешние Chrome/Opera, управление окнами, физический микрофон и Windows не подтверждены этим выпуском. Полный разговорный аудит 8B неполный."
+      ]
+    },
+    {
+      "id": "linux-rc8",
+      "platform": "Linux",
+      "version": "1.1.0 RC8",
+      "status": "archived",
+      "status_label": "АРХИВ · RC",
+      "current": false,
       "arch": "amd64",
       "os": "Ubuntu 24.04 / X11",
       "published_at": "2026-12-29T11:10:10Z",
@@ -58,7 +112,7 @@
         }
       ],
       "notes": [
-        "Последняя доступная Linux RC, экспериментальная сборка, не production stable.",
+        "Предыдущая проверенная Linux RC; сохранена в архиве.",
         "48/48 ожидаемых исходов в WebKit; физический микрофон, сторонние браузеры и Wayland не подтверждены."
       ]
     },
@@ -321,25 +375,6 @@
       ],
       "notes": [
         "Реальная Chromium fixture-проверка; не публичная сборка."
-      ]
-    },
-    {
-      "id": "linux-rc13",
-      "platform": "Linux",
-      "version": "1.1.0 RC13",
-      "status": "not_published",
-      "status_label": "NOT PUBLISHED",
-      "current": false,
-      "download": null,
-      "evidence": [
-        {
-          "label": "CI-кандидат",
-          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52515021173"
-        }
-      ],
-      "notes": [
-        "Основная нативная работа CI завершилась успешно; отдельная проверка диалогов не прошла.",
-        "Не публиковать установщик до инженерной приёмки."
       ]
     }
   ],

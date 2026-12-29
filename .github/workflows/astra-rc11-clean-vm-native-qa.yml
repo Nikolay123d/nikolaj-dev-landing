@@ -38,7 +38,8 @@ jobs:
           cp ../astra-os/qa/probe_guest_sandbox.py .
           # Minimal exact source subset and synthetic fixtures ONLY; never
           # transfer workspace secrets, host home, browser data or credentials.
-          tar -czf ../guest-input.tar.gz app/desktop_apps.py app/desktop_commands.py app/memory_store.py app/desktop_windows.py test_gio_desktop_lookup.py diagnose_desktop_browser.py test_mousepad_identity.py test_native_desktop_windows.py test_native_dual_browser.py probe_guest_sandbox.py
+          # Normalize only the public test subset source archive, not installed app profiles or the host.
+          tar --mode='u=rwX,go=rX' -czf ../guest-input.tar.gz app/desktop_apps.py app/desktop_commands.py app/memory_store.py app/desktop_windows.py test_gio_desktop_lookup.py diagnose_desktop_browser.py test_mousepad_identity.py test_native_desktop_windows.py test_native_dual_browser.py probe_guest_sandbox.py
           sha256sum ../guest-input.tar.gz | tee ../guest-evidence/guest-input-sha256.txt
       - name: Verify Canonical signed Noble minimal cloud image; prepare disposable guest
         run: |

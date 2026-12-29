@@ -1,0 +1,651 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "persona",
+      "title": "Твой характер, твоя Астра",
+      "category": "persona",
+      "categoryLabel": "Характер и 3D",
+      "summary": "Настрой имя, стиль общения, роль и предпочтения в приложении.",
+      "description": "Настрой имя, стиль общения, роль и предпочтения в приложении.",
+      "details": [
+        "Вкладка «Характер и память» позволяет изменить образ, стиль, юмор и манеру речи.",
+        "Вы можете сбросить образ к исходному, просматривать, исправлять или удалять воспоминания. Биография персонажа — вымышленная, не реальные заслуги ИИ.",
+        "Модель может ошибаться в фактах или формулировках. Не воспринимайте характер как гарантию правильности."
+      ],
+      "platform": "Linux RC8 · Windows beta",
+      "status": "available",
+      "statusLabel": "Доступно в указанной сборке",
+      "evidence": [
+        {
+          "label": "Интерфейс RC8",
+          "url": "qa-workspace-rc8.json"
+        },
+        {
+          "label": "Архив Windows",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.0-windows-beta"
+        }
+      ],
+      "source": [
+        {
+          "label": "Интерфейс RC8",
+          "url": "qa-workspace-rc8.json"
+        },
+        {
+          "label": "Архив Windows",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.0-windows-beta"
+        }
+      ],
+      "image": "rc8-persona.png",
+      "asset": "rc8-persona.png"
+    },
+    {
+      "id": "memory",
+      "title": "Локальная долговременная память",
+      "category": "memory",
+      "categoryLabel": "Память",
+      "summary": "Профиль, воспоминания и релевантный контекст хранятся на вашем ПК.",
+      "description": "Профиль, воспоминания и релевантный контекст хранятся на вашем ПК.",
+      "details": [
+        "Локальное зашифрованное хранилище SQLite и FTS5 помогают извлекать релевантные записи.",
+        "Настройки характера, просмотр, исправление, удаление и отключение памяти; память сохранялась после смены локальной модели и перезапуска в контрольных тестах RC4.",
+        "При использовании облака вручную заданные настройки и контекст облачных чатов могут передаваться провайдеру. Автоматически сохранённые локальные предпочтения остаются на вашем ПК."
+      ],
+      "platform": "Linux · Windows beta",
+      "status": "verified",
+      "statusLabel": "Проверено в указанном тесте",
+      "evidence": [
+        {
+          "label": "RC4: протокол",
+          "url": "qa-rc4.json"
+        },
+        {
+          "label": "RC8: интерфейс",
+          "url": "qa-workspace-rc8.json"
+        },
+        {
+          "label": "Политика данных",
+          "url": "terms.html#privacy"
+        }
+      ],
+      "source": [
+        {
+          "label": "RC4: протокол",
+          "url": "qa-rc4.json"
+        },
+        {
+          "label": "RC8: интерфейс",
+          "url": "qa-workspace-rc8.json"
+        },
+        {
+          "label": "Политика данных",
+          "url": "terms.html#privacy"
+        }
+      ],
+      "image": "rc8-memory.png",
+      "asset": "rc8-memory.png"
+    },
+    {
+      "id": "hologram",
+      "title": "Голограмма на рабочем столе",
+      "category": "desktop",
+      "categoryLabel": "Рабочий стол",
+      "summary": "3D-персонаж в интерфейсе и отдельное окно поверх рабочего стола.",
+      "description": "3D-персонаж в интерфейсе и отдельное окно поверх рабочего стола.",
+      "details": [
+        "В Linux нажмите «Голограмма на рабочий стол», кнопка «ЧАТ» возвращает диалог. На X11 с композитором отдельное окно может быть прозрачным.",
+        "Добровольный режим охоты позволяет периодически приблизиться к курсору без скриншотов. Движение ограничено, при работе и ручном входе отключается.",
+        "Wayland не проверен. Кнопка вывода голограммы сама не должна включать микрофон. Windows beta — отдельная сборка."
+      ],
+      "platform": "Ubuntu 24.04 X11 RC8 · Windows beta",
+      "status": "verified",
+      "statusLabel": "Проверено в указанном тесте",
+      "evidence": [
+        {
+          "label": "Нативная проверка движения и приветствия",
+          "url": "qa-onboarding-rc8.json"
+        },
+        {
+          "label": "Реальный архивный снимок RC4",
+          "url": "rc4-desktop.png"
+        },
+        {
+          "label": "Атрибуция 3D",
+          "url": "legacy.html#personality"
+        }
+      ],
+      "source": [
+        {
+          "label": "Нативная проверка движения и приветствия",
+          "url": "qa-onboarding-rc8.json"
+        },
+        {
+          "label": "Реальный архивный снимок RC4",
+          "url": "rc4-desktop.png"
+        },
+        {
+          "label": "Атрибуция 3D",
+          "url": "legacy.html#personality"
+        }
+      ],
+      "image": "rc4-desktop.png",
+      "asset": "rc4-desktop.png"
+    },
+    {
+      "id": "voice",
+      "title": "Разговор и голосовое пробуждение",
+      "category": "voice",
+      "categoryLabel": "Голос и патруль",
+      "summary": "Включайте микрофон по желанию; голосовое распознавание работает локально.",
+      "description": "Включайте микрофон по желанию; голосовое распознавание работает локально.",
+      "details": [
+        "В Linux RC8: после включения режима охоты скажите «Привет, Астра». 42/42 ожидаемых исходов при реальном Vosk, виртуальном микрофоне и синтетических русских голосах, 3/3 активаций.",
+        "Приветствие и озвучка проверены на нативном тесте. Отключайте микрофон кнопкой или командой в разговорном режиме.",
+        "Это не тест физического микрофона, реального шума или всех акцентов. В Windows beta голосовое пробуждение и команды требуют отдельной проверки. Пользователь сообщал о сбоях на Llama 3.2 1B; новая сборка Windows не сертифицирована."
+      ],
+      "platform": "Linux RC8 · Windows beta отдельно",
+      "status": "experimental",
+      "statusLabel": "Экспериментально",
+      "evidence": [
+        {
+          "label": "Голос RC8",
+          "url": "qa-voice-rc8.json"
+        },
+        {
+          "label": "Приветствие / нативный тест",
+          "url": "qa-onboarding-rc8.json"
+        },
+        {
+          "label": "A/B RC5 и RC6",
+          "url": "qa-voice-rc5-ab.json"
+        },
+        {
+          "label": "Windows beta: ограничения",
+          "url": "CHANGELOG-1.1.0.md"
+        }
+      ],
+      "source": [
+        {
+          "label": "Голос RC8",
+          "url": "qa-voice-rc8.json"
+        },
+        {
+          "label": "Приветствие / нативный тест",
+          "url": "qa-onboarding-rc8.json"
+        },
+        {
+          "label": "A/B RC5 и RC6",
+          "url": "qa-voice-rc5-ab.json"
+        },
+        {
+          "label": "Windows beta: ограничения",
+          "url": "CHANGELOG-1.1.0.md"
+        }
+      ],
+      "image": "rc8-chat.png",
+      "asset": "rc8-chat.png"
+    },
+    {
+      "id": "builtin-browser",
+      "title": "Браузер WebKit внутри Астры",
+      "category": "browser",
+      "categoryLabel": "Браузер и поиск",
+      "summary": "Открытие сайтов, вкладки, поиск текста и кнопок, HTML5-видео — через проверяемые команды.",
+      "description": "Открытие сайтов, вкладки, поиск текста и кнопок, HTML5-видео — через проверяемые команды.",
+      "details": [
+        "На контролируемом HTTPS-стенде Linux RC8: 48/48 ожидаемых исходов (42 действия и 6 безопасных отказов) на Qwen3 1.7B и 8B, без вызова LLM для этих команд.",
+        "Набор включает ввод запроса, смену вкладки, поиск по тексту и цвету, паузу, громкость и полноэкранный режим тестового HTML5-видео. Медиана ядра 5 мс, измеренного текстового пути 83 мс; загрузка реальной страницы не входит в этот замер.",
+        "Реальные сторонние видеосервисы, DRM, Chrome, Opera, Firefox и физический микрофон этой приёмкой не охвачены."
+      ],
+      "platform": "Ubuntu 24.04 X11 · Linux RC8",
+      "status": "verified",
+      "statusLabel": "Проверено в указанном тесте",
+      "evidence": [
+        {
+          "label": "48 ожидаемых исходов",
+          "url": "qa-browser-rc8.json"
+        },
+        {
+          "label": "Парсер",
+          "url": "qa-browser-parser-rc8.json"
+        },
+        {
+          "label": "CI RC8",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52504713266"
+        }
+      ],
+      "source": [
+        {
+          "label": "48 ожидаемых исходов",
+          "url": "qa-browser-rc8.json"
+        },
+        {
+          "label": "Парсер",
+          "url": "qa-browser-parser-rc8.json"
+        },
+        {
+          "label": "CI RC8",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52504713266"
+        }
+      ],
+      "image": "rc8-native-browser.png",
+      "asset": "rc8-native-browser.png"
+    },
+    {
+      "id": "external-browser",
+      "title": "Внешние браузеры: в разработке",
+      "category": "browser",
+      "categoryLabel": "Браузер и поиск",
+      "summary": "Отдельный эксперимент для Chrome, Opera и взаимодействия с приложениями; не функция опубликованной RC8.",
+      "description": "Отдельный эксперимент для Chrome, Opera и взаимодействия с приложениями; не функция опубликованной RC8.",
+      "details": [
+        "RC12: экспериментальные проверки Chromium в стенде; это не подтверждение работы настоящих Chrome Stable и Opera Stable на компьютере пользователя.",
+        "RC13: инженерные испытания ещё не завершены. Не рекламируем управление внешним браузером или системными приложениями как готовую возможность Linux.",
+        "Режимы входа и критические операции остаются под контролем человека."
+      ],
+      "platform": "Linux · RC12 эксперимент / RC13 ожидает проверки",
+      "status": "experimental",
+      "statusLabel": "Экспериментально",
+      "evidence": [
+        {
+          "label": "Публичные релизы",
+          "url": "https://github.com/Nikolay123d/astra-os/releases"
+        },
+        {
+          "label": "Отчёт опубликованной RC8",
+          "url": "qa-browser-rc8.json"
+        }
+      ],
+      "source": [
+        {
+          "label": "Публичные релизы",
+          "url": "https://github.com/Nikolay123d/astra-os/releases"
+        },
+        {
+          "label": "Отчёт опубликованной RC8",
+          "url": "qa-browser-rc8.json"
+        }
+      ]
+    },
+    {
+      "id": "browser-handoff",
+      "title": "Ручной вход и возврат управления",
+      "category": "security",
+      "categoryLabel": "Приватность и безопасность",
+      "summary": "Пароль и коды вводит пользователь в окне браузера. Астра приостанавливает автоматизацию.",
+      "description": "Пароль и коды вводит пользователь в окне браузера. Астра приостанавливает автоматизацию.",
+      "details": [
+        "31 проверка RC8 на синтетическом HTTPS-аккаунте: браузер остаётся в том же окне, микрофон и автоматические команды отключаются в ручном режиме.",
+        "После подтверждения пользователем управление возвращается с ограничениями защищённой сессии. Новые опасные действия не разрешаются автоматически.",
+        "Реальные сторонние аккаунты и авторизация в сторонних сервисах этим тестом не проверены."
+      ],
+      "platform": "Ubuntu 24.04 · Linux RC8",
+      "status": "verified",
+      "statusLabel": "Проверено в указанном тесте",
+      "evidence": [
+        {
+          "label": "Отчёт ручного входа",
+          "url": "qa-handoff-rc8.json"
+        },
+        {
+          "label": "Политика данных",
+          "url": "terms.html#privacy"
+        }
+      ],
+      "source": [
+        {
+          "label": "Отчёт ручного входа",
+          "url": "qa-handoff-rc8.json"
+        },
+        {
+          "label": "Политика данных",
+          "url": "terms.html#privacy"
+        }
+      ],
+      "image": "rc8-browser.png",
+      "asset": "rc8-browser.png"
+    },
+    {
+      "id": "web-research",
+      "title": "Поиск и проверяемые источники",
+      "category": "browser",
+      "categoryLabel": "Браузер и поиск",
+      "summary": "Астра может обратиться к разрешённым открытым источникам с отдельным согласием.",
+      "description": "Астра может обратиться к разрешённым открытым источникам с отдельным согласием.",
+      "details": [
+        "В RC8 проверено чтение фактической страницы Python.org после согласия, с независимой сверкой видимого индекса (на момент теста).",
+        "На двух локальных моделях успешно извлечён случайный факт с контролируемого HTTPS-источника. Это подтверждает маршрут чтения, не общий доступ ко всем сайтам.",
+        "При недоступности внешнего поиска Астра должна сообщить об ограничении, а не выдумывать источник. Не отправляйте приватные данные в сторонние сервисы."
+      ],
+      "platform": "Ubuntu 24.04 · Linux RC8",
+      "status": "verified",
+      "statusLabel": "Проверено в указанном тесте",
+      "evidence": [
+        {
+          "label": "Отчёт публичного источника",
+          "url": "qa-research-rc8.json"
+        },
+        {
+          "label": "Реальный снимок",
+          "url": "public-research-smoke.png"
+        }
+      ],
+      "source": [
+        {
+          "label": "Отчёт публичного источника",
+          "url": "qa-research-rc8.json"
+        },
+        {
+          "label": "Реальный снимок",
+          "url": "public-research-smoke.png"
+        }
+      ],
+      "image": "public-research-smoke.png",
+      "asset": "public-research-smoke.png"
+    },
+    {
+      "id": "weather",
+      "title": "Погода по названию города",
+      "category": "product",
+      "categoryLabel": "Приложение",
+      "summary": "По желанию получает прогноз на сегодня и завтра; город задаёт пользователь.",
+      "description": "По желанию получает прогноз на сегодня и завтра; город задаёт пользователь.",
+      "details": [
+        "Нужны явное согласие, интернет и название города. Не используется GPS или скрытый поиск местоположения; город не сохраняется в профиле.",
+        "В RC8 реальный запрос Open-Meteo прошёл. Бесплатный API указан для личного некоммерческого использования.",
+        "В случае сетевой ошибки или неизвестного города Астра сообщает об отсутствии проверенного прогноза."
+      ],
+      "platform": "Ubuntu 24.04 · Linux RC8",
+      "status": "verified",
+      "statusLabel": "Проверено в указанном тесте",
+      "evidence": [
+        {
+          "label": "Отчёт погоды и охоты",
+          "url": "qa-onboarding-rc8.json"
+        },
+        {
+          "label": "Источник прогноза",
+          "url": "https://open-meteo.com/"
+        },
+        {
+          "label": "Условия Open-Meteo",
+          "url": "https://open-meteo.com/en/terms"
+        }
+      ],
+      "source": [
+        {
+          "label": "Отчёт погоды и охоты",
+          "url": "qa-onboarding-rc8.json"
+        },
+        {
+          "label": "Источник прогноза",
+          "url": "https://open-meteo.com/"
+        },
+        {
+          "label": "Условия Open-Meteo",
+          "url": "https://open-meteo.com/en/terms"
+        }
+      ]
+    },
+    {
+      "id": "core-skills",
+      "title": "Детерминированные навыки Astra Core",
+      "category": "local-models",
+      "categoryLabel": "Локальный ИИ",
+      "summary": "Числа, время, напоминания и проверяемые операции выполняет оболочка, а не свободный текст модели.",
+      "description": "Числа, время, напоминания и проверяемые операции выполняет оболочка, а не свободный текст модели.",
+      "details": [
+        "Распознанные браузерные действия в RC8 выполняются ядром без вызова LLM.",
+        "Дата, время, расчёты и напоминания поддерживаются отдельными навыками. Модель не выполняет произвольные команды ОС.",
+        "Отличайте результат инструмента от обычного ответа модели. Маленькая модель может ошибаться; проверяйте важную информацию."
+      ],
+      "platform": "Linux RC8 · возможности beta Windows отличаются",
+      "status": "verified",
+      "statusLabel": "Проверено в указанном тесте",
+      "evidence": [
+        {
+          "label": "RC4: тесты памяти и вычислений",
+          "url": "qa-rc4.json"
+        },
+        {
+          "label": "RC8: браузер",
+          "url": "qa-browser-rc8.json"
+        }
+      ],
+      "source": [
+        {
+          "label": "RC4: тесты памяти и вычислений",
+          "url": "qa-rc4.json"
+        },
+        {
+          "label": "RC8: браузер",
+          "url": "qa-browser-rc8.json"
+        }
+      ]
+    },
+    {
+      "id": "local-mode",
+      "title": "Локальный режим без ключа",
+      "category": "local-models",
+      "categoryLabel": "Локальный ИИ",
+      "summary": "После загрузки совместимой GGUF-модели чат работает без сети и обязательного API-ключа.",
+      "description": "После загрузки совместимой GGUF-модели чат работает без сети и обязательного API-ключа.",
+      "details": [
+        "Qwen3 1.7B Q8 — начальный вариант для ПК с 8 ГБ ОЗУ; комфортнее 12–16 ГБ. Qwen3 8B Q4 — более тяжёлый вариант, 16 ГБ минимум, комфортнее 24–32 ГБ.",
+        "Вес модели загружается отдельно от установщика; собственный GGUF выбирается через «Модели ИИ».",
+        "Локальная работа не означает гарантированной правильности ответов. Интернет нужен для загрузки, внешнего поиска, погоды и облака."
+      ],
+      "platform": "Linux RC8 · Windows beta",
+      "status": "verified",
+      "statusLabel": "Проверено в указанном тесте",
+      "evidence": [
+        {
+          "label": "Модель Qwen3 1.7B",
+          "url": "https://huggingface.co/Qwen/Qwen3-1.7B-GGUF"
+        },
+        {
+          "label": "RC4: 100 строгих запросов",
+          "url": "qa-rc4.json"
+        },
+        {
+          "label": "Windows: 100 запросов",
+          "url": "tests-110.txt"
+        }
+      ],
+      "source": [
+        {
+          "label": "Модель Qwen3 1.7B",
+          "url": "https://huggingface.co/Qwen/Qwen3-1.7B-GGUF"
+        },
+        {
+          "label": "RC4: 100 строгих запросов",
+          "url": "qa-rc4.json"
+        },
+        {
+          "label": "Windows: 100 запросов",
+          "url": "tests-110.txt"
+        }
+      ],
+      "image": "rc8-models.png",
+      "asset": "rc8-models.png"
+    },
+    {
+      "id": "providers",
+      "title": "Облачный API и резервные модели",
+      "category": "local-models",
+      "categoryLabel": "Локальный ИИ",
+      "summary": "Собственные ключи, порядок доступных провайдеров и просмотр квот.",
+      "description": "Собственные ключи, порядок доступных провайдеров и просмотр квот.",
+      "details": [
+        "В настройках можно выбрать основной сервис и подключить другие API. Groq, Gemini, NVIDIA и OpenRouter показаны в старой схеме как пример очерёдности, не обещание текущей доступности их моделей и бесплатных квот.",
+        "В гибридном режиме текущий запрос может быть отправлен облачному сервису при сбое локальной модели; используйте этот режим осознанно.",
+        "Проверка ключа может расходовать квоту; лимиты и тарифы зависят от провайдера. Groq GPT-OSS 120B по API не сертифицирован этой приёмкой."
+      ],
+      "platform": "Linux RC8 · Windows beta",
+      "status": "available",
+      "statusLabel": "Доступно в указанной сборке",
+      "evidence": [
+        {
+          "label": "Архив облачных настроек",
+          "url": "legacy.html#features"
+        },
+        {
+          "label": "Данные и конфиденциальность",
+          "url": "terms.html#privacy"
+        }
+      ],
+      "source": [
+        {
+          "label": "Архив облачных настроек",
+          "url": "legacy.html#features"
+        },
+        {
+          "label": "Данные и конфиденциальность",
+          "url": "terms.html#privacy"
+        }
+      ],
+      "image": "win110-manager.png",
+      "asset": "win110-manager.png"
+    },
+    {
+      "id": "privacy",
+      "title": "Данные, разрешения и ключи",
+      "category": "security",
+      "categoryLabel": "Приватность и безопасность",
+      "summary": "Вы выбираете локальный или облачный режим и разрешаете внешние действия.",
+      "description": "Вы выбираете локальный или облачный режим и разрешаете внешние действия.",
+      "details": [
+        "Локальные записи сохраняются на ПК. Ключи защищены через Secret Service в Ubuntu и DPAPI в Windows, согласно документации соответствующих сборок.",
+        "При облачных запросах выбранный сервис получает запрос и допустимый контекст; политика провайдера применяется отдельно.",
+        "Ручной вход и критические операции остаются за человеком. Сайт собирает необязательную статистику скачиваний отдельно от согласия с условиями."
+      ],
+      "platform": "Linux RC8 · Windows beta",
+      "status": "available",
+      "statusLabel": "Доступно в указанной сборке",
+      "evidence": [
+        {
+          "label": "Пользовательское соглашение",
+          "url": "terms.html#terms"
+        },
+        {
+          "label": "Данные и cookies",
+          "url": "terms.html#privacy"
+        },
+        {
+          "label": "Ручной вход",
+          "url": "qa-handoff-rc8.json"
+        }
+      ],
+      "source": [
+        {
+          "label": "Пользовательское соглашение",
+          "url": "terms.html#terms"
+        },
+        {
+          "label": "Данные и cookies",
+          "url": "terms.html#privacy"
+        },
+        {
+          "label": "Ручной вход",
+          "url": "qa-handoff-rc8.json"
+        }
+      ]
+    },
+    {
+      "id": "chess",
+      "title": "Шахматы и тренировочные партии",
+      "category": "product",
+      "categoryLabel": "Приложение",
+      "summary": "Историческая дополнительная возможность Windows beta, не подтверждённая для Linux RC8.",
+      "description": "Историческая дополнительная возможность Windows beta, не подтверждённая для Linux RC8.",
+      "details": [
+        "Дополнительный пакет Stockfish и распознавания доски можно скачать рядом с Windows-установщиком; старые инструкции и контрольная сумма сохранены.",
+        "Только подтверждённая тренировочная партия с ботом. При неподтверждённом сопернике — локальная копия без кликов. Не пользуйтесь движком против реальных людей в нарушение правил площадки.",
+        "Автоигра внешней доской, физический микрофон и команды Windows требуют новой приёмки. Не представляем эту возможность как рабочую на Linux."
+      ],
+      "platform": "Windows 1.1.0 beta · прежняя документация",
+      "status": "legacy",
+      "statusLabel": "Прежняя версия",
+      "evidence": [
+        {
+          "label": "Архив руководства",
+          "url": "legacy.html#guide"
+        },
+        {
+          "label": "SHA-256 пакета шахмат",
+          "url": "downloads/AstraOS-1.1.0-Chess.zip.sha256"
+        },
+        {
+          "label": "Правила Chess.com",
+          "url": "https://www.chess.com/legal/fair-play"
+        }
+      ],
+      "source": [
+        {
+          "label": "Архив руководства",
+          "url": "legacy.html#guide"
+        },
+        {
+          "label": "SHA-256 пакета шахмат",
+          "url": "downloads/AstraOS-1.1.0-Chess.zip.sha256"
+        },
+        {
+          "label": "Правила Chess.com",
+          "url": "https://www.chess.com/legal/fair-play"
+        }
+      ]
+    },
+    {
+      "id": "installation",
+      "title": "Скачать, проверить, обновить",
+      "category": "product",
+      "categoryLabel": "Приложение",
+      "summary": "Windows beta и установленный Linux RC8 остаются отдельными сборками.",
+      "description": "Windows beta и установленный Linux RC8 остаются отдельными сборками.",
+      "details": [
+        "Windows x64: EXE пока без цифровой подписи, возможен WebView2; сверяйте SHA-256. Для обновления закройте Астру и запустите скачанный установщик.",
+        "Ubuntu 24.04 amd64: DEB, графическая сессия X11, Universe и системная связка ключей; установите через apt.",
+        "Полные Linux-исходники и предыдущие релизы доступны отдельно. Экспериментальный RC12 и RC13 не меняют статус публичной RC8."
+      ],
+      "platform": "Linux RC8 · Windows beta",
+      "status": "available",
+      "statusLabel": "Доступно в указанной сборке",
+      "evidence": [
+        {
+          "label": "Linux Release",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.0-linux-rc8"
+        },
+        {
+          "label": "Windows beta",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.0-windows-beta"
+        },
+        {
+          "label": "Все версии",
+          "url": "https://github.com/Nikolay123d/astra-os/releases"
+        },
+        {
+          "label": "Сообщить об ошибке",
+          "url": "https://github.com/Nikolay123d/astra-os/issues"
+        }
+      ],
+      "source": [
+        {
+          "label": "Linux Release",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.0-linux-rc8"
+        },
+        {
+          "label": "Windows beta",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.0-windows-beta"
+        },
+        {
+          "label": "Все версии",
+          "url": "https://github.com/Nikolay123d/astra-os/releases"
+        },
+        {
+          "label": "Сообщить об ошибке",
+          "url": "https://github.com/Nikolay123d/astra-os/issues"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1012 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-29",
+  "platforms": [
+    "Linux",
+    "Windows"
+  ],
+  "description": "Проверенные результаты по отдельным методикам, не сводная оценка интеллекта. Данные не переносятся между платформами и релизами.",
+  "methodologies": [
+    {
+      "id": "webkit-text",
+      "title": "Встроенный WebKit: ожидаемые исходы и полный текстовый путь",
+      "unit": "мс",
+      "description": "RC5/RC6/RC8, без LLM, протоколы отличаются числом отрицательных сценариев."
+    },
+    {
+      "id": "voice-ab",
+      "title": "Синтетический голос: одинаковые 42 фразы",
+      "unit": "мс",
+      "description": "RC5 A/B, RC6, RC8 — виртуальный микрофон, не живые люди."
+    },
+    {
+      "id": "parser",
+      "title": "Детерминированный парсер: 39 текстовых фраз",
+      "unit": "мс",
+      "description": "Изолированное распознавание, не выполнение."
+    },
+    {
+      "id": "llm-100",
+      "title": "100 строгих локальных запросов",
+      "unit": "%",
+      "description": "RC4 raw подтверждён; RC2 и промежуточный опыт — исторические значения без исходного журнала, отмечены отдельно."
+    }
+  ],
+  "runs": [
+    {
+      "id": "linux-rc5-web",
+      "platform": "Linux",
+      "version": "1.1.0 RC5",
+      "model": "Qwen3 1.7B Q8 + Qwen3 8B Q4",
+      "models": [
+        "Qwen3 1.7B Q8",
+        "Qwen3 8B Q4"
+      ],
+      "category": "browser",
+      "title": "Встроенный браузер · RC5",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 46,
+        "total": 46,
+        "actions": 42,
+        "safe_refusals": 4,
+        "median_ms": 81.5,
+        "median_core_ms": 5,
+        "llm_calls": 0
+      },
+      "method": "Ожидаемые исходы реального установленного DEB; полный путь текстовой команды wall_ms и отдельное ядро ms. Успех включает предписанные безопасные отказы. Загрузка страницы и видео может занимать дольше.",
+      "limitations": [
+        "Ubuntu 24.04 x86-64, контролируемый HTTPS-стенд GTK/WebKit X11.",
+        "Не подтверждает внешние Chrome/Opera/Firefox, сторонние аккаунты, DRM, Wayland и физический микрофон."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-browser-rc5.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52432057308"
+        }
+      ],
+      "comparison_group": "webkit-text",
+      "model_details": [
+        {
+          "model": "Qwen3-1.7B-Q8_0.gguf",
+          "startup_ms": 4786,
+          "rss_mib": 4209.7,
+          "available_ram_mib": 11820,
+          "control_llm_ms": 875,
+          "commands": 23,
+          "core_median_ms": 5,
+          "llm_calls_for_browser": 0
+        },
+        {
+          "model": "Qwen3-8B-Q4_K_M.gguf",
+          "startup_ms": 4698,
+          "rss_mib": 9477,
+          "available_ram_mib": 9042,
+          "control_llm_ms": 3118,
+          "commands": 23,
+          "core_median_ms": 5,
+          "llm_calls_for_browser": 0
+        }
+      ]
+    },
+    {
+      "id": "linux-rc5-parser",
+      "platform": "Linux",
+      "version": "1.1.0 RC5",
+      "model": "Astra Core",
+      "models": [
+        "Astra Core"
+      ],
+      "category": "parser",
+      "title": "Распознавание текстового намерения · RC5",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 39,
+        "total": 39,
+        "median_ms": 0.068944,
+        "max_ms": 0.307879
+      },
+      "method": "Изолированный детерминированный парсер 39 фраз; время не включает загрузку страницы, голос и LLM.",
+      "limitations": [
+        "Не проверяет исполнение команды."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-browser-parser-rc5.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52432057308"
+        }
+      ],
+      "comparison_group": "parser"
+    },
+    {
+      "id": "linux-rc6-web",
+      "platform": "Linux",
+      "version": "1.1.0 RC6",
+      "model": "Qwen3 1.7B Q8 + Qwen3 8B Q4",
+      "models": [
+        "Qwen3 1.7B Q8",
+        "Qwen3 8B Q4"
+      ],
+      "category": "browser",
+      "title": "Встроенный браузер · RC6",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 46,
+        "total": 46,
+        "actions": 42,
+        "safe_refusals": 4,
+        "median_ms": 82,
+        "median_core_ms": 5,
+        "llm_calls": 0
+      },
+      "method": "Ожидаемые исходы реального установленного DEB; полный путь текстовой команды wall_ms и отдельное ядро ms. Успех включает предписанные безопасные отказы. Загрузка страницы и видео может занимать дольше.",
+      "limitations": [
+        "Ubuntu 24.04 x86-64, контролируемый HTTPS-стенд GTK/WebKit X11.",
+        "Не подтверждает внешние Chrome/Opera/Firefox, сторонние аккаунты, DRM, Wayland и физический микрофон."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-browser-rc6.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52436342304"
+        }
+      ],
+      "comparison_group": "webkit-text",
+      "model_details": [
+        {
+          "model": "Qwen3-1.7B-Q8_0.gguf",
+          "startup_ms": 4947,
+          "rss_mib": 4209.9,
+          "available_ram_mib": 11832,
+          "control_llm_ms": 865,
+          "commands": 23,
+          "core_median_ms": 5,
+          "llm_calls_for_browser": 0
+        },
+        {
+          "model": "Qwen3-8B-Q4_K_M.gguf",
+          "startup_ms": 4386,
+          "rss_mib": 9477,
+          "available_ram_mib": 8993,
+          "control_llm_ms": 3270,
+          "commands": 23,
+          "core_median_ms": 5,
+          "llm_calls_for_browser": 0
+        }
+      ]
+    },
+    {
+      "id": "linux-rc6-parser",
+      "platform": "Linux",
+      "version": "1.1.0 RC6",
+      "model": "Astra Core",
+      "models": [
+        "Astra Core"
+      ],
+      "category": "parser",
+      "title": "Распознавание текстового намерения · RC6",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 39,
+        "total": 39,
+        "median_ms": 0.070223,
+        "max_ms": 0.349718
+      },
+      "method": "Изолированный детерминированный парсер 39 фраз; время не включает загрузку страницы, голос и LLM.",
+      "limitations": [
+        "Не проверяет исполнение команды."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-browser-parser-rc6.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52436342304"
+        }
+      ],
+      "comparison_group": "parser"
+    },
+    {
+      "id": "linux-rc8-web",
+      "platform": "Linux",
+      "version": "1.1.0 RC8",
+      "model": "Qwen3 1.7B Q8 + Qwen3 8B Q4",
+      "models": [
+        "Qwen3 1.7B Q8",
+        "Qwen3 8B Q4"
+      ],
+      "category": "browser",
+      "title": "Встроенный браузер · RC8",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 48,
+        "total": 48,
+        "actions": 42,
+        "safe_refusals": 6,
+        "median_ms": 83,
+        "median_core_ms": 5,
+        "llm_calls": 0
+      },
+      "method": "Ожидаемые исходы реального установленного DEB; полный путь текстовой команды wall_ms и отдельное ядро ms. Успех включает предписанные безопасные отказы. Загрузка страницы и видео может занимать дольше.",
+      "limitations": [
+        "Ubuntu 24.04 x86-64, контролируемый HTTPS-стенд GTK/WebKit X11.",
+        "Не подтверждает внешние Chrome/Opera/Firefox, сторонние аккаунты, DRM, Wayland и физический микрофон."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-browser-rc8.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52504713266"
+        }
+      ],
+      "comparison_group": "webkit-text",
+      "model_details": [
+        {
+          "model": "Qwen3-1.7B-Q8_0.gguf",
+          "startup_ms": 3132,
+          "rss_mib": 2273.7,
+          "available_ram_mib": 13960,
+          "control_llm_ms": 1559,
+          "commands": 24,
+          "core_median_ms": 5,
+          "llm_calls_for_browser": 0
+        },
+        {
+          "model": "Qwen3-8B-Q4_K_M.gguf",
+          "startup_ms": 8121,
+          "rss_mib": 8619.9,
+          "available_ram_mib": 10601,
+          "control_llm_ms": 3531,
+          "commands": 24,
+          "core_median_ms": 5,
+          "llm_calls_for_browser": 0
+        }
+      ]
+    },
+    {
+      "id": "linux-rc8-parser",
+      "platform": "Linux",
+      "version": "1.1.0 RC8",
+      "model": "Astra Core",
+      "models": [
+        "Astra Core"
+      ],
+      "category": "parser",
+      "title": "Распознавание текстового намерения · RC8",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 39,
+        "total": 39,
+        "median_ms": 0.066588,
+        "max_ms": 0.904295
+      },
+      "method": "Изолированный детерминированный парсер 39 фраз; время не включает загрузку страницы, голос и LLM.",
+      "limitations": [
+        "Не проверяет исполнение команды."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-browser-parser-rc8.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52504713266"
+        }
+      ],
+      "comparison_group": "parser"
+    },
+    {
+      "id": "linux-rc5-voice",
+      "platform": "Linux",
+      "version": "1.1.0 RC5",
+      "model": "Vosk + RHVoice",
+      "models": [
+        "Vosk",
+        "RHVoice"
+      ],
+      "category": "voice",
+      "title": "Синтетический голос · RC5",
+      "status": "partial",
+      "status_label": "PARTIAL",
+      "metrics": {
+        "passed": 13,
+        "total": 21,
+        "positive_passed": null,
+        "positive_total": null,
+        "negative_passed": null,
+        "negative_total": null,
+        "wake_passed": null,
+        "wake_total": null,
+        "median_ms": null
+      },
+      "method": "Реальный Vosk через виртуальный PulseAudio-микрофон; три синтетических русских голоса RHVoice. 21 ранняя фраза, отдельная методика.",
+      "limitations": [
+        "Не физический микрофон, не живые люди, шум или акценты.",
+        "Не сравнивать 21 раннюю фразу RC5 с 42 фразами A/B."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-voice-rc5.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52433523469"
+        }
+      ],
+      "comparison_group": "voice-initial"
+    },
+    {
+      "id": "linux-rc5-a-b-voice",
+      "platform": "Linux",
+      "version": "1.1.0 RC5 A/B",
+      "model": "Vosk + RHVoice",
+      "models": [
+        "Vosk",
+        "RHVoice"
+      ],
+      "category": "voice",
+      "title": "Синтетический голос · RC5 A/B",
+      "status": "partial",
+      "status_label": "PARTIAL",
+      "metrics": {
+        "passed": 36,
+        "total": 42,
+        "positive_passed": 27,
+        "positive_total": 33,
+        "negative_passed": 9,
+        "negative_total": 9,
+        "wake_passed": 1,
+        "wake_total": 3,
+        "median_ms": 3879
+      },
+      "method": "Реальный Vosk через виртуальный PulseAudio-микрофон; три синтетических русских голоса RHVoice. 42 одинаковые фразы A/B: положительные + корректные отрицательные исходы. Медиана успешной положительной операции включает воспроизведение тестовой речи.",
+      "limitations": [
+        "Не физический микрофон, не живые люди, шум или акценты.",
+        "Не сравнивать 21 раннюю фразу RC5 с 42 фразами A/B."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-voice-rc5-ab.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52434412546"
+        }
+      ],
+      "comparison_group": "voice-ab"
+    },
+    {
+      "id": "linux-rc6-voice",
+      "platform": "Linux",
+      "version": "1.1.0 RC6",
+      "model": "Vosk + RHVoice",
+      "models": [
+        "Vosk",
+        "RHVoice"
+      ],
+      "category": "voice",
+      "title": "Синтетический голос · RC6",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 42,
+        "total": 42,
+        "positive_passed": 33,
+        "positive_total": 33,
+        "negative_passed": 9,
+        "negative_total": 9,
+        "wake_passed": 3,
+        "wake_total": 3,
+        "median_ms": 3790
+      },
+      "method": "Реальный Vosk через виртуальный PulseAudio-микрофон; три синтетических русских голоса RHVoice. 42 одинаковые фразы A/B: положительные + корректные отрицательные исходы. Медиана успешной положительной операции включает воспроизведение тестовой речи.",
+      "limitations": [
+        "Не физический микрофон, не живые люди, шум или акценты.",
+        "Не сравнивать 21 раннюю фразу RC5 с 42 фразами A/B."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-voice-rc6.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52434412546"
+        }
+      ],
+      "comparison_group": "voice-ab"
+    },
+    {
+      "id": "linux-rc8-voice",
+      "platform": "Linux",
+      "version": "1.1.0 RC8",
+      "model": "Vosk + RHVoice",
+      "models": [
+        "Vosk",
+        "RHVoice"
+      ],
+      "category": "voice",
+      "title": "Синтетический голос · RC8",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 42,
+        "total": 42,
+        "positive_passed": 33,
+        "positive_total": 33,
+        "negative_passed": 9,
+        "negative_total": 9,
+        "wake_passed": 3,
+        "wake_total": 3,
+        "median_ms": 3821
+      },
+      "method": "Реальный Vosk через виртуальный PulseAudio-микрофон; три синтетических русских голоса RHVoice. 42 одинаковые фразы A/B: положительные + корректные отрицательные исходы. Медиана успешной положительной операции включает воспроизведение тестовой речи.",
+      "limitations": [
+        "Не физический микрофон, не живые люди, шум или акценты.",
+        "Не сравнивать 21 раннюю фразу RC5 с 42 фразами A/B."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-voice-rc8.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52504713266"
+        }
+      ],
+      "comparison_group": "voice-ab"
+    },
+    {
+      "id": "linux-rc4-model",
+      "platform": "Linux",
+      "version": "1.1.0 RC4",
+      "model": "Qwen3 1.7B Q8",
+      "models": [
+        "Qwen3 1.7B Q8"
+      ],
+      "category": "llm",
+      "title": "100 строгих локальных запросов · RC4",
+      "status": "partial",
+      "status_label": "88 PASS / 12 FAIL",
+      "metrics": {
+        "passed": 88,
+        "total": 100,
+        "median_ms": 424.5,
+        "ttft_median_ms": 307,
+        "external_connections": 0,
+        "median_rss_mib": 2278,
+        "boot_seconds": 1.586989998000007
+      },
+      "method": "100 строгих тестовых запросов локальной Qwen3 1.7B без облака; сеть loopback. PASS обозначает подтверждение опубликованного результата, а не 100/100.",
+      "limitations": [
+        "12 запросов не прошли; задача измеряет этот набор, не весь интеллект.",
+        "Не сравнивать с детерминированным браузером или голосовым трактом."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-rc4.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52426641089"
+        },
+        {
+          "label": "Данные всех 100 запросов",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc4/real100.jsonl"
+        }
+      ],
+      "comparison_group": "llm-100",
+      "groups": [
+        {
+          "label": "Факты RU",
+          "passed": 7,
+          "total": 10
+        },
+        {
+          "label": "EN→RU",
+          "passed": 9,
+          "total": 10
+        },
+        {
+          "label": "UK→EN",
+          "passed": 10,
+          "total": 10
+        },
+        {
+          "label": "Факты EN",
+          "passed": 9,
+          "total": 10
+        },
+        {
+          "label": "Классификация",
+          "passed": 7,
+          "total": 10
+        },
+        {
+          "label": "Поправки",
+          "passed": 10,
+          "total": 10
+        },
+        {
+          "label": "Извлечение",
+          "passed": 10,
+          "total": 10
+        },
+        {
+          "label": "Сводка",
+          "passed": 6,
+          "total": 10
+        },
+        {
+          "label": "Нет данных",
+          "passed": 10,
+          "total": 10
+        },
+        {
+          "label": "RU→EN",
+          "passed": 10,
+          "total": 10
+        }
+      ]
+    },
+    {
+      "id": "linux-rc2-model",
+      "platform": "Linux",
+      "version": "1.1.0 RC2",
+      "model": "Qwen3 1.7B",
+      "models": [
+        "Qwen3 1.7B"
+      ],
+      "category": "llm",
+      "title": "Историческая исходная оценка RC2",
+      "status": "reported",
+      "status_label": "ИСТОРИЧЕСКИЙ ОТЧЁТ",
+      "metrics": {
+        "passed": 52,
+        "total": 100
+      },
+      "method": "Историческое сравнение исходной RC2, опубликованное в тексте прежнего сайта вместе с RC4.",
+      "limitations": [
+        "Отдельный исходный журнал RC2 не найден среди публичных QA-файлов; не выдаётся за независимо повторённый тест."
+      ],
+      "evidence": [
+        {
+          "label": "Исторический релиз",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/releases/tag/v1.1.0-beta"
+        },
+        {
+          "label": "Сайт до редизайна",
+          "url": "legacy.html"
+        }
+      ],
+      "comparison_group": "llm-100"
+    },
+    {
+      "id": "linux-context-experiment",
+      "platform": "Linux",
+      "version": "Промежуточный опыт",
+      "model": "Qwen3 1.7B",
+      "models": [
+        "Qwen3 1.7B"
+      ],
+      "category": "llm",
+      "title": "Исторический контекстный эксперимент",
+      "status": "reported",
+      "status_label": "ИСТОРИЧЕСКИЙ ОТЧЁТ",
+      "metrics": {
+        "passed": 84,
+        "total": 100
+      },
+      "method": "Прежний сайт сообщает 84/100 для промежуточного контекстного эксперимента.",
+      "limitations": [
+        "Не самостоятельный релиз и не найден отдельный raw-журнал."
+      ],
+      "evidence": [
+        {
+          "label": "Сайт до редизайна",
+          "url": "legacy.html"
+        },
+        {
+          "label": "Исходный JSON",
+          "url": "qa-rc4.json"
+        }
+      ],
+      "comparison_group": "llm-100"
+    },
+    {
+      "id": "linux-rc4-voice",
+      "platform": "Linux",
+      "version": "1.1.0 RC4",
+      "model": "Vosk + RHVoice / eSpeak",
+      "models": [
+        "Vosk",
+        "RHVoice / eSpeak"
+      ],
+      "category": "voice",
+      "title": "Ранний тест голосов · RC4",
+      "status": "partial",
+      "status_label": "PARTIAL",
+      "metrics": {
+        "passed": 3,
+        "total": 5
+      },
+      "method": "Пять синтетических распознаваний: RHVoice 3/3 и eSpeak 0/2; отдельно виртуальный микрофон и остановка микрофона отмечены passed.",
+      "limitations": [
+        "Не физический микрофон, не сопоставим с A/B 42 фраз."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-rc4.json"
+        },
+        {
+          "label": "Голосовой raw GitHub",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc4/voice-qa.json"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc4-offline",
+      "platform": "Linux",
+      "version": "1.1.0 RC4",
+      "model": "Qwen3 1.7B Q8",
+      "models": [
+        "Qwen3 1.7B Q8"
+      ],
+      "category": "llm",
+      "title": "Отдельные наблюдения offline · RC4",
+      "status": "reported",
+      "status_label": "ИСТОРИЧЕСКИЙ ОТЧЁТ",
+      "metrics": {
+        "observations": 5
+      },
+      "method": "Пять опубликованных измерений локального чата; отдельного признака PASS у этих строк нет.",
+      "limitations": [
+        "Не выдаётся за 5/5 строгих тестов."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-rc4.json"
+        },
+        {
+          "label": "Offline raw",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc4/offline.json"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc8-handoff",
+      "platform": "Linux",
+      "version": "1.1.0 RC8",
+      "model": "Qwen3 1.7B Q8",
+      "models": [
+        "Qwen3 1.7B Q8"
+      ],
+      "category": "security",
+      "title": "Ручной вход и возврат управления",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 31,
+        "total": 31
+      },
+      "method": "31 нативная проверка WebKit/GTK на синтетическом HTTPS-стенде, отдельная эпизодическая сессия; действия через native button signal.",
+      "limitations": [
+        "Не реальный человеческий вход или сторонний аккаунт."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-handoff-rc8.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52504713266"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc8-research-fixture",
+      "platform": "Linux",
+      "version": "1.1.0 RC8",
+      "model": "Qwen3 1.7B Q8 + Qwen3 8B Q4",
+      "models": [
+        "Qwen3 1.7B Q8",
+        "Qwen3 8B Q4"
+      ],
+      "category": "research",
+      "title": "Чтение источников · синтетический стенд",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 6,
+        "total": 6
+      },
+      "method": "Два локальных Qwen3, случайный факт с HTTPS-страницы, чтение официального индекса в fixture и согласие/отказ. Измеряется проверка источников, не общая точность модели.",
+      "limitations": [
+        "Синтетические факты; шесть сценариев не означают произвольный поиск по интернету."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-research-rc8.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52504713266"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc8-research-live",
+      "platform": "Linux",
+      "version": "1.1.0 RC8",
+      "model": "Qwen3 8B Q4",
+      "models": [
+        "Qwen3 8B Q4"
+      ],
+      "category": "research",
+      "title": "Фактическая страница Python.org",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 1,
+        "total": 1,
+        "median_ms": 8832
+      },
+      "method": "Реальный официальный индекс после отдельного согласия; независимое сопоставление версии 3.15.3 и Dec. 8, 2026 на момент испытания.",
+      "limitations": [
+        "Только один источник; общий поисковик не был прочитан (search_results_read=false).",
+        "Указанная версия исторична и может меняться."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-research-rc8.json"
+        },
+        {
+          "label": "Официальный источник",
+          "url": "https://www.python.org/downloads/"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52504713266"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc8-layout",
+      "platform": "Linux",
+      "version": "1.1.0 RC8",
+      "model": "GTK / WebKit",
+      "models": [
+        "GTK / WebKit"
+      ],
+      "category": "interface",
+      "title": "Адаптивность нативного чата",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 5,
+        "total": 5
+      },
+      "method": "Пять размеров 1280×800, 800×650, 720×600, 390×640, 320×480: bodyOverflow=0 во всех отчётах.",
+      "limitations": [
+        "Синтетические размеры окна; не физические устройства, не тест модели или авторизации."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-layout-rc8.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52504713266"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc8-workspace",
+      "platform": "Linux",
+      "version": "1.1.0 RC8",
+      "model": "Qwen3 1.7B Q8",
+      "models": [
+        "Qwen3 1.7B Q8"
+      ],
+      "category": "interface",
+      "title": "Чат, 3D и рабочее пространство",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 12,
+        "total": 12
+      },
+      "method": "Установленное приложение, синтетический профиль, фактическая локальная модель, отдельный браузер.",
+      "limitations": [
+        "Не реальные пользовательские данные."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-workspace-rc8.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52504713266"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc8-onboarding",
+      "platform": "Linux",
+      "version": "1.1.0 RC8",
+      "model": "GTK / TTS / X11",
+      "models": [
+        "GTK / TTS / X11"
+      ],
+      "category": "interface",
+      "title": "Приветствие, согласия и патруль",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 20,
+        "total": 20
+      },
+      "method": "20 проверок: реальный WAV TTS, нативное окно X11, синтетический готовый профиль и синтетический звук; погодный fixture отдельно.",
+      "limitations": [
+        "Не физический микрофон или Wayland; ускоренный график патруля."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-onboarding-rc8.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52504713266"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc8-weather",
+      "platform": "Linux",
+      "version": "1.1.0 RC8",
+      "model": "Astra Core",
+      "models": [
+        "Astra Core"
+      ],
+      "category": "research",
+      "title": "Open-Meteo · фактический запрос",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 1,
+        "total": 1
+      },
+      "method": "В исходном QA отчёте live_weather=PASS. Указанный пользователем город, отдельное согласие, прогноз на сегодня и завтра.",
+      "limitations": [
+        "Один публичный погодный запрос, не постоянное отслеживание города."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-onboarding-rc8.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52504713266"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc12-chromium",
+      "platform": "Linux",
+      "version": "1.1.0 RC12",
+      "model": "Chromium 145.0.7632.6",
+      "models": [
+        "Chromium 145.0.7632.6"
+      ],
+      "category": "browser",
+      "title": "Внешний Chromium · экспериментальный CI",
+      "status": "experimental",
+      "status_label": "ЭКСПЕРИМЕНТ",
+      "metrics": {
+        "passed": 18,
+        "total": 18
+      },
+      "method": "18 ожидаемых fixture-операций в изолированном реальном Chromium; нативный локальный host handshake, фактическая песочница, проверки навигации, приватных признаков и отмены. Тестовые разрешения не включаются в распространяемое расширение.",
+      "limitations": [
+        "Физический жест toolbar activeTab — NOT TESTED; fullscreen может потребовать ручного жеста.",
+        "Не Chrome Stable, не Opera Stable, не физический микрофон; не публичный релиз."
+      ],
+      "evidence": [
+        {
+          "label": "GitHub CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52514728669"
+        },
+        {
+          "label": "Артефакт QA",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52514728669/artifacts/18141327823"
+        }
+      ],
+      "artifact_sha256": "f2e0dae14ae0c3aca8c81291c3f36ac64abed23920c9e7cf8fe316f578f3686e"
+    },
+    {
+      "id": "windows-beta-regression",
+      "platform": "Windows",
+      "version": "1.1.0 β",
+      "model": "Llama 3.2 1B",
+      "models": [
+        "Llama 3.2 1B"
+      ],
+      "category": "browser",
+      "title": "Windows beta · пользовательское наблюдение",
+      "status": "reported",
+      "status_label": "ИСТОРИЧЕСКИЙ ОТЧЁТ",
+      "metrics": {},
+      "method": "Сообщение пользователя 29.12.2026: команда уходит в модель вместо Core, проблемы браузера и пробуждения.",
+      "limitations": [
+        "Не воспроизводимый лабораторный протокол; новая сборка Windows и исправление не подтверждены.",
+        "Linux RC8/RC12 результаты нельзя переносить на Windows."
+      ],
+      "evidence": [
+        {
+          "label": "Windows beta Release",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.0-windows-beta"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc13-pending",
+      "platform": "Linux",
+      "version": "1.1.0 RC13",
+      "model": "—",
+      "models": [
+        "—"
+      ],
+      "category": "release",
+      "title": "RC13 · приёмка не завершена",
+      "status": "pending",
+      "status_label": "NOT PUBLISHED",
+      "metrics": {},
+      "method": "Нативный CI-кандидат; основная нативная работа завершилась успешно, отдельная проверка диалогов не прошла. Общая приёмка и публикация не подтверждены.",
+      "limitations": [
+        "Количество PASS, задержки и совместимость не заявлены."
+      ],
+      "evidence": [
+        {
+          "label": "CI-кандидат",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52515021173"
+        }
+      ]
+    }
+  ]
+}

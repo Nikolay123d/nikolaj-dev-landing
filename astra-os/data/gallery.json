@@ -1,0 +1,1532 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "rc8-chat-png",
+      "title": "Ubuntu RC8 · Чат",
+      "caption": "Реальный снимок установленной Linux RC8; синтетический профиль или публичный тест. Установленная Linux RC8; не концепт. Синтетический профиль или контрольный публичный тест.",
+      "description": "Реальный снимок установленной Linux RC8; синтетический профиль или публичный тест. Установленная Linux RC8; не концепт. Синтетический профиль или контрольный публичный тест.",
+      "summary": "Реальный снимок установленной Linux RC8; синтетический профиль или публичный тест. Установленная Linux RC8; не концепт. Синтетический профиль или контрольный публичный тест.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Ubuntu 24.04 X11",
+      "version": "1.1.0 RC8",
+      "status": "verified",
+      "statusLabel": "Реальный снимок",
+      "image": "rc8-chat.png",
+      "src": "rc8-chat.png",
+      "hash": "c757eecf6b1f457ae91379daf1b57b8ed37922b7226f310f941d63a1aa024fa2",
+      "sha256": "c757eecf6b1f457ae91379daf1b57b8ed37922b7226f310f941d63a1aa024fa2",
+      "gitBlobSha": "06542c24cab1bae6ba9a07e56ea13f1d436589f1",
+      "bytes": 204950,
+      "evidence": [
+        {
+          "label": "Протокол измерения или интерфейса",
+          "url": "qa-workspace-rc8.json"
+        },
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/rc8-chat.png"
+        }
+      ],
+      "source": [
+        {
+          "label": "Протокол измерения или интерфейса",
+          "url": "qa-workspace-rc8.json"
+        },
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/rc8-chat.png"
+        }
+      ],
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "id": "rc8-models-png",
+      "title": "Ubuntu RC8 · Модели ИИ",
+      "caption": "Реальный снимок установленной Linux RC8; синтетический профиль или публичный тест. Установленная Linux RC8; не концепт. Синтетический профиль или контрольный публичный тест.",
+      "description": "Реальный снимок установленной Linux RC8; синтетический профиль или публичный тест. Установленная Linux RC8; не концепт. Синтетический профиль или контрольный публичный тест.",
+      "summary": "Реальный снимок установленной Linux RC8; синтетический профиль или публичный тест. Установленная Linux RC8; не концепт. Синтетический профиль или контрольный публичный тест.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Ubuntu 24.04 X11",
+      "version": "1.1.0 RC8",
+      "status": "verified",
+      "statusLabel": "Реальный снимок",
+      "image": "rc8-models.png",
+      "src": "rc8-models.png",
+      "hash": "882f5f8e132ec9045b2584fb5457e6616dcbb2f65b8377e30ca5ecff6d71e79b",
+      "sha256": "882f5f8e132ec9045b2584fb5457e6616dcbb2f65b8377e30ca5ecff6d71e79b",
+      "gitBlobSha": "c0a38c95330a498af25b82820914a2a242d3694c",
+      "bytes": 170640,
+      "evidence": [
+        {
+          "label": "Протокол измерения или интерфейса",
+          "url": "qa-workspace-rc8.json"
+        },
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/rc8-models.png"
+        }
+      ],
+      "source": [
+        {
+          "label": "Протокол измерения или интерфейса",
+          "url": "qa-workspace-rc8.json"
+        },
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/rc8-models.png"
+        }
+      ],
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "id": "rc8-persona-png",
+      "title": "Ubuntu RC8 · Характер",
+      "caption": "Реальный снимок установленной Linux RC8; синтетический профиль или публичный тест. Установленная Linux RC8; не концепт. Синтетический профиль или контрольный публичный тест.",
+      "description": "Реальный снимок установленной Linux RC8; синтетический профиль или публичный тест. Установленная Linux RC8; не концепт. Синтетический профиль или контрольный публичный тест.",
+      "summary": "Реальный снимок установленной Linux RC8; синтетический профиль или публичный тест. Установленная Linux RC8; не концепт. Синтетический профиль или контрольный публичный тест.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Ubuntu 24.04 X11",
+      "version": "1.1.0 RC8",
+      "status": "verified",
+      "statusLabel": "Реальный снимок",
+      "image": "rc8-persona.png",
+      "src": "rc8-persona.png",
+      "hash": "7dd96170a345dbb04b048e6c5fbdc04811fdd287d77d9613de186958927324e0",
+      "sha256": "7dd96170a345dbb04b048e6c5fbdc04811fdd287d77d9613de186958927324e0",
+      "gitBlobSha": "7f92a824083cb25b8e6e7121fe11dd990c24b4d5",
+      "bytes": 203457,
+      "evidence": [
+        {
+          "label": "Протокол измерения или интерфейса",
+          "url": "qa-workspace-rc8.json"
+        },
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/rc8-persona.png"
+        }
+      ],
+      "source": [
+        {
+          "label": "Протокол измерения или интерфейса",
+          "url": "qa-workspace-rc8.json"
+        },
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/rc8-persona.png"
+        }
+      ],
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "id": "rc8-memory-png",
+      "title": "Ubuntu RC8 · Память",
+      "caption": "Реальный снимок установленной Linux RC8; синтетический профиль или публичный тест. Установленная Linux RC8; не концепт. Синтетический профиль или контрольный публичный тест.",
+      "description": "Реальный снимок установленной Linux RC8; синтетический профиль или публичный тест. Установленная Linux RC8; не концепт. Синтетический профиль или контрольный публичный тест.",
+      "summary": "Реальный снимок установленной Linux RC8; синтетический профиль или публичный тест. Установленная Linux RC8; не концепт. Синтетический профиль или контрольный публичный тест.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Ubuntu 24.04 X11",
+      "version": "1.1.0 RC8",
+      "status": "verified",
+      "statusLabel": "Реальный снимок",
+      "image": "rc8-memory.png",
+      "src": "rc8-memory.png",
+      "hash": "bb144ab0f3a3c9b23ea8ef9d9b24a5c5d0b3b4e8b6966f51a7bc4044050f01e5",
+      "sha256": "bb144ab0f3a3c9b23ea8ef9d9b24a5c5d0b3b4e8b6966f51a7bc4044050f01e5",
+      "gitBlobSha": "11ffd6335f88bbdb01e339a62b490db485885f03",
+      "bytes": 206479,
+      "evidence": [
+        {
+          "label": "Протокол измерения или интерфейса",
+          "url": "qa-workspace-rc8.json"
+        },
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/rc8-memory.png"
+        }
+      ],
+      "source": [
+        {
+          "label": "Протокол измерения или интерфейса",
+          "url": "qa-workspace-rc8.json"
+        },
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/rc8-memory.png"
+        }
+      ],
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "id": "rc8-browser-png",
+      "title": "Ubuntu RC8 · Браузер",
+      "caption": "Реальный снимок установленной Linux RC8; синтетический профиль или публичный тест. Установленная Linux RC8; не концепт. Синтетический профиль или контрольный публичный тест.",
+      "description": "Реальный снимок установленной Linux RC8; синтетический профиль или публичный тест. Установленная Linux RC8; не концепт. Синтетический профиль или контрольный публичный тест.",
+      "summary": "Реальный снимок установленной Linux RC8; синтетический профиль или публичный тест. Установленная Linux RC8; не концепт. Синтетический профиль или контрольный публичный тест.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Ubuntu 24.04 X11",
+      "version": "1.1.0 RC8",
+      "status": "verified",
+      "statusLabel": "Реальный снимок",
+      "image": "rc8-browser.png",
+      "src": "rc8-browser.png",
+      "hash": "e88a3a8f58b9c9a80a4cb8af82630560883c8a737dab561b3de82ddcabf764c9",
+      "sha256": "e88a3a8f58b9c9a80a4cb8af82630560883c8a737dab561b3de82ddcabf764c9",
+      "gitBlobSha": "8c2ddf644c49bbc38f4c1171e59a7c24e58c548b",
+      "bytes": 251834,
+      "evidence": [
+        {
+          "label": "Протокол измерения или интерфейса",
+          "url": "qa-browser-rc8.json"
+        },
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/rc8-browser.png"
+        }
+      ],
+      "source": [
+        {
+          "label": "Протокол измерения или интерфейса",
+          "url": "qa-browser-rc8.json"
+        },
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/rc8-browser.png"
+        }
+      ],
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "id": "rc8-native-browser-png",
+      "title": "Ubuntu RC8 · Окно WebKit",
+      "caption": "Реальный снимок установленной Linux RC8; синтетический профиль или публичный тест. Установленная Linux RC8; не концепт. Синтетический профиль или контрольный публичный тест.",
+      "description": "Реальный снимок установленной Linux RC8; синтетический профиль или публичный тест. Установленная Linux RC8; не концепт. Синтетический профиль или контрольный публичный тест.",
+      "summary": "Реальный снимок установленной Linux RC8; синтетический профиль или публичный тест. Установленная Linux RC8; не концепт. Синтетический профиль или контрольный публичный тест.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Ubuntu 24.04 X11",
+      "version": "1.1.0 RC8",
+      "status": "verified",
+      "statusLabel": "Реальный снимок",
+      "image": "rc8-native-browser.png",
+      "src": "rc8-native-browser.png",
+      "hash": "a6c957c26135ec9836c3a75b0af732e02917386880d4d4871a6320f328fbc66c",
+      "sha256": "a6c957c26135ec9836c3a75b0af732e02917386880d4d4871a6320f328fbc66c",
+      "gitBlobSha": "dd37a6992c0b82188f39e92c956ca81d60d09ce8",
+      "bytes": 57136,
+      "evidence": [
+        {
+          "label": "Протокол измерения или интерфейса",
+          "url": "qa-browser-rc8.json"
+        },
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/rc8-native-browser.png"
+        }
+      ],
+      "source": [
+        {
+          "label": "Протокол измерения или интерфейса",
+          "url": "qa-browser-rc8.json"
+        },
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/rc8-native-browser.png"
+        }
+      ],
+      "width": 1120,
+      "height": 780
+    },
+    {
+      "id": "public-research-smoke-png",
+      "title": "Ubuntu RC8 · Публичный источник",
+      "caption": "Реальный снимок установленной Linux RC8: чтение фактического публичного источника Python.org после согласия, на момент теста. Это не доказательство доступа ко всем сайтам.",
+      "description": "Реальный снимок установленной Linux RC8: чтение фактического публичного источника Python.org после согласия, на момент теста. Это не доказательство доступа ко всем сайтам.",
+      "summary": "Реальный снимок установленной Linux RC8: чтение фактического публичного источника Python.org после согласия, на момент теста. Это не доказательство доступа ко всем сайтам.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Ubuntu 24.04 X11",
+      "version": "1.1.0 RC8",
+      "status": "verified",
+      "statusLabel": "Реальный снимок",
+      "image": "public-research-smoke.png",
+      "src": "public-research-smoke.png",
+      "hash": "1ac84a7dcb22133ce36d4b57721d95fcbe0b90b832e27756c86c2f3f35eddad9",
+      "sha256": "1ac84a7dcb22133ce36d4b57721d95fcbe0b90b832e27756c86c2f3f35eddad9",
+      "gitBlobSha": "bb2be7f359b4ccf1e1a9cab3da416e26f0382535",
+      "bytes": 233758,
+      "evidence": [
+        {
+          "label": "Протокол измерения или интерфейса",
+          "url": "qa-research-rc8.json"
+        },
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/public-research-smoke.png"
+        }
+      ],
+      "source": [
+        {
+          "label": "Протокол измерения или интерфейса",
+          "url": "qa-research-rc8.json"
+        },
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/public-research-smoke.png"
+        }
+      ],
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "id": "rc6-browser-png",
+      "title": "Ubuntu RC6 · Управление браузером",
+      "caption": "Реальное окно WebKit, установленная Linux RC6, контролируемый тестовый HTTPS-стенд. Исторический снимок, не новый релиз.",
+      "description": "Реальное окно WebKit, установленная Linux RC6, контролируемый тестовый HTTPS-стенд. Исторический снимок, не новый релиз.",
+      "summary": "Реальное окно WebKit, установленная Linux RC6, контролируемый тестовый HTTPS-стенд. Исторический снимок, не новый релиз.",
+      "category": "archive",
+      "categoryLabel": "Архив",
+      "platform": "Ubuntu 24.04 X11",
+      "version": "1.1.0 RC6",
+      "status": "legacy",
+      "statusLabel": "Архивный снимок",
+      "image": "rc6-browser.png",
+      "src": "rc6-browser.png",
+      "hash": "da4117e0500be2d276299217c4c6c067f2aede2466d340479dd98e04cc7513c7",
+      "sha256": "da4117e0500be2d276299217c4c6c067f2aede2466d340479dd98e04cc7513c7",
+      "gitBlobSha": "38ff4106c3995eb6cd52a4870a4d12a534842f0b",
+      "bytes": 70396,
+      "evidence": [
+        {
+          "label": "Протокол измерения или интерфейса",
+          "url": "qa-browser-rc6.json"
+        },
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/rc6-browser.png"
+        },
+        {
+          "label": "Предыдущая галерея",
+          "url": "legacy.html#look"
+        }
+      ],
+      "source": [
+        {
+          "label": "Протокол измерения или интерфейса",
+          "url": "qa-browser-rc6.json"
+        },
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/rc6-browser.png"
+        },
+        {
+          "label": "Предыдущая галерея",
+          "url": "legacy.html#look"
+        }
+      ],
+      "width": 1120,
+      "height": 780
+    },
+    {
+      "id": "rc6-fullscreen-png",
+      "title": "Ubuntu RC6 · Полноэкранное видео",
+      "caption": "Архивный снимок полноэкранного режима тестового HTML5-видео. Файл и прежняя метка — RC6; ранее подпись упоминала RC8, поэтому снимок не используется как доказательство RC8. Сверяйте протокол RC6.",
+      "description": "Архивный снимок полноэкранного режима тестового HTML5-видео. Файл и прежняя метка — RC6; ранее подпись упоминала RC8, поэтому снимок не используется как доказательство RC8. Сверяйте протокол RC6.",
+      "summary": "Архивный снимок полноэкранного режима тестового HTML5-видео. Файл и прежняя метка — RC6; ранее подпись упоминала RC8, поэтому снимок не используется как доказательство RC8. Сверяйте протокол RC6.",
+      "category": "archive",
+      "categoryLabel": "Архив",
+      "platform": "Ubuntu 24.04 X11",
+      "version": "1.1.0 RC6",
+      "status": "legacy",
+      "statusLabel": "Архивный снимок",
+      "image": "rc6-fullscreen.png",
+      "src": "rc6-fullscreen.png",
+      "hash": "1eaca37e4bbf788b63414f38fb223f40827c63dd9321cad7a3da057831e596e8",
+      "sha256": "1eaca37e4bbf788b63414f38fb223f40827c63dd9321cad7a3da057831e596e8",
+      "gitBlobSha": "b37944a4f44a1dce29fb1eb9e12a3032190ac5fd",
+      "bytes": 279980,
+      "evidence": [
+        {
+          "label": "Протокол измерения или интерфейса",
+          "url": "qa-browser-rc6.json"
+        },
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/rc6-fullscreen.png"
+        },
+        {
+          "label": "Предыдущая галерея",
+          "url": "legacy.html#look"
+        }
+      ],
+      "source": [
+        {
+          "label": "Протокол измерения или интерфейса",
+          "url": "qa-browser-rc6.json"
+        },
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/rc6-fullscreen.png"
+        },
+        {
+          "label": "Предыдущая галерея",
+          "url": "legacy.html#look"
+        }
+      ],
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "id": "rc5-browser-png",
+      "title": "Ubuntu RC5 · Управление браузером",
+      "caption": "Реальная проверка браузера RC5 на контролируемой HTTPS-странице с тестовым видео, двумя вкладками и поисковым полем. Исторический снимок, не новый релиз.",
+      "description": "Реальная проверка браузера RC5 на контролируемой HTTPS-странице с тестовым видео, двумя вкладками и поисковым полем. Исторический снимок, не новый релиз.",
+      "summary": "Реальная проверка браузера RC5 на контролируемой HTTPS-странице с тестовым видео, двумя вкладками и поисковым полем. Исторический снимок, не новый релиз.",
+      "category": "archive",
+      "categoryLabel": "Архив",
+      "platform": "Ubuntu 24.04 X11",
+      "version": "1.1.0 RC5",
+      "status": "legacy",
+      "statusLabel": "Архивный снимок",
+      "image": "rc5-browser.png",
+      "src": "rc5-browser.png",
+      "hash": "b6d10c17e8df126d669ffeff2f6f48559bf1ea8beb1b8407f9433059c9ce274e",
+      "sha256": "b6d10c17e8df126d669ffeff2f6f48559bf1ea8beb1b8407f9433059c9ce274e",
+      "gitBlobSha": "2236fab93ebb65416e5d904dcbe3e4fc920d15a8",
+      "bytes": 70142,
+      "evidence": [
+        {
+          "label": "Протокол измерения или интерфейса",
+          "url": "qa-browser-rc5.json"
+        },
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/rc5-browser.png"
+        },
+        {
+          "label": "Предыдущая галерея",
+          "url": "legacy.html#look"
+        }
+      ],
+      "source": [
+        {
+          "label": "Протокол измерения или интерфейса",
+          "url": "qa-browser-rc5.json"
+        },
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/rc5-browser.png"
+        },
+        {
+          "label": "Предыдущая галерея",
+          "url": "legacy.html#look"
+        }
+      ],
+      "width": 1120,
+      "height": 780
+    },
+    {
+      "id": "rc5-fullscreen-png",
+      "title": "Ubuntu RC5 · Полноэкранное видео",
+      "caption": "Реальный полноэкранный режим тестового HTML5-видео на Ubuntu X11. Исторический снимок, не новый релиз.",
+      "description": "Реальный полноэкранный режим тестового HTML5-видео на Ubuntu X11. Исторический снимок, не новый релиз.",
+      "summary": "Реальный полноэкранный режим тестового HTML5-видео на Ubuntu X11. Исторический снимок, не новый релиз.",
+      "category": "archive",
+      "categoryLabel": "Архив",
+      "platform": "Ubuntu 24.04 X11",
+      "version": "1.1.0 RC5",
+      "status": "legacy",
+      "statusLabel": "Архивный снимок",
+      "image": "rc5-fullscreen.png",
+      "src": "rc5-fullscreen.png",
+      "hash": "52c92bfd68de960939b8b5cd4372b2ad8eadee7eedae734fb94c663567e494a4",
+      "sha256": "52c92bfd68de960939b8b5cd4372b2ad8eadee7eedae734fb94c663567e494a4",
+      "gitBlobSha": "95d01793b1b170c9608ea2ee3964cd52c1313b0e",
+      "bytes": 272760,
+      "evidence": [
+        {
+          "label": "Протокол измерения или интерфейса",
+          "url": "qa-browser-rc5.json"
+        },
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/rc5-fullscreen.png"
+        },
+        {
+          "label": "Предыдущая галерея",
+          "url": "legacy.html#look"
+        }
+      ],
+      "source": [
+        {
+          "label": "Протокол измерения или интерфейса",
+          "url": "qa-browser-rc5.json"
+        },
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/rc5-fullscreen.png"
+        },
+        {
+          "label": "Предыдущая галерея",
+          "url": "legacy.html#look"
+        }
+      ],
+      "width": 1440,
+      "height": 960
+    },
+    {
+      "id": "rc4-desktop-png",
+      "title": "Ubuntu 1.1.0 RC4 · Голограмма на рабочем столе",
+      "caption": "Отдельное реальное 3D-окно Linux 1.1.0 RC4, Ubuntu X11. Исторический снимок, не новый релиз.",
+      "description": "Отдельное реальное 3D-окно Linux 1.1.0 RC4, Ubuntu X11. Исторический снимок, не новый релиз.",
+      "summary": "Отдельное реальное 3D-окно Linux 1.1.0 RC4, Ubuntu X11. Исторический снимок, не новый релиз.",
+      "category": "archive",
+      "categoryLabel": "Архив",
+      "platform": "Ubuntu 24.04 X11",
+      "version": "1.1.0 RC4",
+      "status": "legacy",
+      "statusLabel": "Архивный снимок",
+      "image": "rc4-desktop.png",
+      "src": "rc4-desktop.png",
+      "hash": "94ef7661297a307b069b716a8f334950de043513aaf8e8420c979b5a17a743fc",
+      "sha256": "94ef7661297a307b069b716a8f334950de043513aaf8e8420c979b5a17a743fc",
+      "gitBlobSha": "6cd4eb71d6a3ba1d8cf46c35fe95bf8a58b764a1",
+      "bytes": 102061,
+      "evidence": [
+        {
+          "label": "Протокол измерения или интерфейса",
+          "url": "qa-rc4.json"
+        },
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/rc4-desktop.png"
+        },
+        {
+          "label": "Предыдущая галерея",
+          "url": "legacy.html#look"
+        }
+      ],
+      "source": [
+        {
+          "label": "Протокол измерения или интерфейса",
+          "url": "qa-rc4.json"
+        },
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/rc4-desktop.png"
+        },
+        {
+          "label": "Предыдущая галерея",
+          "url": "legacy.html#look"
+        }
+      ],
+      "width": 1600,
+      "height": 1000
+    },
+    {
+      "id": "rc4-gate-png",
+      "title": "Ubuntu 1.1.0 RC4 · Без ключа: первый запуск",
+      "caption": "Подлинный первый запуск Linux 1.1.0 RC4. Исторический снимок, не новый релиз.",
+      "description": "Подлинный первый запуск Linux 1.1.0 RC4. Исторический снимок, не новый релиз.",
+      "summary": "Подлинный первый запуск Linux 1.1.0 RC4. Исторический снимок, не новый релиз.",
+      "category": "archive",
+      "categoryLabel": "Архив",
+      "platform": "Ubuntu 24.04 X11",
+      "version": "1.1.0 RC4",
+      "status": "legacy",
+      "statusLabel": "Архивный снимок",
+      "image": "rc4-gate.png",
+      "src": "rc4-gate.png",
+      "hash": "b956fae1359aa7c37b80fe808f32dcd5aa20386aaa7ecb767cb7b6e2a9a6fa0c",
+      "sha256": "b956fae1359aa7c37b80fe808f32dcd5aa20386aaa7ecb767cb7b6e2a9a6fa0c",
+      "gitBlobSha": "3f1f705d92fdfe673742eccea081328d0ac17c46",
+      "bytes": 299266,
+      "evidence": [
+        {
+          "label": "Протокол измерения или интерфейса",
+          "url": "qa-rc4.json"
+        },
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/rc4-gate.png"
+        },
+        {
+          "label": "Предыдущая галерея",
+          "url": "legacy.html#look"
+        }
+      ],
+      "source": [
+        {
+          "label": "Протокол измерения или интерфейса",
+          "url": "qa-rc4.json"
+        },
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/rc4-gate.png"
+        },
+        {
+          "label": "Предыдущая галерея",
+          "url": "legacy.html#look"
+        }
+      ],
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "id": "rc4-manager-png",
+      "title": "Ubuntu 1.1.0 RC4 · Локальные модели",
+      "caption": "Реальный менеджер моделей Linux 1.1.0 RC4. Исторический снимок, не новый релиз.",
+      "description": "Реальный менеджер моделей Linux 1.1.0 RC4. Исторический снимок, не новый релиз.",
+      "summary": "Реальный менеджер моделей Linux 1.1.0 RC4. Исторический снимок, не новый релиз.",
+      "category": "archive",
+      "categoryLabel": "Архив",
+      "platform": "Ubuntu 24.04 X11",
+      "version": "1.1.0 RC4",
+      "status": "legacy",
+      "statusLabel": "Архивный снимок",
+      "image": "rc4-manager.png",
+      "src": "rc4-manager.png",
+      "hash": "190290f8b2347986d291f412ba15a5f6ebd8fa135894968a3a9fd64e2ccf41ac",
+      "sha256": "190290f8b2347986d291f412ba15a5f6ebd8fa135894968a3a9fd64e2ccf41ac",
+      "gitBlobSha": "da7bab34f76e6d3a4a65dc278901ffdc7de9e495",
+      "bytes": 172278,
+      "evidence": [
+        {
+          "label": "Протокол измерения или интерфейса",
+          "url": "qa-rc4.json"
+        },
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/rc4-manager.png"
+        },
+        {
+          "label": "Предыдущая галерея",
+          "url": "legacy.html#look"
+        }
+      ],
+      "source": [
+        {
+          "label": "Протокол измерения или интерфейса",
+          "url": "qa-rc4.json"
+        },
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/rc4-manager.png"
+        },
+        {
+          "label": "Предыдущая галерея",
+          "url": "legacy.html#look"
+        }
+      ],
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "id": "rc4-chat-png",
+      "title": "Ubuntu 1.1.0 RC4 · Чат с Qwen3",
+      "caption": "Реальный локальный чат Ubuntu с тестовым профилем и Qwen3. Исторический снимок, не новый релиз.",
+      "description": "Реальный локальный чат Ubuntu с тестовым профилем и Qwen3. Исторический снимок, не новый релиз.",
+      "summary": "Реальный локальный чат Ubuntu с тестовым профилем и Qwen3. Исторический снимок, не новый релиз.",
+      "category": "archive",
+      "categoryLabel": "Архив",
+      "platform": "Ubuntu 24.04 X11",
+      "version": "1.1.0 RC4",
+      "status": "legacy",
+      "statusLabel": "Архивный снимок",
+      "image": "rc4-chat.png",
+      "src": "rc4-chat.png",
+      "hash": "906058f5fd31bf2189d7448336c5463a3039cc44d08b9e0a8c53917aadab5983",
+      "sha256": "906058f5fd31bf2189d7448336c5463a3039cc44d08b9e0a8c53917aadab5983",
+      "gitBlobSha": "794bbd68ab179e159e19c567c7baaf870fcaa0f6",
+      "bytes": 192326,
+      "evidence": [
+        {
+          "label": "Протокол измерения или интерфейса",
+          "url": "qa-rc4.json"
+        },
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/rc4-chat.png"
+        },
+        {
+          "label": "Предыдущая галерея",
+          "url": "legacy.html#look"
+        }
+      ],
+      "source": [
+        {
+          "label": "Протокол измерения или интерфейса",
+          "url": "qa-rc4.json"
+        },
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/rc4-chat.png"
+        },
+        {
+          "label": "Предыдущая галерея",
+          "url": "legacy.html#look"
+        }
+      ],
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "id": "rc4-persona-png",
+      "title": "Ubuntu 1.1.0 RC4 · Личность",
+      "caption": "Реальные настройки характера. Исторический снимок, не новый релиз.",
+      "description": "Реальные настройки характера. Исторический снимок, не новый релиз.",
+      "summary": "Реальные настройки характера. Исторический снимок, не новый релиз.",
+      "category": "archive",
+      "categoryLabel": "Архив",
+      "platform": "Ubuntu 24.04 X11",
+      "version": "1.1.0 RC4",
+      "status": "legacy",
+      "statusLabel": "Архивный снимок",
+      "image": "rc4-persona.png",
+      "src": "rc4-persona.png",
+      "hash": "9b2be40d6d60b196e19fd5801858321591aedac01c8713126c465fd82780d307",
+      "sha256": "9b2be40d6d60b196e19fd5801858321591aedac01c8713126c465fd82780d307",
+      "gitBlobSha": "dd38c7a1e00084ae6c42ab771309fb3eaa64ce0e",
+      "bytes": 186083,
+      "evidence": [
+        {
+          "label": "Протокол измерения или интерфейса",
+          "url": "qa-rc4.json"
+        },
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/rc4-persona.png"
+        },
+        {
+          "label": "Предыдущая галерея",
+          "url": "legacy.html#look"
+        }
+      ],
+      "source": [
+        {
+          "label": "Протокол измерения или интерфейса",
+          "url": "qa-rc4.json"
+        },
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/rc4-persona.png"
+        },
+        {
+          "label": "Предыдущая галерея",
+          "url": "legacy.html#look"
+        }
+      ],
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "id": "rc4-memory-png",
+      "title": "Ubuntu 1.1.0 RC4 · Долговременная память",
+      "caption": "Подлинные настройки памяти, синтетические записи. Исторический снимок, не новый релиз.",
+      "description": "Подлинные настройки памяти, синтетические записи. Исторический снимок, не новый релиз.",
+      "summary": "Подлинные настройки памяти, синтетические записи. Исторический снимок, не новый релиз.",
+      "category": "archive",
+      "categoryLabel": "Архив",
+      "platform": "Ubuntu 24.04 X11",
+      "version": "1.1.0 RC4",
+      "status": "legacy",
+      "statusLabel": "Архивный снимок",
+      "image": "rc4-memory.png",
+      "src": "rc4-memory.png",
+      "hash": "1b6899b2fb1c077f49021d52a018f495d17cded69c12e814d6e7124c6ef77458",
+      "sha256": "1b6899b2fb1c077f49021d52a018f495d17cded69c12e814d6e7124c6ef77458",
+      "gitBlobSha": "9752f08fab69d6d7f85ea5de9b09e522067f9b44",
+      "bytes": 221052,
+      "evidence": [
+        {
+          "label": "Протокол измерения или интерфейса",
+          "url": "qa-rc4.json"
+        },
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/rc4-memory.png"
+        },
+        {
+          "label": "Предыдущая галерея",
+          "url": "legacy.html#look"
+        }
+      ],
+      "source": [
+        {
+          "label": "Протокол измерения или интерфейса",
+          "url": "qa-rc4.json"
+        },
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/rc4-memory.png"
+        },
+        {
+          "label": "Предыдущая галерея",
+          "url": "legacy.html#look"
+        }
+      ],
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "id": "rc4-browser-png",
+      "title": "Ubuntu 1.1.0 RC4 · Браузер",
+      "caption": "Подлинное отдельное окно браузера на Ubuntu X11. Исторический снимок, не новый релиз.",
+      "description": "Подлинное отдельное окно браузера на Ubuntu X11. Исторический снимок, не новый релиз.",
+      "summary": "Подлинное отдельное окно браузера на Ubuntu X11. Исторический снимок, не новый релиз.",
+      "category": "archive",
+      "categoryLabel": "Архив",
+      "platform": "Ubuntu 24.04 X11",
+      "version": "1.1.0 RC4",
+      "status": "legacy",
+      "statusLabel": "Архивный снимок",
+      "image": "rc4-browser.png",
+      "src": "rc4-browser.png",
+      "hash": "17130c54b28660ca9aeaca33fa70fd0f7d604f9ce91f43f6b6031af0b0ae3732",
+      "sha256": "17130c54b28660ca9aeaca33fa70fd0f7d604f9ce91f43f6b6031af0b0ae3732",
+      "gitBlobSha": "07e43a68669a59c23f7628e6dedae2067cdc0fd7",
+      "bytes": 73307,
+      "evidence": [
+        {
+          "label": "Протокол измерения или интерфейса",
+          "url": "qa-rc4.json"
+        },
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/rc4-browser.png"
+        },
+        {
+          "label": "Предыдущая галерея",
+          "url": "legacy.html#look"
+        }
+      ],
+      "source": [
+        {
+          "label": "Протокол измерения или интерфейса",
+          "url": "qa-rc4.json"
+        },
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/rc4-browser.png"
+        },
+        {
+          "label": "Предыдущая галерея",
+          "url": "legacy.html#look"
+        }
+      ],
+      "width": 1120,
+      "height": 780
+    },
+    {
+      "id": "win110-chat-png",
+      "title": "Windows 1.1.0 · Чат",
+      "caption": "Астра отвечает в локальном режиме. Диалог и 3D-персонаж видны в одном окне. Архивный снимок предыдущей Windows beta; не подтверждает функции Linux RC8/RC12 или новую сертификацию Windows.",
+      "description": "Астра отвечает в локальном режиме. Диалог и 3D-персонаж видны в одном окне. Архивный снимок предыдущей Windows beta; не подтверждает функции Linux RC8/RC12 или новую сертификацию Windows.",
+      "summary": "Астра отвечает в локальном режиме. Диалог и 3D-персонаж видны в одном окне. Архивный снимок предыдущей Windows beta; не подтверждает функции Linux RC8/RC12 или новую сертификацию Windows.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Windows x64",
+      "version": "1.1.0 beta",
+      "status": "legacy",
+      "statusLabel": "Архивный снимок",
+      "image": "win110-chat.png",
+      "src": "win110-chat.png",
+      "hash": "2dd3d1b54416433bc7e45002892c00edf28eee3d575804ae311cba711e95a081",
+      "sha256": "2dd3d1b54416433bc7e45002892c00edf28eee3d575804ae311cba711e95a081",
+      "gitBlobSha": "5198af66f2c83d04f27e72cbd482811a93c5b5ac",
+      "bytes": 412062,
+      "evidence": [
+        {
+          "label": "Протокол измерения или интерфейса",
+          "url": "tests-110.txt"
+        },
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/win110-chat.png"
+        }
+      ],
+      "source": [
+        {
+          "label": "Протокол измерения или интерфейса",
+          "url": "tests-110.txt"
+        },
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/win110-chat.png"
+        }
+      ],
+      "width": 1920,
+      "height": 975
+    },
+    {
+      "id": "win110-gate-png",
+      "title": "Windows 1.1.0 · Первый запуск",
+      "caption": "Выберите локальный чат, готовую модель или подключите облачный API. Архивный снимок предыдущей Windows beta; не подтверждает функции Linux RC8/RC12 или новую сертификацию Windows.",
+      "description": "Выберите локальный чат, готовую модель или подключите облачный API. Архивный снимок предыдущей Windows beta; не подтверждает функции Linux RC8/RC12 или новую сертификацию Windows.",
+      "summary": "Выберите локальный чат, готовую модель или подключите облачный API. Архивный снимок предыдущей Windows beta; не подтверждает функции Linux RC8/RC12 или новую сертификацию Windows.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Windows x64",
+      "version": "1.1.0 beta",
+      "status": "legacy",
+      "statusLabel": "Архивный снимок",
+      "image": "win110-gate.png",
+      "src": "win110-gate.png",
+      "hash": "d9d8f7180cc947e6b29af97fc6e614b7b671e34107d4e67c36f46654cfbd8edd",
+      "sha256": "d9d8f7180cc947e6b29af97fc6e614b7b671e34107d4e67c36f46654cfbd8edd",
+      "gitBlobSha": "3ba5408aabd434e8357ef6defef8224cfe2bbeb8",
+      "bytes": 920477,
+      "evidence": [
+        {
+          "label": "Протокол измерения или интерфейса",
+          "url": "tests-110.txt"
+        },
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/win110-gate.png"
+        }
+      ],
+      "source": [
+        {
+          "label": "Протокол измерения или интерфейса",
+          "url": "tests-110.txt"
+        },
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/win110-gate.png"
+        }
+      ],
+      "width": 1920,
+      "height": 975
+    },
+    {
+      "id": "win110-manager-png",
+      "title": "Windows 1.1.0 · Модели ИИ",
+      "caption": "Выберите совместимую модель на компьютере и нажмите «Подключить». Архивный снимок предыдущей Windows beta; не подтверждает функции Linux RC8/RC12 или новую сертификацию Windows.",
+      "description": "Выберите совместимую модель на компьютере и нажмите «Подключить». Архивный снимок предыдущей Windows beta; не подтверждает функции Linux RC8/RC12 или новую сертификацию Windows.",
+      "summary": "Выберите совместимую модель на компьютере и нажмите «Подключить». Архивный снимок предыдущей Windows beta; не подтверждает функции Linux RC8/RC12 или новую сертификацию Windows.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Windows x64",
+      "version": "1.1.0 beta",
+      "status": "legacy",
+      "statusLabel": "Архивный снимок",
+      "image": "win110-manager.png",
+      "src": "win110-manager.png",
+      "hash": "a365609a3b4ba6d5d83a419583029977634dfa96552ab9bab169b173a6644400",
+      "sha256": "a365609a3b4ba6d5d83a419583029977634dfa96552ab9bab169b173a6644400",
+      "gitBlobSha": "ae79d41eec8a16c7ad92401e053fc137dbef0e66",
+      "bytes": 557225,
+      "evidence": [
+        {
+          "label": "Протокол измерения или интерфейса",
+          "url": "tests-110.txt"
+        },
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/win110-manager.png"
+        }
+      ],
+      "source": [
+        {
+          "label": "Протокол измерения или интерфейса",
+          "url": "tests-110.txt"
+        },
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/win110-manager.png"
+        }
+      ],
+      "width": 1920,
+      "height": 975
+    },
+    {
+      "id": "win110-profile-png",
+      "title": "Windows 1.1.0 · Характер",
+      "caption": "Роль, стиль общения, биография и сценарий задаются в профиле. Архивный снимок предыдущей Windows beta; не подтверждает функции Linux RC8/RC12 или новую сертификацию Windows.",
+      "description": "Роль, стиль общения, биография и сценарий задаются в профиле. Архивный снимок предыдущей Windows beta; не подтверждает функции Linux RC8/RC12 или новую сертификацию Windows.",
+      "summary": "Роль, стиль общения, биография и сценарий задаются в профиле. Архивный снимок предыдущей Windows beta; не подтверждает функции Linux RC8/RC12 или новую сертификацию Windows.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Windows x64",
+      "version": "1.1.0 beta",
+      "status": "legacy",
+      "statusLabel": "Архивный снимок",
+      "image": "win110-profile.png",
+      "src": "win110-profile.png",
+      "hash": "50936841304c70d300ce6c4fd505cb5691d73459c1f32d60e3c981ce2ddd0e39",
+      "sha256": "50936841304c70d300ce6c4fd505cb5691d73459c1f32d60e3c981ce2ddd0e39",
+      "gitBlobSha": "e196053a14a8d9186fce7bbd5a2ba786454a1f86",
+      "bytes": 371305,
+      "evidence": [
+        {
+          "label": "Протокол измерения или интерфейса",
+          "url": "tests-110.txt"
+        },
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/win110-profile.png"
+        }
+      ],
+      "source": [
+        {
+          "label": "Протокол измерения или интерфейса",
+          "url": "tests-110.txt"
+        },
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/win110-profile.png"
+        }
+      ],
+      "width": 1920,
+      "height": 975
+    },
+    {
+      "id": "linux-desktop-png",
+      "title": "Ubuntu 1.1.0 RC4 β3 · Рабочий стол",
+      "caption": "В Ubuntu 24.04 с X11 Астра остаётся поверх браузера, когда чат свёрнут. Ранний архив интерфейса; старый указатель «RC4 β3» не подтверждает точную ревизию.",
+      "description": "В Ubuntu 24.04 с X11 Астра остаётся поверх браузера, когда чат свёрнут. Ранний архив интерфейса; старый указатель «RC4 β3» не подтверждает точную ревизию.",
+      "summary": "В Ubuntu 24.04 с X11 Астра остаётся поверх браузера, когда чат свёрнут. Ранний архив интерфейса; старый указатель «RC4 β3» не подтверждает точную ревизию.",
+      "category": "archive",
+      "categoryLabel": "Архив",
+      "platform": "Ubuntu · архив",
+      "version": "Ранняя beta / точная ревизия не подтверждена",
+      "status": "legacy",
+      "statusLabel": "Архивный снимок",
+      "image": "linux-desktop.png",
+      "src": "linux-desktop.png",
+      "hash": "5b0428a2b026cb764c8bfae93e406d8048318cb92a3bb62e447925554a22c219",
+      "sha256": "5b0428a2b026cb764c8bfae93e406d8048318cb92a3bb62e447925554a22c219",
+      "gitBlobSha": "53fd1397350f179208632c8030416139c8fa7def",
+      "bytes": 166153,
+      "evidence": [
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/linux-desktop.png"
+        },
+        {
+          "label": "Предыдущая галерея",
+          "url": "legacy.html#look"
+        }
+      ],
+      "source": [
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/linux-desktop.png"
+        },
+        {
+          "label": "Предыдущая галерея",
+          "url": "legacy.html#look"
+        }
+      ],
+      "width": 1600,
+      "height": 1000
+    },
+    {
+      "id": "linux-chat-png",
+      "title": "Ubuntu 1.1.0 RC4 β3 · Чат",
+      "caption": "Тестовый профиль. Ответ модели на снимке имитирован. Ранний архив интерфейса; старый указатель «RC4 β3» не подтверждает точную ревизию.",
+      "description": "Тестовый профиль. Ответ модели на снимке имитирован. Ранний архив интерфейса; старый указатель «RC4 β3» не подтверждает точную ревизию.",
+      "summary": "Тестовый профиль. Ответ модели на снимке имитирован. Ранний архив интерфейса; старый указатель «RC4 β3» не подтверждает точную ревизию.",
+      "category": "archive",
+      "categoryLabel": "Архив",
+      "platform": "Ubuntu · архив",
+      "version": "Ранняя beta / точная ревизия не подтверждена",
+      "status": "legacy",
+      "statusLabel": "Архивный снимок",
+      "image": "linux-chat.png",
+      "src": "linux-chat.png",
+      "hash": "7cb2c04dfab01bf550f5b7431301241e54e814dcd06d190a2c0b7e2e25fcfcbb",
+      "sha256": "7cb2c04dfab01bf550f5b7431301241e54e814dcd06d190a2c0b7e2e25fcfcbb",
+      "gitBlobSha": "3b31220edb83c1cccfcb0d36ebc3a08f156f1fce",
+      "bytes": 207243,
+      "evidence": [
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/linux-chat.png"
+        },
+        {
+          "label": "Предыдущая галерея",
+          "url": "legacy.html#look"
+        }
+      ],
+      "source": [
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/linux-chat.png"
+        },
+        {
+          "label": "Предыдущая галерея",
+          "url": "legacy.html#look"
+        }
+      ],
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "id": "linux-gate-png",
+      "title": "Ubuntu 1.1.0 RC4 β3 · Первый запуск",
+      "caption": "Проверка API-ключа перед входом в чат. Ранний архив интерфейса; старый указатель «RC4 β3» не подтверждает точную ревизию.",
+      "description": "Проверка API-ключа перед входом в чат. Ранний архив интерфейса; старый указатель «RC4 β3» не подтверждает точную ревизию.",
+      "summary": "Проверка API-ключа перед входом в чат. Ранний архив интерфейса; старый указатель «RC4 β3» не подтверждает точную ревизию.",
+      "category": "archive",
+      "categoryLabel": "Архив",
+      "platform": "Ubuntu · архив",
+      "version": "Ранняя beta / точная ревизия не подтверждена",
+      "status": "legacy",
+      "statusLabel": "Архивный снимок",
+      "image": "linux-gate.png",
+      "src": "linux-gate.png",
+      "hash": "aab1cb213130eb5ee7f5cde44742001d9e977328e56118b8234a01b5f2d1c15f",
+      "sha256": "aab1cb213130eb5ee7f5cde44742001d9e977328e56118b8234a01b5f2d1c15f",
+      "gitBlobSha": "8daa8d02dde6f851b65beb86ba1cc9e28da342ba",
+      "bytes": 310467,
+      "evidence": [
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/linux-gate.png"
+        },
+        {
+          "label": "Предыдущая галерея",
+          "url": "legacy.html#look"
+        }
+      ],
+      "source": [
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/linux-gate.png"
+        },
+        {
+          "label": "Предыдущая галерея",
+          "url": "legacy.html#look"
+        }
+      ],
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "id": "linux-working-png",
+      "title": "Ubuntu 1.1.0 RC4 β3 · За работой",
+      "caption": "Пока готовится ответ, Астра садится за компьютер. Ранний архив интерфейса; старый указатель «RC4 β3» не подтверждает точную ревизию.",
+      "description": "Пока готовится ответ, Астра садится за компьютер. Ранний архив интерфейса; старый указатель «RC4 β3» не подтверждает точную ревизию.",
+      "summary": "Пока готовится ответ, Астра садится за компьютер. Ранний архив интерфейса; старый указатель «RC4 β3» не подтверждает точную ревизию.",
+      "category": "archive",
+      "categoryLabel": "Архив",
+      "platform": "Ubuntu · архив",
+      "version": "Ранняя beta / точная ревизия не подтверждена",
+      "status": "legacy",
+      "statusLabel": "Архивный снимок",
+      "image": "linux-working.png",
+      "src": "linux-working.png",
+      "hash": "afd98f229f489ea5f873221718d987923aa353bc4f6b0b32679411d1932326cb",
+      "sha256": "afd98f229f489ea5f873221718d987923aa353bc4f6b0b32679411d1932326cb",
+      "gitBlobSha": "180c2d1c63be0ee3800665214f09dc5a5444fc34",
+      "bytes": 148735,
+      "evidence": [
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/linux-working.png"
+        },
+        {
+          "label": "Предыдущая галерея",
+          "url": "legacy.html#look"
+        }
+      ],
+      "source": [
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/linux-working.png"
+        },
+        {
+          "label": "Предыдущая галерея",
+          "url": "legacy.html#look"
+        }
+      ],
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "id": "linux-browser-png",
+      "title": "Ubuntu 1.1.0 RC4 β3 · Браузер",
+      "caption": "В отдельном окне открыта страница Example Domain. Ранний архив интерфейса; старый указатель «RC4 β3» не подтверждает точную ревизию.",
+      "description": "В отдельном окне открыта страница Example Domain. Ранний архив интерфейса; старый указатель «RC4 β3» не подтверждает точную ревизию.",
+      "summary": "В отдельном окне открыта страница Example Domain. Ранний архив интерфейса; старый указатель «RC4 β3» не подтверждает точную ревизию.",
+      "category": "archive",
+      "categoryLabel": "Архив",
+      "platform": "Ubuntu · архив",
+      "version": "Ранняя beta / точная ревизия не подтверждена",
+      "status": "legacy",
+      "statusLabel": "Архивный снимок",
+      "image": "linux-browser.png",
+      "src": "linux-browser.png",
+      "hash": "be80caae92474fd0df78ce1958e20abb0b63090edd8330d51d887019aa95ad7b",
+      "sha256": "be80caae92474fd0df78ce1958e20abb0b63090edd8330d51d887019aa95ad7b",
+      "gitBlobSha": "fb02208f734cdb9229d06a7224690a1d46c04e11",
+      "bytes": 64617,
+      "evidence": [
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/linux-browser.png"
+        },
+        {
+          "label": "Предыдущая галерея",
+          "url": "legacy.html#look"
+        }
+      ],
+      "source": [
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/linux-browser.png"
+        },
+        {
+          "label": "Предыдущая галерея",
+          "url": "legacy.html#look"
+        }
+      ],
+      "width": 1120,
+      "height": 780
+    },
+    {
+      "id": "chat-png",
+      "title": "Ранний архив — чат",
+      "caption": "Файл сохранён из исторических материалов проекта; точная версия, платформа и способ создания не установлены. Не используется как доказательство текущей сборки.",
+      "description": "Файл сохранён из исторических материалов проекта; точная версия, платформа и способ создания не установлены. Не используется как доказательство текущей сборки.",
+      "summary": "Файл сохранён из исторических материалов проекта; точная версия, платформа и способ создания не установлены. Не используется как доказательство текущей сборки.",
+      "category": "archive",
+      "categoryLabel": "Архив",
+      "platform": "Архив",
+      "version": "Не подтверждена",
+      "status": "archive",
+      "statusLabel": "Архив · происхождение не подтверждено",
+      "image": "chat.png",
+      "src": "chat.png",
+      "hash": "12f2c43288c8bf5cf14ff79a3b78cefb48bcce1e76e9af49010b1d5f4e0dc10b",
+      "sha256": "12f2c43288c8bf5cf14ff79a3b78cefb48bcce1e76e9af49010b1d5f4e0dc10b",
+      "gitBlobSha": "76d1b07c1cb3231b0a230decfd4d3b8ea7fda2e6",
+      "bytes": 395798,
+      "evidence": [
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/chat.png"
+        },
+        {
+          "label": "Предыдущая галерея",
+          "url": "legacy.html#look"
+        }
+      ],
+      "source": [
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/chat.png"
+        },
+        {
+          "label": "Предыдущая галерея",
+          "url": "legacy.html#look"
+        }
+      ],
+      "width": 1920,
+      "height": 975
+    },
+    {
+      "id": "gate-png",
+      "title": "Ранний архив — первый запуск",
+      "caption": "Файл сохранён из исторических материалов проекта; точная версия, платформа и способ создания не установлены. Не используется как доказательство текущей сборки.",
+      "description": "Файл сохранён из исторических материалов проекта; точная версия, платформа и способ создания не установлены. Не используется как доказательство текущей сборки.",
+      "summary": "Файл сохранён из исторических материалов проекта; точная версия, платформа и способ создания не установлены. Не используется как доказательство текущей сборки.",
+      "category": "archive",
+      "categoryLabel": "Архив",
+      "platform": "Архив",
+      "version": "Не подтверждена",
+      "status": "archive",
+      "statusLabel": "Архив · происхождение не подтверждено",
+      "image": "gate.png",
+      "src": "gate.png",
+      "hash": "6a4f2ec1d6da9d612ae3478c81bf9e72d718d5c3ddd911092f67bd1f79fab586",
+      "sha256": "6a4f2ec1d6da9d612ae3478c81bf9e72d718d5c3ddd911092f67bd1f79fab586",
+      "gitBlobSha": "4fb1b256f78b6c237e3a62aa3ccd64d6b6bdc4a8",
+      "bytes": 935895,
+      "evidence": [
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/gate.png"
+        },
+        {
+          "label": "Предыдущая галерея",
+          "url": "legacy.html#look"
+        }
+      ],
+      "source": [
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/gate.png"
+        },
+        {
+          "label": "Предыдущая галерея",
+          "url": "legacy.html#look"
+        }
+      ],
+      "width": 1920,
+      "height": 975
+    },
+    {
+      "id": "art-01-webp",
+      "title": "Иллюстрация главного экрана",
+      "caption": "Визуальная иллюстрация прежнего сайта Astra OS; не скриншот установленного приложения и не доказательство работающих функций.",
+      "description": "Визуальная иллюстрация прежнего сайта Astra OS; не скриншот установленного приложения и не доказательство работающих функций.",
+      "summary": "Визуальная иллюстрация прежнего сайта Astra OS; не скриншот установленного приложения и не доказательство работающих функций.",
+      "category": "concept",
+      "categoryLabel": "Концепты",
+      "platform": "Дизайн сайта",
+      "version": "Архивная иллюстрация",
+      "status": "concept",
+      "statusLabel": "Иллюстрация или дизайн-концепт",
+      "image": "art/01.webp",
+      "src": "art/01.webp",
+      "hash": "01a43a9a14f2dd40e8598a5227ce4564d9c33de81910633de73eff93cc329061",
+      "sha256": "01a43a9a14f2dd40e8598a5227ce4564d9c33de81910633de73eff93cc329061",
+      "gitBlobSha": "fda836e465dc620cfe5ef51d785d56b953212475",
+      "bytes": 243626,
+      "evidence": [
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/art/01.webp"
+        }
+      ],
+      "source": [
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/art/01.webp"
+        }
+      ]
+    },
+    {
+      "id": "art-02-webp",
+      "title": "Архивный визуальный референс",
+      "caption": "Визуальная иллюстрация прежнего сайта Astra OS; не скриншот установленного приложения и не доказательство работающих функций.",
+      "description": "Визуальная иллюстрация прежнего сайта Astra OS; не скриншот установленного приложения и не доказательство работающих функций.",
+      "summary": "Визуальная иллюстрация прежнего сайта Astra OS; не скриншот установленного приложения и не доказательство работающих функций.",
+      "category": "concept",
+      "categoryLabel": "Концепты",
+      "platform": "Дизайн сайта",
+      "version": "Архивная иллюстрация",
+      "status": "concept",
+      "statusLabel": "Иллюстрация или дизайн-концепт",
+      "image": "art/02.webp",
+      "src": "art/02.webp",
+      "hash": "6f04ce5add360c491abc5e97c297478ba552e0078e5a52e9dd1209ee4bcf9030",
+      "sha256": "6f04ce5add360c491abc5e97c297478ba552e0078e5a52e9dd1209ee4bcf9030",
+      "gitBlobSha": "fe4949ffe980fea26af9f8d36bfa277848eb4325",
+      "bytes": 230324,
+      "evidence": [
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/art/02.webp"
+        }
+      ],
+      "source": [
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/art/02.webp"
+        }
+      ]
+    },
+    {
+      "id": "art-03-webp",
+      "title": "Концепт облачных моделей",
+      "caption": "Визуальная иллюстрация прежнего сайта Astra OS; не скриншот установленного приложения и не доказательство работающих функций.",
+      "description": "Визуальная иллюстрация прежнего сайта Astra OS; не скриншот установленного приложения и не доказательство работающих функций.",
+      "summary": "Визуальная иллюстрация прежнего сайта Astra OS; не скриншот установленного приложения и не доказательство работающих функций.",
+      "category": "concept",
+      "categoryLabel": "Концепты",
+      "platform": "Дизайн сайта",
+      "version": "Архивная иллюстрация",
+      "status": "concept",
+      "statusLabel": "Иллюстрация или дизайн-концепт",
+      "image": "art/03.webp",
+      "src": "art/03.webp",
+      "hash": "937d33fe791659b488499c53ad2842c3afee9590a9332a0f725e9e8e16f126ff",
+      "sha256": "937d33fe791659b488499c53ad2842c3afee9590a9332a0f725e9e8e16f126ff",
+      "gitBlobSha": "dd16e3d4d960bee539274366f7d03bf6cfeffc7d",
+      "bytes": 224446,
+      "evidence": [
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/art/03.webp"
+        }
+      ],
+      "source": [
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/art/03.webp"
+        }
+      ]
+    },
+    {
+      "id": "art-04-webp",
+      "title": "Концепт 3D и браузера",
+      "caption": "Визуальная иллюстрация прежнего сайта Astra OS; не скриншот установленного приложения и не доказательство работающих функций.",
+      "description": "Визуальная иллюстрация прежнего сайта Astra OS; не скриншот установленного приложения и не доказательство работающих функций.",
+      "summary": "Визуальная иллюстрация прежнего сайта Astra OS; не скриншот установленного приложения и не доказательство работающих функций.",
+      "category": "concept",
+      "categoryLabel": "Концепты",
+      "platform": "Дизайн сайта",
+      "version": "Архивная иллюстрация",
+      "status": "concept",
+      "statusLabel": "Иллюстрация или дизайн-концепт",
+      "image": "art/04.webp",
+      "src": "art/04.webp",
+      "hash": "35291a21dfd60ae4fff6e09e9cf28c24e6bf07f88644dd2d4994d55b87409cb3",
+      "sha256": "35291a21dfd60ae4fff6e09e9cf28c24e6bf07f88644dd2d4994d55b87409cb3",
+      "gitBlobSha": "a46e97a1045b693f6a284f3a50ac6ecf81be8acd",
+      "bytes": 239340,
+      "evidence": [
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/art/04.webp"
+        }
+      ],
+      "source": [
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/art/04.webp"
+        }
+      ]
+    },
+    {
+      "id": "art-05-webp",
+      "title": "Иллюстрация загрузок",
+      "caption": "Визуальная иллюстрация прежнего сайта Astra OS; не скриншот установленного приложения и не доказательство работающих функций.",
+      "description": "Визуальная иллюстрация прежнего сайта Astra OS; не скриншот установленного приложения и не доказательство работающих функций.",
+      "summary": "Визуальная иллюстрация прежнего сайта Astra OS; не скриншот установленного приложения и не доказательство работающих функций.",
+      "category": "concept",
+      "categoryLabel": "Концепты",
+      "platform": "Дизайн сайта",
+      "version": "Архивная иллюстрация",
+      "status": "concept",
+      "statusLabel": "Иллюстрация или дизайн-концепт",
+      "image": "art/05.webp",
+      "src": "art/05.webp",
+      "hash": "b7df411442a3adaefcc5fbb1809b616b6d7d1a0641250102f513fa21d0479796",
+      "sha256": "b7df411442a3adaefcc5fbb1809b616b6d7d1a0641250102f513fa21d0479796",
+      "gitBlobSha": "6c2df6dd9be58e8b566a593a11fc41629e52e38e",
+      "bytes": 140136,
+      "evidence": [
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/art/05.webp"
+        }
+      ],
+      "source": [
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/art/05.webp"
+        }
+      ]
+    },
+    {
+      "id": "art-06-webp",
+      "title": "Архивный визуальный референс",
+      "caption": "Визуальная иллюстрация прежнего сайта Astra OS; не скриншот установленного приложения и не доказательство работающих функций.",
+      "description": "Визуальная иллюстрация прежнего сайта Astra OS; не скриншот установленного приложения и не доказательство работающих функций.",
+      "summary": "Визуальная иллюстрация прежнего сайта Astra OS; не скриншот установленного приложения и не доказательство работающих функций.",
+      "category": "concept",
+      "categoryLabel": "Концепты",
+      "platform": "Дизайн сайта",
+      "version": "Архивная иллюстрация",
+      "status": "concept",
+      "statusLabel": "Иллюстрация или дизайн-концепт",
+      "image": "art/06.webp",
+      "src": "art/06.webp",
+      "hash": "c89969823f9be00c3574f80cbef2918707ac8e0a81bf49e6cfec7874a6b11bdf",
+      "sha256": "c89969823f9be00c3574f80cbef2918707ac8e0a81bf49e6cfec7874a6b11bdf",
+      "gitBlobSha": "86419d9926ada0f661b8d892c8c870f0a1b79daf",
+      "bytes": 237878,
+      "evidence": [
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/art/06.webp"
+        }
+      ],
+      "source": [
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/art/06.webp"
+        }
+      ]
+    },
+    {
+      "id": "art-07-webp",
+      "title": "Иллюстрация FAQ",
+      "caption": "Визуальная иллюстрация прежнего сайта Astra OS; не скриншот установленного приложения и не доказательство работающих функций.",
+      "description": "Визуальная иллюстрация прежнего сайта Astra OS; не скриншот установленного приложения и не доказательство работающих функций.",
+      "summary": "Визуальная иллюстрация прежнего сайта Astra OS; не скриншот установленного приложения и не доказательство работающих функций.",
+      "category": "concept",
+      "categoryLabel": "Концепты",
+      "platform": "Дизайн сайта",
+      "version": "Архивная иллюстрация",
+      "status": "concept",
+      "statusLabel": "Иллюстрация или дизайн-концепт",
+      "image": "art/07.webp",
+      "src": "art/07.webp",
+      "hash": "9ad52b8646db1fe52aa4df62eb3eee12423c6a7b8ddcf55f6ec05e2eed95594e",
+      "sha256": "9ad52b8646db1fe52aa4df62eb3eee12423c6a7b8ddcf55f6ec05e2eed95594e",
+      "gitBlobSha": "d348fc5216551d9fe689fafe4eeec8927fd062ad",
+      "bytes": 210056,
+      "evidence": [
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/art/07.webp"
+        }
+      ],
+      "source": [
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/art/07.webp"
+        }
+      ]
+    },
+    {
+      "id": "logo-png",
+      "title": "Фирменная иконка Astra OS",
+      "caption": "Фирменная графика проекта, не снимок интерфейса.",
+      "description": "Фирменная графика проекта, не снимок интерфейса.",
+      "summary": "Фирменная графика проекта, не снимок интерфейса.",
+      "category": "concept",
+      "categoryLabel": "Концепты",
+      "platform": "Дизайн сайта",
+      "version": "Фирменный знак",
+      "status": "concept",
+      "statusLabel": "Иллюстрация или дизайн-концепт",
+      "image": "logo.png",
+      "src": "logo.png",
+      "hash": "f65d6ba5fc6a8e5de4380b42b69591906ddbe3004945d307fa9927d392a902db",
+      "sha256": "f65d6ba5fc6a8e5de4380b42b69591906ddbe3004945d307fa9927d392a902db",
+      "gitBlobSha": "6ef650c09e9b7223f4fb61f41fc9b56964328039",
+      "bytes": 2399723,
+      "evidence": [
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/logo.png"
+        }
+      ],
+      "source": [
+        {
+          "label": "Оригинал в репозитории",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/logo.png"
+        }
+      ],
+      "width": 1254,
+      "height": 1254
+    }
+  ]
+}

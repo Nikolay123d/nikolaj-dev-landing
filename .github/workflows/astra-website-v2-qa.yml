@@ -1,0 +1,63 @@
+name: Astra Website 2.0 native browser and integrity QA
+on:
+  push:
+    branches: [astra-website-v2-qa]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 18
+    env:
+      ASTRA_EVIDENCE: ${{ github.workspace }}/website-evidence
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            astra-os
+          sparse-checkout-cone-mode: true
+      - name: Static links, exact legacy and installer SHA-256
+        run: |
+          set -euo pipefail
+          mkdir -p "$ASTRA_EVIDENCE"
+          test "$(git hash-object astra-os/legacy.html)" = '2665bb99482a3d54b57c895fd04c89bd67ae78b6'
+          python3 astra-os/qa/check_site_links.py | tee "$ASTRA_EVIDENCE/site-static.txt"
+          node --check astra-os/v2.js
+          node --check astra-os/metrics.js
+          node --check astra-os/legal.js
+          node --check astra-os/benchmarks/benchmarks.js
+      - name: Real isolated Chromium interaction and visual checks
+        if: always() && !cancelled()
+        run: |
+          set -euo pipefail
+          mkdir -p "$ASTRA_EVIDENCE"
+          npm install --prefix "$RUNNER_TEMP/astra-playwright" playwright@1.58.2
+          export NODE_PATH="$RUNNER_TEMP/astra-playwright/node_modules"
+          "$RUNNER_TEMP/astra-playwright/node_modules/.bin/playwright" install --with-deps chromium
+          export ASTRA_TEST_CHROMIUM=$(node -p "require('playwright').chromium.executablePath()")
+          timeout 300 node astra-os/qa/test_website_v2.cjs
+      - name: Lighthouse, actual measured results (not a synthetic pass)
+        if: always() && !cancelled()
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          mkdir -p "$ASTRA_EVIDENCE"
+          npm install --prefix "$RUNNER_TEMP/astra-lighthouse" lighthouse@12.8.2
+          export NODE_PATH="$RUNNER_TEMP/astra-playwright/node_modules"
+          export CHROME_PATH=$(node -p "require('playwright').chromium.executablePath()")
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/astra-site-http.log 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          "$RUNNER_TEMP/astra-lighthouse/node_modules/.bin/lighthouse" http://127.0.0.1:8765/astra-os/ --chrome-flags="--headless --disable-dev-shm-usage" --only-categories=performance,accessibility,seo --output=json --output-path="$ASTRA_EVIDENCE/lighthouse.json" --quiet
+          python3 - "$ASTRA_EVIDENCE/lighthouse.json" <<'PY'
+          import json,sys
+          r=json.load(open(sys.argv[1])); print({k:round(v['score']*100) for k,v in r['categories'].items()})
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: astra-website-v2-evidence
+          path: website-evidence/
+          if-no-files-found: warn
+          retention-days: 10

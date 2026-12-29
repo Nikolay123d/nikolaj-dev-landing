@@ -1,0 +1,484 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-29",
+  "platforms": [
+    "Linux",
+    "Windows"
+  ],
+  "official_repo": "https://github.com/Nikolay123d/astra-os",
+  "site_repo": "https://github.com/Nikolay123d/nikolaj-dev-landing",
+  "source_of_metadata": "GitHub Releases REST API (official mirror + historical source repository), GitHub Pages checksums and repository tree. Sizes are bytes, not estimates.",
+  "releases": [
+    {
+      "id": "linux-rc8",
+      "platform": "Linux",
+      "version": "1.1.0 RC8",
+      "status": "published",
+      "status_label": "ОПУБЛИКОВАН · RC",
+      "current": true,
+      "arch": "amd64",
+      "os": "Ubuntu 24.04 / X11",
+      "published_at": "2026-12-29T11:10:10Z",
+      "download": {
+        "url": "downloads/astra-os_1.1.0~rc8_amd64.deb",
+        "filename": "astra-os_1.1.0~rc8_amd64.deb",
+        "size_bytes": 64388400,
+        "sha256": "cd164de4d6cf9551b66632b03d7c3dd199e4a98a0f7a11c3265455708e568e06",
+        "sha256_url": "downloads/astra-os_1.1.0~rc8_amd64.deb.sha256",
+        "github_url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc8/astra-os_1.1.0.rc8_amd64.deb"
+      },
+      "source": {
+        "url": "downloads/AstraOS-Dot-Linux-1.1.0-rc8.zip",
+        "filename": "AstraOS-Dot-Linux-1.1.0-rc8.zip",
+        "size_bytes": 81335107,
+        "sha256": "ea8119b4c8f0224d8723afae32f6191cbcf1d92f9b6baadde7c933e361d265fe",
+        "sha256_url": "downloads/AstraOS-Dot-Linux-1.1.0-rc8.zip.sha256",
+        "github_url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc8/AstraOS-Dot-Linux-1.1.0-rc8.zip"
+      },
+      "evidence": [
+        {
+          "label": "GitHub Release",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.0-linux-rc8"
+        },
+        {
+          "label": "Native CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52504713266"
+        },
+        {
+          "label": "Исходный JSON",
+          "url": "qa-browser-rc8.json"
+        },
+        {
+          "label": "Исходный JSON",
+          "url": "qa-voice-rc8.json"
+        },
+        {
+          "label": "Исходный JSON",
+          "url": "qa-handoff-rc8.json"
+        }
+      ],
+      "notes": [
+        "Последняя доступная Linux RC, экспериментальная сборка, не production stable.",
+        "48/48 ожидаемых исходов в WebKit; физический микрофон, сторонние браузеры и Wayland не подтверждены."
+      ]
+    },
+    {
+      "id": "windows-beta",
+      "platform": "Windows",
+      "version": "1.1.0 β",
+      "status": "beta",
+      "status_label": "ОПУБЛИКОВАН · BETA",
+      "current": true,
+      "arch": "x64",
+      "os": "Windows 11 / WebView2",
+      "published_at": "2026-12-29T02:51:47Z",
+      "download": {
+        "url": "downloads/AstraOS-1.1.0-Windows-x64.exe",
+        "filename": "AstraOS-1.1.0-Windows-x64.exe",
+        "size_bytes": 102555497,
+        "sha256": "59b80bf449398298ba0035ef27c8c4a25eb7f8f68253e57eb6bbec66f29566d9",
+        "sha256_url": "downloads/AstraOS-1.1.0-Windows-x64.exe.sha256",
+        "github_url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-windows-beta/AstraOS-1.1.0-Windows-x64.exe"
+      },
+      "extras": [
+        {
+          "url": "downloads/AstraOS-1.1.0-Chess.zip",
+          "filename": "AstraOS-1.1.0-Chess.zip",
+          "size_bytes": 61216882,
+          "sha256": "6d333556f9ff5194b1bff253016ef524818f33620902c27e6ce3d570c3433d38",
+          "sha256_url": "downloads/AstraOS-1.1.0-Chess.zip.sha256",
+          "github_url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-windows-beta/AstraOS-1.1.0-Chess.zip"
+        }
+      ],
+      "evidence": [
+        {
+          "label": "GitHub Release",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.0-windows-beta"
+        },
+        {
+          "label": "Снимок Windows beta",
+          "url": "win110-chat.png"
+        }
+      ],
+      "notes": [
+        "Предыдущая независимая Windows beta, установщик без цифровой подписи.",
+        "Нативный повторный тест текущего Windows 11 и исправления голосового пробуждения не подтверждены. Linux QA не сертифицирует Windows."
+      ]
+    },
+    {
+      "id": "linux-rc6",
+      "platform": "Linux",
+      "version": "1.1.0 RC6",
+      "status": "archived",
+      "status_label": "АРХИВ · RC",
+      "current": false,
+      "arch": "amd64",
+      "os": "Ubuntu 24.04 / X11",
+      "published_at": "2026-12-29T02:58:55Z",
+      "download": {
+        "url": "downloads/astra-os_1.1.0~rc6_amd64.deb",
+        "filename": "astra-os_1.1.0~rc6_amd64.deb",
+        "size_bytes": 64359336,
+        "sha256": "3974ff053b1cb8f46765fb3e424c23f1f9137309a4e806007eb40e72194f06c0",
+        "sha256_url": "downloads/astra-os_1.1.0~rc6_amd64.deb.sha256",
+        "github_url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc6/astra-os_1.1.0.rc6_amd64.deb"
+      },
+      "source": {
+        "url": "downloads/AstraOS-Dot-Linux-1.1.0-rc6.zip",
+        "filename": "AstraOS-Dot-Linux-1.1.0-rc6.zip",
+        "size_bytes": 81266993,
+        "sha256": "80dc071cd803b21d7228c764eca2225901ed7adf5b40c5e4ce383448dc19e61e",
+        "sha256_url": "downloads/AstraOS-Dot-Linux-1.1.0-rc6.zip.sha256",
+        "github_url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc6/AstraOS-Dot-Linux-1.1.0-rc6.zip"
+      },
+      "evidence": [
+        {
+          "label": "GitHub Release",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.0-linux-rc6"
+        },
+        {
+          "label": "Исходный JSON",
+          "url": "qa-browser-rc6.json"
+        }
+      ],
+      "notes": [
+        "Историческая тестовая сборка; текущий публичный Linux — RC8."
+      ]
+    },
+    {
+      "id": "linux-rc5",
+      "platform": "Linux",
+      "version": "1.1.0 RC5",
+      "status": "archived",
+      "status_label": "АРХИВ · RC",
+      "current": false,
+      "arch": "amd64",
+      "os": "Ubuntu 24.04 / X11",
+      "published_at": "2026-12-29T02:51:36Z",
+      "download": {
+        "url": "downloads/astra-os_1.1.0~rc5_amd64.deb",
+        "filename": "astra-os_1.1.0~rc5_amd64.deb",
+        "size_bytes": 64358160,
+        "sha256": "bc26afe061535e6f6f231deb7754e32518ee3d70b08f81d0c82214139f4b7f8a",
+        "sha256_url": "downloads/astra-os_1.1.0~rc5_amd64.deb.sha256",
+        "github_url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc5/astra-os_1.1.0.rc5_amd64.deb"
+      },
+      "source": {
+        "url": "downloads/AstraOS-Dot-Linux-1.1.0-rc5.zip",
+        "filename": "AstraOS-Dot-Linux-1.1.0-rc5.zip",
+        "size_bytes": 81262448,
+        "sha256": "51836a53fc77c7429657f7095ee9b68e33e13c76533c9cf80485f40037b530b9",
+        "sha256_url": "downloads/AstraOS-Dot-Linux-1.1.0-rc5.zip.sha256",
+        "github_url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc5/AstraOS-Dot-Linux-1.1.0-rc5.zip"
+      },
+      "evidence": [
+        {
+          "label": "GitHub Release",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.0-linux-rc5"
+        },
+        {
+          "label": "Исходный JSON",
+          "url": "qa-browser-rc5.json"
+        }
+      ],
+      "notes": [
+        "Историческая тестовая сборка; текущий публичный Linux — RC8."
+      ]
+    },
+    {
+      "id": "linux-rc4",
+      "platform": "Linux",
+      "version": "1.1.0 RC4",
+      "status": "archived",
+      "status_label": "АРХИВ · RC",
+      "current": false,
+      "arch": "amd64",
+      "os": "Ubuntu 24.04 / X11",
+      "published_at": "2026-12-29T02:51:12Z",
+      "download": {
+        "url": "downloads/astra-os_1.1.0~rc4_amd64.deb",
+        "filename": "astra-os_1.1.0~rc4_amd64.deb",
+        "size_bytes": 64352140,
+        "sha256": "cbf8fba6ea8e7227180592a35b208cbe95406705dc552c1c7a7a1cba23c6384c",
+        "sha256_url": "downloads/astra-os_1.1.0~rc4_amd64.deb.sha256",
+        "github_url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc4/astra-os_1.1.0.rc4_amd64.deb"
+      },
+      "source": {
+        "url": "downloads/AstraOS-Dot-Linux-1.1.0-rc4.zip",
+        "filename": "AstraOS-Dot-Linux-1.1.0-rc4.zip",
+        "size_bytes": 81751832,
+        "sha256": "91997c2c00ff96202a854c676eb52d71758648184a6b6a3e3fa30ea491d8a025",
+        "sha256_url": "downloads/AstraOS-Dot-Linux-1.1.0-rc4.zip.sha256",
+        "github_url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc4/AstraOS-Dot-Linux-1.1.0-rc4.zip"
+      },
+      "evidence": [
+        {
+          "label": "GitHub Release",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.0-linux-rc4"
+        },
+        {
+          "label": "Исходный JSON",
+          "url": "qa-rc4.json"
+        }
+      ],
+      "notes": [
+        "Историческая тестовая сборка; текущий публичный Linux — RC8."
+      ]
+    },
+    {
+      "id": "linux-rc3",
+      "platform": "Linux",
+      "version": "1.1.0 RC3",
+      "status": "archived",
+      "status_label": "АРХИВ · RC",
+      "current": false,
+      "arch": "amd64",
+      "os": "Ubuntu 24.04",
+      "published_at": "2026-12-29T01:34:41Z",
+      "download": {
+        "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/releases/download/v1.1.0-linux-rc3/astra-os_1.1.0.rc3_amd64.deb",
+        "filename": "astra-os_1.1.0.rc3_amd64.deb",
+        "size_bytes": 64348864,
+        "sha256": "636795e19a4edf3bc21fd7f18826f77f9e0afb0442e84d6c0d10196c30e7787d",
+        "sha256_url": "https://github.com/Nikolay123d/nikolaj-dev-landing/releases/download/v1.1.0-linux-rc3/astra-os_1.1.0.rc3_amd64.deb.sha256",
+        "github_url": "https://github.com/Nikolay123d/nikolaj-dev-landing/releases/download/v1.1.0-linux-rc3/astra-os_1.1.0.rc3_amd64.deb"
+      },
+      "source": {
+        "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/releases/download/v1.1.0-linux-rc3/AstraOS-Dot-Linux-1.1.0-rc3.zip",
+        "filename": "AstraOS-Dot-Linux-1.1.0-rc3.zip",
+        "size_bytes": 81723891,
+        "sha256": "a3193a64c859f6308c50e013038280c31eced9911197dde919683c0ce49fa456",
+        "sha256_url": "https://github.com/Nikolay123d/nikolaj-dev-landing/releases/download/v1.1.0-linux-rc3/AstraOS-Dot-Linux-1.1.0-rc3.zip.sha256",
+        "github_url": "https://github.com/Nikolay123d/nikolaj-dev-landing/releases/download/v1.1.0-linux-rc3/AstraOS-Dot-Linux-1.1.0-rc3.zip"
+      },
+      "evidence": [
+        {
+          "label": "GitHub Release",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/releases/tag/v1.1.0-linux-rc3"
+        },
+        {
+          "label": "План испытаний",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/releases/download/v1.1.0-linux-rc3/DOT-1.1.0-RC3-RU.txt"
+        }
+      ],
+      "notes": [
+        "Историческая тестовая сборка."
+      ]
+    },
+    {
+      "id": "linux-rc2",
+      "platform": "Linux",
+      "version": "1.1.0 RC2",
+      "status": "archived",
+      "status_label": "АРХИВ · RC",
+      "current": false,
+      "arch": "amd64",
+      "os": "Ubuntu 24.04",
+      "published_at": "2026-12-29T01:13:11Z",
+      "download": {
+        "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/releases/download/v1.1.0-beta/astra-os_1.1.0.rc2_amd64.deb",
+        "filename": "astra-os_1.1.0.rc2_amd64.deb",
+        "size_bytes": 64347404,
+        "sha256": "4a9c23d447a2d66c3054f87c3153af8971f539266c61de35c01ff0fb73f35600",
+        "sha256_url": "https://github.com/Nikolay123d/nikolaj-dev-landing/releases/download/v1.1.0-beta/astra-os_1.1.0.rc2_amd64.deb.sha256",
+        "github_url": "https://github.com/Nikolay123d/nikolaj-dev-landing/releases/download/v1.1.0-beta/astra-os_1.1.0.rc2_amd64.deb"
+      },
+      "source": {
+        "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/releases/download/v1.1.0-beta/AstraOS-Dot-Linux-1.1.0-rc2.zip",
+        "filename": "AstraOS-Dot-Linux-1.1.0-rc2.zip",
+        "size_bytes": 82534940,
+        "sha256": "41e798319deb2a3126f659f4933739c8122e73917c18f625741454f31dc3193b",
+        "sha256_url": "https://github.com/Nikolay123d/nikolaj-dev-landing/releases/download/v1.1.0-beta/AstraOS-Dot-Linux-1.1.0-rc2.zip.sha256",
+        "github_url": "https://github.com/Nikolay123d/nikolaj-dev-landing/releases/download/v1.1.0-beta/AstraOS-Dot-Linux-1.1.0-rc2.zip"
+      },
+      "evidence": [
+        {
+          "label": "GitHub Release",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/releases/tag/v1.1.0-beta"
+        },
+        {
+          "label": "План испытаний",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/releases/download/v1.1.0-beta/DOT-1.1.0-RU.txt"
+        }
+      ],
+      "notes": [
+        "Историческая тестовая сборка."
+      ]
+    },
+    {
+      "id": "linux-rc12",
+      "platform": "Linux",
+      "version": "1.1.0 RC12",
+      "status": "experimental",
+      "status_label": "ЭКСПЕРИМЕНТ · НЕ РЕЛИЗ",
+      "current": false,
+      "download": null,
+      "evidence": [
+        {
+          "label": "Изолированный Chromium CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52514728669"
+        }
+      ],
+      "notes": [
+        "Реальная Chromium fixture-проверка; не публичная сборка."
+      ]
+    },
+    {
+      "id": "linux-rc13",
+      "platform": "Linux",
+      "version": "1.1.0 RC13",
+      "status": "not_published",
+      "status_label": "NOT PUBLISHED",
+      "current": false,
+      "download": null,
+      "evidence": [
+        {
+          "label": "CI-кандидат",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52515021173"
+        }
+      ],
+      "notes": [
+        "Основная нативная работа CI завершилась успешно; отдельная проверка диалогов не прошла.",
+        "Не публиковать установщик до инженерной приёмки."
+      ]
+    }
+  ],
+  "legacy_assets": [
+    {
+      "filename": "AstraOS-1.0.1-Windows-x64.exe",
+      "url": "downloads/AstraOS-1.0.1-Windows-x64.exe",
+      "sha256_url": "downloads/AstraOS-1.0.1-Windows-x64.exe.sha256",
+      "size_bytes": 25370963,
+      "sha256": "5d180a3b83f0980d79b7177bafd983985608d2c4714a65bab2b19a781b0d71a2",
+      "status": "archived"
+    },
+    {
+      "filename": "AstraOS-1.0.2-Windows-x64.exe",
+      "url": "downloads/AstraOS-1.0.2-Windows-x64.exe",
+      "sha256_url": "downloads/AstraOS-1.0.2-Windows-x64.exe.sha256",
+      "size_bytes": 30094446,
+      "sha256": "27e2aeb0da5708ef3f25c2131172fa3072cd31e943aad431ada52700ba54f0ab",
+      "status": "archived"
+    },
+    {
+      "filename": "AstraOS-1.0.3-Windows-x64.exe",
+      "url": "downloads/AstraOS-1.0.3-Windows-x64.exe",
+      "sha256_url": "downloads/AstraOS-1.0.3-Windows-x64.exe.sha256",
+      "size_bytes": 91300700,
+      "sha256": "626fbc5c3de7ac02ffc37a67e062c384938bf8aa707c340ebfe8191b75fac1d7",
+      "status": "archived"
+    },
+    {
+      "filename": "AstraOS-1.0.4-Windows-x64.exe",
+      "url": "downloads/AstraOS-1.0.4-Windows-x64.exe",
+      "sha256_url": "downloads/AstraOS-1.0.4-Windows-x64.exe.sha256",
+      "size_bytes": 91303546,
+      "sha256": "6a6cefeea31197436fe25fb55f7e62ed4d854279d3f369b23c2290727b3d4868",
+      "status": "archived"
+    },
+    {
+      "filename": "AstraOS-1.0.3-Chess.zip",
+      "url": "downloads/AstraOS-1.0.3-Chess.zip",
+      "sha256_url": "downloads/AstraOS-1.0.3-Chess.zip.sha256",
+      "size_bytes": 61208408,
+      "sha256": "52f323385d47774d349f41e6f4172130944d9c781048da821079572de7bbb46f",
+      "status": "archived"
+    },
+    {
+      "filename": "AstraOS-1.0.4-Chess.zip",
+      "url": "downloads/AstraOS-1.0.4-Chess.zip",
+      "sha256_url": "downloads/AstraOS-1.0.4-Chess.zip.sha256",
+      "size_bytes": 61216374,
+      "sha256": "e676350d7c30115b27c4e0aacd48114150cfa456756aa3cd9f2d4cf9b5ecb499",
+      "status": "archived"
+    },
+    {
+      "filename": "AstraOS-Dot-Linux-1.0.2-beta2.zip",
+      "url": "downloads/AstraOS-Dot-Linux-1.0.2-beta2.zip",
+      "sha256_url": "downloads/AstraOS-Dot-Linux-1.0.2-beta2.zip.sha256",
+      "size_bytes": 7397396,
+      "sha256": "95048f564b8a3ef7a939a3d58d1636b7c75a808c30ad39089ad95299f4e99474",
+      "status": "archived"
+    },
+    {
+      "filename": "AstraOS-Dot-Linux-1.0.2-beta3.zip",
+      "url": "downloads/AstraOS-Dot-Linux-1.0.2-beta3.zip",
+      "sha256_url": "downloads/AstraOS-Dot-Linux-1.0.2-beta3.zip.sha256",
+      "size_bytes": 7400830,
+      "sha256": "70d2476045c1aafc22a644f60c930fde62fac80b30091f8ecf1c4254e03d7249",
+      "status": "archived"
+    },
+    {
+      "filename": "AstraOS-Dot-Linux-1.0.3-beta1.zip",
+      "url": "downloads/AstraOS-Dot-Linux-1.0.3-beta1.zip",
+      "sha256_url": "downloads/AstraOS-Dot-Linux-1.0.3-beta1.zip.sha256",
+      "size_bytes": 61661165,
+      "sha256": "2a24dd7d3ec5b0233a18df0481010a5c6b627ddabc7b81af5656b9df53f7a6a5",
+      "status": "archived"
+    },
+    {
+      "filename": "AstraOS-Dot-Linux-1.0.4-beta1.zip",
+      "url": "downloads/AstraOS-Dot-Linux-1.0.4-beta1.zip",
+      "sha256_url": "downloads/AstraOS-Dot-Linux-1.0.4-beta1.zip.sha256",
+      "size_bytes": 62910867,
+      "sha256": "3e34bfb69bd3cea6fd89509dd12dc863bf82c156cf50aa8960cf17e300548e43",
+      "status": "archived"
+    },
+    {
+      "filename": "AstraOS-Dot-Linux-beta2.zip",
+      "url": "downloads/AstraOS-Dot-Linux-beta2.zip",
+      "sha256_url": "downloads/AstraOS-Dot-Linux-beta2.zip.sha256",
+      "size_bytes": 2723898,
+      "sha256": "727a5232ddafa0321f30eebcfd73474be56dfbec23adca0c83d53533889c6f50",
+      "status": "archived"
+    },
+    {
+      "filename": "AstraOS-Dot-Linux.zip",
+      "url": "downloads/AstraOS-Dot-Linux.zip",
+      "sha256_url": "downloads/AstraOS-Dot-Linux.zip.sha256",
+      "size_bytes": 7455539,
+      "sha256": "2dc02a78179c72bc291d8dc96eb23497a5164f28cde895e6a126872c3ac76020",
+      "status": "archived"
+    },
+    {
+      "filename": "astra-os_1.0.1~beta1_all.deb",
+      "url": "downloads/astra-os_1.0.1~beta1_all.deb",
+      "sha256_url": "downloads/astra-os_1.0.1~beta1_all.deb.sha256",
+      "size_bytes": 2548372,
+      "sha256": "1b04a99e93969240cdb0e7c626d75dfe6981939fedeada7755ab296f62e0c574",
+      "status": "archived"
+    },
+    {
+      "filename": "astra-os_1.0.1~beta2_all.deb",
+      "url": "downloads/astra-os_1.0.1~beta2_all.deb",
+      "sha256_url": "downloads/astra-os_1.0.1~beta2_all.deb.sha256",
+      "size_bytes": 2548656,
+      "sha256": "18876c2900a26b0bdad23c50ad0e6c8a428a5c964aa8d4c11e03bb89440ef61a",
+      "status": "archived"
+    },
+    {
+      "filename": "astra-os_1.0.2~beta1_all.deb",
+      "url": "downloads/astra-os_1.0.2~beta1_all.deb",
+      "sha256_url": "downloads/astra-os_1.0.2~beta1_all.deb.sha256",
+      "size_bytes": 6329068,
+      "sha256": "d1335ea15c2eac78023e69a24c329b718f6baa2749aa83f48f1acdd70c693150",
+      "status": "archived"
+    },
+    {
+      "filename": "astra-os_1.0.2~beta2_all.deb",
+      "url": "downloads/astra-os_1.0.2~beta2_all.deb",
+      "sha256_url": "downloads/astra-os_1.0.2~beta2_all.deb.sha256",
+      "size_bytes": 6329196,
+      "sha256": "5346f0c1a3fa3945c79326b0c1b88dbc94a1beebfa4fdb50e5cd761c9bad2944",
+      "status": "archived"
+    },
+    {
+      "filename": "astra-os_1.0.2~beta3_all.deb",
+      "url": "downloads/astra-os_1.0.2~beta3_all.deb",
+      "sha256_url": "downloads/astra-os_1.0.2~beta3_all.deb.sha256",
+      "size_bytes": 6331356,
+      "sha256": "6847f20857fb4ad80ec06d8a3fb2782f725ae82c4faab373841aee136f567e0c",
+      "status": "archived"
+    }
+  ]
+}

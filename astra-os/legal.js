@@ -4,22 +4,27 @@
  const box=document.querySelector("#allowStats"), choice=document.querySelector("#statsChoice");
  const terms=document.querySelector("#acceptTerms"), build=document.querySelector("#chosenBuild");
  function privateMode(){return navigator.globalPrivacyControl||navigator.doNotTrack==="1"||window.doNotTrack==="1"}
+ const explanation=choice.querySelector("p"),privacy=explanation?.querySelector("a");
+ if(explanation&&privacy)explanation.replaceChildren(document.createTextNode("Быстрая загрузка через браузер включена по умолчанию. Если поставить галочку, сайт сначала получает и проверяет весь файл (это может занять время), затем передаёт его браузеру и учитывает получение. В любой момент можно перейти к прямой загрузке без статистики. "),privacy);
  let link;
  function open(a){
-   if(modal.open||a.getAttribute("aria-busy")==="true")return;
+   if(modal.open||document.querySelector('a[data-astra-download][aria-busy="true"]'))return;
    link=a;form.reset();terms.checked=false;box.checked=false;
    const file=a.dataset.astraDownload.split("/").pop();
    build.textContent=({win:"Windows x64 · EXE",linux:"Ubuntu 24.04 · DEB"})[a.dataset.os]||
      (file.endsWith(".deb")?"Ubuntu · RC3 для Dot":file.includes("Chess")?"Шахматы · ZIP":"Исходники Linux · ZIP");
-   choice.hidden=!a.dataset.os||!!privateMode()||!window.fetch||!URL.createObjectURL;
+   choice.hidden=!a.dataset.os||!!privateMode()||!window.fetch||!URL.createObjectURL||!window.ReadableStream;
    modal.showModal();terms.focus();
  }
- for(const a of document.querySelectorAll("a[data-astra-download]")){
-   a.addEventListener("click",ev=>{ev.preventDefault();open(a)});
-   a.addEventListener("keydown",ev=>{
-     if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();open(a)}
-   });
- }
+ // Delegate so release cards loaded from a manifest use the same gate.
+ document.addEventListener("click",ev=>{
+   const a=ev.target.closest?.("a[data-astra-download]");
+   if(a){ev.preventDefault();open(a)}
+ });
+ document.addEventListener("keydown",ev=>{
+   const a=ev.target.closest?.("a[data-astra-download]");
+   if(a&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();open(a)}
+ });
  document.querySelector("#closeGate").onclick=()=>modal.close();
  form.onsubmit=ev=>{
    ev.preventDefault();

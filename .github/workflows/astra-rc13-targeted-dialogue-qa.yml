@@ -47,7 +47,7 @@ jobs:
           set -euo pipefail
           mkdir -p "$ASTRA_EVIDENCE" "$ASTRA_MODELS"
           cd /tmp/rc13-input
-          echo '4891267d128bc04868093412b889f57d0faacea4977b352a479dcbbc2c36d9  AstraOS-Dot-Linux-1.1.0-rc13.zip' | tee "$ASTRA_EVIDENCE/source.sha256" | sha256sum -c
+          echo '4891267d128bc04868093412b889f57d0faa60cea4977b352a479dcbbc2c36d9  AstraOS-Dot-Linux-1.1.0-rc13.zip' | tee "$ASTRA_EVIDENCE/source.sha256" | sha256sum -c
           echo '170cf0fa8a5cc3b4fd8409978f3802c9a56d48b3ea9cdbef6e1c08478574d9d9  astra-os_1.1.0~rc13_amd64.deb' | tee "$ASTRA_EVIDENCE/deb.sha256" | sha256sum -c
           cd "$GITHUB_WORKSPACE"
           unzip -q /tmp/rc13-input/AstraOS-Dot-Linux-1.1.0-rc13.zip

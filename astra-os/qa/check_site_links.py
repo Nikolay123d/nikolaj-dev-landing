@@ -52,7 +52,10 @@ assert len(current)==2 and {r['platform'] for r in current}=={'Windows','Linux'}
 for release in current:
  for item in [release['download']]+([release['source']] if 'source' in release else []):
   p=root/item['url'];name=item['filename'];expected=(root/item['sha256_url']).read_text().split()[0]
-  with p.open('rb') as f:actual=hashlib.file_digest(f,'sha256').hexdigest()
+  with p.open('rb') as f:
+   h=hashlib.sha256()
+   for chunk in iter(lambda: f.read(1024*1024),b''):h.update(chunk)
+   actual=h.hexdigest()
   assert actual==expected==item['sha256'] and p.stat().st_size==item['size_bytes'],(name,actual,expected)
   print('PASS actual installer/source checksum',name,p.stat().st_size,actual)
 print('Checked relative references:',len(refs),'distinct external refs preserved:',len(external))

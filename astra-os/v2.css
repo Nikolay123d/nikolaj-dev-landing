@@ -15,3 +15,17 @@ dialog#downloadDialog{max-width:min(550px,calc(100% - 24px));background:#11263b;
 @media(prefers-reduced-motion:reduce){.wave i{animation:none}}
 
 .voice-illustrations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0 24px}.voice-illustrations figure{margin:0;border:1px solid rgba(98,222,215,.18);border-radius:16px;overflow:hidden;background:#0b192c}.voice-illustrations img{display:block;width:100%;height:auto}.voice-illustrations figcaption{font-size:.84rem;color:#c0d0e4;padding:10px 14px}@media(max-width:600px){.voice-illustrations{grid-template-columns:1fr;gap:12px}}
+/* Priority HTML hero image (not a late-discovered CSS background). */
+.hero img.hero-canvas{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:none}
+@media(max-width:480px){
+ .hero{padding:27px 0 28px}.hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start}
+ .hero-copy{display:contents}.hero-grid>.eyebrow,.hero-copy>.eyebrow{order:1;margin:0}
+ .hero-copy>h1{order:2;font-size:clamp(35px,10.5vw,44px);margin:0}
+ .hero-art{order:3;max-width:none;margin:0}.hero-copy>.lead{order:4;line-height:1.42;margin:0;font-size:16px}
+ .hero-copy>.muted:not(.small){display:none}.hero-copy>.actions{order:5;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:2px 0}
+ .hero-copy>.actions .button{width:100%;min-width:0;padding:9px 5px}
+ .hero-copy>.actions .button:last-child{grid-column:1/-1}
+ .hero-copy>.small{order:6;margin:0;font-size:12px;line-height:1.35}
+ #heroVersions{order:7;margin:0}.hero-copy>.hero-tags:not(#heroVersions){order:8;margin:2px 0}
+ .hero-art figcaption{font-size:10px;margin-top:3px}
+}

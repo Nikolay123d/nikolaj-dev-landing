@@ -4,3 +4,16 @@
 @media(max-width:680px){.topbar{position:static;gap:10px;padding:13px 15px;flex-wrap:wrap}.topbar nav{order:3;flex:1 1 100%;justify-content:space-around;gap:8px}.topbar nav a{font-size:.8rem}.top-link{font-size:.8rem}main{padding:0 13px 50px}.hero{padding:42px 0 8px}.score{padding:13px;min-height:120px}.score-grid{gap:8px}.score small{font-size:.71rem}.section{padding:36px 0 0}.chart-toolbar,.chart-grid,.run-list,.archive-layout{grid-template-columns:1fr}.chart-toolbar{gap:10px}.panel,.run{padding:15px}.chart{padding:13px}.filters{grid-template-columns:1fr 1fr;gap:9px}.filters .button{width:100%}.result-meta{align-items:flex-start}.legend{gap:10px}.legacy-list{grid-template-columns:1fr}.model-table{font-size:.72rem}.model-table td,.model-table th{padding:5px 3px}.result-number{font-size:1.28rem}.run h3{font-size:1rem}footer{flex-direction:column;padding:23px 15px}}
 @media(max-width:360px){.score{padding:10px}.score strong{font-size:1.55rem}.score .score-label{font-size:.8rem}.score small{font-size:.67rem}.hero-links .button{flex:1 1 100%}.run-head{gap:6px}.tag{font-size:.59rem}.filters{gap:7px}.filters select{font-size:.75rem}.notice{padding:11px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* Narrow screens: allow grid items and native selects to shrink rather than
+   hiding overflow; preserve every label/link and wrap long technical IDs. */
+@media(max-width:680px){
+  .score-grid,.filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .chart-toolbar,.chart-grid,.run-list,.archive-layout,.legacy-list{grid-template-columns:minmax(0,1fr)}
+  .filters label,.filters select,.chart-toolbar>*,.chart-toolbar select,.archive-layout>*,.run-head>*,.run-list>*,.hero-links>*{min-width:0;max-width:100%}
+  select{width:100%;min-width:0;max-width:100%}
+  .run h3,.run-model,.metric,.release p,.release code,.legacy code,.button,.chart-note,.section-head,.notice p,.tag{overflow-wrap:anywhere}
+  .run-head .result-number{max-width:45%;overflow-wrap:anywhere}
+  .topbar nav{min-width:0;flex-wrap:wrap}
+  .topbar nav a{white-space:normal}
+}
+@media(max-width:360px){.hero h1{font-size:clamp(2rem,10vw,2.7rem)}.chart-toolbar,.filters{min-width:0}}

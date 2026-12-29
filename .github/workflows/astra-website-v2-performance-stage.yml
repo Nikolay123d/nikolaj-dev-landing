@@ -1,0 +1,25 @@
+name: Generate Astra screenshot display derivatives
+on:
+  push:
+    branches: [astra-website-v2-performance-stage]
+permissions:
+  contents: write
+jobs:
+  derivatives:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            astra-os
+      - run: |
+          set -euo pipefail
+          sudo apt-get -y install python3-pil
+          /usr/bin/python3 astra-os/qa/stage_preview.py
+          python3 astra-os/qa/check_site_links.py
+          git config user.name "Astra release bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add astra-os/previews/ astra-os/data/gallery.json
+          git commit -m "Add WebP presentation thumbnails, preserve original screenshots"
+          git push origin HEAD:astra-website-v2-performance-stage

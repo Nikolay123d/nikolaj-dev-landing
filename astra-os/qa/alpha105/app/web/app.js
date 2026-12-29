@@ -399,7 +399,7 @@ async function showModels(){if(working)return;const box=modal("Локальны�
  async function renderModels(){if(!$("modal").open||$("modalTitle").textContent!=="Локальные модели")return;
   const r=await rpc("local-status");if(!box.isConnected||!$("modal").open||$("modalTitle").textContent!=="Локальные модели")return;
   if(r.error&&!Array.isArray(r.available)){body.replaceChildren(node("p",r.error));return}
-  updateLocal(r);body.replaceChildren(node("p",r.error||[r.state||"",r.progress!==undefined?String(r.progress):""].filter(Boolean).join(" · ")));
+  updateLocal(r);body.replaceChildren(node("p",r.error||[({idle:"Выберите модель",downloading:"Загрузка",ready:"Готово",error:"Ошибка"}[r.state]||r.state||""),r.progress!==undefined?String(r.progress)+"%":""].filter(Boolean).join(" · ")));
   for(const m of r.available||[]){const row=node("p",m.label+" · "+(m.installed?"Установлена":(m.bytes?(m.bytes/1e9).toFixed(2)+" GB":"Не установлена"))+(m.id===r.selected?" · Выбрана":""));
    const b=node("button",m.installed?"Выбрать":"Скачать и установить",async()=>{
       if(!m.installed&&!confirm("Скачать модель и установить локальный runtime? Потребуется интернет и место на диске."))return;
@@ -416,7 +416,7 @@ $("memory").onclick=async()=>{if(working)return;const box=modal("Память и
   box.replaceChildren(node("p","Хранится на этом ПК в зашифрованном профиле. Долговременные записи не отправляются облачному API автоматически. Отключение памяти прекращает запись и подбор, но не удаляет историю чатов."));
   box.append(node("button",r.enabled?"Отключить память":"Включить память",()=>refresh("enabled",{enabled:!r.enabled})));
   const timezone=node("input","");timezone.value=r.timezone;timezone.placeholder="Europe/Prague";box.append(node("p","Часовой пояс (IANA)"),timezone,node("button","Применить",()=>refresh("timezone",{timezone:timezone.value})));
-  box.append(node("h3","Характер Астры"));const fields={};for(const [k,v] of Object.entries(r.persona)){const n=node("input","");n.value=v;n.maxLength=180;fields[k]=n;box.append(node("label",k),n)}
+  box.append(node("h3","Характер Астры"));const fields={},labels={name:"Имя",biography:"Биография",personality:"Характер",humor:"Юмор",friendliness:"Дружелюбие",initiative:"Инициативность",speaking_style:"Стиль речи",user_relationship:"Общение с пользователем",preferences:"Предпочтения"};for(const [k,v] of Object.entries(r.persona)){const n=node("input","");n.value=v;n.maxLength=180;fields[k]=n;box.append(node("label",labels[k]||k),n)}
   box.append(node("button","Сохранить характер",()=>refresh("persona",{persona:Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,v.value]))})),node("button","Исходный характер",()=>refresh("reset-persona")));
   box.append(node("h3",`Записи памяти · ${r.count}`));
   for(const item of r.records){const row=node("p",item.kind+" · "+item.event_day+" · "+item.source+" · "+(item.status==="candidate"?"На проверке":"Подтверждена пользователем"));const input=node("input","");input.value=item.text;input.maxLength=360;box.append(row,input,node("button","Исправить",()=>refresh("edit",{id:item.id,text:input.value})),node("button","Удалить",()=>refresh("delete",{id:item.id})));}

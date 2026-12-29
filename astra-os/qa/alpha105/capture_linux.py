@@ -17,7 +17,7 @@ expert_api.Store.answer=simulated
 def refuse_network(*a,**kw):raise AssertionError('Unexpected model API request')
 expert_api.call=refuse_network
 oldmain=Gtk.main
-started=time.monotonic();state='gate';fail=False;finished=False;pending=False;browser_start=0;gate_seen=0;overlay_seen=0;captured=[]
+started=time.monotonic();state='gate';fail=False;finished=False;pending=False;browser_start=0;gate_seen=0;overlay_seen=0;model_seen=0;captured=[]
 def shoot(window,name):
     gdk=window.get_window();assert gdk is not None
     w,h=gdk.get_width(),gdk.get_height()
@@ -68,7 +68,7 @@ def loop():
         pending=True
         js="""JSON.stringify((()=>{const a=document.querySelector('#avatar iframe')?.contentWindow?.AstraOverlay;return {station:a?.station||'',standing:!!a?.standing,seated:!!a?.seated,error:a?.loadError||'',gate:!document.getElementById('gate').hidden,providerCount:document.getElementById('provider').options.length,status:document.getElementById('status').innerText,entry:!document.getElementById('enter').disabled,modal:document.getElementById('modal').open?document.getElementById('modal').innerText:'',chat:!document.getElementById('chat').hidden,work:!document.getElementById('stop').hidden,text:document.getElementById('messages').innerText||''}})())"""
         def done(v,res,*_):
-            global pending,state,gate_seen
+            global pending,state,gate_seen,model_seen
             pending=False
             try:
                 x=json.loads(v.evaluate_javascript_finish(res).to_string())
@@ -79,6 +79,8 @@ def loop():
                     shoot(win,'linux-gate');state='models'
                     view.evaluate_javascript("document.getElementById('localSetup').click()",-1,None,None,None,None,None)
                 elif state=='models' and 'Qwen3 1.7B' in x.get('modal','') and 'Qwen3 4B' in x.get('modal',''):
+                    if not model_seen:model_seen=time.monotonic();return
+                    if time.monotonic()-model_seen<1.0:return
                     shoot(win,'linux-models');state='verified'
                     view.evaluate_javascript("document.getElementById('modal').close();document.getElementById('key').value='gsk_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';document.getElementById('test').click();",-1,None,None,None,None,None)
                 elif state=='verified' and x['entry']:

@@ -68,7 +68,23 @@ jobs:
           /usr/bin/python3 -B test_onboarding.py
           /usr/bin/python3 -B test_desktop_commands.py | tee "$ASTRA_EVIDENCE/desktop-parser.json"
           /usr/bin/python3 -B test_external_browser.py
+          /usr/bin/python3 -B test_voice_exact_external.py | tee "$ASTRA_EVIDENCE/voice-exact-unit.json"
           google-chrome --version
+      - name: Install genuine signed Opera stable from official repository
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 --silent --show-error https://deb.opera.com/archive.key -o /tmp/opera-archive.key
+          gpg --batch --show-keys --with-colons /tmp/opera-archive.key | awk -F: '$1=="fpr"{print $10}' | grep -Fx '6C86BE214648376680CA957B11EE8C00B693A745'
+          keyhome=$(mktemp -d); chmod 700 "$keyhome"
+          gpg --batch --homedir "$keyhome" --import /tmp/opera-archive.key
+          gpg --batch --homedir "$keyhome" --export 6C86BE214648376680CA957B11EE8C00B693A745 > /tmp/opera-archive.gpg
+          test -s /tmp/opera-archive.gpg
+          sudo install -m 0644 /tmp/opera-archive.gpg /usr/share/keyrings/astra-opera-qa.gpg
+          printf '%s\n' 'deb [arch=amd64 signed-by=/usr/share/keyrings/astra-opera-qa.gpg] https://deb.opera.com/opera-stable/ stable non-free' | sudo tee /etc/apt/sources.list.d/astra-opera-qa.list >/dev/null
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y opera-stable
+          dpkg-query -W -f='${Package} ${Version}\n' opera-stable | tee "$ASTRA_EVIDENCE/opera-package.txt"
+          opera --version
       - name: Download exact local models
         run: |
           set -euo pipefail
@@ -94,9 +110,33 @@ jobs:
           run_gate env XDG_DATA_HOME="$GITHUB_WORKSPACE/profile-research" ASTRA_PUBLIC_RESEARCH=1 timeout 450 /usr/bin/python3 -Bu test_gtk_research_rc7.py
           run_gate env XDG_DATA_HOME="$GITHUB_WORKSPACE/profile-workspace" timeout 250 /usr/bin/python3 -Bu test_gtk_workspace_rc8.py
           run_gate env XDG_DATA_HOME="$GITHUB_WORKSPACE/profile-onboarding" ASTRA_WEATHER_LIVE=1 timeout 250 /usr/bin/python3 -Bu test_gtk_onboarding_rc8.py
-          run_gate env XDG_DATA_HOME="$GITHUB_WORKSPACE/profile-desktop-apps" ASTRA_EXTERNAL_TEST=1 XDG_SESSION_TYPE=x11 timeout 300 /usr/bin/python3 -Bu test_gtk_desktop_apps.py
           exit "$status"
           QA
+      - name: Actual Chrome and Opera X11 windows and tab isolation
+        if: ${{ !cancelled() && steps.install.conclusion == 'success' }}
+        run: |
+          set -euo pipefail
+          cd Astra-Dot
+          /usr/bin/python3 -Bu diagnose_desktop_browser.py | tee "$ASTRA_EVIDENCE/desktop-discovery.json"
+          dpkg --verify google-chrome-stable || true
+          status=0
+          for browser in chrome opera; do
+            export XDG_RUNTIME_DIR="$(mktemp -d)"
+            export XDG_DATA_HOME="$GITHUB_WORKSPACE/profile-desktop-$browser"
+            export ASTRA_EXTERNAL_TEST=1 ASTRA_EXTERNAL_BROWSER="$browser" XDG_SESSION_TYPE=x11
+            xvfb-run -a -s '-screen 0 1440x960x24 +extension GLX' dbus-run-session -- bash -euo pipefail <<'QA' || status=1
+          openbox >/dev/null 2>&1 &
+          eval "$(printf '%s' test-only | gnome-keyring-daemon --unlock --components=secrets)"
+          timeout 300 /usr/bin/python3 -Bu test_gtk_desktop_apps.py </dev/null
+          QA
+          done
+          export XDG_DATA_HOME="$GITHUB_WORKSPACE/profile-dual-browser" ASTRA_DUAL_BROWSER_TEST=1
+          export XDG_RUNTIME_DIR="$(mktemp -d)"
+          xvfb-run -a -s '-screen 0 1440x960x24 +extension GLX' dbus-run-session -- bash -euo pipefail <<'QA' || status=1
+          openbox >/dev/null 2>&1 &
+          timeout 240 /usr/bin/python3 -Bu test_native_dual_browser.py </dev/null
+          QA
+          exit "$status"
       - name: Synthetic Russian voice regressions on real Vosk and virtual microphone
         if: ${{ !cancelled() && steps.install.conclusion == 'success' }}
         run: |
@@ -112,17 +152,6 @@ jobs:
           export VOICE_REPORT="$ASTRA_EVIDENCE/voice-desktop-rc9.json"
           /usr/bin/python3 -Bu Astra-Dot/test_voice_desktop_rc9.py </dev/null
           QA
-      - name: Real isolated Chromium extension fixture (no production host permission)
-        if: ${{ !cancelled() && steps.install.conclusion == 'success' }}
-        run: |
-          set -euo pipefail
-          npm install --prefix "$RUNNER_TEMP/astra-playwright" playwright@1.58.2
-          export NODE_PATH="$RUNNER_TEMP/astra-playwright/node_modules"
-          "$RUNNER_TEMP/astra-playwright/node_modules/.bin/playwright" install --with-deps chromium
-          export ASTRA_TEST_CHROMIUM=$(node -p "require('playwright').chromium.executablePath()")
-          export ASTRA_TEST_BROWSER=chromium
-          cd Astra-Dot
-          node test_external_browser_chromium.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -131,3 +160,52 @@ jobs:
           if-no-files-found: warn
           retention-days: 10
 
+
+  chromium-fixture:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 18
+    permissions:
+      contents: read
+      actions: read
+    env:
+      ASTRA_EVIDENCE: ${{ github.workspace }}/chromium-evidence
+      ASTRA_TEST_BROWSER: chromium
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: astra-os/qa/rc9-patch.b64
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc8-native-evidence
+          run-id: 52504713266
+          github-token: ${{ github.token }}
+          path: /tmp/rc8-input
+      - name: Restore exact verified-source-based candidate
+        run: |
+          set -euo pipefail
+          mkdir -p "$ASTRA_EVIDENCE"
+          echo 'ea8119b4c8f0224d8723afae32f6191cbcf1d92f9b6baadde7c933e361d265fe  /tmp/rc8-input/AstraOS-Dot-Linux-1.1.0-rc8.zip' | sha256sum -c
+          unzip -q /tmp/rc8-input/AstraOS-Dot-Linux-1.1.0-rc8.zip
+          python3 -c 'import base64,zlib; print(zlib.decompress(base64.b64decode(open("astra-os/qa/rc9-patch.b64").read())).decode(),end="")' > /tmp/rc9.patch
+          cd Astra-Dot
+          patch -p1 --batch < /tmp/rc9.patch
+      - name: Real isolated Chromium extension with sandbox verified
+        run: |
+          set -euo pipefail
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get -y install python3-secretstorage python3-cryptography ffmpeg
+          npm install --prefix "$RUNNER_TEMP/astra-playwright" playwright@1.58.2
+          export NODE_PATH="$RUNNER_TEMP/astra-playwright/node_modules"
+          "$RUNNER_TEMP/astra-playwright/node_modules/.bin/playwright" install --with-deps chromium
+          export ASTRA_TEST_CHROMIUM=$(node -p "require('playwright').chromium.executablePath()")
+          cd Astra-Dot
+          node test_external_browser_chromium.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: astra-rc9-chromium-evidence
+          path: chromium-evidence/
+          if-no-files-found: warn
+          retention-days: 10

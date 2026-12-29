@@ -1,0 +1,92 @@
+name: Astra native local dialogue prompt tuning
+on:
+  push:
+    branches: [astra-dialogue-tuning-qa]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  dialogue:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [prompt-tuning]
+    env:
+      VARIANT: ${{ matrix.version }}
+      ASTRA_EVIDENCE: ${{ github.workspace }}/evidence
+      ASTRA_MODELS: ${{ github.workspace }}/models
+      XDG_DATA_HOME: ${{ github.workspace }}/dialogue-profile
+      LIBGL_ALWAYS_SOFTWARE: 1
+      WEBKIT_DISABLE_DMABUF_RENDERER: 1
+      GDK_BACKEND: x11
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            astra-os/qa/dialogue-native.py
+            astra-os/qa/dialogue-prompt.patch
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc8-native-evidence
+          run-id: 52504713266
+          github-token: ${{ github.token }}
+          path: /tmp/rc8-evidence
+      - name: Verify installed baseline or build isolated prompt candidate
+        run: |
+          set -euo pipefail
+          mkdir -p "$ASTRA_EVIDENCE" "$ASTRA_MODELS"
+          cd /tmp/rc8-evidence
+          echo 'cd164de4d6cf9551b66632b03d7c3dd199e4a98a0f7a11c3265455708e568e06  astra-os_1.1.0~rc8_amd64.deb' | sha256sum -c
+          echo 'ea8119b4c8f0224d8723afae32f6191cbcf1d92f9b6baadde7c933e361d265fe  AstraOS-Dot-Linux-1.1.0-rc8.zip' | sha256sum -c
+          cd "$GITHUB_WORKSPACE"
+          package=/tmp/rc8-evidence/astra-os_1.1.0~rc8_amd64.deb
+          if [[ "$VARIANT" == prompt-tuning ]]; then
+            unzip -q /tmp/rc8-evidence/AstraOS-Dot-Linux-1.1.0-rc8.zip
+            cd Astra-Dot
+            patch -p1 --batch < ../astra-os/qa/dialogue-prompt.patch
+            python3 - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          p=Path("inputs.json");m=json.loads(p.read_text())
+          for f in ("app/preferences.py","app/skills_core.py"):m[f]=hashlib.sha256(Path(f).read_bytes()).hexdigest()
+          b=Path("build.py");s=b.read_text();assert s.count("1.1.0~rc8")==2;b.write_text(s.replace("1.1.0~rc8","1.1.0~rc8+dialogueqa"))
+          m["build.py"]=hashlib.sha256(b.read_bytes()).hexdigest()
+          p.write_text(json.dumps(m,ensure_ascii=False,indent=2)+"\n")
+          PY
+            python3 build.py
+            package="$PWD/dist/astra-os_1.1.0~rc8+dialogueqa_amd64.deb"
+            cd ..
+          fi
+          sha256sum "$package" > "$ASTRA_EVIDENCE/installed-package.sha256"
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get -y install "$package" xvfb xauth openbox libgl1-mesa-dri dbus-x11 ffmpeg gstreamer1.0-plugins-good gstreamer1.0-libav python3-psutil pulseaudio
+          dpkg-query -W astra-os
+      - name: Download exact local models
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 'https://huggingface.co/Qwen/Qwen3-1.7B-GGUF/resolve/90862c4b9d2787eaed51d12237eafdfe7c5f6077/Qwen3-1.7B-Q8_0.gguf?download=true' -o "$ASTRA_MODELS/Qwen3-1.7B-Q8_0.gguf"
+          curl -fL --retry 3 'https://huggingface.co/Qwen/Qwen3-8B-GGUF/resolve/7c41481f57cb95916b40956ab2f0b139b296d974/Qwen3-8B-Q4_K_M.gguf?download=true' -o "$ASTRA_MODELS/Qwen3-8B-Q4_K_M.gguf"
+          cd "$ASTRA_MODELS"
+          echo '061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a  Qwen3-1.7B-Q8_0.gguf' | sha256sum -c
+          echo 'd98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785  Qwen3-8B-Q4_K_M.gguf' | sha256sum -c
+      - name: Actual native local dialogue and restart
+        run: |
+          set -euo pipefail
+          export XDG_RUNTIME_DIR="$(mktemp -d)"
+          xvfb-run -a -s '-screen 0 1440x960x24 +extension GLX' dbus-run-session -- bash -euo pipefail <<'QA'
+          openbox >/dev/null 2>&1 &
+          eval "$(printf '%s' test-only | gnome-keyring-daemon --unlock --components=secrets)"
+          timeout 1500 /usr/bin/python3 -Bu astra-os/qa/dialogue-native.py </dev/null
+          QA
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dialogue-${{ matrix.version }}
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 10

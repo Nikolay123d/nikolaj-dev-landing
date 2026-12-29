@@ -107,3 +107,15 @@
  .features .feature{min-height:160px}.features .feature-grid{gap:10px}
 }
 @media(prefers-reduced-motion:reduce){.section-art img{animation:none}}
+
+/* Keep the verified beta controls separate from the direct GitHub preview. */
+.hero-win-preview{display:block;width:fit-content;color:#b8c5ff;margin-top:12px;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.hero-win-preview:hover,.hero-win-preview:focus-visible{color:#8ef2e7}
+.win-rc{scroll-margin:90px 0 25px;margin-top:8px;padding:14px 0 0;border-top:1px solid #6c89a56b}
+.win-rc-heading{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-size:15px}
+.win-rc-heading span{font-size:11px;font-weight:600;letter-spacing:.04em;border:1px solid #bc9dff90;color:#dfcfff;background:#60489642;padding:3px 8px;border-radius:20px}
+.download-card .win-rc-button{display:flex;align-items:center;justify-content:center;font-size:16px;gap:9px;padding:12px;margin:10px 0;width:100%;border-radius:18px;border:1px solid #dccaff;background:linear-gradient(112deg,#7760c9,#5148ab 66%,#45418a);color:white;box-shadow:0 0 18px #9185e358,inset 0 0 8px #dce1ff40}
+.download-card .win-rc-button svg{width:20px;height:20px}
+.win-rc p{color:#d7e3ef;font-size:12px;line-height:1.45;text-align:center;margin:8px 0 0}
+.win-rc:target .win-rc-button,.win-rc-button:focus-visible{outline:2px solid #d5fff9;outline-offset:3px}
+@media(max-width:760px){.hero-win-preview{margin:10px auto 0;font-size:13px}.download-card .win-rc-button{font-size:14px;padding:11px 6px}.win-rc{padding-top:10px}}

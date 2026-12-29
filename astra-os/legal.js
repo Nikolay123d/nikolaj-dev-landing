@@ -11,9 +11,11 @@
    if(modal.open||document.querySelector('a[data-astra-download][aria-busy="true"]'))return;
    link=a;form.reset();terms.checked=false;box.checked=false;
    const file=a.dataset.astraDownload.split("/").pop();
-   build.textContent=a.dataset.experimental==='true'?'Windows 1.1.1 RC1 · EXE · тест':({win:"Windows x64 · EXE",linux:"Ubuntu 24.04 · DEB"})[a.dataset.os]||
+   const preview=a.dataset.experimental==="true";
+   const rc=file==="AstraOS-1.1.1-rc2-Windows-x64.exe"?"RC2":"RC1";
+   build.textContent=preview?'Windows 1.1.1 '+rc+' · EXE · тест':({win:"Windows x64 · EXE",linux:"Ubuntu 24.04 · DEB"})[a.dataset.os]||
      (file.endsWith(".deb")?"Ubuntu · RC3 для Dot":file.includes("Chess")?"Шахматы · ZIP":"Исходники Linux · ZIP");
-   if(info)info.textContent=a.dataset.experimental==='true'?'Предварительная Windows RC1 без цифровой подписи, только для некоммерческого тестирования с учётом лицензии Silero. Скачивание напрямую с GitHub.':standardInfo;choice.hidden=a.dataset.directOnly==='true'||!a.dataset.os||!!privateMode()||!window.fetch||!URL.createObjectURL||!window.ReadableStream;
+   if(info)info.textContent=preview?'Windows '+rc+' — предварительная версия без цифровой подписи для некоммерческого тестирования. Файл загружается напрямую с GitHub без отправки события в счётчик сайта.':standardInfo;choice.hidden=preview||a.dataset.directOnly==='true'||!a.dataset.os||!!privateMode()||!window.fetch||!URL.createObjectURL||!window.ReadableStream;
    modal.showModal();terms.focus();
  }
  // Delegate so release cards loaded from a manifest use the same gate.

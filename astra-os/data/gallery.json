@@ -2,6 +2,162 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "win111-rc2-home-png",
+      "title": "Windows RC2 · Новый чат",
+      "caption": "Быстрые команды для браузера, планирования и напоминаний. Снимок окна Windows 1.1.1 RC2 в тестовом профиле.",
+      "description": "Быстрые команды для браузера, планирования и напоминаний. Снимок окна Windows 1.1.1 RC2 в тестовом профиле.",
+      "summary": "Быстрые команды для браузера, планирования и напоминаний. Снимок окна Windows 1.1.1 RC2 в тестовом профиле.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Windows x64",
+      "version": "1.1.1 RC2",
+      "status": "verified",
+      "statusLabel": "Снимок тестового интерфейса",
+      "image": "win111-rc2-home.png",
+      "src": "win111-rc2-home.png",
+      "width": 1280,
+      "height": 800,
+      "bytes": 736773,
+      "sha256": "95156af52299024655c7dd1ab8e492bdd38f69fb726ecf4f44e5368489d88c5c",
+      "hash": "95156af52299024655c7dd1ab8e492bdd38f69fb726ecf4f44e5368489d88c5c",
+      "evidence": [
+        {
+          "label": "Windows 1.1.1 RC2 на GitHub",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.1-windows-rc2"
+        }
+      ]
+    },
+    {
+      "id": "win111-rc2-planner-png",
+      "title": "Windows RC2 · Планировщик",
+      "caption": "Задача на сегодня в режиме дня. Вверху можно выбрать другой день недели. Снимок окна Windows 1.1.1 RC2 в тестовом профиле.",
+      "description": "Задача на сегодня в режиме дня. Вверху можно выбрать другой день недели. Снимок окна Windows 1.1.1 RC2 в тестовом профиле.",
+      "summary": "Задача на сегодня в режиме дня. Вверху можно выбрать другой день недели. Снимок окна Windows 1.1.1 RC2 в тестовом профиле.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Windows x64",
+      "version": "1.1.1 RC2",
+      "status": "verified",
+      "statusLabel": "Снимок тестового интерфейса",
+      "image": "win111-rc2-planner.png",
+      "src": "win111-rc2-planner.png",
+      "width": 1280,
+      "height": 800,
+      "bytes": 671887,
+      "sha256": "038fa92e8098da7c812f640c264a57898bb7e7970efa67228a341a59ce7a54cf",
+      "hash": "038fa92e8098da7c812f640c264a57898bb7e7970efa67228a341a59ce7a54cf",
+      "evidence": [
+        {
+          "label": "Windows 1.1.1 RC2 на GitHub",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.1-windows-rc2"
+        }
+      ]
+    },
+    {
+      "id": "win111-rc2-browser-png",
+      "title": "Windows RC2 · Браузер",
+      "caption": "Новая вкладка встроенного браузера с поисковой строкой и закладками. Снимок окна Windows 1.1.1 RC2 в тестовом профиле.",
+      "description": "Новая вкладка встроенного браузера с поисковой строкой и закладками. Снимок окна Windows 1.1.1 RC2 в тестовом профиле.",
+      "summary": "Новая вкладка встроенного браузера с поисковой строкой и закладками. Снимок окна Windows 1.1.1 RC2 в тестовом профиле.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Windows x64",
+      "version": "1.1.1 RC2",
+      "status": "verified",
+      "statusLabel": "Снимок тестового интерфейса",
+      "image": "win111-rc2-browser.png",
+      "src": "win111-rc2-browser.png",
+      "width": 1280,
+      "height": 800,
+      "bytes": 827445,
+      "sha256": "ab1e294682bba27a89170fecb9e6c31ec06cc2e9bfe770f7b38df531d40c49cc",
+      "hash": "ab1e294682bba27a89170fecb9e6c31ec06cc2e9bfe770f7b38df531d40c49cc",
+      "evidence": [
+        {
+          "label": "Windows 1.1.1 RC2 на GitHub",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.1-windows-rc2"
+        }
+      ]
+    },
+    {
+      "id": "win111-rc2-memory-png",
+      "title": "Windows RC2 · Память",
+      "caption": "Пример записи в локальной памяти Астры. Снимок окна Windows 1.1.1 RC2 в тестовом профиле.",
+      "description": "Пример записи в локальной памяти Астры. Снимок окна Windows 1.1.1 RC2 в тестовом профиле.",
+      "summary": "Пример записи в локальной памяти Астры. Снимок окна Windows 1.1.1 RC2 в тестовом профиле.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Windows x64",
+      "version": "1.1.1 RC2",
+      "status": "verified",
+      "statusLabel": "Снимок тестового интерфейса",
+      "image": "win111-rc2-memory.png",
+      "src": "win111-rc2-memory.png",
+      "width": 1280,
+      "height": 800,
+      "bytes": 603721,
+      "sha256": "b60258c1a96061ae3b0ae13106f45e27ec656a6dea8c3d7f20a6c76f98963592",
+      "hash": "b60258c1a96061ae3b0ae13106f45e27ec656a6dea8c3d7f20a6c76f98963592",
+      "evidence": [
+        {
+          "label": "Windows 1.1.1 RC2 на GitHub",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.1-windows-rc2"
+        }
+      ]
+    },
+    {
+      "id": "win111-rc2-offer-png",
+      "title": "Windows RC2 · Первый запуск",
+      "caption": "Вводное обучение можно запустить или пропустить. Микрофон по умолчанию выключен. Снимок окна Windows 1.1.1 RC2 в тестовом профиле.",
+      "description": "Вводное обучение можно запустить или пропустить. Микрофон по умолчанию выключен. Снимок окна Windows 1.1.1 RC2 в тестовом профиле.",
+      "summary": "Вводное обучение можно запустить или пропустить. Микрофон по умолчанию выключен. Снимок окна Windows 1.1.1 RC2 в тестовом профиле.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Windows x64",
+      "version": "1.1.1 RC2",
+      "status": "verified",
+      "statusLabel": "Снимок тестового интерфейса",
+      "image": "win111-rc2-offer.png",
+      "src": "win111-rc2-offer.png",
+      "width": 1280,
+      "height": 800,
+      "bytes": 508635,
+      "sha256": "941e7c32c5b41f5d65fee4845a0b7c018d39671f488aaf2aaa9fce468969fe59",
+      "hash": "941e7c32c5b41f5d65fee4845a0b7c018d39671f488aaf2aaa9fce468969fe59",
+      "evidence": [
+        {
+          "label": "Windows 1.1.1 RC2 на GitHub",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.1-windows-rc2"
+        }
+      ]
+    },
+    {
+      "id": "win111-rc2-live-png",
+      "title": "Windows RC2 · 3D-модель в чате",
+      "caption": "3D-персонаж рядом с ответом локального калькулятора. Снимок окна Windows 1.1.1 RC2 в тестовом профиле.",
+      "description": "3D-персонаж рядом с ответом локального калькулятора. Снимок окна Windows 1.1.1 RC2 в тестовом профиле.",
+      "summary": "3D-персонаж рядом с ответом локального калькулятора. Снимок окна Windows 1.1.1 RC2 в тестовом профиле.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Windows x64",
+      "version": "1.1.1 RC2",
+      "status": "verified",
+      "statusLabel": "Снимок тестового интерфейса",
+      "image": "win111-rc2-live.png",
+      "src": "win111-rc2-live.png",
+      "width": 1280,
+      "height": 800,
+      "bytes": 521050,
+      "sha256": "648e6b0303c1bda88da769b3b51643a1334228148556a0f7ab71cb0c9cb68d27",
+      "hash": "648e6b0303c1bda88da769b3b51643a1334228148556a0f7ab71cb0c9cb68d27",
+      "evidence": [
+        {
+          "label": "Windows 1.1.1 RC2 на GitHub",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.1-windows-rc2"
+        }
+      ]
+    },
+    {
       "id": "rc14-rc8-chat-png",
       "title": "Ubuntu RC14 · Чат",
       "caption": "Реальный снимок установленной Linux RC14. Синтетический профиль или контрольный публичный тест.",

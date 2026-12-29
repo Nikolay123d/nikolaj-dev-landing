@@ -11,15 +11,44 @@ toggle.onclick=()=>setMenu(toggle.getAttribute("aria-expanded")!=="true");menu.a
 let gallery=[],index=0,touch=0;
 const slideIds=[["rc14-rc8-chat-png","Чат"],["rc14-rc8-browser-png","Браузер"],["rc14-rc8-persona-png","Характер"],["rc14-rc8-memory-png","Память"],["win111-rc1-chat-png","Windows RC1 · Чат"],["win111-rc1-wizard-png","Windows RC1 · Мастер голоса"]];
 function showSlide(i){if(!gallery.length)return;index=(i+gallery.length)%gallery.length;const x=gallery[index];$("#shot").src=x.preview||x.image;$("#shot").alt=x.label+" — реальный интерфейс";$("#shotFull").href=x.image;$("#shotTitle").textContent=x.label;$("#shotVersion").textContent=x.version||x.platform||"Реальный интерфейс";$("#slideCount").textContent=String(index+1).padStart(2,"0")+" / "+String(gallery.length).padStart(2,"0");[...$("#dots").children].forEach((b,j)=>b.setAttribute("aria-pressed",String(j===index)))}
-function renderGallery(d){gallery=slideIds.map(([id,label])=>{const x=arr(d.items).find(r=>r.id===id);if(!x||!local(x.image)||!local(x.preview||x.image))return null;return {...x,label}}).filter(Boolean);if(!gallery.length)return;const dots=$("#dots");dots.replaceChildren();gallery.forEach((g,i)=>{const b=el("button");b.type="button";b.setAttribute("aria-label","Снимок "+(i+1)+": "+g.label);b.onclick=()=>showSlide(i);dots.append(b)});showSlide(0)}
+function renderGallery(d){
+const recent=arr(d.items).filter(x=>x.version==="1.1.1 RC2"&&x.category==="screenshot"&&x.status==="verified"&&x.platform?.startsWith("Windows")&&x.id?.startsWith("win111-rc2-")&&local(x.image)&&local(x.preview||x.image)).slice(0,4);
+const slides=recent.length?[...recent.map(x=>[x.id,x.title]),...slideIds.slice(0,4)]:slideIds;
+gallery=slides.map(([id,label])=>{const x=arr(d.items).find(r=>r.id===id);if(!x||!local(x.image)||!local(x.preview||x.image))return null;return {...x,label}}).filter(Boolean);if(!gallery.length)return;const dots=$("#dots");dots.replaceChildren();gallery.forEach((g,i)=>{const b=el("button");b.type="button";b.setAttribute("aria-label","Снимок "+(i+1)+": "+g.label);b.onclick=()=>showSlide(i);dots.append(b)});showSlide(0)}
 $("#prev").onclick=()=>showSlide(index-1);$("#next").onclick=()=>showSlide(index+1);const showcase=$(".showcase");showcase.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();showSlide(index+(e.key==="ArrowRight"?1:-1))}});showcase.addEventListener("touchstart",e=>{touch=e.changedTouches[0].screenX},{passive:true});showcase.addEventListener("touchend",e=>{const dx=e.changedTouches[0].screenX-touch;if(Math.abs(dx)>45)showSlide(index+(dx<0?1:-1))},{passive:true});
 let models=[];
 function showMode(mode){for(const b of document.querySelectorAll("[data-mode]"))b.setAttribute("aria-pressed",String(b.dataset.mode===mode));const m=models.find(x=>x.id===(mode==="local"?"qwen17":"cloud"));$("#modeTitle").textContent=mode==="local"?"Чат без интернета":"Облачный ИИ";$("#modeText").textContent=mode==="local"?"После загрузки модели.":"Нужны интернет и собственный API-ключ.";$("#modelName").textContent=mode==="local"?"Qwen3 1.7B":"Облачный API";$("#modelSize").textContent=m?.size||"Сведения уточняются";const req=$("#requirements");req.replaceChildren();for(const id of mode==="local"?["qwen17","qwen8"]:["cloud"]){const x=models.find(v=>v.id===id);if(!x)continue;const row=el("div","requirement");row.append(el("strong",null,id==="qwen17"?"Qwen3 1.7B":id==="qwen8"?"Qwen3 8B":"Облачный API"),el("span",null,"ОЗУ: "+(x.ram?.min||"—")));req.append(row);const good=el("div","requirement");good.append(el("span",null,"Рекомендуется"),el("span",null,x.ram?.comfortable||"—"));req.append(good)}}
 for(const b of document.querySelectorAll("[data-mode]"))b.onclick=()=>showMode(b.dataset.mode);
 function renderModels(d){models=arr(d.items);showMode("local")}
 function activateDownload(a,os,url){if(!local(url))return;a.removeAttribute("href");a.setAttribute("role","button");a.setAttribute("tabindex","0");a.setAttribute("aria-haspopup","dialog");a.dataset.astraDownload=url;a.dataset.os=os}
-function officialRc1(url){try{const u=new URL(url);return u.protocol==="https:"&&u.hostname==="github.com"&&u.pathname==="/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc1/AstraOS-1.1.1-rc1-Windows-x64.exe"&&u.search===""&&u.hash===""}catch{return false}}
-function appendCandidate(card,d){const rc=arr(d.releases).find(v=>v.id==="windows-rc1-111"&&!v.current&&v.status==="experimental");if(!rc||!officialRc1(rc.download?.url))return;const detail=el("details","fold test-release"),summary=el("summary",null,"Новая Windows RC1 · тест");summary.append(el("span",null,"+"));detail.append(summary,el("p",null,"355,9 МБ · без подписи. Только некоммерческое тестирование; полный голос и стабильность ещё проверяются."));const a=el("a","btn secondary","Скачать Windows RC1");a.dataset.astraDownload=rc.download.url;a.dataset.os="win";a.dataset.directOnly="true";a.dataset.experimental="true";a.setAttribute("role","button");a.setAttribute("tabindex","0");a.setAttribute("aria-haspopup","dialog");detail.append(a,el("code",null,rc.download.sha256));const l=el("a",null,"Отчёт, ограничения и лицензия ↗");l.href="https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.1-windows-rc1";detail.append(l);card.append(detail)}
+function appendCandidate(card,d){
+ const release=arr(d.releases).find(x=>x.id==="windows-rc2-111"&&x.current===false&&x.status==="experimental");
+ const dl=release?.download;
+ if(dl?.url!=="https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc2/AstraOS-1.1.1-rc2-Windows-x64.exe"||
+    !Number.isSafeInteger(dl.size_bytes)||dl.size_bytes<=0||!/^[a-f0-9]{64}$/i.test(dl.sha256))return;
+ const build="1.1.1 RC2",heading=el("div","win-rc-heading");
+ const panel=el("section","win-rc");
+ panel.id="windows-rc2";
+ panel.setAttribute("aria-label","Тестовая версия Windows");
+ heading.append(el("strong",null,build),el("span",null,"Тестовая версия"));
+ const action=el("a","btn win-rc-button");
+ action.append(svg("win"),document.createTextNode("Скачать Windows RC2"),el("span","download-arrow","↓"));
+ action.dataset.astraDownload=dl.url;
+ action.dataset.os="win";action.dataset.directOnly="true";action.dataset.experimental="true";
+ action.setAttribute("role","button");action.setAttribute("tabindex","0");action.setAttribute("aria-haspopup","dialog");
+ const size=(dl.size_bytes/1000000).toLocaleString("ru-RU",{maximumFractionDigits:1})+" МБ";
+ const info=el("p",null,size+" · EXE без подписи. Только для некоммерческого тестирования.");
+ const row=el("div","release-proof-row"),proof=el("details","fold"),summary=el("summary",null,"SHA-256");
+ summary.append(el("span",null,"+"));
+ proof.append(summary,el("code",null,dl.sha256));
+ const report=el("a",null,"О выпуске ↗");
+ report.href="https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.1-windows-rc2";
+ row.append(proof,report);
+ panel.append(heading,action,info,row);
+ card.append(panel);
+ const intro=el("a","hero-win-preview","Попробовать Windows 1.1.1 RC2 ↓");
+ intro.href="#windows-rc2";$("#heroWin").parentElement.after(intro);
+}
 function renderReleases(d){const grid=$("#releaseGrid");const active=arr(d.releases).filter(r=>r.current&&["published","beta"].includes(r.status)&&local(r.download?.url));grid.replaceChildren();for(const os of ["win","linux"]){const x=active.find(r=>String(r.platform).toLowerCase().includes(os==="win"?"win":"linux"));if(!x)continue;const dl=x.download,card=el("article","download-card "+os),head=el("div","platform-head"),logo=el("span","os-logo "+os);const art=el("img");art.src="art/"+(os==="win"?"windows-reference":"ubuntu-reference")+".webp";art.alt="";art.width=160;art.height=120;art.loading="lazy";logo.append(art);const info=el("div","platform-info");info.append(el("h3",null,os==="win"?"Windows x64":"Ubuntu 24.04"),el("small",null,(os==="win"?"EXE":"DEB")+" · "+(dl.size_bytes/1000000).toFixed(1)+" МБ"));const ver=el("span","status-badge "+(x.status==="beta"?"beta":""),x.version.replace("β","Beta"));info.append(ver,el("p","warning",os==="win"?"Установщик без цифровой подписи":"Экспериментальная сборка"));head.append(logo,info);const a=el("a","btn primary");a.append(svg(os==="win"?"win":"ubuntu"),document.createTextNode(os==="win"?"Скачать для Windows":"Скачать для Linux"),el("span","download-arrow","↓"));activateDownload(a,os,dl.url);card.append(head,a);const proof=el("details","fold");const title=el("summary",null,"SHA-256");title.append(el("span",null,"+"));proof.append(title,el("code",null,dl.sha256));if(local(dl.sha256_url)){const l=el("a",null,"Скачать контрольную сумму ↗");l.href=dl.sha256_url;proof.append(l)}const proofRow=el("div","release-proof-row");proofRow.append(proof);try{const u=new URL(dl.github_url);const parts=u.pathname.split("/");if(u.hostname==="github.com"&&parts[1]==="Nikolay123d"&&parts[2]==="astra-os"&&parts[3]==="releases"&&parts[4]==="download"&&parts[5]){const gh=el("a",null,"GitHub ↗");gh.href="https://github.com/Nikolay123d/astra-os/releases/tag/"+encodeURIComponent(parts[5]);proofRow.append(gh)}}catch{}card.append(proofRow);if(os==="win")appendCandidate(card,d);grid.append(card);activateDownload(os==="win"?$("#heroWin"):$("#heroLinux"),os,dl.url)}
 if(!grid.children.length)showError()}
 function showError(){const grid=$("#releaseGrid");grid.replaceChildren(el("p","download-error","Сведения о сборках временно недоступны."));const a=el("a","next-link","Официальные релизы GitHub ↗");a.href="https://github.com/Nikolay123d/astra-os/releases";grid.append(a)}

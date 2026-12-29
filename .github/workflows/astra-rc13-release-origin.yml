@@ -1,0 +1,88 @@
+name: Publish exact accepted Astra RC13 prerelease assets
+on:
+  push:
+    branches: [astra-rc13-release-origin]
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc13-native-evidence
+          run-id: 52515021173
+          github-token: ${{ github.token }}
+          path: /tmp/rc13
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc13-targeted-qwen17-evidence
+          run-id: 52519448340
+          github-token: ${{ github.token }}
+          path: /tmp/qwen17
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc13-targeted-qwen8-evidence
+          run-id: 52519448340
+          github-token: ${{ github.token }}
+          path: /tmp/qwen8
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc13-dialogue-evidence
+          run-id: 52515021173
+          github-token: ${{ github.token }}
+          path: /tmp/full-dialogue
+      - name: Verify published package and scoped test evidence
+        run: |
+          set -euo pipefail
+          cd /tmp/rc13
+          sha256sum -c *.sha256
+          echo '170cf0fa8a5cc3b4fd8409978f3802c9a56d48b3ea9cdbef6e1c08478574d9d9  astra-os_1.1.0~rc13_amd64.deb' | sha256sum -c
+          echo '4891267d128bc04868093412b889f57d0faa60cea4977b352a479dcbbc2c36d9  AstraOS-Dot-Linux-1.1.0-rc13.zip' | sha256sum -c
+          test "$(dpkg-deb -f astra-os_1.1.0~rc13_amd64.deb Version)" = '1.1.0~rc13'
+          python3 - <<'PY'
+          import json,hashlib,zipfile
+          from pathlib import Path
+          ev=Path('/tmp/rc13'); j=lambda n:json.loads((ev/n).read_text())
+          b=j('browser-qa.json');assert b['passed'] and len(b['commands'])==48 and sum(c['ok'] for c in b['commands'])==42
+          h=j('handoff-qa.json');assert h['passed'] and h['count']==31
+          r=j('research-qa.json');assert r['passed'] and len(r['fixture_results'])==12 and r['public_smoke']['status']=='PASS'
+          assert {e['kind'] for e in r['api_public_smoke']}=={'ecb','voyager'} and all(e['status']=='PASS' and e['independent_match'] for e in r['api_public_smoke'])
+          i=j('public-inventory.json');assert len(i['checks'])==5 and i['launched']==0
+          v=j('voice-rc13.json');assert (v['passed'],v['total'],v['wake_passed'])==(42,42,3)
+          o=j('rc8-onboarding.json');assert o['complete'] and o['live_weather']=='PASS'
+          for name in ('qwen17','qwen8'):
+           d=Path('/tmp')/name
+           assert (d/'deb.sha256').read_text().split()[0]=='170cf0fa8a5cc3b4fd8409978f3802c9a56d48b3ea9cdbef6e1c08478574d9d9'
+           summary=json.loads((d/'dialogue-summary.json').read_text()); assert len(summary['phases'])==2 and all(x['exit_code']==0 for x in summary['phases'])
+           rr=json.loads((d/'dialogue-all-conversations.json').read_text());assert len(rr)==7 and all(x['objective_status']=='PASS' for x in rr)
+           status=next(x for x in rr if x['case']=='honest_tool_claim');assert status['llm_calls']==0 and 'не открывала' in status['answer']
+           print(name,summary['results'])
+          with zipfile.ZipFile(ev/'AstraOS-Dot-Linux-1.1.0-rc13.zip') as z:
+           assert z.testzip() is None
+           m=json.loads(z.read('Astra-Dot/inputs.json')); assert len(m)==144 and all(hashlib.sha256(z.read('Astra-Dot/'+k)).hexdigest()==v for k,v in m.items())
+           assert not any('external_browser' in x or 'desktop_apps.py' in x for x in m)
+          PY
+      - name: Stage assets and publish Linux RC13 without touching website main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd /tmp/rc13
+          cp astra-os_1.1.0~rc13_amd64.deb astra-os_1.1.0.rc13_amd64.deb
+          sha256sum astra-os_1.1.0.rc13_amd64.deb > astra-os_1.1.0.rc13_amd64.deb.sha256
+          cp /tmp/qwen17/dialogue-summary.json dialogue-targeted-qwen17.json
+          cp /tmp/qwen8/dialogue-summary.json dialogue-targeted-qwen8.json
+          cp /tmp/full-dialogue/dialogue-summary.json dialogue-full-summary.json
+          test -f dialogue-full-summary.json
+          gh release create v1.1.0-linux-rc13 --repo "$GITHUB_REPOSITORY" --target "${{ github.sha }}" --prerelease --title 'Astra OS 1.1.0 RC13 · public sources and local catalogue' --notes 'Scoped Linux prerelease built from accepted RC8. Native WebKit 48/48 expected (42 actions, 6 safe refusals), 31 safe handoff checks, 42/42 synthetic voice cases, verified weather. Live public sources: Python.org, dated ECB reference exchange rate, MediaWiki/NASA with independent comparison. Display-only local menu inventory opt-in, 5/5 native checks, zero launches. Targeted installed dialogue 7/7 objective checks per model; exact no-action statement is deterministic, corrected memory survives restart. Full 8B audit incomplete (timed out after 7/17); small model can still produce contradictory identity wording and factual errors; not a universal model accuracy guarantee. External browser/desktop control, physical microphone, actual accounts, Wayland, DRM, Windows and Groq not certified or included as new verified functions. © 2026 Nikolaj Yurchik.' astra-os_1.1.0.rc13_amd64.deb astra-os_1.1.0.rc13_amd64.deb.sha256 AstraOS-Dot-Linux-1.1.0-rc13.zip AstraOS-Dot-Linux-1.1.0-rc13.zip.sha256 browser-qa.json handoff-qa.json research-qa.json public-inventory.json rc8-workspace.json rc7-layout.json rc8-onboarding.json voice-rc13.json dialogue-targeted-qwen17.json dialogue-targeted-qwen8.json dialogue-full-summary.json public-inventory-consent.png public-inventory-games.png public-api-ecb.png public-api-voyager.png rc8-chat.png rc8-models.png rc8-persona.png rc8-memory.png rc8-browser.png
+          mkdir -p /tmp/release-check
+          gh release download v1.1.0-linux-rc13 --repo "$GITHUB_REPOSITORY" --dir /tmp/release-check
+          cd /tmp/release-check
+          sha256sum -c *.sha256

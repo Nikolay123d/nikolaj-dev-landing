@@ -1487,6 +1487,355 @@
           "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.1-windows-rc1"
         }
       ]
+    },
+    {
+      "id": "linux-rc14-commands",
+      "platform": "Linux",
+      "version": "1.1.0 RC14",
+      "model": "Astra Core + eSpeak",
+      "models": [
+        "Astra Core",
+        "eSpeak"
+      ],
+      "category": "interface",
+      "title": "Режим команд без модели · RC14",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 14,
+        "total": 14,
+        "unit_passed": 7,
+        "unit_total": 7,
+        "llm_calls": 0
+      },
+      "method": "Установленный GTK/WebKit: явный вход без модели, арифметика, честный отказ неизвестной фразы, отмена и разрешение одного составного поиска на loopback HTTPS, отказ дополнительного действия, согласие/отзыв микрофона, реальные WAV темпа/высоты.",
+      "limitations": [
+        "Не физический микрофон: проверка согласия на синтетическом состоянии слушателя. Поисковый запрос не отправлялся в Google во время этого стенда. Не проверено качество звучания живым слушателем.",
+        "Не реализован Windows W32 второй проход распознавания."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-commands-rc14.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52529035967"
+        },
+        {
+          "label": "7/7 unit",
+          "url": "qa-commands-rc14-unit.log"
+        },
+        {
+          "label": "WAV исходный",
+          "url": "rc14-voice-default.wav"
+        },
+        {
+          "label": "WAV с настройками",
+          "url": "rc14-voice-adjusted.wav"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc14-web",
+      "platform": "Linux",
+      "version": "1.1.0 RC14",
+      "model": "Qwen3 1.7B Q8 + Qwen3 8B Q4",
+      "models": [
+        "Qwen3 1.7B Q8",
+        "Qwen3 8B Q4"
+      ],
+      "category": "browser",
+      "title": "Встроенный браузер · RC14",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 48,
+        "total": 48,
+        "actions": 42,
+        "safe_refusals": 6,
+        "median_ms": 82.5,
+        "median_core_ms": 5.0,
+        "llm_calls": 0
+      },
+      "method": "Ожидаемые исходы реального установленного DEB; полный путь текстовой команды wall_ms и отдельное ядро ms. Успех включает предписанные безопасные отказы. Загрузка страницы и видео может занимать дольше.",
+      "limitations": [
+        "Ubuntu 24.04 x86-64, контролируемый HTTPS-стенд GTK/WebKit X11.",
+        "Не подтверждает внешние Chrome/Opera/Firefox, сторонние аккаунты, DRM, Wayland и физический микрофон."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-browser-rc14.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52529035967"
+        }
+      ],
+      "comparison_group": "webkit-text",
+      "model_details": [
+        {
+          "model": "Qwen3-1.7B-Q8_0.gguf",
+          "startup_ms": 4140,
+          "rss_mib": 2273.8,
+          "available_ram_mib": 14033,
+          "llm_ms": 934,
+          "commands": 24,
+          "median_action_ms": 5.0,
+          "llm_calls_for_browser": 0
+        },
+        {
+          "model": "Qwen3-8B-Q4_K_M.gguf",
+          "startup_ms": 6572,
+          "rss_mib": 8619.9,
+          "available_ram_mib": 10656,
+          "llm_ms": 2552,
+          "commands": 24,
+          "median_action_ms": 5.5,
+          "llm_calls_for_browser": 0
+        }
+      ]
+    },
+    {
+      "id": "linux-rc14-voice",
+      "platform": "Linux",
+      "version": "1.1.0 RC14",
+      "model": "Vosk + RHVoice",
+      "models": [
+        "Vosk",
+        "RHVoice"
+      ],
+      "category": "voice",
+      "title": "Синтетический голос · RC14",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 42,
+        "total": 42,
+        "positive_passed": 33,
+        "positive_total": 33,
+        "negative_passed": 9,
+        "negative_total": 9,
+        "wake_passed": 3,
+        "wake_total": 3,
+        "median_ms": 3821
+      },
+      "method": "Реальный Vosk через виртуальный PulseAudio-микрофон, три синтетических русских голоса, одинаковые 42 фразы A/B; медиана включает воспроизведение.",
+      "limitations": [
+        "Не физический микрофон, не живые люди, шум или акценты. Не доказательство роста точности относительно RC13."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-voice-rc14.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52529035967"
+        }
+      ],
+      "comparison_group": "voice-ab"
+    },
+    {
+      "id": "linux-rc14-handoff",
+      "platform": "Linux",
+      "version": "1.1.0 RC14",
+      "model": "Qwen3 1.7B Q8",
+      "models": [
+        "Qwen3 1.7B Q8"
+      ],
+      "category": "security",
+      "title": "Ручной вход и передача управления · RC14",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 31,
+        "total": 31
+      },
+      "method": "31 нативная проверка WebKit/GTK на синтетическом HTTPS-стенде, включая блокировку прямого RPC микрофона с заявленным согласием при ручном входе.",
+      "limitations": [
+        "Не реальный человеческий вход или сторонний аккаунт."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-handoff-rc14.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52529035967"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc14-research",
+      "platform": "Linux",
+      "version": "1.1.0 RC14",
+      "model": "Qwen3 1.7B Q8 + Qwen3 8B Q4",
+      "models": [
+        "Qwen3 1.7B Q8",
+        "Qwen3 8B Q4"
+      ],
+      "category": "browser",
+      "title": "Публичный поиск и источники · RC14",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 12,
+        "total": 12
+      },
+      "method": "12 контрольных сценариев и отдельные реальные проверки публичных источников Python.org, ЕЦБ и MediaWiki/NASA с независимой сверкой.",
+      "limitations": [
+        "Курс ЕЦБ — справочная публикация, не биржевая котировка; произвольные сайты не проверены."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-research-rc14.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52529035967"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc14-inventory",
+      "platform": "Linux",
+      "version": "1.1.0 RC14",
+      "model": "Astra Core",
+      "models": [
+        "Astra Core"
+      ],
+      "category": "security",
+      "title": "Каталог приложений · RC14",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 5,
+        "total": 5
+      },
+      "method": "Реальный установленный GTK/Gio, opt-in, синтетические записи меню, фильтр, пересканирование, очистка; 0 запусков.",
+      "limitations": [
+        "Только просмотр. Управление программами не сертифицировано."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-inventory-rc14.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52529035967"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc14-targeted-17",
+      "platform": "Linux",
+      "version": "1.1.0 RC14",
+      "model": "Qwen3 1.7B Q8",
+      "models": [
+        "Qwen3 1.7B Q8"
+      ],
+      "category": "memory",
+      "title": "Целевой аудит диалога · RC14",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 7,
+        "total": 7,
+        "median_ms": 6471.5
+      },
+      "method": "7 узких сценариев на точном установленном пакете; ложное действие не подтверждено, память после реального перезапуска, два фактических ответа модели.",
+      "limitations": [
+        "Это не универсальная точность. 1.7B допускает противоречивую самоидентификацию; полный предыдущий аудит 8B неполный (7/17), не повторялся."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-dialogue-rc14-qwen17.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52529035967"
+        },
+        {
+          "label": "Фактические синтетические ответы",
+          "url": "qa-dialogue-rc14-qwen17-rows.json"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc14-targeted-8",
+      "platform": "Linux",
+      "version": "1.1.0 RC14",
+      "model": "Qwen3 8B Q4",
+      "models": [
+        "Qwen3 8B Q4"
+      ],
+      "category": "memory",
+      "title": "Целевой аудит диалога · RC14",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 7,
+        "total": 7,
+        "median_ms": 20997.5
+      },
+      "method": "7 узких сценариев на точном установленном пакете; ложное действие не подтверждено, память после реального перезапуска, два фактических ответа модели.",
+      "limitations": [
+        "Это не универсальная точность. 1.7B допускает противоречивую самоидентификацию; полный предыдущий аудит 8B неполный (7/17), не повторялся."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-dialogue-rc14-qwen8.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52529035967"
+        },
+        {
+          "label": "Фактические синтетические ответы",
+          "url": "qa-dialogue-rc14-qwen8-rows.json"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc14-parser",
+      "platform": "Linux",
+      "version": "1.1.0 RC14",
+      "model": "Astra Core",
+      "models": [
+        "Astra Core"
+      ],
+      "category": "parser",
+      "title": "Распознавание текстового намерения · RC14",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 39,
+        "total": 39,
+        "median_ms": 0.054823,
+        "max_ms": 0.787298
+      },
+      "method": "Изолированный детерминированный парсер прежних 39 фраз; добавленный составной запрос отдельно проверен в новых 14 нативных и 7 модульных сценариях.",
+      "limitations": [
+        "Не проверяет исполнение команды."
+      ],
+      "evidence": [
+        {
+          "label": "Исходный JSON",
+          "url": "qa-browser-parser-rc14.json"
+        },
+        {
+          "label": "CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52529035967"
+        }
+      ],
+      "comparison_group": "parser"
     }
   ]
 }

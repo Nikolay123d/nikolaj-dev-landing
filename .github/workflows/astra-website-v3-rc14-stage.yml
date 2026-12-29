@@ -1,0 +1,54 @@
+name: Stage exact RC14 website release and evidence
+on:
+  push:
+    branches: [astra-website-v3-rc14-stage]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            astra-os
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc14-exact-build
+          run-id: 52529035967
+          github-token: ${{ github.token }}
+          path: /tmp/rc14-build
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc14-native-evidence
+          run-id: 52529035967
+          github-token: ${{ github.token }}
+          path: /tmp/rc14-native
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc14-targeted-qwen17-evidence
+          run-id: 52529035967
+          github-token: ${{ github.token }}
+          path: /tmp/rc14-qwen17
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc14-targeted-qwen8-evidence
+          run-id: 52529035967
+          github-token: ${{ github.token }}
+          path: /tmp/rc14-qwen8
+      - name: Validate exact RC14 bundles and add scoped screenshot derivatives
+        run: |
+          set -euo pipefail
+          python3 astra-os/qa/stage_rc14.py astra-os /tmp/rc14-build /tmp/rc14-native /tmp/rc14-qwen17 /tmp/rc14-qwen8
+          sudo apt-get -y install python3-pil
+          /usr/bin/python3 astra-os/qa/stage_rc14_gallery.py
+          python3 astra-os/qa/check_site_links.py
+          git config user.name "Astra release bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f astra-os/qa-commands-rc14-unit.log
+          git add astra-os/downloads/*rc14* astra-os/qa-*rc14* astra-os/rc14-* astra-os/previews/rc14-* astra-os/data/
+          git diff --cached --stat
+          git commit -m "Stage exact accepted Linux RC14 release, evidence and original screenshots"
+          git push origin HEAD:astra-website-v3-rc14-stage

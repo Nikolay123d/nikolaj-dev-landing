@@ -1,0 +1,412 @@
+{
+  "passed": true,
+  "models": [
+    {
+      "model": "Qwen3-1.7B-Q8_0.gguf",
+      "startup_ms": 4140,
+      "rss_mib": 2273.8,
+      "available_ram_mib": 14033,
+      "llm_ms": 934,
+      "commands": 24,
+      "median_action_ms": 5.0,
+      "llm_calls_for_browser": 0
+    },
+    {
+      "model": "Qwen3-8B-Q4_K_M.gguf",
+      "startup_ms": 6572,
+      "rss_mib": 8619.9,
+      "available_ram_mib": 10656,
+      "llm_ms": 2552,
+      "commands": 24,
+      "median_action_ms": 5.5,
+      "llm_calls_for_browser": 0
+    }
+  ],
+  "commands": [
+    {
+      "model": "Qwen3-1.7B-Q8_0.gguf",
+      "command": "Открой браузер",
+      "wall_ms": 648,
+      "ms": 610,
+      "ok": true,
+      "message": "Страница загружена."
+    },
+    {
+      "model": "Qwen3-1.7B-Q8_0.gguf",
+      "command": "Открой новую вкладку и пропиши фильм ужасов",
+      "wall_ms": 487,
+      "ms": 442,
+      "ok": true,
+      "message": "Страница загружена."
+    },
+    {
+      "model": "Qwen3-1.7B-Q8_0.gguf",
+      "command": "Переключись на первую вкладку",
+      "wall_ms": 42,
+      "ms": 0,
+      "ok": true,
+      "message": "Активна вкладка 1."
+    },
+    {
+      "model": "Qwen3-1.7B-Q8_0.gguf",
+      "command": "Переключись на вторую вкладку",
+      "wall_ms": 41,
+      "ms": 0,
+      "ok": true,
+      "message": "Активна вкладка 2."
+    },
+    {
+      "model": "Qwen3-1.7B-Q8_0.gguf",
+      "command": "Найди строку поиска",
+      "wall_ms": 41,
+      "ms": 7,
+      "ok": true,
+      "message": "Нашла строку поиска."
+    },
+    {
+      "model": "Qwen3-1.7B-Q8_0.gguf",
+      "command": "Введи в строку поиска фильм ужасов",
+      "wall_ms": 41,
+      "ms": 5,
+      "ok": true,
+      "message": "Текст введён в строку поиска."
+    },
+    {
+      "model": "Qwen3-1.7B-Q8_0.gguf",
+      "command": "Найди кнопку Watch",
+      "wall_ms": 87,
+      "ms": 7,
+      "ok": true,
+      "message": "Нашла: Watch."
+    },
+    {
+      "model": "Qwen3-1.7B-Q8_0.gguf",
+      "command": "Нажми синюю кнопку",
+      "wall_ms": 128,
+      "ms": 86,
+      "ok": true,
+      "message": "Нажатие передано: Watch. Результат страницы ещё проверяется отдельно."
+    },
+    {
+      "model": "Qwen3-1.7B-Q8_0.gguf",
+      "command": "Нажми кнопку Other",
+      "wall_ms": 126,
+      "ms": 102,
+      "ok": true,
+      "message": "Нажатие передано: Other. Результат страницы ещё проверяется отдельно."
+    },
+    {
+      "model": "Qwen3-1.7B-Q8_0.gguf",
+      "command": "Нажми кнопку Cancel test",
+      "wall_ms": 85,
+      "ms": 11,
+      "ok": false,
+      "message": "Нажатие отменено. Ничего не отправлено."
+    },
+    {
+      "model": "Qwen3-1.7B-Q8_0.gguf",
+      "command": "Нажми зеленую кнопку",
+      "wall_ms": 43,
+      "ms": 5,
+      "ok": false,
+      "message": "Есть несколько совпадений (2). Назови кнопку точнее."
+    },
+    {
+      "model": "Qwen3-1.7B-Q8_0.gguf",
+      "command": "Нажми кнопку Delete",
+      "wall_ms": 41,
+      "ms": 5,
+      "ok": false,
+      "message": "Это действие требует ручного подтверждения в браузере."
+    },
+    {
+      "model": "Qwen3-1.7B-Q8_0.gguf",
+      "command": "Покажи кнопки",
+      "wall_ms": 83,
+      "ms": 5,
+      "ok": true,
+      "message": "Watch · Cancel test · Other · Delete · One · Two"
+    },
+    {
+      "model": "Qwen3-1.7B-Q8_0.gguf",
+      "command": "Включи видео",
+      "wall_ms": 410,
+      "ms": 369,
+      "ok": true,
+      "message": "Видео воспроизводится."
+    },
+    {
+      "model": "Qwen3-1.7B-Q8_0.gguf",
+      "command": "Сделай громкость 70%",
+      "wall_ms": 40,
+      "ms": 5,
+      "ok": true,
+      "message": "Громкость видео 70%."
+    },
+    {
+      "model": "Qwen3-1.7B-Q8_0.gguf",
+      "command": "Увеличь громкость на 20 процентов",
+      "wall_ms": 82,
+      "ms": 5,
+      "ok": true,
+      "message": "Громкость видео 90%."
+    },
+    {
+      "model": "Qwen3-1.7B-Q8_0.gguf",
+      "command": "Убавь громкость",
+      "wall_ms": 82,
+      "ms": 5,
+      "ok": true,
+      "message": "Громкость видео 80%."
+    },
+    {
+      "model": "Qwen3-1.7B-Q8_0.gguf",
+      "command": "Выключи звук",
+      "wall_ms": 43,
+      "ms": 7,
+      "ok": true,
+      "message": "Звук выключен."
+    },
+    {
+      "model": "Qwen3-1.7B-Q8_0.gguf",
+      "command": "Включи звук",
+      "wall_ms": 81,
+      "ms": 5,
+      "ok": true,
+      "message": "Звук включен."
+    },
+    {
+      "model": "Qwen3-1.7B-Q8_0.gguf",
+      "command": "Поставь на паузу видео",
+      "wall_ms": 42,
+      "ms": 5,
+      "ok": true,
+      "message": "Видео на паузе."
+    },
+    {
+      "model": "Qwen3-1.7B-Q8_0.gguf",
+      "command": "Сделай видео на весь экран",
+      "wall_ms": 411,
+      "ms": 358,
+      "ok": true,
+      "message": "Видео на весь экран. Esc — выход."
+    },
+    {
+      "model": "Qwen3-1.7B-Q8_0.gguf",
+      "command": "Выйди из полноэкранного режима",
+      "wall_ms": 374,
+      "ms": 357,
+      "ok": true,
+      "message": "Обычное окно восстановлено."
+    },
+    {
+      "model": "Qwen3-1.7B-Q8_0.gguf",
+      "command": "Закрой текущую вкладку",
+      "wall_ms": 83,
+      "ms": 1,
+      "ok": true,
+      "message": "Вкладка закрыта."
+    },
+    {
+      "model": "Qwen3-1.7B-Q8_0.gguf",
+      "command": "Закрой текущую вкладку",
+      "wall_ms": 42,
+      "ms": 0,
+      "ok": true,
+      "message": "Вкладка закрыта."
+    },
+    {
+      "model": "Qwen3-8B-Q4_K_M.gguf",
+      "command": "Открой браузер",
+      "wall_ms": 437,
+      "ms": 410,
+      "ok": true,
+      "message": "Страница загружена."
+    },
+    {
+      "model": "Qwen3-8B-Q4_K_M.gguf",
+      "command": "Открой новую вкладку и пропиши фильм ужасов",
+      "wall_ms": 371,
+      "ms": 304,
+      "ok": true,
+      "message": "Страница загружена."
+    },
+    {
+      "model": "Qwen3-8B-Q4_K_M.gguf",
+      "command": "Переключись на первую вкладку",
+      "wall_ms": 47,
+      "ms": 0,
+      "ok": true,
+      "message": "Активна вкладка 1."
+    },
+    {
+      "model": "Qwen3-8B-Q4_K_M.gguf",
+      "command": "Переключись на вторую вкладку",
+      "wall_ms": 42,
+      "ms": 0,
+      "ok": true,
+      "message": "Активна вкладка 2."
+    },
+    {
+      "model": "Qwen3-8B-Q4_K_M.gguf",
+      "command": "Найди строку поиска",
+      "wall_ms": 43,
+      "ms": 9,
+      "ok": true,
+      "message": "Нашла строку поиска."
+    },
+    {
+      "model": "Qwen3-8B-Q4_K_M.gguf",
+      "command": "Введи в строку поиска фильм ужасов",
+      "wall_ms": 41,
+      "ms": 5,
+      "ok": true,
+      "message": "Текст введён в строку поиска."
+    },
+    {
+      "model": "Qwen3-8B-Q4_K_M.gguf",
+      "command": "Найди кнопку Watch",
+      "wall_ms": 83,
+      "ms": 7,
+      "ok": true,
+      "message": "Нашла: Watch."
+    },
+    {
+      "model": "Qwen3-8B-Q4_K_M.gguf",
+      "command": "Нажми синюю кнопку",
+      "wall_ms": 127,
+      "ms": 93,
+      "ok": true,
+      "message": "Нажатие передано: Watch. Результат страницы ещё проверяется отдельно."
+    },
+    {
+      "model": "Qwen3-8B-Q4_K_M.gguf",
+      "command": "Нажми кнопку Other",
+      "wall_ms": 129,
+      "ms": 107,
+      "ok": true,
+      "message": "Нажатие передано: Other. Результат страницы ещё проверяется отдельно."
+    },
+    {
+      "model": "Qwen3-8B-Q4_K_M.gguf",
+      "command": "Нажми кнопку Cancel test",
+      "wall_ms": 85,
+      "ms": 72,
+      "ok": false,
+      "message": "Нажатие отменено. Ничего не отправлено."
+    },
+    {
+      "model": "Qwen3-8B-Q4_K_M.gguf",
+      "command": "Нажми зеленую кнопку",
+      "wall_ms": 42,
+      "ms": 5,
+      "ok": false,
+      "message": "Есть несколько совпадений (2). Назови кнопку точнее."
+    },
+    {
+      "model": "Qwen3-8B-Q4_K_M.gguf",
+      "command": "Нажми кнопку Delete",
+      "wall_ms": 43,
+      "ms": 5,
+      "ok": false,
+      "message": "Это действие требует ручного подтверждения в браузере."
+    },
+    {
+      "model": "Qwen3-8B-Q4_K_M.gguf",
+      "command": "Покажи кнопки",
+      "wall_ms": 80,
+      "ms": 5,
+      "ok": true,
+      "message": "Watch · Cancel test · Other · Delete · One · Two"
+    },
+    {
+      "model": "Qwen3-8B-Q4_K_M.gguf",
+      "command": "Включи видео",
+      "wall_ms": 374,
+      "ms": 367,
+      "ok": true,
+      "message": "Видео воспроизводится."
+    },
+    {
+      "model": "Qwen3-8B-Q4_K_M.gguf",
+      "command": "Сделай громкость 70%",
+      "wall_ms": 82,
+      "ms": 5,
+      "ok": true,
+      "message": "Громкость видео 70%."
+    },
+    {
+      "model": "Qwen3-8B-Q4_K_M.gguf",
+      "command": "Увеличь громкость на 20 процентов",
+      "wall_ms": 84,
+      "ms": 5,
+      "ok": true,
+      "message": "Громкость видео 90%."
+    },
+    {
+      "model": "Qwen3-8B-Q4_K_M.gguf",
+      "command": "Убавь громкость",
+      "wall_ms": 41,
+      "ms": 6,
+      "ok": true,
+      "message": "Громкость видео 80%."
+    },
+    {
+      "model": "Qwen3-8B-Q4_K_M.gguf",
+      "command": "Выключи звук",
+      "wall_ms": 86,
+      "ms": 5,
+      "ok": true,
+      "message": "Звук выключен."
+    },
+    {
+      "model": "Qwen3-8B-Q4_K_M.gguf",
+      "command": "Включи звук",
+      "wall_ms": 83,
+      "ms": 5,
+      "ok": true,
+      "message": "Звук включен."
+    },
+    {
+      "model": "Qwen3-8B-Q4_K_M.gguf",
+      "command": "Поставь на паузу видео",
+      "wall_ms": 41,
+      "ms": 9,
+      "ok": true,
+      "message": "Видео на паузе."
+    },
+    {
+      "model": "Qwen3-8B-Q4_K_M.gguf",
+      "command": "Сделай видео на весь экран",
+      "wall_ms": 415,
+      "ms": 357,
+      "ok": true,
+      "message": "Видео на весь экран. Esc — выход."
+    },
+    {
+      "model": "Qwen3-8B-Q4_K_M.gguf",
+      "command": "Выйди из полноэкранного режима",
+      "wall_ms": 371,
+      "ms": 356,
+      "ok": true,
+      "message": "Обычное окно восстановлено."
+    },
+    {
+      "model": "Qwen3-8B-Q4_K_M.gguf",
+      "command": "Закрой текущую вкладку",
+      "wall_ms": 88,
+      "ms": 4,
+      "ok": true,
+      "message": "Вкладка закрыта."
+    },
+    {
+      "model": "Qwen3-8B-Q4_K_M.gguf",
+      "command": "Закрой текущую вкладку",
+      "wall_ms": 40,
+      "ms": 0,
+      "ok": true,
+      "message": "Вкладка закрыта."
+    }
+  ],
+  "platform": "x86_64"
+}

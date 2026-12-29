@@ -1,11 +1,19 @@
 "use strict";
 (()=>{
- const PAGE=6;
+ const PAGE=3;
  const types={all:"Все материалы",screenshot:"Снимки приложения",archive:"Архив",concept:"Концепты и графика",video:"Видео"};
  const platforms={all:"Все платформы",linux:"Linux",win:"Windows",design:"Дизайн сайта",unknown:"Не определена / архив"};
  function typeOf(row){return row.category==="video"?"video":row.category==="concept"?"concept":row.category==="archive"||["archive","legacy"].includes(row.status)?"archive":"screenshot"}
  function platformOf(row){const s=String(row.platform||"");return /Ubuntu|Linux/i.test(s)?"linux":/Windows/i.test(s)?"win":/Дизайн/i.test(s)?"design":"unknown"}
- function matches(row,platform,category){return (platform==="all"||platformOf(row)===platform)&&(category==="all"||typeOf(row)===category)}
+ function subjectOf(row){
+   const t=String(row.title||"").toLocaleLowerCase("ru-RU");
+   if(/браузер|webkit|browser|источник|вкладк/.test(t))return "browser";
+   if(/модел|model|qwen/.test(t))return "models";
+   if(/памят|memory/.test(t))return "memory";
+   if(/чат|chat|диалог|разговор/.test(t))return "chat";
+   return "other";
+ }
+ function matches(row,platform,category,subject="all"){return (platform==="all"||platformOf(row)===platform)&&(category==="all"||typeOf(row)===category)&&(subject==="all"||subjectOf(row)===subject)}
  // The manifest is trusted project content, but keep navigation bounded to the
  // Astra subtree or explicit HTTPS links. Same-origin relative URLs are resolved
  // against /astra-os/, not the gallery subdirectory.
@@ -25,11 +33,11 @@
    }
    return out;
  }
- if(typeof document==="undefined"){if(typeof module!=="undefined")module.exports={PAGE,types,platforms,typeOf,platformOf,matches,safeUrl,evidenceOf};return}
+ if(typeof document==="undefined"){if(typeof module!=="undefined")module.exports={PAGE,types,platforms,typeOf,platformOf,subjectOf,matches,safeUrl,evidenceOf};return}
  const $=id=>document.getElementById(id);
  const base=new URL("../",location.href).href;
  const el=(tag,text)=>{const a=document.createElement(tag);if(text!=null)a.textContent=text;return a};
- let data=[],rows=[],index=0,renderedPage=-1,mediaToken=0,touch=null,loadToken=0;
+ let data=[],rows=[],index=0,renderedPage=-1,mediaToken=0,touch=null,loadToken=0,subject="chat";
  const img=$("shot"),video=$("video"),media=$("media"),viewer=$("viewer");
  function resetMedia(){mediaToken++;video.pause();video.removeAttribute("src");video.load();video.hidden=true;img.hidden=true;img.removeAttribute("src");$("mediaError").hidden=true;}
  function showMedia(row){
@@ -58,7 +66,7 @@
   $("shotTitle").textContent=row.title||"Материал Astra OS";
   $("shotVersion").textContent=[row.platform,row.version].filter(Boolean).join(" · ");
   $("caption").textContent=row.caption||row.description||row.summary||"";
-  $("original").hidden=!orig;if(orig)$("original").href=orig;else $("original").removeAttribute("href");
+  $("original").hidden=!orig;$("fullscreen").disabled=!orig;if(orig)$("original").href=orig;else $("original").removeAttribute("href");
   showMedia(row);showProof(row);
   if(renderedPage!==page)renderPage(page);
   for(const control of [...$("thumbs").children,...$("dots").children])control.setAttribute("aria-pressed",String(Number(control.dataset.index)===index));
@@ -77,8 +85,16 @@
   const pages=Math.ceil(rows.length/PAGE);$("pageCount").textContent="Страница "+(page+1)+" из "+pages;
   $("pagePrev").disabled=page===0;$("pageNext").disabled=page+1>=pages;
  }
+ function syncFilters(){
+  const platform=$("platform").value,category=$("category").value;
+  const quick=platform==="all"&&category==="archive"?"archive":category==="all"&&["all","win","linux"].includes(platform)?platform:null;
+  for(const b of $("platformSegments").querySelectorAll("button"))b.setAttribute("aria-pressed",String(b.dataset.platform===quick));
+  for(const b of $("subjects").querySelectorAll("button"))b.setAttribute("aria-pressed",String(b.dataset.subject===subject));
+  $("allSubjects").setAttribute("aria-pressed",String(subject==="all"));
+ }
  function filter(){
-  rows=data.filter(row=>matches(row,$("platform").value,$("category").value));
+  syncFilters();
+  rows=data.filter(row=>matches(row,$("platform").value,$("category").value,subject));
   const counts=Object.entries(types).filter(([k])=>k!=="all").map(([k,label])=>label+": "+data.filter(r=>typeOf(r)===k).length).join(" · ");
   $("galleryTotal").textContent="Показано "+rows.length+" из "+data.length+" · "+counts;
   $("empty").hidden=!!rows.length;viewer.hidden=!rows.length;
@@ -92,10 +108,33 @@
     const r=await fetch(new URL("data/gallery.json",base),{credentials:"omit",cache:"no-cache"});if(!r.ok)throw Error();
     const d=await r.json();if(!Array.isArray(d.items))throw Error();if(token!==loadToken)return;
     data=d.items.filter(x=>x&&typeof x==="object");
-    makeOptions($("platform"),platforms);makeOptions($("category"),types);filter();
+    makeOptions($("platform"),platforms);makeOptions($("category"),types);
+    if(!data.some(row=>subjectOf(row)==="chat"))subject="all";
+    for(const b of [...$("platformSegments").querySelectorAll("button"),...$("subjects").querySelectorAll("button"),$("allSubjects")])b.disabled=false;filter();
    }catch{if(token!==loadToken)return;viewer.hidden=true;$("empty").hidden=true;$("error").hidden=false;$("galleryTotal").textContent="Каталог недоступен."}
  }
- $("platform").onchange=$("category").onchange=filter;$("retry").onclick=load;
+ $("platform").onchange=$("category").onchange=()=>{subject="all";filter()};$("retry").onclick=load;
+ for(const b of $("platformSegments").querySelectorAll("button"))b.onclick=()=>{
+  const v=b.dataset.platform;
+  $("platform").value=v==="archive"?"all":v;$("category").value=v==="archive"?"archive":"all";
+  filter();
+ };
+ for(const b of $("subjects").querySelectorAll("button"))b.onclick=()=>{
+   subject=subject===b.dataset.subject?"all":b.dataset.subject;
+   filter();
+ };
+ $("allSubjects").onclick=()=>{subject="all";$("platform").value="all";$("category").value="all";filter()};
+ $("fullscreen").onclick=()=>{
+  const row=rows[index],url=safeUrl(row?.original||row?.image||row?.src||row?.video||(typeof row?.source==="string"?row.source:""),base);
+  if(!url)return;
+  const modal=$("fullDialog"),original=$("fullOriginal"),full=$("fullImage");
+  if(typeOf(row)==="video"||typeof modal.showModal!=="function"){window.open(url,"_blank","noopener,noreferrer");return}
+  $("fullTitle").textContent=row.title||"Оригинал";$("fullError").hidden=true;original.href=url;
+  full.hidden=false;full.alt=String(row.title||"Оригинал");full.onerror=()=>{full.hidden=true;$("fullError").hidden=false};full.src=url;
+  modal.showModal();$("fullClose").focus();
+ };
+ $("fullClose").onclick=()=>$("fullDialog").close();
+ $("fullDialog").addEventListener("close",()=>{$("fullImage").removeAttribute("src");$("fullscreen").focus({preventScroll:true})});
  $("prev").onclick=()=>select(index-1);$("next").onclick=()=>select(index+1);
  $("pagePrev").onclick=()=>select(Math.max(0,(Math.floor(index/PAGE)-1)*PAGE));
  $("pageNext").onclick=()=>select(Math.min(rows.length-1,(Math.floor(index/PAGE)+1)*PAGE));

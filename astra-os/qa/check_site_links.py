@@ -72,7 +72,7 @@ assert rc2['extras'][0]['size_bytes']==8014316 and rc2['extras'][0]['sha256']=='
 print('PASS experimental Windows RC2 exact checked metadata, source and evidence')
 release_rows={x['id']:x for x in json.loads((root/'data/releases.json').read_text())['releases']}
 rc6=release_rows['windows-rc6-111'];rc5=release_rows['windows-rc5-111']
-assert rc6['featured'] and not rc6['current'] and rc6['status']=='experimental'
+assert not rc6['featured'] and not rc6['current'] and rc6['status']=='experimental'
 assert not rc5['featured'] and not rc5['current'] and rc5['status']=='experimental'
 assert rc6['download']['sha256']=='eb2f2727a03dd26076071552dac940a97df3f21db216d7da315559442df31bc6' and rc6['download']['size_bytes']==368793679
 assert rc6['source']['sha256']=='e40b122a316f98c0a7a2d0e6d04e0b58f372b531c95aba914e4e2abeea886545' and rc6['source']['size_bytes']==20966689
@@ -88,6 +88,20 @@ for x in json.loads((root/'data/gallery.json').read_text())['items']:
   seen.add(name)
 assert seen==set(rc6shots)
 print('PASS exact RC6 metadata and all four actual official screenshot SHA; RC5 rollback and RC19 retained')
+rc7=release_rows['windows-rc7-111']
+assert rc7['featured'] and not rc7['current'] and rc7['status']=='experimental'
+assert rc7['download']['sha256']=='850c0d038cfa7ed985f26164909d97ed962682d3792437748694c9807dc1b6e0' and rc7['download']['size_bytes']==368832694
+assert rc7['source']['sha256']=='99a749e8765384a9092438d6031cbe492bcb3c5ca84f67da50ebec1d53a80322' and rc7['source']['size_bytes']==21057344
+assert rc7['extras'][0]['sha256']=='78cc87ff6bc0c84f2bd9b4e26ed0eba85e7c1ef73b077363e6b8e98cbd9e24a2' and rc7['extras'][0]['size_bytes']==24704604
+rc7shots={'win111-rc7-home.png':'c29dd4a8abff7d0e22079d171b7d4215a7a6e22b36ee1e220bdb3fe0a06d75ce','win111-rc7-recognition.png':'10660b10af804867e86163a234d9493f6f2a7196ecf19433ef5cc12bde1d5c9e','win111-rc7-browser.png':'849b48526af6526f6d13a7fa807d4dda6daf6fd9a1b1b166b5f2da86596a959a','win111-rc7-planner.png':'23b3dc5b3f437b7974d6d4b80671a8ee697d9bd8f39f97e4759d5eeed90b9007'}
+seen=set()
+for x in json.loads((root/'data/gallery.json').read_text())['items']:
+ if x.get('id','').startswith('win111-rc7-'):
+  name=x['image'];assert name in rc7shots and x['sha256']==rc7shots[name]
+  assert hashlib.sha256((root/name).read_bytes()).hexdigest()==x['sha256'] and (root/name).stat().st_size==x['bytes']
+  seen.add(name)
+assert seen==set(rc7shots)
+print('PASS exact RC7 artifacts and four actual screenshot bytes, RC6/RC5 rollback and RC19 retained')
 print('Checked relative references:' ,len(refs),'distinct external refs preserved:',len(external))
 print('Errors',json.dumps(errors,ensure_ascii=False))
 assert not errors,errors[:30]

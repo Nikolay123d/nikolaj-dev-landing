@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-29",
+  "updated_at": "2026-12-30",
   "platforms": [
     "Linux",
     "Windows"
@@ -3454,6 +3454,438 @@
         {
           "label": "Исходные доказательства",
           "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc6/AstraOS-1.1.1-rc6-Windows-Evidence.zip"
+        }
+      ]
+    },
+    {
+      "id": "windows-rc7-web",
+      "platform": "Windows",
+      "version": "1.1.1 RC7",
+      "model": "Отчёт Codex · Windows 11",
+      "models": [
+        "Windows 11"
+      ],
+      "category": "browser",
+      "title": "WebView2 · локальные ожидаемые исходы",
+      "status": "reported",
+      "status_label": "ОТЧЁТ CODEX",
+      "metrics": {
+        "passed": 29,
+        "total": 29,
+        "actions": 27,
+        "safe_refusals": 2
+      },
+      "method": "27 VERIFIED, одно NEEDS_CLARIFICATION, один ожидаемый FAILED — элемент отсутствует.",
+      "limitations": [
+        "Отчёт издателя; независимая проверка файлов Dot, не Windows runtime.",
+        "Локальные страницы; не произвольные сайты/реальные аккаунты."
+      ],
+      "evidence": [
+        {
+          "label": "Отчёт издателя",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/TESTS.md"
+        },
+        {
+          "label": "Архив исходных доказательств",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/AstraOS-1.1.1-rc7-Windows-Evidence.zip"
+        }
+      ]
+    },
+    {
+      "id": "windows-rc7-chrome",
+      "platform": "Windows",
+      "version": "1.1.1 RC7",
+      "model": "Отчёт Codex · Windows 11",
+      "models": [
+        "Windows 11"
+      ],
+      "category": "browser",
+      "title": "Chrome headless · локальные исходы",
+      "status": "reported",
+      "status_label": "ОТЧЁТ CODEX",
+      "metrics": {
+        "passed": 29,
+        "total": 29,
+        "actions": 27,
+        "safe_refusals": 2
+      },
+      "method": "27 VERIFIED, одно уточнение неоднозначности, один ожидаемый FAILED, отсутствует элемент; без графического окна.",
+      "limitations": [
+        "Отчёт издателя; независимая проверка файлов Dot, не Windows runtime.",
+        "Локальные страницы; не произвольные сайты/реальные аккаунты."
+      ],
+      "evidence": [
+        {
+          "label": "Отчёт издателя",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/TESTS.md"
+        },
+        {
+          "label": "Архив исходных доказательств",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/AstraOS-1.1.1-rc7-Windows-Evidence.zip"
+        }
+      ]
+    },
+    {
+      "id": "windows-rc7-opera",
+      "platform": "Windows",
+      "version": "1.1.1 RC7",
+      "model": "Отчёт Codex · Windows 11",
+      "models": [
+        "Windows 11"
+      ],
+      "category": "browser",
+      "title": "Opera · реальное окно RC7",
+      "status": "not_tested",
+      "status_label": "NOT TESTED · ОТЧЁТ CODEX",
+      "metrics": {},
+      "method": "Маршрутизация проверялась; реальное окно не проверялось.",
+      "limitations": [
+        "Результаты RC6 не переносятся в RC7."
+      ],
+      "evidence": [
+        {
+          "label": "Отчёт издателя",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/TESTS.md"
+        },
+        {
+          "label": "Архив исходных доказательств",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/AstraOS-1.1.1-rc7-Windows-Evidence.zip"
+        }
+      ]
+    },
+    {
+      "id": "windows-rc7-voice",
+      "platform": "Windows",
+      "version": "1.1.1 RC7",
+      "model": "Отчёт Codex · Windows 11",
+      "models": [
+        "Windows 11"
+      ],
+      "category": "voice",
+      "title": "GigaAM · дословное STT на синтетическом шуме",
+      "status": "reported",
+      "status_label": "ОТЧЁТ CODEX",
+      "metrics": {
+        "passed": 16,
+        "total": 20,
+        "median_ms": 1221.5
+      },
+      "method": "20 синтетических фраз Microsoft Irina с шумом, 16 дословно без пунктуации, WER6/67 (8,96%), прогрев5847 мс.",
+      "limitations": [
+        "Фрагменты поданы прямо на STT; физический микрофон, дальность/ключевая фраза не проверены."
+      ],
+      "evidence": [
+        {
+          "label": "Отчёт издателя",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/TESTS.md"
+        },
+        {
+          "label": "Архив исходных доказательств",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/AstraOS-1.1.1-rc7-Windows-Evidence.zip"
+        }
+      ]
+    },
+    {
+      "id": "windows-rc7-route",
+      "platform": "Windows",
+      "version": "1.1.1 RC7",
+      "model": "Отчёт Codex · Windows 11",
+      "models": [
+        "Windows 11"
+      ],
+      "category": "parser",
+      "title": "Повторная маршрутизация тех же расшифровок",
+      "status": "reported",
+      "status_label": "ОТЧЁТ CODEX",
+      "metrics": {
+        "passed": 20,
+        "total": 20
+      },
+      "method": "После настройки на тех же 20 расшифровках ожидаемый маршрут, переспрос/отмена20/20 вместо16/20.",
+      "limitations": [
+        "Не независимая оценка точности STT или общая точность."
+      ],
+      "evidence": [
+        {
+          "label": "Отчёт издателя",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/TESTS.md"
+        },
+        {
+          "label": "Архив исходных доказательств",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/AstraOS-1.1.1-rc7-Windows-Evidence.zip"
+        }
+      ]
+    },
+    {
+      "id": "windows-rc7-mic",
+      "platform": "Windows",
+      "version": "1.1.1 RC7",
+      "model": "Отчёт Codex · Windows 11",
+      "models": [
+        "Windows 11"
+      ],
+      "category": "voice",
+      "title": "Синтетическое устройство микрофона",
+      "status": "reported",
+      "status_label": "ОТЧЁТ CODEX",
+      "metrics": {
+        "passed": 39,
+        "total": 39
+      },
+      "method": "Перезапуск, согласие/отзыв, эхо, короткое «да» на тестовом устройстве.",
+      "limitations": [
+        "Физический микрофон не проверялся."
+      ],
+      "evidence": [
+        {
+          "label": "Отчёт издателя",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/TESTS.md"
+        },
+        {
+          "label": "Архив исходных доказательств",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/AstraOS-1.1.1-rc7-Windows-Evidence.zip"
+        }
+      ]
+    },
+    {
+      "id": "windows-rc7-research",
+      "platform": "Windows",
+      "version": "1.1.1 RC7",
+      "model": "Отчёт Codex · Windows 11",
+      "models": [
+        "Windows 11"
+      ],
+      "category": "research",
+      "title": "Справки: локальные и сеть/уточнения",
+      "status": "reported",
+      "status_label": "ОТЧЁТ CODEX",
+      "metrics": {
+        "passed": 70,
+        "total": 70
+      },
+      "method": "60 локальных сценариев +10 с сетью и уточнением; ссылки отдельно от выводов модели.",
+      "limitations": [
+        "Не произвольные сайты; не общий тест качества ответов."
+      ],
+      "evidence": [
+        {
+          "label": "Отчёт издателя",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/TESTS.md"
+        },
+        {
+          "label": "Архив исходных доказательств",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/AstraOS-1.1.1-rc7-Windows-Evidence.zip"
+        }
+      ]
+    },
+    {
+      "id": "windows-rc7-handoff",
+      "platform": "Windows",
+      "version": "1.1.1 RC7",
+      "model": "Отчёт Codex · Windows 11",
+      "models": [
+        "Windows 11"
+      ],
+      "category": "security",
+      "title": "Ручной вход и возврат в чат",
+      "status": "reported",
+      "status_label": "ОТЧЁТ CODEX",
+      "metrics": {
+        "passed": 19,
+        "total": 19
+      },
+      "method": "Реальный WebView2 с синтетической формой; возврат в чат не снимает защиту ручного ввода.",
+      "limitations": [
+        "Не удалённый облачный браузер, не реальный аккаунт."
+      ],
+      "evidence": [
+        {
+          "label": "Отчёт издателя",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/TESTS.md"
+        },
+        {
+          "label": "Архив исходных доказательств",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/AstraOS-1.1.1-rc7-Windows-Evidence.zip"
+        }
+      ]
+    },
+    {
+      "id": "windows-rc7-qwen17",
+      "platform": "Windows",
+      "version": "1.1.1 RC7",
+      "model": "Отчёт Codex · Windows 11",
+      "models": [
+        "Windows 11"
+      ],
+      "category": "model",
+      "title": "Qwen3 1.7B · один короткий вопрос, два ответа",
+      "status": "reported",
+      "status_label": "ОТЧЁТ CODEX",
+      "metrics": {
+        "observations": 2
+      },
+      "method": "Назвать столицу Чехии, CPU запуск36,002 с; первый28,874 с (TTFT19,300), повторный2,359 с (TTFT0,660, кеш53/54 входных токенов), рабочий набор1756/1761 МиБ.",
+      "limitations": [
+        "Единичные одинаковые запросы, не 100 сценариев/не общий интеллект."
+      ],
+      "evidence": [
+        {
+          "label": "Отчёт издателя",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/TESTS.md"
+        },
+        {
+          "label": "Архив исходных доказательств",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/AstraOS-1.1.1-rc7-Windows-Evidence.zip"
+        }
+      ]
+    },
+    {
+      "id": "windows-rc7-groq",
+      "platform": "Windows",
+      "version": "1.1.1 RC7",
+      "model": "Отчёт Codex · Windows 11",
+      "models": [
+        "Windows 11"
+      ],
+      "category": "model",
+      "title": "GPT-OSS 120B Groq · один короткий вопрос",
+      "status": "reported",
+      "status_label": "ОТЧЁТ CODEX",
+      "metrics": {
+        "observations": 1
+      },
+      "method": "Один верный ответ о столице Чехии, 0,784 с HTTP200.",
+      "limitations": [
+        "Один замер, не общая точность или производительность."
+      ],
+      "evidence": [
+        {
+          "label": "Отчёт издателя",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/TESTS.md"
+        },
+        {
+          "label": "Архив исходных доказательств",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/AstraOS-1.1.1-rc7-Windows-Evidence.zip"
+        }
+      ]
+    },
+    {
+      "id": "windows-rc7-qwen8",
+      "platform": "Windows",
+      "version": "1.1.1 RC7",
+      "model": "Отчёт Codex · Windows 11",
+      "models": [
+        "Windows 11"
+      ],
+      "category": "model",
+      "title": "Qwen3 8B в RC7",
+      "status": "not_tested",
+      "status_label": "NOT TESTED · ОТЧЁТ CODEX",
+      "metrics": {},
+      "method": "Файл модели не найден на стенде, замеров нет.",
+      "limitations": [
+        "Нет показателей для RC7."
+      ],
+      "evidence": [
+        {
+          "label": "Отчёт издателя",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/TESTS.md"
+        },
+        {
+          "label": "Архив исходных доказательств",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/AstraOS-1.1.1-rc7-Windows-Evidence.zip"
+        }
+      ]
+    },
+    {
+      "id": "windows-rc7-chess",
+      "platform": "Windows",
+      "version": "1.1.1 RC7",
+      "model": "Отчёт Codex · Windows 11",
+      "models": [
+        "Windows 11"
+      ],
+      "category": "interface",
+      "title": "Шахматы · контроллер и классификатор",
+      "status": "reported",
+      "status_label": "ОТЧЁТ CODEX",
+      "metrics": {
+        "passed": 22,
+        "total": 22
+      },
+      "method": "Стенд контроллера; отправка блокирована против людей/при неопределённости.",
+      "limitations": [
+        "На живой сайт ходы не отправлялись."
+      ],
+      "evidence": [
+        {
+          "label": "Отчёт издателя",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/TESTS.md"
+        },
+        {
+          "label": "Архив исходных доказательств",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/AstraOS-1.1.1-rc7-Windows-Evidence.zip"
+        }
+      ]
+    },
+    {
+      "id": "windows-rc7-documents",
+      "platform": "Windows",
+      "version": "1.1.1 RC7",
+      "model": "Отчёт Codex · Windows 11",
+      "models": [
+        "Windows 11"
+      ],
+      "category": "interface",
+      "title": "DOCX/TXT · контрольные проверки",
+      "status": "reported",
+      "status_label": "ОТЧЁТ CODEX",
+      "metrics": {
+        "passed": 14,
+        "total": 14
+      },
+      "method": "9+5 сценариев; источники/фото/сеть/ключи и команды, большой синтетический текст проверен XML.",
+      "limitations": [
+        "Не открыт в Word; готовая работа с заданным количеством страниц не подтверждена."
+      ],
+      "evidence": [
+        {
+          "label": "Отчёт издателя",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/TESTS.md"
+        },
+        {
+          "label": "Архив исходных доказательств",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/AstraOS-1.1.1-rc7-Windows-Evidence.zip"
+        }
+      ]
+    },
+    {
+      "id": "windows-rc7-installer",
+      "platform": "Windows",
+      "version": "1.1.1 RC7",
+      "model": "Отчёт Codex · Windows 11",
+      "models": [
+        "Windows 11"
+      ],
+      "category": "release",
+      "title": "Изолированный --verify / check-only",
+      "status": "reported",
+      "status_label": "ОТЧЁТ CODEX",
+      "metrics": {
+        "observations": 5320
+      },
+      "method": "110,04 с/код0; 4732 файла ядра +588 шахмат, SHA/CRC/манифест.",
+      "limitations": [
+        "Не чистая установка или полное обновление RC6→RC7, EXE не запускался в Linux."
+      ],
+      "evidence": [
+        {
+          "label": "Отчёт издателя",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/TESTS.md"
+        },
+        {
+          "label": "Архив исходных доказательств",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/AstraOS-1.1.1-rc7-Windows-Evidence.zip"
         }
       ]
     }

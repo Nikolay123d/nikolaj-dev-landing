@@ -12,10 +12,10 @@
    link=a;form.reset();terms.checked=false;box.checked=false;
    const file=a.dataset.astraDownload.split("/").pop();
    const preview=a.dataset.experimental==="true";
-   const rc=file==="AstraOS-1.1.1-rc6-Windows-x64.exe"?"RC6":file==="AstraOS-1.1.1-rc5-Windows-x64.exe"?"RC5":file==="AstraOS-1.1.1-rc2-Windows-x64.exe"?"RC2":"RC1";
+   const rc=file==="AstraOS-1.1.1-rc7-Windows-x64.exe"?"RC7":file==="AstraOS-1.1.1-rc6-Windows-x64.exe"?"RC6":file==="AstraOS-1.1.1-rc5-Windows-x64.exe"?"RC5":file==="AstraOS-1.1.1-rc2-Windows-x64.exe"?"RC2":"RC1";
    build.textContent=preview?'Windows 1.1.1 '+rc+' · EXE · тест':({win:"Windows x64 · EXE",linux:"Ubuntu 24.04 · DEB"})[a.dataset.os]||
      (file.endsWith(".deb")?"Ubuntu · RC3 для Dot":file.includes("Chess")?"Шахматы · ZIP":"Исходники Linux · ZIP");
-   if(info)info.textContent=preview?'Windows '+rc+' — предварительная версия без цифровой подписи. Silero CC BY-NC 4.0: только некоммерческое тестирование. Физический микрофон, чистая установка и длительная стабильность не подтверждены. Файл загружается напрямую с GitHub без отправки события в счётчик сайта.'+(rc==='RC6'?' Проверка установщика --verify не заменяет чистую установку или обновление. Известен отдельный сбой слишком тёмной 3D при нагрузке.':''):standardInfo;choice.hidden=preview||a.dataset.directOnly==='true'||!a.dataset.os||!!privateMode()||!window.fetch||!URL.createObjectURL||!window.ReadableStream;
+   if(info)info.textContent=preview?'Windows '+rc+' — предварительная версия без цифровой подписи. Silero CC BY-NC 4.0: только некоммерческое тестирование. Физический микрофон, чистая установка и длительная стабильность не подтверждены. Файл загружается напрямую с GitHub без отправки события в счётчик сайта.'+(rc==='RC7'?' Дословное распознавание 16/20 синтетических фраз; реальное окно Opera, физический микрофон, полный переход с профилем и чистая установка не проверены. --verify не является установкой.':rc==='RC6'?' Проверка установщика --verify не заменяет чистую установку или обновление. Известен отдельный сбой слишком тёмной 3D при нагрузке.':''):standardInfo;choice.hidden=preview||a.dataset.directOnly==='true'||!a.dataset.os||!!privateMode()||!window.fetch||!URL.createObjectURL||!window.ReadableStream;
    modal.showModal();terms.focus();
  }
  // Delegate so release cards loaded from a manifest use the same gate.

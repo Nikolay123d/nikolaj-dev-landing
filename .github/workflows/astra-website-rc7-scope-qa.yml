@@ -1,0 +1,68 @@
+name: Stage exact Windows RC7 scope and preserve RC19 Linux
+on:
+  push:
+    branches: [astra-website-rc7-scope-qa]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 18
+    env:
+      ASTRA_EVIDENCE: ${{ github.workspace }}/website-evidence
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            astra-os
+      - name: Static exact public artifacts and scope
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$ASTRA_EVIDENCE"
+          gh api repos/Nikolay123d/astra-os/releases/tags/v1.1.1-windows-rc7 | python3 -c 'import json,sys;r=json.load(sys.stdin);assert r["id"]==503178875 and not r["draft"] and r["prerelease"];a={x["name"]:x for x in r["assets"]};assert a["AstraOS-1.1.1-rc7-Windows-x64.exe"]["digest"]=="sha256:850c0d038cfa7ed985f26164909d97ed962682d3792437748694c9807dc1b6e0";assert a["AstraOS-1.1.1-rc7-Windows-x64.exe"]["size"]==368832694;assert a["AstraOS-1.1.1-rc7-Windows-Source.zip"]["digest"]=="sha256:99a749e8765384a9092438d6031cbe492bcb3c5ca84f67da50ebec1d53a80322";assert a["AstraOS-1.1.1-rc7-Windows-Evidence.zip"]["digest"]=="sha256:78cc87ff6bc0c84f2bd9b4e26ed0eba85e7c1ef73b077363e6b8e98cbd9e24a2"'
+          mkdir -p /tmp/rc7-pngs
+          gh release download v1.1.1-windows-rc7 --repo Nikolay123d/astra-os --dir /tmp/rc7-pngs --pattern rc7-home.png --pattern rc7-recognition.png --pattern rc7-browser.png --pattern rc7-planner.png
+          sudo apt-get -y install python3-pil
+          /usr/bin/python3 astra-os/qa/stage_rc7_screens.py
+          python3 astra-os/qa/check_site_links.py | tee "$ASTRA_EVIDENCE/site-static.txt"
+          node --check astra-os/home-v3.js
+          node --check astra-os/legal.js
+          node --check astra-os/tests/tests.js
+          test "$(git hash-object astra-os/legacy.html)" = '2665bb99482a3d54b57c895fd04c89bd67ae78b6'
+      - name: Real isolated Chromium mobile homepage and download gate
+        run: |
+          set -euo pipefail
+          timeout 180 npm install --prefix "$RUNNER_TEMP/astra-playwright" playwright@1.58.2 --fetch-retries=1 --fetch-timeout=90000
+          export NODE_PATH="$RUNNER_TEMP/astra-playwright/node_modules"
+          timeout 300 "$RUNNER_TEMP/astra-playwright/node_modules/.bin/playwright" install --with-deps chromium
+          export ASTRA_TEST_CHROMIUM=$(node -p "require('playwright').chromium.executablePath()")
+          timeout 300 node astra-os/qa/test_home_v3.cjs
+      - name: Lighthouse actual mobile measurement
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          timeout 180 npm install --prefix "$RUNNER_TEMP/astra-lighthouse" lighthouse@12.8.2 --fetch-retries=1 --fetch-timeout=90000
+          export NODE_PATH="$RUNNER_TEMP/astra-playwright/node_modules"
+          export CHROME_PATH=$(node -p "require('playwright').chromium.executablePath()")
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/astra-site-http.log 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          "$RUNNER_TEMP/astra-lighthouse/node_modules/.bin/lighthouse" http://127.0.0.1:8765/astra-os/ --chrome-flags="--headless --disable-dev-shm-usage" --only-categories=performance,accessibility,seo --output=json --output-path="$ASTRA_EVIDENCE/lighthouse.json" --quiet
+      - name: Commit only QA-verified exact RC7 screenshots to stage branch
+        run: |
+          set -euo pipefail
+          git config user.name "Astra release bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add astra-os/win111-rc7-*.png astra-os/previews/win111-rc7-*.webp
+          git diff --cached --stat
+          git commit -m "Stage actual verified Windows RC7 screenshots and WebP previews"
+          git push origin HEAD:astra-website-rc7-scope-qa
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: astra-website-rc7-scope-qa-evidence
+          path: website-evidence/
+          if-no-files-found: warn
+          retention-days: 10

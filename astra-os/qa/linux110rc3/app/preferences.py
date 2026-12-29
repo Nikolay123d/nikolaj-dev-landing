@@ -154,7 +154,7 @@ def instructions(settings,local,memory=None,text=""):
             explicit_recall=bool(re.search(r"помни|памят|напомни|вспомни|remember|recall|(?:мой|моя|мо[её]|наш|наша|наше) (?:любим|проект|имя|[\w]+ назван)|what is my",text,re.I) or re.match(r"(?:как называется|какой|какая|какое) (?:мой|моя|мо[её]|наш|наша|наше)\b",text,re.I))
             facts="\n".join(x[:110] for x in items[:3]) if explicit_recall else ""
             return (f"You are {name}. Answer in the requested language and format. No thinking. Only requested answer. "
-                    "Use the latest stated fact. Never invent missing information or claim actions.\n"+facts)
+                    "Use the literal latest fact. Never invent missing information or claim actions.\n"+facts)
         # Reserve space within the host's UTF-8 prompt budget, including for a
         # name and user-selected traits when retrieved passages are long.
         def compact(value,size):

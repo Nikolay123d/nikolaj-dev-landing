@@ -7,3 +7,6 @@
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 
 .anchor-target{display:block;height:0;scroll-margin-top:16px;visibility:hidden}
+
+/* Shared Astra atmosphere, CSS only, no automatic network requests. */
+body{background-image:linear-gradient(180deg,#0b1020b8,#090e1ed9),url("../art/cosmic-stars.svg");background-size:cover;background-position:center top;background-attachment:scroll;background-color:#090e1e}.hero h1 em,h1 em{background:linear-gradient(100deg,#74f4d9,#c4a8f7);-webkit-background-clip:text;background-clip:text;color:transparent}.score-primary,.panel{box-shadow:0 0 15px #8fc1f41a}.cta,.button.primary{box-shadow:0 0 13px #83f3d92a}

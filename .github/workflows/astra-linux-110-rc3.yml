@@ -67,8 +67,8 @@ jobs:
           export XDG_RUNTIME_DIR="$(mktemp -d)"
           sudo unshare --net bash -c 'ip link set lo up; exec runuser -u "$1" -- env XDG_DATA_HOME="$2" ASTRA_EVIDENCE="$3" XDG_RUNTIME_DIR="$4" LC_ALL=C.UTF-8 dbus-run-session -- bash -euo pipefail' _ "$USER" "$XDG_DATA_HOME" "$ASTRA_EVIDENCE" "$XDG_RUNTIME_DIR" <<'OFFLINE'
           eval "$(printf '%s' test-only | gnome-keyring-daemon --unlock --components=secrets)"
-          /usr/bin/python3 -Bu test_engine.py offline
           /usr/bin/python3 -Bu perf110.py
+          /usr/bin/python3 -Bu test_engine.py offline
           OFFLINE
       - name: Installed X11 graphical interface with genuine local Qwen
         env:

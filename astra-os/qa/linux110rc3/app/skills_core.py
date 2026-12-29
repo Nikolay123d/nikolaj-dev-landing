@@ -30,10 +30,12 @@ def context(role,turns,text):
     now=dt.datetime.now().astimezone().strftime('%Y-%m-%d %H:%M %z')
     available=2900-len(text.encode())
     if available<250:raise ValueError("Раздели длинный запрос на части.")
-    system=cut(role,min(1900,available-100))+"\nДата и время "+now
+    compact=role.startswith("You are ") and "requested language and format" in role
+    # Compact factual prompts need no irrelevant date unless the question depends on dates.
+    wants_date=bool(re.search(r"вчера|сегодня|завтра|недел|месяц|дата|today|yesterday|tomorrow|date|вчора|сьогодні",text,re.I))
+    system=cut(role,min(1900,available-100))+("\nДата и время "+now if not compact or wants_date else "")
     remaining=available-len(system.encode())
     last=[]
-    compact=role.startswith("You are ") and "requested language and format" in role
     recall=bool(re.search(r"помни|памят|напомни|вспомни|remember|recall|предыдущ|ранее|продолж|исправь (?:это|предыдущ)",text,re.I))
     # Standalone output-constrained tasks do not benefit from old replies.
     for r in reversed(turns[-6:] if not compact or recall else []):

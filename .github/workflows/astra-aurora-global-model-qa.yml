@@ -1,0 +1,83 @@
+name: Astra Aurora exact RC19 global local model and desktop voice QA
+on:
+  push:
+    branches: [astra-aurora-global-model-qa]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  global-model:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: qwen17
+            name: Qwen3-1.7B-Q8_0.gguf
+            url: https://huggingface.co/Qwen/Qwen3-1.7B-GGUF/resolve/90862c4b9d2787eaed51d12237eafdfe7c5f6077/Qwen3-1.7B-Q8_0.gguf?download=true
+            sha: 061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a
+          - id: qwen8
+            name: Qwen3-8B-Q4_K_M.gguf
+            url: https://huggingface.co/Qwen/Qwen3-8B-GGUF/resolve/7c41481f57cb95916b40956ab2f0b139b296d974/Qwen3-8B-Q4_K_M.gguf?download=true
+            sha: d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785
+    env:
+      XDG_DATA_HOME: ${{ github.workspace }}/profile-global
+      ASTRA_EVIDENCE: ${{ github.workspace }}/evidence-global
+      ASTRA_MODELS: ${{ github.workspace }}/models-global
+      LIBGL_ALWAYS_SOFTWARE: 1
+      WEBKIT_DISABLE_DMABUF_RENDERER: 1
+      GDK_BACKEND: x11
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: astra-os/qa/global-model-native.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc19-exact-build
+          run-id: 52549644737
+          github-token: ${{ github.token }}
+          path: /tmp/exact-rc19
+      - name: Verify the exact final candidate and install into disposable runner
+        run: |
+          set -euo pipefail
+          mkdir -p "$ASTRA_EVIDENCE" "$ASTRA_MODELS"
+          cd /tmp/exact-rc19
+          echo '8338f43399ab10afe358a812998bc71719f7859a1fe09ba6ad046b9c334c6d18  AstraOS-Dot-Linux-1.1.0-rc19.zip' | sha256sum -c
+          echo 'b9d7530668c2dfd6a6bc3a62bc89751519b87bdcbdb3d03925b7d0fed33a57ef  astra-os_1.1.0~rc19_amd64.deb' | sha256sum -c
+          cp *.sha256 "$ASTRA_EVIDENCE/"
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get -y install /tmp/exact-rc19/astra-os_1.1.0~rc19_amd64.deb xvfb xauth openbox libgl1-mesa-dri dbus-x11 ffmpeg gstreamer1.0-plugins-good gstreamer1.0-libav python3-psutil pulseaudio
+          dpkg-query -W astra-os | tee "$ASTRA_EVIDENCE/installed-package.txt"
+      - name: Download exact local model and verify model SHA
+        env:
+          MODEL_NAME: ${{ matrix.name }}
+          MODEL_URL: ${{ matrix.url }}
+          MODEL_SHA: ${{ matrix.sha }}
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 "$MODEL_URL" -o "$ASTRA_MODELS/$MODEL_NAME"
+          cd "$ASTRA_MODELS"
+          printf '%s  %s\n' "$MODEL_SHA" "$MODEL_NAME" | tee "$ASTRA_EVIDENCE/model.sha256" | sha256sum -c
+      - name: Real native local inference across inline Models and minimized 3D overlay
+        run: |
+          set -euo pipefail
+          export XDG_RUNTIME_DIR="$(mktemp -d)"
+          xvfb-run -a -s '-screen 0 1440x960x24 +extension GLX' dbus-run-session -- bash -euo pipefail <<'QA'
+          openbox >/dev/null 2>&1 &
+          eval "$(printf '%s' test-only | gnome-keyring-daemon --unlock --components=secrets)"
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=astra_global_test
+          pactl set-default-sink astra_global_test
+          timeout 540 /usr/bin/python3 -Bu astra-os/qa/global-model-native.py
+          QA
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: astra-rc19-global-model-${{ matrix.id }}-evidence
+          path: evidence-global/
+          if-no-files-found: warn
+          retention-days: 10

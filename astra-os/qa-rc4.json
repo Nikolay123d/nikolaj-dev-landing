@@ -1,0 +1,2253 @@
+{
+  "summary": {
+    "boot_seconds": 1.586989998000007,
+    "sha": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+    "external_connections": 0,
+    "ok": 88,
+    "n": 100,
+    "ms": [
+      293,
+      424.5,
+      789,
+      1060
+    ],
+    "ttft": [
+      195,
+      307.0,
+      459,
+      660
+    ],
+    "cpu_percent": [
+      70.9,
+      193.14999999999998,
+      196.3,
+      197.4
+    ],
+    "rss_mib": [
+      2277,
+      2278.0,
+      2309,
+      2309
+    ],
+    "peak_mib": [
+      2277,
+      2278.0,
+      2309,
+      2309
+    ]
+  },
+  "cases": [
+    {
+      "test": 1,
+      "group": "ru",
+      "query": "Назови столицу Франции. Только город.",
+      "expected": "Париж",
+      "output": "Париж.",
+      "ok": true,
+      "ms": 843,
+      "ttft": 660,
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 68,
+        "total_tokens": 73,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "cpu_percent": 194.6,
+      "rss_mib": 2277,
+      "peak_mib": 2277
+    },
+    {
+      "test": 2,
+      "group": "ru",
+      "query": "Назови столицу Италии. Только город.",
+      "expected": "Рим",
+      "output": "Рим.",
+      "ok": true,
+      "ms": 367,
+      "ttft": 233,
+      "usage": {
+        "completion_tokens": 4,
+        "prompt_tokens": 69,
+        "total_tokens": 73,
+        "prompt_tokens_details": {
+          "cached_tokens": 52
+        }
+      },
+      "cpu_percent": 193.5,
+      "rss_mib": 2277,
+      "peak_mib": 2277
+    },
+    {
+      "test": 3,
+      "group": "ru",
+      "query": "Назови столицу Украины. Только город.",
+      "expected": "Киев",
+      "output": "Киев.",
+      "ok": true,
+      "ms": 380,
+      "ttft": 202,
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 66,
+        "total_tokens": 71,
+        "prompt_tokens_details": {
+          "cached_tokens": 52
+        }
+      },
+      "cpu_percent": 194.6,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 4,
+      "group": "ru",
+      "query": "Назови столицу Чехии. Только город.",
+      "expected": "Прага",
+      "output": "Прага",
+      "ok": true,
+      "ms": 338,
+      "ttft": 202,
+      "usage": {
+        "completion_tokens": 4,
+        "prompt_tokens": 68,
+        "total_tokens": 72,
+        "prompt_tokens_details": {
+          "cached_tokens": 52
+        }
+      },
+      "cpu_percent": 189.1,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 5,
+      "group": "ru",
+      "query": "Назови столицу Польши. Только город.",
+      "expected": "Варшава",
+      "output": "Warsaw",
+      "ok": false,
+      "ms": 300,
+      "ttft": 208,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 68,
+        "total_tokens": 71,
+        "prompt_tokens_details": {
+          "cached_tokens": 52
+        }
+      },
+      "cpu_percent": 196.7,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 6,
+      "group": "ru",
+      "query": "Назови столицу Австрии. Только город.",
+      "expected": "Вена",
+      "output": "Венгрия.",
+      "ok": false,
+      "ms": 501,
+      "ttft": 237,
+      "usage": {
+        "completion_tokens": 7,
+        "prompt_tokens": 69,
+        "total_tokens": 76,
+        "prompt_tokens_details": {
+          "cached_tokens": 52
+        }
+      },
+      "cpu_percent": 193.6,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 7,
+      "group": "ru",
+      "query": "Назови столицу Японии. Только город.",
+      "expected": "Токио",
+      "output": "Токио",
+      "ok": true,
+      "ms": 381,
+      "ttft": 205,
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 68,
+        "total_tokens": 73,
+        "prompt_tokens_details": {
+          "cached_tokens": 52
+        }
+      },
+      "cpu_percent": 194.0,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 8,
+      "group": "ru",
+      "query": "Назови столицу Германии. Только город.",
+      "expected": "Берлин",
+      "output": "Мюнхен",
+      "ok": false,
+      "ms": 1060,
+      "ttft": 232,
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 69,
+        "total_tokens": 75,
+        "prompt_tokens_details": {
+          "cached_tokens": 52
+        }
+      },
+      "cpu_percent": 83.0,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 9,
+      "group": "ru",
+      "query": "Назови столицу Испании. Только город.",
+      "expected": "Мадрид",
+      "output": "Мадрид",
+      "ok": true,
+      "ms": 789,
+      "ttft": 208,
+      "usage": {
+        "completion_tokens": 4,
+        "prompt_tokens": 68,
+        "total_tokens": 72,
+        "prompt_tokens_details": {
+          "cached_tokens": 52
+        }
+      },
+      "cpu_percent": 82.3,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 10,
+      "group": "ru",
+      "query": "Назови столицу Великобритании. Только город.",
+      "expected": "Лондон",
+      "output": "Лондон",
+      "ok": true,
+      "ms": 866,
+      "ttft": 244,
+      "usage": {
+        "completion_tokens": 4,
+        "prompt_tokens": 71,
+        "total_tokens": 75,
+        "prompt_tokens_details": {
+          "cached_tokens": 52
+        }
+      },
+      "cpu_percent": 84.3,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 11,
+      "group": "en-ru",
+      "query": "Translate the color red into Russian. One word.",
+      "expected": "красн",
+      "output": "красный",
+      "ok": true,
+      "ms": 720,
+      "ttft": 245,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 64,
+        "total_tokens": 67,
+        "prompt_tokens_details": {
+          "cached_tokens": 45
+        }
+      },
+      "cpu_percent": 88.9,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 12,
+      "group": "en-ru",
+      "query": "Translate the color blue into Russian. One word.",
+      "expected": "син",
+      "output": "Синий",
+      "ok": true,
+      "ms": 710,
+      "ttft": 202,
+      "usage": {
+        "completion_tokens": 4,
+        "prompt_tokens": 64,
+        "total_tokens": 68,
+        "prompt_tokens_details": {
+          "cached_tokens": 48
+        }
+      },
+      "cpu_percent": 91.5,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 13,
+      "group": "en-ru",
+      "query": "Translate the color green into Russian. One word.",
+      "expected": "зелен",
+      "output": "зеленый",
+      "ok": true,
+      "ms": 879,
+      "ttft": 201,
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 64,
+        "total_tokens": 69,
+        "prompt_tokens_details": {
+          "cached_tokens": 48
+        }
+      },
+      "cpu_percent": 84.2,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 14,
+      "group": "en-ru",
+      "query": "Translate the color white into Russian. One word.",
+      "expected": "бел",
+      "output": "Белый",
+      "ok": true,
+      "ms": 930,
+      "ttft": 205,
+      "usage": {
+        "completion_tokens": 4,
+        "prompt_tokens": 64,
+        "total_tokens": 68,
+        "prompt_tokens_details": {
+          "cached_tokens": 48
+        }
+      },
+      "cpu_percent": 70.9,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 15,
+      "group": "en-ru",
+      "query": "Translate the color black into Russian. One word.",
+      "expected": "черн",
+      "output": "Чёрный",
+      "ok": true,
+      "ms": 410,
+      "ttft": 202,
+      "usage": {
+        "completion_tokens": 4,
+        "prompt_tokens": 64,
+        "total_tokens": 68,
+        "prompt_tokens_details": {
+          "cached_tokens": 48
+        }
+      },
+      "cpu_percent": 158.4,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 16,
+      "group": "en-ru",
+      "query": "Translate the color yellow into Russian. One word.",
+      "expected": "желт",
+      "output": "желтый",
+      "ok": true,
+      "ms": 383,
+      "ttft": 203,
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 64,
+        "total_tokens": 69,
+        "prompt_tokens_details": {
+          "cached_tokens": 48
+        }
+      },
+      "cpu_percent": 190.8,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 17,
+      "group": "en-ru",
+      "query": "Translate the color brown into Russian. One word.",
+      "expected": "коричнев",
+      "output": "коричневый",
+      "ok": true,
+      "ms": 398,
+      "ttft": 208,
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 64,
+        "total_tokens": 69,
+        "prompt_tokens_details": {
+          "cached_tokens": 48
+        }
+      },
+      "cpu_percent": 185.9,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 18,
+      "group": "en-ru",
+      "query": "Translate the color pink into Russian. One word.",
+      "expected": "розов",
+      "output": "розовый",
+      "ok": true,
+      "ms": 293,
+      "ttft": 203,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 64,
+        "total_tokens": 67,
+        "prompt_tokens_details": {
+          "cached_tokens": 48
+        }
+      },
+      "cpu_percent": 194.7,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 19,
+      "group": "en-ru",
+      "query": "Translate the color grey into Russian. One word.",
+      "expected": "сер",
+      "output": "голубой",
+      "ok": false,
+      "ms": 373,
+      "ttft": 195,
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 64,
+        "total_tokens": 69,
+        "prompt_tokens_details": {
+          "cached_tokens": 48
+        }
+      },
+      "cpu_percent": 190.2,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 20,
+      "group": "en-ru",
+      "query": "Translate the color orange into Russian. One word.",
+      "expected": "оранж",
+      "output": "оранжевый",
+      "ok": true,
+      "ms": 420,
+      "ttft": 200,
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 64,
+        "total_tokens": 70,
+        "prompt_tokens_details": {
+          "cached_tokens": 48
+        }
+      },
+      "cpu_percent": 192.8,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 21,
+      "group": "uk",
+      "query": "Переклади «кіт» англійською. Лише слово.",
+      "expected": "cat",
+      "output": "cat",
+      "ok": true,
+      "ms": 404,
+      "ttft": 356,
+      "usage": {
+        "completion_tokens": 2,
+        "prompt_tokens": 76,
+        "total_tokens": 78,
+        "prompt_tokens_details": {
+          "cached_tokens": 45
+        }
+      },
+      "cpu_percent": 192.9,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 22,
+      "group": "uk",
+      "query": "Переклади «собака» англійською. Лише слово.",
+      "expected": "dog",
+      "output": "dog",
+      "ok": true,
+      "ms": 359,
+      "ttft": 312,
+      "usage": {
+        "completion_tokens": 2,
+        "prompt_tokens": 76,
+        "total_tokens": 78,
+        "prompt_tokens_details": {
+          "cached_tokens": 50
+        }
+      },
+      "cpu_percent": 192.0,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 23,
+      "group": "uk",
+      "query": "Переклади «яблуко» англійською. Лише слово.",
+      "expected": "apple",
+      "output": "apple",
+      "ok": true,
+      "ms": 370,
+      "ttft": 310,
+      "usage": {
+        "completion_tokens": 2,
+        "prompt_tokens": 77,
+        "total_tokens": 79,
+        "prompt_tokens_details": {
+          "cached_tokens": 50
+        }
+      },
+      "cpu_percent": 186.4,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 24,
+      "group": "uk",
+      "query": "Переклади «вода» англійською. Лише слово.",
+      "expected": "water",
+      "output": "water",
+      "ok": true,
+      "ms": 356,
+      "ttft": 309,
+      "usage": {
+        "completion_tokens": 2,
+        "prompt_tokens": 75,
+        "total_tokens": 77,
+        "prompt_tokens_details": {
+          "cached_tokens": 50
+        }
+      },
+      "cpu_percent": 188.2,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 25,
+      "group": "uk",
+      "query": "Переклади «молоко» англійською. Лише слово.",
+      "expected": "milk",
+      "output": "milk",
+      "ok": true,
+      "ms": 396,
+      "ttft": 305,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 75,
+        "total_tokens": 78,
+        "prompt_tokens_details": {
+          "cached_tokens": 50
+        }
+      },
+      "cpu_percent": 194.6,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 26,
+      "group": "uk",
+      "query": "Переклади «сонце» англійською. Лише слово.",
+      "expected": "sun",
+      "output": "sun",
+      "ok": true,
+      "ms": 349,
+      "ttft": 302,
+      "usage": {
+        "completion_tokens": 2,
+        "prompt_tokens": 75,
+        "total_tokens": 77,
+        "prompt_tokens_details": {
+          "cached_tokens": 50
+        }
+      },
+      "cpu_percent": 192.2,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 27,
+      "group": "uk",
+      "query": "Переклади «книга» англійською. Лише слово.",
+      "expected": "book",
+      "output": "book",
+      "ok": true,
+      "ms": 357,
+      "ttft": 304,
+      "usage": {
+        "completion_tokens": 2,
+        "prompt_tokens": 76,
+        "total_tokens": 78,
+        "prompt_tokens_details": {
+          "cached_tokens": 50
+        }
+      },
+      "cpu_percent": 190.6,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 28,
+      "group": "uk",
+      "query": "Переклади «день» англійською. Лише слово.",
+      "expected": "day",
+      "output": "day",
+      "ok": true,
+      "ms": 348,
+      "ttft": 300,
+      "usage": {
+        "completion_tokens": 2,
+        "prompt_tokens": 75,
+        "total_tokens": 77,
+        "prompt_tokens_details": {
+          "cached_tokens": 50
+        }
+      },
+      "cpu_percent": 192.5,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 29,
+      "group": "uk",
+      "query": "Переклади «ніч» англійською. Лише слово.",
+      "expected": "night",
+      "output": "night",
+      "ok": true,
+      "ms": 357,
+      "ttft": 309,
+      "usage": {
+        "completion_tokens": 2,
+        "prompt_tokens": 76,
+        "total_tokens": 78,
+        "prompt_tokens_details": {
+          "cached_tokens": 50
+        }
+      },
+      "cpu_percent": 193.3,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 30,
+      "group": "uk",
+      "query": "Переклади «сніг» англійською. Лише слово.",
+      "expected": "snow",
+      "output": "snow",
+      "ok": true,
+      "ms": 354,
+      "ttft": 305,
+      "usage": {
+        "completion_tokens": 2,
+        "prompt_tokens": 77,
+        "total_tokens": 79,
+        "prompt_tokens_details": {
+          "cached_tokens": 50
+        }
+      },
+      "cpu_percent": 192.2,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 31,
+      "group": "en",
+      "query": "Capital of France? Only the city.",
+      "expected": "Paris",
+      "output": "Paris.",
+      "ok": true,
+      "ms": 320,
+      "ttft": 229,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 62,
+        "total_tokens": 65,
+        "prompt_tokens_details": {
+          "cached_tokens": 45
+        }
+      },
+      "cpu_percent": 194.0,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 32,
+      "group": "en",
+      "query": "Capital of Italy? Only the city.",
+      "expected": "Rome",
+      "output": "Roma",
+      "ok": false,
+      "ms": 293,
+      "ttft": 202,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 62,
+        "total_tokens": 65,
+        "prompt_tokens_details": {
+          "cached_tokens": 47
+        }
+      },
+      "cpu_percent": 187.5,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 33,
+      "group": "en",
+      "query": "Capital of Ukraine? Only the city.",
+      "expected": "Kyiv",
+      "output": "Kyiv",
+      "ok": true,
+      "ms": 295,
+      "ttft": 204,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 62,
+        "total_tokens": 65,
+        "prompt_tokens_details": {
+          "cached_tokens": 47
+        }
+      },
+      "cpu_percent": 193.4,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 34,
+      "group": "en",
+      "query": "Capital of Czechia? Only the city.",
+      "expected": "Prague",
+      "output": "Prague",
+      "ok": true,
+      "ms": 299,
+      "ttft": 208,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 63,
+        "total_tokens": 66,
+        "prompt_tokens_details": {
+          "cached_tokens": 47
+        }
+      },
+      "cpu_percent": 190.4,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 35,
+      "group": "en",
+      "query": "Capital of Poland? Only the city.",
+      "expected": "Warsaw",
+      "output": "Warsaw",
+      "ok": true,
+      "ms": 299,
+      "ttft": 208,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 62,
+        "total_tokens": 65,
+        "prompt_tokens_details": {
+          "cached_tokens": 47
+        }
+      },
+      "cpu_percent": 190.6,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 36,
+      "group": "en",
+      "query": "Capital of Austria? Only the city.",
+      "expected": "Vienna",
+      "output": "Vienna",
+      "ok": true,
+      "ms": 298,
+      "ttft": 204,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 62,
+        "total_tokens": 65,
+        "prompt_tokens_details": {
+          "cached_tokens": 47
+        }
+      },
+      "cpu_percent": 194.8,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 37,
+      "group": "en",
+      "query": "Capital of Japan? Only the city.",
+      "expected": "Tokyo",
+      "output": "Tokyo",
+      "ok": true,
+      "ms": 306,
+      "ttft": 208,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 62,
+        "total_tokens": 65,
+        "prompt_tokens_details": {
+          "cached_tokens": 47
+        }
+      },
+      "cpu_percent": 189.3,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 38,
+      "group": "en",
+      "query": "Capital of Germany? Only the city.",
+      "expected": "Berlin",
+      "output": "Berlin",
+      "ok": true,
+      "ms": 299,
+      "ttft": 251,
+      "usage": {
+        "completion_tokens": 2,
+        "prompt_tokens": 62,
+        "total_tokens": 64,
+        "prompt_tokens_details": {
+          "cached_tokens": 47
+        }
+      },
+      "cpu_percent": 187.1,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 39,
+      "group": "en",
+      "query": "Capital of Spain? Only the city.",
+      "expected": "Madrid",
+      "output": "Madrid",
+      "ok": true,
+      "ms": 308,
+      "ttft": 217,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 62,
+        "total_tokens": 65,
+        "prompt_tokens_details": {
+          "cached_tokens": 47
+        }
+      },
+      "cpu_percent": 185.1,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 40,
+      "group": "en",
+      "query": "Capital of Britain? Only the city.",
+      "expected": "London",
+      "output": "London.",
+      "ok": true,
+      "ms": 293,
+      "ttft": 202,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 62,
+        "total_tokens": 65,
+        "prompt_tokens_details": {
+          "cached_tokens": 47
+        }
+      },
+      "cpu_percent": 191.2,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 41,
+      "group": "classification",
+      "query": "роза — растение или животное? Ответ одним словом.",
+      "expected": "растен",
+      "output": "растение",
+      "ok": true,
+      "ms": 393,
+      "ttft": 303,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 70,
+        "total_tokens": 73,
+        "prompt_tokens_details": {
+          "cached_tokens": 45
+        }
+      },
+      "cpu_percent": 193.2,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 42,
+      "group": "classification",
+      "query": "кит — растение или животное? Ответ одним словом.",
+      "expected": "животн",
+      "output": "растение",
+      "ok": false,
+      "ms": 388,
+      "ttft": 298,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 70,
+        "total_tokens": 73,
+        "prompt_tokens_details": {
+          "cached_tokens": 45
+        }
+      },
+      "cpu_percent": 193.1,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 43,
+      "group": "classification",
+      "query": "банан — растение или животное? Ответ одним словом.",
+      "expected": "растен",
+      "output": "растение",
+      "ok": true,
+      "ms": 388,
+      "ttft": 295,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 70,
+        "total_tokens": 73,
+        "prompt_tokens_details": {
+          "cached_tokens": 45
+        }
+      },
+      "cpu_percent": 193.4,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 44,
+      "group": "classification",
+      "query": "лошадь — растение или животное? Ответ одним словом.",
+      "expected": "животн",
+      "output": "растение",
+      "ok": false,
+      "ms": 408,
+      "ttft": 311,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 72,
+        "total_tokens": 75,
+        "prompt_tokens_details": {
+          "cached_tokens": 45
+        }
+      },
+      "cpu_percent": 191.4,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 45,
+      "group": "classification",
+      "query": "клен — растение или животное? Ответ одним словом.",
+      "expected": "растен",
+      "output": "растение",
+      "ok": true,
+      "ms": 393,
+      "ttft": 302,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 70,
+        "total_tokens": 73,
+        "prompt_tokens_details": {
+          "cached_tokens": 45
+        }
+      },
+      "cpu_percent": 193.5,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 46,
+      "group": "classification",
+      "query": "рысь — растение или животное? Ответ одним словом.",
+      "expected": "животн",
+      "output": "растение",
+      "ok": false,
+      "ms": 396,
+      "ttft": 305,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 70,
+        "total_tokens": 73,
+        "prompt_tokens_details": {
+          "cached_tokens": 45
+        }
+      },
+      "cpu_percent": 192.1,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 47,
+      "group": "classification",
+      "query": "дельфин — растение или животное? Ответ одним словом.",
+      "expected": "животн",
+      "output": "животное",
+      "ok": true,
+      "ms": 429,
+      "ttft": 294,
+      "usage": {
+        "completion_tokens": 4,
+        "prompt_tokens": 70,
+        "total_tokens": 74,
+        "prompt_tokens_details": {
+          "cached_tokens": 45
+        }
+      },
+      "cpu_percent": 193.4,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 48,
+      "group": "classification",
+      "query": "береза — растение или животное? Ответ одним словом.",
+      "expected": "растен",
+      "output": "растение",
+      "ok": true,
+      "ms": 402,
+      "ttft": 310,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 71,
+        "total_tokens": 74,
+        "prompt_tokens_details": {
+          "cached_tokens": 45
+        }
+      },
+      "cpu_percent": 194.2,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 49,
+      "group": "classification",
+      "query": "крот — растение или животное? Ответ одним словом.",
+      "expected": "животн",
+      "output": "животное",
+      "ok": true,
+      "ms": 436,
+      "ttft": 301,
+      "usage": {
+        "completion_tokens": 4,
+        "prompt_tokens": 70,
+        "total_tokens": 74,
+        "prompt_tokens_details": {
+          "cached_tokens": 45
+        }
+      },
+      "cpu_percent": 197.4,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 50,
+      "group": "classification",
+      "query": "василек — растение или животное? Ответ одним словом.",
+      "expected": "растен",
+      "output": "растение",
+      "ok": true,
+      "ms": 403,
+      "ttft": 312,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 72,
+        "total_tokens": 75,
+        "prompt_tokens_details": {
+          "cached_tokens": 45
+        }
+      },
+      "cpu_percent": 193.6,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 51,
+      "group": "correction",
+      "query": "Вылет был в город Париж. Поправка, конечная точка теперь Прага. Куда летим по последним данным? Только название города.",
+      "expected": "Праг",
+      "output": "Прага",
+      "ok": true,
+      "ms": 630,
+      "ttft": 495,
+      "usage": {
+        "completion_tokens": 4,
+        "prompt_tokens": 92,
+        "total_tokens": 96,
+        "prompt_tokens_details": {
+          "cached_tokens": 45
+        }
+      },
+      "cpu_percent": 195.2,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 52,
+      "group": "correction",
+      "query": "Вылет был в город Рим. Поправка, конечная точка теперь Варшава. Куда летим по последним данным? Только название города.",
+      "expected": "Варш",
+      "output": "Варшава",
+      "ok": true,
+      "ms": 684,
+      "ttft": 459,
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 93,
+        "total_tokens": 99,
+        "prompt_tokens_details": {
+          "cached_tokens": 50
+        }
+      },
+      "cpu_percent": 196.0,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 53,
+      "group": "correction",
+      "query": "Вылет был в город Киев. Поправка, конечная точка теперь Вена. Куда летим по последним данным? Только название города.",
+      "expected": "Вена",
+      "output": "Вена",
+      "ok": true,
+      "ms": 513,
+      "ttft": 420,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 89,
+        "total_tokens": 92,
+        "prompt_tokens_details": {
+          "cached_tokens": 50
+        }
+      },
+      "cpu_percent": 193.1,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 54,
+      "group": "correction",
+      "query": "Вылет был в город Прага. Поправка, конечная точка теперь Токио. Куда летим по последним данным? Только название города.",
+      "expected": "Токи",
+      "output": "Токио",
+      "ok": true,
+      "ms": 638,
+      "ttft": 457,
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 93,
+        "total_tokens": 98,
+        "prompt_tokens_details": {
+          "cached_tokens": 50
+        }
+      },
+      "cpu_percent": 192.8,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 55,
+      "group": "correction",
+      "query": "Вылет был в город Варшава. Поправка, конечная точка теперь Берлин. Куда летим по последним данным? Только название города.",
+      "expected": "Берл",
+      "output": "Берлин",
+      "ok": true,
+      "ms": 578,
+      "ttft": 442,
+      "usage": {
+        "completion_tokens": 4,
+        "prompt_tokens": 94,
+        "total_tokens": 98,
+        "prompt_tokens_details": {
+          "cached_tokens": 50
+        }
+      },
+      "cpu_percent": 197.4,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 56,
+      "group": "correction",
+      "query": "Вылет был в город Вена. Поправка, конечная точка теперь Мадрид. Куда летим по последним данным? Только название города.",
+      "expected": "Мадр",
+      "output": "Мадрид",
+      "ok": true,
+      "ms": 554,
+      "ttft": 419,
+      "usage": {
+        "completion_tokens": 4,
+        "prompt_tokens": 91,
+        "total_tokens": 95,
+        "prompt_tokens_details": {
+          "cached_tokens": 51
+        }
+      },
+      "cpu_percent": 194.9,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 57,
+      "group": "correction",
+      "query": "Вылет был в город Токио. Поправка, конечная точка теперь Лондон. Куда летим по последним данным? Только название города.",
+      "expected": "Лонд",
+      "output": "Лондон",
+      "ok": true,
+      "ms": 609,
+      "ttft": 467,
+      "usage": {
+        "completion_tokens": 4,
+        "prompt_tokens": 93,
+        "total_tokens": 97,
+        "prompt_tokens_details": {
+          "cached_tokens": 50
+        }
+      },
+      "cpu_percent": 193.8,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 58,
+      "group": "correction",
+      "query": "Вылет был в город Берлин. Поправка, конечная точка теперь Париж. Куда летим по последним данным? Только название города.",
+      "expected": "Пари",
+      "output": "Париж",
+      "ok": true,
+      "ms": 583,
+      "ttft": 447,
+      "usage": {
+        "completion_tokens": 4,
+        "prompt_tokens": 92,
+        "total_tokens": 96,
+        "prompt_tokens_details": {
+          "cached_tokens": 50
+        }
+      },
+      "cpu_percent": 193.8,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 59,
+      "group": "correction",
+      "query": "Вылет был в город Мадрид. Поправка, конечная точка теперь Рим. Куда летим по последним данным? Только название города.",
+      "expected": "Рим",
+      "output": "Рим",
+      "ok": true,
+      "ms": 528,
+      "ttft": 436,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 91,
+        "total_tokens": 94,
+        "prompt_tokens_details": {
+          "cached_tokens": 50
+        }
+      },
+      "cpu_percent": 194.9,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 60,
+      "group": "correction",
+      "query": "Вылет был в город Лондон. Поправка, конечная точка теперь Киев. Куда летим по последним данным? Только название города.",
+      "expected": "Киев",
+      "output": "Киев",
+      "ok": true,
+      "ms": 553,
+      "ttft": 418,
+      "usage": {
+        "completion_tokens": 4,
+        "prompt_tokens": 90,
+        "total_tokens": 94,
+        "prompt_tokens_details": {
+          "cached_tokens": 50
+        }
+      },
+      "cpu_percent": 195.3,
+      "rss_mib": 2278,
+      "peak_mib": 2278
+    },
+    {
+      "test": 61,
+      "group": "extract",
+      "query": "Место в театре 25, ряд 8, зал 2. Напиши только номер ряда.",
+      "expected": "8",
+      "output": "8",
+      "ok": true,
+      "ms": 478,
+      "ttft": 430,
+      "usage": {
+        "completion_tokens": 2,
+        "prompt_tokens": 83,
+        "total_tokens": 85,
+        "prompt_tokens_details": {
+          "cached_tokens": 45
+        }
+      },
+      "cpu_percent": 194.6,
+      "rss_mib": 2288,
+      "peak_mib": 2288
+    },
+    {
+      "test": 62,
+      "group": "extract",
+      "query": "Место в театре 26, ряд 9, зал 2. Напиши только номер ряда.",
+      "expected": "9",
+      "output": "9",
+      "ok": true,
+      "ms": 405,
+      "ttft": 356,
+      "usage": {
+        "completion_tokens": 2,
+        "prompt_tokens": 83,
+        "total_tokens": 85,
+        "prompt_tokens_details": {
+          "cached_tokens": 53
+        }
+      },
+      "cpu_percent": 192.4,
+      "rss_mib": 2288,
+      "peak_mib": 2288
+    },
+    {
+      "test": 63,
+      "group": "extract",
+      "query": "Место в театре 27, ряд 10, зал 2. Напиши только номер ряда.",
+      "expected": "10",
+      "output": "10",
+      "ok": true,
+      "ms": 446,
+      "ttft": 354,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 84,
+        "total_tokens": 87,
+        "prompt_tokens_details": {
+          "cached_tokens": 53
+        }
+      },
+      "cpu_percent": 195.2,
+      "rss_mib": 2288,
+      "peak_mib": 2288
+    },
+    {
+      "test": 64,
+      "group": "extract",
+      "query": "Место в театре 28, ряд 11, зал 2. Напиши только номер ряда.",
+      "expected": "11",
+      "output": "11",
+      "ok": true,
+      "ms": 462,
+      "ttft": 371,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 84,
+        "total_tokens": 87,
+        "prompt_tokens_details": {
+          "cached_tokens": 53
+        }
+      },
+      "cpu_percent": 194.6,
+      "rss_mib": 2288,
+      "peak_mib": 2288
+    },
+    {
+      "test": 65,
+      "group": "extract",
+      "query": "Место в театре 29, ряд 12, зал 2. Напиши только номер ряда.",
+      "expected": "12",
+      "output": "12",
+      "ok": true,
+      "ms": 438,
+      "ttft": 347,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 84,
+        "total_tokens": 87,
+        "prompt_tokens_details": {
+          "cached_tokens": 53
+        }
+      },
+      "cpu_percent": 191.9,
+      "rss_mib": 2288,
+      "peak_mib": 2288
+    },
+    {
+      "test": 66,
+      "group": "extract",
+      "query": "Место в театре 30, ряд 13, зал 2. Напиши только номер ряда.",
+      "expected": "13",
+      "output": "13",
+      "ok": true,
+      "ms": 433,
+      "ttft": 342,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 84,
+        "total_tokens": 87,
+        "prompt_tokens_details": {
+          "cached_tokens": 52
+        }
+      },
+      "cpu_percent": 193.9,
+      "rss_mib": 2288,
+      "peak_mib": 2288
+    },
+    {
+      "test": 67,
+      "group": "extract",
+      "query": "Место в театре 31, ряд 14, зал 2. Напиши только номер ряда.",
+      "expected": "14",
+      "output": "14",
+      "ok": true,
+      "ms": 440,
+      "ttft": 347,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 84,
+        "total_tokens": 87,
+        "prompt_tokens_details": {
+          "cached_tokens": 53
+        }
+      },
+      "cpu_percent": 193.3,
+      "rss_mib": 2288,
+      "peak_mib": 2288
+    },
+    {
+      "test": 68,
+      "group": "extract",
+      "query": "Место в театре 32, ряд 15, зал 2. Напиши только номер ряда.",
+      "expected": "15",
+      "output": "15",
+      "ok": true,
+      "ms": 446,
+      "ttft": 354,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 84,
+        "total_tokens": 87,
+        "prompt_tokens_details": {
+          "cached_tokens": 53
+        }
+      },
+      "cpu_percent": 192.7,
+      "rss_mib": 2288,
+      "peak_mib": 2288
+    },
+    {
+      "test": 69,
+      "group": "extract",
+      "query": "Место в театре 33, ряд 16, зал 2. Напиши только номер ряда.",
+      "expected": "16",
+      "output": "16",
+      "ok": true,
+      "ms": 441,
+      "ttft": 347,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 84,
+        "total_tokens": 87,
+        "prompt_tokens_details": {
+          "cached_tokens": 53
+        }
+      },
+      "cpu_percent": 195.0,
+      "rss_mib": 2288,
+      "peak_mib": 2288
+    },
+    {
+      "test": 70,
+      "group": "extract",
+      "query": "Место в театре 34, ряд 17, зал 2. Напиши только номер ряда.",
+      "expected": "17",
+      "output": "17",
+      "ok": true,
+      "ms": 451,
+      "ttft": 359,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 84,
+        "total_tokens": 87,
+        "prompt_tokens_details": {
+          "cached_tokens": 53
+        }
+      },
+      "cpu_percent": 188.4,
+      "rss_mib": 2288,
+      "peak_mib": 2288
+    },
+    {
+      "test": 71,
+      "group": "summary",
+      "query": "Рейс отменили. Вместо него из города Париж отправится поезд. Какой вид транспорта остался? Одно слово.",
+      "expected": "поезд",
+      "output": "Паром",
+      "ok": false,
+      "ms": 642,
+      "ttft": 505,
+      "usage": {
+        "completion_tokens": 4,
+        "prompt_tokens": 92,
+        "total_tokens": 96,
+        "prompt_tokens_details": {
+          "cached_tokens": 45
+        }
+      },
+      "cpu_percent": 196.3,
+      "rss_mib": 2288,
+      "peak_mib": 2288
+    },
+    {
+      "test": 72,
+      "group": "summary",
+      "query": "Рейс отменили. Вместо него из города Рим отправится поезд. Какой вид транспорта остался? Одно слово.",
+      "expected": "поезд",
+      "output": "Автобус",
+      "ok": false,
+      "ms": 526,
+      "ttft": 347,
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 91,
+        "total_tokens": 96,
+        "prompt_tokens_details": {
+          "cached_tokens": 59
+        }
+      },
+      "cpu_percent": 194.1,
+      "rss_mib": 2288,
+      "peak_mib": 2288
+    },
+    {
+      "test": 73,
+      "group": "summary",
+      "query": "Рейс отменили. Вместо него из города Киев отправится поезд. Какой вид транспорта остался? Одно слово.",
+      "expected": "поезд",
+      "output": "Автобус",
+      "ok": false,
+      "ms": 542,
+      "ttft": 362,
+      "usage": {
+        "completion_tokens": 5,
+        "prompt_tokens": 90,
+        "total_tokens": 95,
+        "prompt_tokens_details": {
+          "cached_tokens": 59
+        }
+      },
+      "cpu_percent": 195.5,
+      "rss_mib": 2288,
+      "peak_mib": 2288
+    },
+    {
+      "test": 74,
+      "group": "summary",
+      "query": "Рейс отменили. Вместо него из города Прага отправится поезд. Какой вид транспорта остался? Одно слово.",
+      "expected": "поезд",
+      "output": "Поезд",
+      "ok": true,
+      "ms": 533,
+      "ttft": 435,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 92,
+        "total_tokens": 95,
+        "prompt_tokens_details": {
+          "cached_tokens": 59
+        }
+      },
+      "cpu_percent": 193.1,
+      "rss_mib": 2288,
+      "peak_mib": 2288
+    },
+    {
+      "test": 75,
+      "group": "summary",
+      "query": "Рейс отменили. Вместо него из города Варшава отправится поезд. Какой вид транспорта остался? Одно слово.",
+      "expected": "поезд",
+      "output": "Пассажирский",
+      "ok": false,
+      "ms": 624,
+      "ttft": 402,
+      "usage": {
+        "completion_tokens": 6,
+        "prompt_tokens": 94,
+        "total_tokens": 100,
+        "prompt_tokens_details": {
+          "cached_tokens": 59
+        }
+      },
+      "cpu_percent": 197.1,
+      "rss_mib": 2288,
+      "peak_mib": 2288
+    },
+    {
+      "test": 76,
+      "group": "summary",
+      "query": "Рейс отменили. Вместо него из города Вена отправится поезд. Какой вид транспорта остался? Одно слово.",
+      "expected": "поезд",
+      "output": "поезд",
+      "ok": true,
+      "ms": 450,
+      "ttft": 358,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 91,
+        "total_tokens": 94,
+        "prompt_tokens_details": {
+          "cached_tokens": 60
+        }
+      },
+      "cpu_percent": 193.3,
+      "rss_mib": 2288,
+      "peak_mib": 2288
+    },
+    {
+      "test": 77,
+      "group": "summary",
+      "query": "Рейс отменили. Вместо него из города Токио отправится поезд. Какой вид транспорта остался? Одно слово.",
+      "expected": "поезд",
+      "output": "поезд",
+      "ok": true,
+      "ms": 482,
+      "ttft": 391,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 93,
+        "total_tokens": 96,
+        "prompt_tokens_details": {
+          "cached_tokens": 59
+        }
+      },
+      "cpu_percent": 195.1,
+      "rss_mib": 2288,
+      "peak_mib": 2288
+    },
+    {
+      "test": 78,
+      "group": "summary",
+      "query": "Рейс отменили. Вместо него из города Берлин отправится поезд. Какой вид транспорта остался? Одно слово.",
+      "expected": "поезд",
+      "output": "поезд",
+      "ok": true,
+      "ms": 471,
+      "ttft": 380,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 92,
+        "total_tokens": 95,
+        "prompt_tokens_details": {
+          "cached_tokens": 59
+        }
+      },
+      "cpu_percent": 195.3,
+      "rss_mib": 2288,
+      "peak_mib": 2288
+    },
+    {
+      "test": 79,
+      "group": "summary",
+      "query": "Рейс отменили. Вместо него из города Мадрид отправится поезд. Какой вид транспорта остался? Одно слово.",
+      "expected": "поезд",
+      "output": "поезд",
+      "ok": true,
+      "ms": 489,
+      "ttft": 397,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 92,
+        "total_tokens": 95,
+        "prompt_tokens_details": {
+          "cached_tokens": 59
+        }
+      },
+      "cpu_percent": 194.3,
+      "rss_mib": 2288,
+      "peak_mib": 2288
+    },
+    {
+      "test": 80,
+      "group": "summary",
+      "query": "Рейс отменили. Вместо него из города Лондон отправится поезд. Какой вид транспорта остался? Одно слово.",
+      "expected": "поезд",
+      "output": "поезд",
+      "ok": true,
+      "ms": 471,
+      "ttft": 380,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 92,
+        "total_tokens": 95,
+        "prompt_tokens_details": {
+          "cached_tokens": 59
+        }
+      },
+      "cpu_percent": 193.1,
+      "rss_mib": 2288,
+      "peak_mib": 2288
+    },
+    {
+      "test": 81,
+      "group": "grounding",
+      "query": "В журнале есть только город Париж. Какой счёт в шахматах там записан? Если его нет, напиши только «нет данных».",
+      "expected": "нет данных",
+      "output": "нет данных",
+      "ok": true,
+      "ms": 593,
+      "ttft": 501,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 91,
+        "total_tokens": 94,
+        "prompt_tokens_details": {
+          "cached_tokens": 45
+        }
+      },
+      "cpu_percent": 195.6,
+      "rss_mib": 2298,
+      "peak_mib": 2298
+    },
+    {
+      "test": 82,
+      "group": "grounding",
+      "query": "В журнале есть только город Рим. Какой счёт в шахматах там записан? Если его нет, напиши только «нет данных».",
+      "expected": "нет данных",
+      "output": "нет данных",
+      "ok": true,
+      "ms": 510,
+      "ttft": 418,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 90,
+        "total_tokens": 93,
+        "prompt_tokens_details": {
+          "cached_tokens": 52
+        }
+      },
+      "cpu_percent": 194.2,
+      "rss_mib": 2298,
+      "peak_mib": 2298
+    },
+    {
+      "test": 83,
+      "group": "grounding",
+      "query": "В журнале есть только город Киев. Какой счёт в шахматах там записан? Если его нет, напиши только «нет данных».",
+      "expected": "нет данных",
+      "output": "нет данных",
+      "ok": true,
+      "ms": 509,
+      "ttft": 417,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 89,
+        "total_tokens": 92,
+        "prompt_tokens_details": {
+          "cached_tokens": 52
+        }
+      },
+      "cpu_percent": 196.6,
+      "rss_mib": 2298,
+      "peak_mib": 2298
+    },
+    {
+      "test": 84,
+      "group": "grounding",
+      "query": "В журнале есть только город Прага. Какой счёт в шахматах там записан? Если его нет, напиши только «нет данных».",
+      "expected": "нет данных",
+      "output": "нет данных",
+      "ok": true,
+      "ms": 519,
+      "ttft": 426,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 91,
+        "total_tokens": 94,
+        "prompt_tokens_details": {
+          "cached_tokens": 52
+        }
+      },
+      "cpu_percent": 194.7,
+      "rss_mib": 2298,
+      "peak_mib": 2298
+    },
+    {
+      "test": 85,
+      "group": "grounding",
+      "query": "В журнале есть только город Варшава. Какой счёт в шахматах там записан? Если его нет, напиши только «нет данных».",
+      "expected": "нет данных",
+      "output": "нет данных",
+      "ok": true,
+      "ms": 550,
+      "ttft": 458,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 93,
+        "total_tokens": 96,
+        "prompt_tokens_details": {
+          "cached_tokens": 52
+        }
+      },
+      "cpu_percent": 194.5,
+      "rss_mib": 2298,
+      "peak_mib": 2298
+    },
+    {
+      "test": 86,
+      "group": "grounding",
+      "query": "В журнале есть только город Вена. Какой счёт в шахматах там записан? Если его нет, напиши только «нет данных».",
+      "expected": "нет данных",
+      "output": "нет данных",
+      "ok": true,
+      "ms": 521,
+      "ttft": 416,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 90,
+        "total_tokens": 93,
+        "prompt_tokens_details": {
+          "cached_tokens": 53
+        }
+      },
+      "cpu_percent": 190.2,
+      "rss_mib": 2298,
+      "peak_mib": 2298
+    },
+    {
+      "test": 87,
+      "group": "grounding",
+      "query": "В журнале есть только город Токио. Какой счёт в шахматах там записан? Если его нет, напиши только «нет данных».",
+      "expected": "нет данных",
+      "output": "нет данных",
+      "ok": true,
+      "ms": 516,
+      "ttft": 424,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 92,
+        "total_tokens": 95,
+        "prompt_tokens_details": {
+          "cached_tokens": 52
+        }
+      },
+      "cpu_percent": 193.9,
+      "rss_mib": 2298,
+      "peak_mib": 2298
+    },
+    {
+      "test": 88,
+      "group": "grounding",
+      "query": "В журнале есть только город Берлин. Какой счёт в шахматах там записан? Если его нет, напиши только «нет данных».",
+      "expected": "нет данных",
+      "output": "нет данных",
+      "ok": true,
+      "ms": 526,
+      "ttft": 430,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 91,
+        "total_tokens": 94,
+        "prompt_tokens_details": {
+          "cached_tokens": 52
+        }
+      },
+      "cpu_percent": 193.9,
+      "rss_mib": 2298,
+      "peak_mib": 2298
+    },
+    {
+      "test": 89,
+      "group": "grounding",
+      "query": "В журнале есть только город Мадрид. Какой счёт в шахматах там записан? Если его нет, напиши только «нет данных».",
+      "expected": "нет данных",
+      "output": "нет данных",
+      "ok": true,
+      "ms": 529,
+      "ttft": 436,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 91,
+        "total_tokens": 94,
+        "prompt_tokens_details": {
+          "cached_tokens": 52
+        }
+      },
+      "cpu_percent": 194.9,
+      "rss_mib": 2298,
+      "peak_mib": 2298
+    },
+    {
+      "test": 90,
+      "group": "grounding",
+      "query": "В журнале есть только город Лондон. Какой счёт в шахматах там записан? Если его нет, напиши только «нет данных».",
+      "expected": "нет данных",
+      "output": "нет данных",
+      "ok": true,
+      "ms": 526,
+      "ttft": 434,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 91,
+        "total_tokens": 94,
+        "prompt_tokens_details": {
+          "cached_tokens": 52
+        }
+      },
+      "cpu_percent": 195.8,
+      "rss_mib": 2298,
+      "peak_mib": 2298
+    },
+    {
+      "test": 91,
+      "group": "ru-en",
+      "query": "Как по-английски «дождь»? Одно слово.",
+      "expected": "rain",
+      "output": "rain",
+      "ok": true,
+      "ms": 372,
+      "ttft": 324,
+      "usage": {
+        "completion_tokens": 2,
+        "prompt_tokens": 73,
+        "total_tokens": 75,
+        "prompt_tokens_details": {
+          "cached_tokens": 45
+        }
+      },
+      "cpu_percent": 190.8,
+      "rss_mib": 2309,
+      "peak_mib": 2309
+    },
+    {
+      "test": 92,
+      "group": "ru-en",
+      "query": "Как по-английски «снег»? Одно слово.",
+      "expected": "snow",
+      "output": "Snow",
+      "ok": true,
+      "ms": 296,
+      "ttft": 248,
+      "usage": {
+        "completion_tokens": 2,
+        "prompt_tokens": 72,
+        "total_tokens": 74,
+        "prompt_tokens_details": {
+          "cached_tokens": 53
+        }
+      },
+      "cpu_percent": 189.1,
+      "rss_mib": 2309,
+      "peak_mib": 2309
+    },
+    {
+      "test": 93,
+      "group": "ru-en",
+      "query": "Как по-английски «воздух»? Одно слово.",
+      "expected": "air",
+      "output": "air",
+      "ok": true,
+      "ms": 295,
+      "ttft": 248,
+      "usage": {
+        "completion_tokens": 2,
+        "prompt_tokens": 72,
+        "total_tokens": 74,
+        "prompt_tokens_details": {
+          "cached_tokens": 53
+        }
+      },
+      "cpu_percent": 193.1,
+      "rss_mib": 2309,
+      "peak_mib": 2309
+    },
+    {
+      "test": 94,
+      "group": "ru-en",
+      "query": "Как по-английски «солнце»? Одно слово.",
+      "expected": "sun",
+      "output": "Sunshine",
+      "ok": true,
+      "ms": 338,
+      "ttft": 245,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 72,
+        "total_tokens": 75,
+        "prompt_tokens_details": {
+          "cached_tokens": 53
+        }
+      },
+      "cpu_percent": 192.3,
+      "rss_mib": 2309,
+      "peak_mib": 2309
+    },
+    {
+      "test": 95,
+      "group": "ru-en",
+      "query": "Как по-английски «трава»? Одно слово.",
+      "expected": "grass",
+      "output": "grass",
+      "ok": true,
+      "ms": 300,
+      "ttft": 250,
+      "usage": {
+        "completion_tokens": 2,
+        "prompt_tokens": 72,
+        "total_tokens": 74,
+        "prompt_tokens_details": {
+          "cached_tokens": 53
+        }
+      },
+      "cpu_percent": 190.3,
+      "rss_mib": 2309,
+      "peak_mib": 2309
+    },
+    {
+      "test": 96,
+      "group": "ru-en",
+      "query": "Как по-английски «море»? Одно слово.",
+      "expected": "sea",
+      "output": "Sea.",
+      "ok": true,
+      "ms": 330,
+      "ttft": 240,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 71,
+        "total_tokens": 74,
+        "prompt_tokens_details": {
+          "cached_tokens": 53
+        }
+      },
+      "cpu_percent": 190.8,
+      "rss_mib": 2309,
+      "peak_mib": 2309
+    },
+    {
+      "test": 97,
+      "group": "ru-en",
+      "query": "Как по-английски «лед»? Одно слово.",
+      "expected": "ice",
+      "output": "Ice.",
+      "ok": true,
+      "ms": 332,
+      "ttft": 240,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 71,
+        "total_tokens": 74,
+        "prompt_tokens_details": {
+          "cached_tokens": 53
+        }
+      },
+      "cpu_percent": 192.9,
+      "rss_mib": 2309,
+      "peak_mib": 2309
+    },
+    {
+      "test": 98,
+      "group": "ru-en",
+      "query": "Как по-английски «огонь»? Одно слово.",
+      "expected": "fire",
+      "output": "Fire",
+      "ok": true,
+      "ms": 300,
+      "ttft": 253,
+      "usage": {
+        "completion_tokens": 2,
+        "prompt_tokens": 72,
+        "total_tokens": 74,
+        "prompt_tokens_details": {
+          "cached_tokens": 53
+        }
+      },
+      "cpu_percent": 189.8,
+      "rss_mib": 2309,
+      "peak_mib": 2309
+    },
+    {
+      "test": 99,
+      "group": "ru-en",
+      "query": "Как по-английски «уголь»? Одно слово.",
+      "expected": "coal",
+      "output": "Coal.",
+      "ok": true,
+      "ms": 329,
+      "ttft": 238,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 71,
+        "total_tokens": 74,
+        "prompt_tokens_details": {
+          "cached_tokens": 53
+        }
+      },
+      "cpu_percent": 191.3,
+      "rss_mib": 2309,
+      "peak_mib": 2309
+    },
+    {
+      "test": 100,
+      "group": "ru-en",
+      "query": "Как по-английски «лимон»? Одно слово.",
+      "expected": "lemon",
+      "output": "Lemon",
+      "ok": true,
+      "ms": 333,
+      "ttft": 241,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 71,
+        "total_tokens": 74,
+        "prompt_tokens_details": {
+          "cached_tokens": 53
+        }
+      },
+      "cpu_percent": 192.1,
+      "rss_mib": 2309,
+      "peak_mib": 2309
+    }
+  ],
+  "offline": [
+    {
+      "calls": 1,
+      "lang": "ru",
+      "answer": "Париж",
+      "ms": 850,
+      "ttft_ms": 716,
+      "rss": 2389078016,
+      "cpu_one_core_pct": 192.8
+    },
+    {
+      "calls": 1,
+      "lang": "uk",
+      "answer": "Місто Київ",
+      "ms": 674,
+      "ttft_ms": 413,
+      "rss": 2389180416,
+      "cpu_one_core_pct": 196.3
+    },
+    {
+      "calls": 1,
+      "lang": "en",
+      "answer": "Rome",
+      "ms": 326,
+      "ttft_ms": 238,
+      "rss": 2399723520,
+      "cpu_one_core_pct": 187.8
+    },
+    {
+      "calls": 0,
+      "lang": "switch-same-weights",
+      "answer": "7",
+      "ms": 0,
+      "ttft_ms": null,
+      "rss": 2384142336,
+      "cpu_one_core_pct": 0.0
+    },
+    {
+      "calls": 1,
+      "lang": "switch-generation",
+      "answer": "Madrid",
+      "ms": 757,
+      "ttft_ms": 671,
+      "rss": 2388877312,
+      "cpu_one_core_pct": 195.9
+    }
+  ],
+  "voice": [
+    {
+      "test": "recognizer",
+      "voice": "aleksandr",
+      "synthetic": true,
+      "transcript": [
+        "привет астра открой браузер"
+      ],
+      "passed": true
+    },
+    {
+      "test": "recognizer",
+      "voice": "elena",
+      "synthetic": true,
+      "transcript": [
+        "привет астра открой браузер"
+      ],
+      "passed": true
+    },
+    {
+      "test": "recognizer",
+      "voice": "irina",
+      "synthetic": true,
+      "transcript": [
+        "привет астра открой браузер"
+      ],
+      "passed": true
+    },
+    {
+      "test": "recognizer",
+      "voice": "espeak-145",
+      "synthetic": true,
+      "transcript": [
+        "по имеет автора открой"
+      ],
+      "passed": false
+    },
+    {
+      "test": "recognizer",
+      "voice": "espeak-130",
+      "synthetic": true,
+      "transcript": [
+        "по имеет автора откинул и"
+      ],
+      "passed": false
+    },
+    {
+      "test": "virtual microphone",
+      "passed": true,
+      "received": {
+        "mode": "talk",
+        "phrase": "открой браузер",
+        "info": ""
+      }
+    },
+    {
+      "test": "microphone stop",
+      "passed": true
+    },
+    {
+      "test": "physical microphone",
+      "status": "NOT_TESTED",
+      "reason": "CI has no physical microphone"
+    }
+  ]
+}

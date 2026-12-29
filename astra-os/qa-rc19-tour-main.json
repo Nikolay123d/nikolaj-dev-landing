@@ -1,0 +1,226 @@
+{
+  "complete": true,
+  "checks": [
+    {
+      "check": "fresh locked profile shows optional setup",
+      "status": "PASS",
+      "scope": "installed native UI"
+    },
+    {
+      "check": "locked microphone check does not prompt or activate",
+      "status": "PASS",
+      "scope": "installed native UI"
+    },
+    {
+      "check": "fourth stage displays optional tour",
+      "status": "PASS",
+      "scope": "installed native UI"
+    },
+    {
+      "check": "offer does not start voice, listener, browser or model",
+      "status": "PASS",
+      "scope": "installed native UI"
+    },
+    {
+      "check": "offline concept slide 1",
+      "status": "PASS",
+      "scope": "installed native UI"
+    },
+    {
+      "check": "offline concept slide 2",
+      "status": "PASS",
+      "scope": "installed native UI"
+    },
+    {
+      "check": "offline concept slide 3",
+      "status": "PASS",
+      "scope": "installed native UI"
+    },
+    {
+      "check": "offline concept slide 4",
+      "status": "PASS",
+      "scope": "installed native UI"
+    },
+    {
+      "check": "autoplay default is paused and carousel manual controls",
+      "status": "PASS",
+      "scope": "installed native UI"
+    },
+    {
+      "check": "decline saves local preference without model or microphone",
+      "status": "PASS",
+      "scope": "installed native UI"
+    },
+    {
+      "check": "replay starts actual first step, hides concepts",
+      "status": "PASS",
+      "scope": "installed native UI"
+    },
+    {
+      "check": "model manager opened without scan/download",
+      "status": "PASS",
+      "scope": "installed native UI"
+    },
+    {
+      "check": "Escape stops tutorial from modal",
+      "status": "PASS",
+      "scope": "installed native UI"
+    },
+    {
+      "check": "owner explicitly chose existing commands-only mode; no model",
+      "status": "PASS",
+      "scope": "installed native UI"
+    },
+    {
+      "check": "actual models panel highlighted",
+      "status": "PASS",
+      "scope": "installed native UI"
+    },
+    {
+      "check": "actual provider panel highlighted",
+      "status": "PASS",
+      "scope": "installed native UI"
+    },
+    {
+      "check": "actual chat panel highlighted",
+      "status": "PASS",
+      "scope": "installed native UI"
+    },
+    {
+      "check": "actual planner opened without auto-created tasks",
+      "status": "PASS",
+      "scope": "installed native UI"
+    },
+    {
+      "check": "actual voice panel highlighted",
+      "status": "PASS",
+      "scope": "installed native UI"
+    },
+    {
+      "check": "actual desktop panel highlighted",
+      "status": "PASS",
+      "scope": "installed native UI"
+    },
+    {
+      "check": "actual browser panel without external browser action",
+      "status": "PASS",
+      "scope": "installed native UI"
+    },
+    {
+      "check": "actual handoff panel without external browser action",
+      "status": "PASS",
+      "scope": "installed native UI"
+    },
+    {
+      "check": "actual persona panel highlighted",
+      "status": "PASS",
+      "scope": "installed native UI"
+    },
+    {
+      "check": "actual memory panel highlighted",
+      "status": "PASS",
+      "scope": "installed native UI"
+    },
+    {
+      "check": "actual permissions panel highlighted",
+      "status": "PASS",
+      "scope": "installed native UI"
+    },
+    {
+      "check": "actual finish panel highlighted",
+      "status": "PASS",
+      "scope": "installed native UI"
+    },
+    {
+      "check": "all 13 steps caused no model/network browser/mic or provider access",
+      "status": "PASS",
+      "scope": "installed native UI"
+    },
+    {
+      "check": "completed status saved locally",
+      "status": "PASS",
+      "scope": "installed native UI"
+    },
+    {
+      "check": "narration offered by default only after unlocked ordinary voice",
+      "status": "PASS",
+      "scope": "installed native UI"
+    },
+    {
+      "check": "explicitly enabled narration uses real espeak-ng waveform",
+      "status": "PASS",
+      "scope": "real TTS output, synthetic test playback"
+    },
+    {
+      "check": "completed correlated synthesis advances to next actual panel",
+      "status": "PASS",
+      "scope": "synthetic sink, not physical playback"
+    },
+    {
+      "check": "muted narration does not auto-advance",
+      "status": "PASS",
+      "scope": "installed native UI"
+    },
+    {
+      "check": "voice exit mode requires explicit mic opt-in",
+      "status": "PASS",
+      "scope": "native consent + synthetic audio input"
+    },
+    {
+      "check": "recognized stop closes tour and turns mic off without model call",
+      "status": "PASS",
+      "scope": "native UI/consent + injected recognized phrase"
+    },
+    {
+      "check": "immediate close cancels delayed opt-in even when native off is handled first",
+      "status": "PASS",
+      "scope": "native real asynchronous RPC ordering with synthetic input"
+    },
+    {
+      "check": "recognized stop terminates live native narration and prevents queued reveal switching",
+      "status": "PASS",
+      "scope": "real espeak-ng playback to virtual sink and injected recognized stop"
+    },
+    {
+      "check": "visible default narration consent before explicit start",
+      "status": "PASS",
+      "scope": "installed native UI"
+    },
+    {
+      "check": "center card excludes hologram",
+      "status": "PASS",
+      "scope": "installed native UI"
+    },
+    {
+      "check": "real playback still in first step",
+      "status": "PASS",
+      "scope": "local virtual sound sink, no physical audio device"
+    },
+    {
+      "check": "real playback completion advances precisely into model panel",
+      "status": "PASS",
+      "scope": "actual native audio output to virtual sink"
+    },
+    {
+      "check": "stop after auto handoff clears queued continuation",
+      "status": "PASS",
+      "scope": "installed native UI"
+    },
+    {
+      "check": "manual Next during live playback enters only the next panel",
+      "status": "PASS",
+      "scope": "installed native UI"
+    },
+    {
+      "check": "stale completion cannot advance replacement step",
+      "status": "PASS",
+      "scope": "stale event explicitly injected"
+    },
+    {
+      "check": "typed stop is deterministic and closes tutorial",
+      "status": "PASS",
+      "scope": "installed native UI"
+    }
+  ],
+  "limitations": "No physical microphone, no model, no network. Actual GTK panels, actual local TTS WAV; recognized stop intentionally injected."
+}

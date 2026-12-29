@@ -1,0 +1,107 @@
+name: Stage exact RC19 Linux preserving audited Windows RC5 and rollback
+on:
+  push:
+    branches: [astra-website-v3-rc19-stage]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  verify-stage:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 22
+    env:
+      ASTRA_EVIDENCE: ${{ github.workspace }}/website-evidence
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            astra-os
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc19-exact-build
+          run-id: 52560284047
+          github-token: ${{ github.token }}
+          path: /tmp/rc19-build
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc19-native-evidence
+          run-id: 52560284047
+          github-token: ${{ github.token }}
+          path: /tmp/rc19-native
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc19-targeted-qwen17-evidence
+          run-id: 52560284047
+          github-token: ${{ github.token }}
+          path: /tmp/qwen17
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc19-targeted-qwen8-evidence
+          run-id: 52560284047
+          github-token: ${{ github.token }}
+          path: /tmp/qwen8
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc19-theme-visual-evidence
+          run-id: 52560284047
+          github-token: ${{ github.token }}
+          path: /tmp/rc19-theme
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc19-chromium-evidence
+          run-id: 52560284047
+          github-token: ${{ github.token }}
+          path: /tmp/chromium
+      - name: Require official exact published RC and stage data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$ASTRA_EVIDENCE"
+          gh release view v1.1.0-linux-rc19 --repo Nikolay123d/astra-os --json isDraft,isPrerelease,publishedAt > /tmp/rc19-release.json
+          published=$(python3 -c 'import json;r=json.load(open("/tmp/rc19-release.json"));assert not r["isDraft"] and r["isPrerelease"];print(r["publishedAt"])')
+          gh api repos/Nikolay123d/astra-os/releases/tags/v1.1.0-linux-rc19 | python3 -c 'import json,sys;r=json.load(sys.stdin);a={x["name"]:x for x in r["assets"]};assert a["astra-os_1.1.0.rc19_amd64.deb"]["digest"]=="sha256:d8a4207768b41b4d0130fa36efe4d8882af150d61352e459757d3e5c4d5cc44b";assert a["AstraOS-Dot-Linux-1.1.0-rc19.zip"]["digest"]=="sha256:3c48b2251f31bff73a91b3604e01f0fe0d368015088695db17fecc9eb3745ed1"'
+          gh api repos/Nikolay123d/astra-os/releases/tags/v1.1.1-windows-rc5 | python3 -c 'import json,sys;r=json.load(sys.stdin);assert not r["draft"] and r["prerelease"];a={x["name"]:x for x in r["assets"]};assert a["AstraOS-1.1.1-rc5-Windows-x64.exe"]["digest"]=="sha256:6b76b30cff02718211af362e34dd750e15869b75297041bdb4463892ff27742a" and a["AstraOS-1.1.1-rc5-Windows-x64.exe"]["size"]==366826545'
+          sudo apt-get -y install python3-pil
+          /usr/bin/python3 astra-os/qa/stage_rc19.py astra-os /tmp/rc19-build /tmp/rc19-native /tmp/qwen17 /tmp/qwen8 /tmp/rc19-theme /tmp/chromium /tmp/qwen17/global-model /tmp/qwen8/global-model "$published"
+          # Windows owner rollback remains unchanged; do not amend any Windows metadata.
+          git diff --exit-code -- astra-os/legal.js astra-os/home-v3.css astra-os/archive/archive.js astra-os/index.html
+          test "$(git hash-object astra-os/legacy.html)" = '2665bb99482a3d54b57c895fd04c89bd67ae78b6'
+          python3 astra-os/qa/check_site_links.py | tee "$ASTRA_EVIDENCE/site-static.txt"
+          node --check astra-os/home-v3.js
+          python3 astra-os/qa/adapt_rc19_site_qa.py
+      - name: Real isolated Chromium mobile homepage checks
+        run: |
+          set -euo pipefail
+          timeout 180 npm install --prefix "$RUNNER_TEMP/astra-playwright" playwright@1.58.2 --fetch-retries=1 --fetch-timeout=90000
+          export NODE_PATH="$RUNNER_TEMP/astra-playwright/node_modules"
+          timeout 300 "$RUNNER_TEMP/astra-playwright/node_modules/.bin/playwright" install --with-deps chromium
+          export ASTRA_TEST_CHROMIUM=$(node -p "require('playwright').chromium.executablePath()")
+          timeout 300 node astra-os/qa/test_home_v3.cjs
+      - name: Lighthouse actual mobile measurement
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          timeout 180 npm install --prefix "$RUNNER_TEMP/astra-lighthouse" lighthouse@12.8.2 --fetch-retries=1 --fetch-timeout=90000
+          export NODE_PATH="$RUNNER_TEMP/astra-playwright/node_modules"
+          export CHROME_PATH=$(node -p "require('playwright').chromium.executablePath()")
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/astra-site-http.log 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          "$RUNNER_TEMP/astra-lighthouse/node_modules/.bin/lighthouse" http://127.0.0.1:8765/astra-os/ --chrome-flags="--headless --disable-dev-shm-usage" --only-categories=performance,accessibility,seo --output=json --output-path="$ASTRA_EVIDENCE/lighthouse.json" --quiet
+      - name: Commit only QA-verified stage assets to named stage branch
+        run: |
+          set -euo pipefail
+          git config user.name "Astra release bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f astra-os/qa-commands-rc19-unit.log
+          git add astra-os/downloads/*rc19* astra-os/qa-*rc19* astra-os/rc19-* astra-os/previews/rc19-* astra-os/data/ astra-os/home-v3.js astra-os/home-v3.css astra-os/legal.js astra-os/archive/archive.js astra-os/qa/check_site_links.py astra-os/qa/test_home_v3.cjs
+          git diff --cached --stat
+          git commit -m "Stage exact accepted experimental RC19 Linux release and actual native screenshots"
+          git push origin HEAD:astra-website-v3-rc19-stage
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: astra-website-v3-rc19-stage-evidence
+          path: website-evidence/
+          if-no-files-found: warn
+          retention-days: 10

@@ -1,0 +1,12 @@
+test_01_explicit_command_mode (__main__.RC14.test_01_explicit_command_mode) ... ok
+test_02_deterministic_without_model (__main__.RC14.test_02_deterministic_without_model) ... ok
+test_03_session_only_no_autostart (__main__.RC14.test_03_session_only_no_autostart) ... ok
+test_04_mic_requires_opt_in (__main__.RC14.test_04_mic_requires_opt_in) ... ok
+test_05_voice_off_exact (__main__.RC14.test_05_voice_off_exact) ... ok
+test_06_voice_settings_validation_and_restart (__main__.RC14.test_06_voice_settings_validation_and_restart) ... ok
+test_07_compound_parser (__main__.RC14.test_07_compound_parser) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.048s
+
+OK

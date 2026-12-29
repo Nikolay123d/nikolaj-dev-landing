@@ -1,0 +1,43 @@
+{
+  "scope": "Installed exact final package, actual pinned local model inference on nonmodal Models panel and while main GTK window minimized, actual independent GLB and eSpeak via virtual sink; synthetic post-ASR phrase, no physical mic/cloud/external browser",
+  "checks": [
+    {
+      "check": "actual selected pinned local model with no cloud credentials",
+      "status": "PASS"
+    },
+    {
+      "check": "real single local model inference for synthetic recognized phrase: Луна",
+      "status": "PASS",
+      "elapsed_ms": 4224,
+      "generations_before": 0,
+      "generations_after": 1,
+      "model": "Qwen3-8B-Q4_K_M"
+    },
+    {
+      "check": "ordinary generative reply while nonmodal model panel stays selected",
+      "status": "PASS"
+    },
+    {
+      "check": "real single local model inference for synthetic recognized phrase: Сапфир",
+      "status": "PASS",
+      "elapsed_ms": 2261,
+      "generations_before": 1,
+      "generations_after": 2,
+      "model": "Qwen3-8B-Q4_K_M"
+    },
+    {
+      "check": "actual native eSpeak voiced generated response while GTK remains minimized",
+      "status": "PASS"
+    },
+    {
+      "check": "same explicitly enabled listener and genuine standing hologram",
+      "status": "PASS"
+    },
+    {
+      "check": "closing hologram releases actual native listener",
+      "status": "PASS"
+    }
+  ],
+  "complete": true,
+  "error": ""
+}

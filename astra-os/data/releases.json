@@ -179,12 +179,91 @@
       ]
     },
     {
-      "id": "linux-rc18",
+      "id": "linux-rc19",
       "platform": "Linux",
-      "version": "1.1.0 RC18",
+      "version": "1.1.0 RC19",
       "status": "published",
       "status_label": "ОПУБЛИКОВАН · RC",
       "current": true,
+      "arch": "amd64",
+      "os": "Ubuntu 24.04 / X11",
+      "published_at": "2026-12-29T16:32:04Z",
+      "download": {
+        "url": "downloads/astra-os_1.1.0~rc19_amd64.deb",
+        "filename": "astra-os_1.1.0~rc19_amd64.deb",
+        "size_bytes": 65304336,
+        "sha256": "d8a4207768b41b4d0130fa36efe4d8882af150d61352e459757d3e5c4d5cc44b",
+        "sha256_url": "downloads/astra-os_1.1.0~rc19_amd64.deb.sha256",
+        "github_url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc19/astra-os_1.1.0.rc19_amd64.deb"
+      },
+      "source": {
+        "url": "downloads/AstraOS-Dot-Linux-1.1.0-rc19.zip",
+        "filename": "AstraOS-Dot-Linux-1.1.0-rc19.zip",
+        "size_bytes": 82365771,
+        "sha256": "3c48b2251f31bff73a91b3604e01f0fe0d368015088695db17fecc9eb3745ed1",
+        "sha256_url": "downloads/AstraOS-Dot-Linux-1.1.0-rc19.zip.sha256",
+        "github_url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc19/AstraOS-Dot-Linux-1.1.0-rc19.zip"
+      },
+      "evidence": [
+        {
+          "label": "Официальный RC19",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.0-linux-rc19"
+        },
+        {
+          "label": "Native CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52560284047"
+        },
+        {
+          "label": "Новые проверки команд · 14/14",
+          "url": "qa-commands-rc19.json"
+        },
+        {
+          "label": "Нативный архив доказательств",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc19/AstraOS-RC19-Native-Evidence.zip"
+        },
+        {
+          "label": "Границы проверки",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc19/RELEASE-SCOPE.md"
+        },
+        {
+          "label": "Подробная инженерная приёмка",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc19/AURORA-RC19-QA-RU.md"
+        },
+        {
+          "label": "Диагностика STOP 153/153 (отдельный стенд)",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc19/stop-focused-raw.json"
+        },
+        {
+          "label": "Контрольные суммы",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc19/SHA256SUMS.txt"
+        },
+        {
+          "label": "Исходники голосовых тестов",
+          "url": "qa-voice-rc19.json"
+        },
+        {
+          "label": "Целевой аудит 1.7B",
+          "url": "qa-dialogue-rc19-qwen17.json"
+        },
+        {
+          "label": "Целевой аудит 8B",
+          "url": "qa-dialogue-rc19-qwen8.json"
+        }
+      ],
+      "notes": [
+        "Текущий экспериментальный Linux RC19 Aurora. Новый интерфейс, локальные панели и отдельная 3D-модель, голосовой режим в обычных панелях и при свёрнутом приложении, обновлённый тур и подготовка обновления.",
+        "Нативные проверки: Aurora UI20/20, Core16/16, браузер22/22, подготовка обновления8/8, тур44+4/48; повторены прежние запуск5/5, планировщик11/11, UI12/12, стартовая страница15/15, командный режим14/14, WebKit и синтетический голос.",
+        "Не подтверждены физический микрофон, реальные аккаунты, сторонние Chrome/Opera, управление рабочим столом, Wayland, DRM, Windows или Groq. Синтетическая озвучка — не измерение физической разборчивости. Подготовка обновления проверялась на синтетическом пакете без APT или реального обновления. Chromium: изолированный стенд адаптера, не обычные Chrome/Opera; физическая выдача разрешения через toolbar не проверена. WebKit — отдельное локальное окно, не облачный сервис. Планировщик: напоминания при открытом приложении, просроченные при повторном запуске.",
+        "Целевые 7/7 на каждой модели не означают общую точность. В текущем узком тесте 1.7B назвала себя ИИ, затем человеком; 8B явно сказала, что не человек. По три ответа каждой модели требуют ручной оценки. Полная предыдущая серия 8B прервана после 7/17."
+      ]
+    },
+    {
+      "id": "linux-rc18",
+      "platform": "Linux",
+      "version": "1.1.0 RC18",
+      "status": "archived",
+      "status_label": "АРХИВ · RC",
+      "current": false,
       "arch": "amd64",
       "os": "Ubuntu 24.04 / X11",
       "published_at": "2026-12-29T14:43:40Z",
@@ -243,7 +322,7 @@
         }
       ],
       "notes": [
-        "Текущий экспериментальный Linux RC18. Отмена отложенного согласия на микрофон при немедленном выходе из тура; тёмный запуск без белой вспышки в проверенной области 3D, новый интерфейс, необязательный тур, локальный планировщик, собственная стартовая страница WebKit.",
+        "Предыдущая проверенная Linux RC; сохранена в архиве.",
         "Нативные проверки: запуск 5/5, интерфейс 12/12, планировщик 11/11, тур 32+3/35, стартовая страница 15/15. Повторены прежние 14/14 командного режима, WebKit, ручная передача и синтетический голос.",
         "Не подтверждены физический микрофон, реальные аккаунты, сторонние Chrome/Opera, управление рабочим столом, Wayland, DRM, Windows или Groq. Синтетическая озвучка — не измерение физической разборчивости. Нет Silero/W32 второго прохода. WebKit — отдельное локальное окно, не облачный сервис. Планировщик: напоминания при открытом приложении, просроченные при повторном запуске.",
         "Целевые 7/7 на каждой модели не означают общую точность. Qwen3 1.7B снова противоречит самоидентификации (ИИ и человек); 8B корректно назвала себя ИИ. Полная предыдущая серия 8B прервана после 7/17."

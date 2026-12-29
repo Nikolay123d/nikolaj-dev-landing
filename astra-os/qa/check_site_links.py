@@ -70,6 +70,24 @@ assert not rc2['current'] and rc2['status']=='experimental' and rc2['download'][
 assert rc2['source']['size_bytes']==15862372 and rc2['source']['sha256']=='5edd9c7c64c4678ff0ae21ee0af2a213aa9cdb14937b2219e05aa2979844fe34'
 assert rc2['extras'][0]['size_bytes']==8014316 and rc2['extras'][0]['sha256']=='9514caf9e7965c3d61a0afed51d0486881192364a47cb841e439d810d5e63537'
 print('PASS experimental Windows RC2 exact checked metadata, source and evidence')
+release_rows={x['id']:x for x in json.loads((root/'data/releases.json').read_text())['releases']}
+rc6=release_rows['windows-rc6-111'];rc5=release_rows['windows-rc5-111']
+assert rc6['featured'] and not rc6['current'] and rc6['status']=='experimental'
+assert not rc5['featured'] and not rc5['current'] and rc5['status']=='experimental'
+assert rc6['download']['sha256']=='eb2f2727a03dd26076071552dac940a97df3f21db216d7da315559442df31bc6' and rc6['download']['size_bytes']==368793679
+assert rc6['source']['sha256']=='e40b122a316f98c0a7a2d0e6d04e0b58f372b531c95aba914e4e2abeea886545' and rc6['source']['size_bytes']==20966689
+assert rc6['extras'][0]['sha256']=='bbd6ba8f72447ccec5688b33a6ffdcbe47fd00d64d9613dd0b34abfd76336778' and rc6['extras'][0]['size_bytes']==24608121
+assert release_rows['linux-rc19']['current'] and release_rows['linux-rc19']['download']['sha256']=='d8a4207768b41b4d0130fa36efe4d8882af150d61352e459757d3e5c4d5cc44b'
+assert 'windows-rc4-111' not in release_rows
+rc6shots={'win111-rc6-home.png':'7e5d6aa1c0618bd5afab23e7e7ac1cb7904a6433a7ee9c6c6cdf8429846cb3c7','win111-rc6-recognition.png':'7de2cddaa0f25807c31b13e9ae6167a9c364f2c3b2aba9c64e6b52a35f3b204d','win111-rc6-browser.png':'bce12c0e0a8680cc977e68f4bc0176cce7794538d372c26df7d1b718a9fa721c','win111-rc6-planner.png':'13744c7a8b7b1fa3e1b36dcb4391a09cc47c93937a0d54891c28357b007747e5'}
+seen=set()
+for x in json.loads((root/'data/gallery.json').read_text())['items']:
+ if x.get('id','').startswith('win111-rc6-'):
+  name=x['image'];assert name in rc6shots and x['sha256']==rc6shots[name]
+  assert hashlib.sha256((root/name).read_bytes()).hexdigest()==x['sha256'] and (root/name).stat().st_size==x['bytes']
+  seen.add(name)
+assert seen==set(rc6shots)
+print('PASS exact RC6 metadata and all four actual official screenshot SHA; RC5 rollback and RC19 retained')
 print('Checked relative references:' ,len(refs),'distinct external refs preserved:',len(external))
 print('Errors',json.dumps(errors,ensure_ascii=False))
 assert not errors,errors[:30]

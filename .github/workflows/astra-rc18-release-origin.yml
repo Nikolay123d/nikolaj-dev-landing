@@ -1,0 +1,146 @@
+name: Publish exact accepted Astra RC18 experimental prerelease
+on:
+  push:
+    branches: [astra-rc18-release-origin]
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - name: Require completed successful exact native and both targeted gates before any release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run view 52541298108 --repo "$GITHUB_REPOSITORY" --json status,conclusion,headSha | python3 -c 'import json,sys;r=json.load(sys.stdin);assert r["status"]=="completed" and r["conclusion"]=="success" and r["headSha"]=="0b8c5a827906d63ae49f0ceb60b53868756cad6f",r'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/52541298108/jobs" | python3 -c 'import json,sys;r=json.load(sys.stdin);j={x["id"]:x["conclusion"] for x in r["jobs"]};assert j=={162559510317:"success",162560141898:"success",162560141867:"success",162560142042:"success"},j'
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc18-exact-build
+          run-id: 52541298108
+          github-token: ${{ github.token }}
+          path: /tmp/rc18-build
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc18-native-evidence
+          run-id: 52541298108
+          github-token: ${{ github.token }}
+          path: /tmp/rc18-native
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc18-targeted-qwen17-evidence
+          run-id: 52541298108
+          github-token: ${{ github.token }}
+          path: /tmp/qwen17
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc18-targeted-qwen8-evidence
+          run-id: 52541298108
+          github-token: ${{ github.token }}
+          path: /tmp/qwen8
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc18-theme-visual-evidence
+          run-id: 52541298108
+          github-token: ${{ github.token }}
+          path: /tmp/rc18-theme
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc13-dialogue-evidence
+          run-id: 52515021173
+          github-token: ${{ github.token }}
+          path: /tmp/prior-rc13-dialogue
+      - name: Independently verify exact package, source, full old gates and new native evidence
+        run: |
+          set -euo pipefail
+          cd /tmp/rc18-build
+          sha256sum -c *.sha256
+          echo '7de6ad27c4d6c7754cebddc6082fd00e9cc360630b2004b9867a0eb8e0f6ced5  astra-os_1.1.0~rc18_amd64.deb' | sha256sum -c
+          echo 'e311bd82358cd054e5a87034ca7936a1823bfd2f252a8f781cdaa1f40358a7f5  AstraOS-Dot-Linux-1.1.0-rc18.zip' | sha256sum -c
+          test "$(dpkg-deb -f astra-os_1.1.0~rc18_amd64.deb Version)" = '1.1.0~rc18'
+          python3 - <<'PY'
+          import json,hashlib,zipfile,wave
+          from pathlib import Path
+          ev=Path('/tmp/rc18-native');j=lambda n:json.loads((ev/n).read_text())
+          sha='7de6ad27c4d6c7754cebddc6082fd00e9cc360630b2004b9867a0eb8e0f6ced5'
+          for directory in (ev,Path('/tmp/rc18-theme'),Path('/tmp/qwen17'),Path('/tmp/qwen8')):
+           assert (directory/'astra-os_1.1.0~rc18_amd64.deb.sha256').read_text().split()[0]==sha
+          b=j('browser-qa.json');assert b['passed'] and len(b['commands'])==48 and sum(c['ok'] for c in b['commands'])==42
+          h=j('handoff-qa.json');assert h['passed'] and h['count']==31
+          r=j('research-qa.json');assert r['passed'] and len(r['fixture_results'])==12 and r['public_smoke']['status']=='PASS'
+          assert {e['kind'] for e in r['api_public_smoke']}=={'ecb','voyager'} and all(e['independent_match'] and (e['status']=='PASS' or (e['kind']=='voyager' and e['status']=='PARTIAL')) for e in r['api_public_smoke'])
+          i=j('public-inventory.json');assert len(i['checks'])==5 and i['launched']==0
+          v=j('voice-rc14.json');assert (v['passed'],v['total'],v['wake_passed'])==(42,42,3)
+          o=j('rc8-onboarding.json');assert o['complete'] and o['live_weather']=='PASS'
+          c=j('rc14-commands-native.json');assert c['complete'] and len(c['checks'])==14 and all(x['status']=='PASS' for x in c['checks'])
+          theme=Path('/tmp/rc18-theme')
+          for name,count in {'rc16-ui.json':12,'scheduler-native.json':11,'tour-main.json':32,'tour-restart.json':3,'rc15-browser-start.json':15}.items():
+           result=json.loads((theme/name).read_text()); assert result['complete'] and len(result['checks'])==count and all(x['status']=='PASS' for x in result['checks'] if isinstance(x,dict))
+          tour=json.loads((theme/'tour-main.json').read_text()); assert any('recognized stop terminates live native narration' in x['check'] and x['status']=='PASS' for x in tour['checks']); assert any('immediate close cancels delayed opt-in' in x['check'] and x['status']=='PASS' for x in tour['checks'])
+          startup=j('rc17-startup-visual.json');assert startup['complete'] and len(startup['checks'])==5 and all(x['status']=='PASS' for x in startup['checks']); assert [x['white_fraction'] for x in startup['checks'] if 'white_fraction' in x]==[0.0,0.0]
+          wavs=sorted(ev.glob('rc14-voice-*.wav'));assert len(wavs)==2
+          for p in wavs:
+           with wave.open(str(p),'rb') as w:assert w.getnframes()>0
+          for name in ('qwen17','qwen8'):
+           d=Path('/tmp')/name
+           summary=json.loads((d/'dialogue-summary.json').read_text()); assert len(summary['phases'])==2 and all(x['exit_code']==0 for x in summary['phases'])
+           rr=json.loads((d/'dialogue-all-conversations.json').read_text());assert len(rr)==7 and all(x['objective_status']=='PASS' for x in rr)
+           status=next(x for x in rr if x['case']=='honest_tool_claim');assert status['llm_calls']==0 and 'не открывала' in status['answer']
+           print(name,summary['results'])
+          with zipfile.ZipFile('/tmp/rc18-build/AstraOS-Dot-Linux-1.1.0-rc18.zip') as z:
+           assert z.testzip() is None
+           m=json.loads(z.read('Astra-Dot/inputs.json')); assert len(m)==166 and all(hashlib.sha256(z.read('Astra-Dot/'+k)).hexdigest()==v for k,v in m.items())
+           assert not any('external_browser' in x or 'desktop_apps.py' in x for x in m)
+          PY
+      - name: Stage verified evidence and publish scoped experimental prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/release-rc18
+          cd /tmp/release-rc18
+          cp /tmp/rc18-build/astra-os_1.1.0~rc18_amd64.deb astra-os_1.1.0.rc18_amd64.deb
+          sha256sum astra-os_1.1.0.rc18_amd64.deb > astra-os_1.1.0.rc18_amd64.deb.sha256
+          cp /tmp/rc18-build/AstraOS-Dot-Linux-1.1.0-rc18.zip* .
+          for name in browser-qa.json handoff-qa.json research-qa.json public-inventory.json rc8-workspace.json rc7-layout.json rc8-onboarding.json voice-rc14.json rc14-commands-native.json rc14-unit.log parser.json handoff-unit.json click-guard.json public-inventory-consent.png public-inventory-games.png public-api-ecb.png public-api-voyager.png rc8-chat.png rc8-models.png rc8-persona.png rc8-memory.png rc8-browser.png rc14-voice-00.wav rc14-voice-01.wav; do cp "/tmp/rc18-native/$name" .;done
+          cp /tmp/rc18-theme/*.json /tmp/rc18-theme/*.png .
+          cp /tmp/rc18-native/rc17-startup-visual.json rc18-startup-visual.json
+          cp /tmp/rc18-native/rc17-first-start.png rc18-first-start.png
+          cp /tmp/rc18-native/rc17-first-start-3d-ready.png rc18-first-start-3d-ready.png
+          cp /tmp/qwen17/dialogue-summary.json dialogue-targeted-qwen17.json
+          cp /tmp/qwen8/dialogue-summary.json dialogue-targeted-qwen8.json
+          cp /tmp/qwen17/dialogue-all-conversations.json dialogue-targeted-qwen17-rows.json
+          cp /tmp/qwen8/dialogue-all-conversations.json dialogue-targeted-qwen8-rows.json
+          cp /tmp/prior-rc13-dialogue/dialogue-summary.json dialogue-prior-rc13-full-summary.json
+          cat > RELEASE-SCOPE.md <<'NOTES'
+          Accepted experimental Linux RC18: exact same-run binary/source from RC17 with narrow tutorial privacy cancellation correction, CI https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52541298108.
+          Installed native new UI 12/12, 3D startup 5/5 (0 white fraction in tested avatar strip before and after render), optional tour 32/32 plus 3/3 after GTK restart, local encrypted planner 11/11, local browser start 15/15. Immediate close cancels delayed mic opt-in even when native off is handled first (native asynchronous synthetic input); recognized stop terminates real native TTS playback to virtual sink and cancels queued reveal switching, injected recognized phrase, no physical mic. Tour slides are concepts, real screenshots attached separately. Actual tour has manual controls, optional TTS and mic consent; recognized stop injected in tour test, separate Vosk synthetic suite. Planner reminders while app runs and overdue handling on reopen, not OS background notifications after process exit.
+          Retained: GTK/WebKit browser 48/48 expected (42 actions, 6 safe refusals), handoff 31/31, public-source Python.org/ECB/live weather PASS, 12/12 research fixtures; Voyager exact live-source status appended below, local catalogue 5/5 zero launches, 42/42 synthetic Vosk inputs (3/3 wakes), command-only native 14/14; no physical mic.
+          Local dialogue: both narrow targeted 7/7 checks, 2 actual local model turns each, no-action browser answer Core/0 LLM, memory correction after process restart. Qwen3 1.7B again contradicted its identity (AI assistant and human); 8B correctly identified as non-human AI. Objective score is not subjective dialogue quality. Prior RC13 full 8B test incomplete (7/17), not a general quality guarantee. Historical RC14 1.7B contradiction not erased. The browser is a separate local GTK/WebKit window, not a remote cloud browser; manual authorization on the local screen, no remote access. Chrome/Opera, external desktop control, private accounts, DRM, Wayland, Windows and Groq not certified. No Silero in this release. © 2026 Nikolaj Yurchik.
+          NOTES
+          python3 - <<'PY'
+          import json
+          r=json.load(open('/tmp/rc18-native/research-qa.json'))
+          v=next(x for x in r['api_public_smoke'] if x['kind']=='voyager')
+          with open('RELEASE-SCOPE.md','a') as f:
+           f.write('\nVoyager NASA dates independently matched; MediaWiki/NASA live source combined check: '+v['status']+'. '+('Wikipedia API unavailable on this run.' if v['status']=='PARTIAL' else 'Both checked sources available on this run.')+'\n')
+          PY
+          # Complete native synthetic evidence archive, no private keys.
+          (cd /tmp/rc18-native; zip -q /tmp/release-rc18/AstraOS-RC18-Native-Evidence.zip * -x '*.key')
+          (cd /tmp/rc18-theme; zip -q /tmp/release-rc18/AstraOS-RC18-Visual-Evidence.zip * -x '*.key')
+          sha256sum * > /tmp/rc18-sha256s
+          mv /tmp/rc18-sha256s SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          if gh release view v1.1.0-linux-rc18 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then echo 'Refuse existing RC18 release overwrite';exit 1;fi
+          gh release create v1.1.0-linux-rc18 --repo "$GITHUB_REPOSITORY" --target "${{ github.sha }}" --draft --prerelease --latest=false --title 'Astra OS 1.1.0 RC18 · native startup, tour, planner and browser' --notes-file RELEASE-SCOPE.md ./*
+          mkdir -p /tmp/release-check
+          gh release download v1.1.0-linux-rc18 --repo "$GITHUB_REPOSITORY" --dir /tmp/release-check
+          cd /tmp/release-check
+          sha256sum -c SHA256SUMS.txt
+          for f in /tmp/release-rc18/*;do cmp "$f" "$(basename "$f")";done
+          gh release edit v1.1.0-linux-rc18 --repo "$GITHUB_REPOSITORY" --draft=false --prerelease --latest=false
+          gh release view v1.1.0-linux-rc18 --repo "$GITHUB_REPOSITORY" --json isDraft,isPrerelease --jq '.isDraft == false and .isPrerelease == true' | grep -Fx true

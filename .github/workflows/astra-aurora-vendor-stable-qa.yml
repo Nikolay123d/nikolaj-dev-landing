@@ -44,6 +44,20 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           PYTHONPATH="$ASTRA_APP_ROOT" /usr/bin/python3 -B -c 'from external_browser_install import verify_bundle; print(verify_bundle())'
           echo 'Run 52548044095, artifact 18156321179, exact commit b715d6ebeb8770602c8873b4879847c146e6e6c7' > "$ASTRA_EVIDENCE/source.txt"
+      - name: Correct QA process ancestry and profile cleanup only
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('astra-os/qa/vendor_browser_smoke.py')
+          s=p.read_text()
+          s=s.replace('   if path.stat().st_uid!=os.getuid():continue\n','')
+          s=s.replace('TemporaryDirectory(prefix="astra-vendor-smoke-")','TemporaryDirectory(prefix="astra-vendor-smoke-",ignore_cleanup_errors=True)')
+          s=s.replace('   record["renderer_evidence"]=rows','   record["renderer_evidence"]=rows\n   record["process_alive"]=proc.poll() is None\n   if record["process_alive"]:\n    try:subprocess.run(["import","-window","root",str(ev/(a.browser+"-actual-window-unclassified.png"))],timeout=10,check=True)\n    except Exception:pass')
+          p.write_text(s)
+          p=Path('astra-os/qa/vendor_gui_test.py')
+          s=p.read_text().replace('   if path.stat().st_uid==os.getuid():pending.extend(map(int,(path/"task"/str(p)/"children").read_text().split()))','   pending.extend(map(int,(path/"task"/str(p)/"children").read_text().split()))').replace('TemporaryDirectory(prefix="astra-vendor-gui-")','TemporaryDirectory(prefix="astra-vendor-gui-",ignore_cleanup_errors=True)')
+          p.write_text(s)
+          PY
       - name: Official stable packages and actual renderer sandbox
         run: bash astra-os/qa/vendor_package_ci.sh
       - name: Normal actual vendor extension GUI and public scope

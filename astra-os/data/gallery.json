@@ -23,7 +23,9 @@
           "label": "Нативная приёмка",
           "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52515021173"
         }
-      ]
+      ],
+      "preview": "previews/rc13-public-inventory-consent-view.webp",
+      "thumbnail": "previews/rc13-public-inventory-consent-thumb.webp"
     },
     {
       "id": "rc13-public-inventory-games-png",
@@ -47,7 +49,9 @@
           "label": "Нативная приёмка",
           "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52515021173"
         }
-      ]
+      ],
+      "preview": "previews/rc13-public-inventory-games-view.webp",
+      "thumbnail": "previews/rc13-public-inventory-games-thumb.webp"
     },
     {
       "id": "rc13-public-api-ecb-png",
@@ -71,7 +75,9 @@
           "label": "Нативная приёмка",
           "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52515021173"
         }
-      ]
+      ],
+      "preview": "previews/rc13-public-api-ecb-view.webp",
+      "thumbnail": "previews/rc13-public-api-ecb-thumb.webp"
     },
     {
       "id": "rc13-public-api-voyager-png",
@@ -95,7 +101,9 @@
           "label": "Нативная приёмка",
           "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52515021173"
         }
-      ]
+      ],
+      "preview": "previews/rc13-public-api-voyager-view.webp",
+      "thumbnail": "previews/rc13-public-api-voyager-thumb.webp"
     },
     {
       "id": "rc13-rc8-chat-png",
@@ -119,7 +127,9 @@
           "label": "Нативная приёмка",
           "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52515021173"
         }
-      ]
+      ],
+      "preview": "previews/rc13-rc8-chat-view.webp",
+      "thumbnail": "previews/rc13-rc8-chat-thumb.webp"
     },
     {
       "id": "rc13-rc8-models-png",
@@ -143,7 +153,9 @@
           "label": "Нативная приёмка",
           "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52515021173"
         }
-      ]
+      ],
+      "preview": "previews/rc13-rc8-models-view.webp",
+      "thumbnail": "previews/rc13-rc8-models-thumb.webp"
     },
     {
       "id": "rc13-rc8-persona-png",
@@ -167,7 +179,9 @@
           "label": "Нативная приёмка",
           "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52515021173"
         }
-      ]
+      ],
+      "preview": "previews/rc13-rc8-persona-view.webp",
+      "thumbnail": "previews/rc13-rc8-persona-thumb.webp"
     },
     {
       "id": "rc13-rc8-memory-png",
@@ -191,7 +205,9 @@
           "label": "Нативная приёмка",
           "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52515021173"
         }
-      ]
+      ],
+      "preview": "previews/rc13-rc8-memory-view.webp",
+      "thumbnail": "previews/rc13-rc8-memory-thumb.webp"
     },
     {
       "id": "rc13-rc8-browser-png",
@@ -215,7 +231,9 @@
           "label": "Нативная приёмка",
           "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52515021173"
         }
-      ]
+      ],
+      "preview": "previews/rc13-rc8-browser-view.webp",
+      "thumbnail": "previews/rc13-rc8-browser-thumb.webp"
     },
     {
       "id": "rc8-chat-png",
@@ -256,7 +274,9 @@
         }
       ],
       "width": 1280,
-      "height": 800
+      "height": 800,
+      "preview": "previews/rc8-chat-view.webp",
+      "thumbnail": "previews/rc8-chat-thumb.webp"
     },
     {
       "id": "rc8-models-png",
@@ -297,7 +317,9 @@
         }
       ],
       "width": 1280,
-      "height": 800
+      "height": 800,
+      "preview": "previews/rc8-models-view.webp",
+      "thumbnail": "previews/rc8-models-thumb.webp"
     },
     {
       "id": "rc8-persona-png",
@@ -338,7 +360,9 @@
         }
       ],
       "width": 1280,
-      "height": 800
+      "height": 800,
+      "preview": "previews/rc8-persona-view.webp",
+      "thumbnail": "previews/rc8-persona-thumb.webp"
     },
     {
       "id": "rc8-memory-png",
@@ -379,7 +403,9 @@
         }
       ],
       "width": 1280,
-      "height": 800
+      "height": 800,
+      "preview": "previews/rc8-memory-view.webp",
+      "thumbnail": "previews/rc8-memory-thumb.webp"
     },
     {
       "id": "rc8-browser-png",
@@ -420,7 +446,9 @@
         }
       ],
       "width": 1280,
-      "height": 800
+      "height": 800,
+      "preview": "previews/rc8-browser-view.webp",
+      "thumbnail": "previews/rc8-browser-thumb.webp"
     },
     {
       "id": "rc8-native-browser-png",
@@ -461,7 +489,9 @@
         }
       ],
       "width": 1120,
-      "height": 780
+      "height": 780,
+      "preview": "previews/rc8-native-browser-view.webp",
+      "thumbnail": "previews/rc8-native-browser-thumb.webp"
     },
     {
       "id": "public-research-smoke-png",
@@ -502,7 +532,9 @@
         }
       ],
       "width": 1280,
-      "height": 800
+      "height": 800,
+      "preview": "previews/public-research-smoke-view.webp",
+      "thumbnail": "previews/public-research-smoke-thumb.webp"
     },
     {
       "id": "rc6-browser-png",
@@ -551,7 +583,9 @@
         }
       ],
       "width": 1120,
-      "height": 780
+      "height": 780,
+      "preview": "previews/rc6-browser-view.webp",
+      "thumbnail": "previews/rc6-browser-thumb.webp"
     },
     {
       "id": "rc6-fullscreen-png",
@@ -600,7 +634,9 @@
         }
       ],
       "width": 1440,
-      "height": 960
+      "height": 960,
+      "preview": "previews/rc6-fullscreen-view.webp",
+      "thumbnail": "previews/rc6-fullscreen-thumb.webp"
     },
     {
       "id": "rc5-browser-png",
@@ -649,7 +685,9 @@
         }
       ],
       "width": 1120,
-      "height": 780
+      "height": 780,
+      "preview": "previews/rc5-browser-view.webp",
+      "thumbnail": "previews/rc5-browser-thumb.webp"
     },
     {
       "id": "rc5-fullscreen-png",
@@ -698,7 +736,9 @@
         }
       ],
       "width": 1440,
-      "height": 960
+      "height": 960,
+      "preview": "previews/rc5-fullscreen-view.webp",
+      "thumbnail": "previews/rc5-fullscreen-thumb.webp"
     },
     {
       "id": "rc4-desktop-png",
@@ -747,7 +787,9 @@
         }
       ],
       "width": 1600,
-      "height": 1000
+      "height": 1000,
+      "preview": "previews/rc4-desktop-view.webp",
+      "thumbnail": "previews/rc4-desktop-thumb.webp"
     },
     {
       "id": "rc4-gate-png",
@@ -796,7 +838,9 @@
         }
       ],
       "width": 1280,
-      "height": 800
+      "height": 800,
+      "preview": "previews/rc4-gate-view.webp",
+      "thumbnail": "previews/rc4-gate-thumb.webp"
     },
     {
       "id": "rc4-manager-png",
@@ -845,7 +889,9 @@
         }
       ],
       "width": 1280,
-      "height": 800
+      "height": 800,
+      "preview": "previews/rc4-manager-view.webp",
+      "thumbnail": "previews/rc4-manager-thumb.webp"
     },
     {
       "id": "rc4-chat-png",
@@ -894,7 +940,9 @@
         }
       ],
       "width": 1280,
-      "height": 800
+      "height": 800,
+      "preview": "previews/rc4-chat-view.webp",
+      "thumbnail": "previews/rc4-chat-thumb.webp"
     },
     {
       "id": "rc4-persona-png",
@@ -943,7 +991,9 @@
         }
       ],
       "width": 1280,
-      "height": 800
+      "height": 800,
+      "preview": "previews/rc4-persona-view.webp",
+      "thumbnail": "previews/rc4-persona-thumb.webp"
     },
     {
       "id": "rc4-memory-png",
@@ -992,7 +1042,9 @@
         }
       ],
       "width": 1280,
-      "height": 800
+      "height": 800,
+      "preview": "previews/rc4-memory-view.webp",
+      "thumbnail": "previews/rc4-memory-thumb.webp"
     },
     {
       "id": "rc4-browser-png",
@@ -1041,7 +1093,9 @@
         }
       ],
       "width": 1120,
-      "height": 780
+      "height": 780,
+      "preview": "previews/rc4-browser-view.webp",
+      "thumbnail": "previews/rc4-browser-thumb.webp"
     },
     {
       "id": "win110-chat-png",
@@ -1082,7 +1136,9 @@
         }
       ],
       "width": 1920,
-      "height": 975
+      "height": 975,
+      "preview": "previews/win110-chat-view.webp",
+      "thumbnail": "previews/win110-chat-thumb.webp"
     },
     {
       "id": "win110-gate-png",
@@ -1123,7 +1179,9 @@
         }
       ],
       "width": 1920,
-      "height": 975
+      "height": 975,
+      "preview": "previews/win110-gate-view.webp",
+      "thumbnail": "previews/win110-gate-thumb.webp"
     },
     {
       "id": "win110-manager-png",
@@ -1164,7 +1222,9 @@
         }
       ],
       "width": 1920,
-      "height": 975
+      "height": 975,
+      "preview": "previews/win110-manager-view.webp",
+      "thumbnail": "previews/win110-manager-thumb.webp"
     },
     {
       "id": "win110-profile-png",
@@ -1205,7 +1265,9 @@
         }
       ],
       "width": 1920,
-      "height": 975
+      "height": 975,
+      "preview": "previews/win110-profile-view.webp",
+      "thumbnail": "previews/win110-profile-thumb.webp"
     },
     {
       "id": "linux-desktop-png",
@@ -1246,7 +1308,9 @@
         }
       ],
       "width": 1600,
-      "height": 1000
+      "height": 1000,
+      "preview": "previews/linux-desktop-view.webp",
+      "thumbnail": "previews/linux-desktop-thumb.webp"
     },
     {
       "id": "linux-chat-png",
@@ -1287,7 +1351,9 @@
         }
       ],
       "width": 1280,
-      "height": 800
+      "height": 800,
+      "preview": "previews/linux-chat-view.webp",
+      "thumbnail": "previews/linux-chat-thumb.webp"
     },
     {
       "id": "linux-gate-png",
@@ -1328,7 +1394,9 @@
         }
       ],
       "width": 1280,
-      "height": 800
+      "height": 800,
+      "preview": "previews/linux-gate-view.webp",
+      "thumbnail": "previews/linux-gate-thumb.webp"
     },
     {
       "id": "linux-working-png",
@@ -1369,7 +1437,9 @@
         }
       ],
       "width": 1280,
-      "height": 800
+      "height": 800,
+      "preview": "previews/linux-working-view.webp",
+      "thumbnail": "previews/linux-working-thumb.webp"
     },
     {
       "id": "linux-browser-png",
@@ -1410,7 +1480,9 @@
         }
       ],
       "width": 1120,
-      "height": 780
+      "height": 780,
+      "preview": "previews/linux-browser-view.webp",
+      "thumbnail": "previews/linux-browser-thumb.webp"
     },
     {
       "id": "chat-png",
@@ -1451,7 +1523,9 @@
         }
       ],
       "width": 1920,
-      "height": 975
+      "height": 975,
+      "preview": "previews/chat-view.webp",
+      "thumbnail": "previews/chat-thumb.webp"
     },
     {
       "id": "gate-png",
@@ -1492,7 +1566,9 @@
         }
       ],
       "width": 1920,
-      "height": 975
+      "height": 975,
+      "preview": "previews/gate-view.webp",
+      "thumbnail": "previews/gate-thumb.webp"
     },
     {
       "id": "art-01-webp",
@@ -1523,7 +1599,9 @@
           "label": "Оригинал в репозитории",
           "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/art/01.webp"
         }
-      ]
+      ],
+      "preview": "previews/01-view.webp",
+      "thumbnail": "previews/01-thumb.webp"
     },
     {
       "id": "art-02-webp",
@@ -1554,7 +1632,9 @@
           "label": "Оригинал в репозитории",
           "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/art/02.webp"
         }
-      ]
+      ],
+      "preview": "previews/02-view.webp",
+      "thumbnail": "previews/02-thumb.webp"
     },
     {
       "id": "art-03-webp",
@@ -1585,7 +1665,9 @@
           "label": "Оригинал в репозитории",
           "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/art/03.webp"
         }
-      ]
+      ],
+      "preview": "previews/03-view.webp",
+      "thumbnail": "previews/03-thumb.webp"
     },
     {
       "id": "art-04-webp",
@@ -1616,7 +1698,9 @@
           "label": "Оригинал в репозитории",
           "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/art/04.webp"
         }
-      ]
+      ],
+      "preview": "previews/04-view.webp",
+      "thumbnail": "previews/04-thumb.webp"
     },
     {
       "id": "art-05-webp",
@@ -1647,7 +1731,9 @@
           "label": "Оригинал в репозитории",
           "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/art/05.webp"
         }
-      ]
+      ],
+      "preview": "previews/05-view.webp",
+      "thumbnail": "previews/05-thumb.webp"
     },
     {
       "id": "art-06-webp",
@@ -1678,7 +1764,9 @@
           "label": "Оригинал в репозитории",
           "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/art/06.webp"
         }
-      ]
+      ],
+      "preview": "previews/06-view.webp",
+      "thumbnail": "previews/06-thumb.webp"
     },
     {
       "id": "art-07-webp",
@@ -1709,7 +1797,9 @@
           "label": "Оригинал в репозитории",
           "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/art/07.webp"
         }
-      ]
+      ],
+      "preview": "previews/07-view.webp",
+      "thumbnail": "previews/07-thumb.webp"
     },
     {
       "id": "logo-png",
@@ -1742,7 +1832,9 @@
         }
       ],
       "width": 1254,
-      "height": 1254
+      "height": 1254,
+      "preview": "previews/logo-view.webp",
+      "thumbnail": "previews/logo-thumb.webp"
     }
   ]
 }

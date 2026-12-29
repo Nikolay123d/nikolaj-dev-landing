@@ -1,8 +1,8 @@
-name: Astra OS Linux 1.1.0 RC
+name: Astra OS Linux 1.1.0 RC3
 on:
   workflow_dispatch:
   push:
-    branches: [astra-linux-110-qa, 'astra-linux-110-qa-*']
+    branches: [astra-linux-110-qa-rc3, 'astra-linux-110-qa-rc3-*']
 permissions:
   contents: read
 jobs:
@@ -10,8 +10,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 55
     env:
-      ARCHIVE: AstraOS-Dot-Linux-1.1.0-rc2.zip
-      PACKAGE: astra-os_1.1.0~rc2_amd64.deb
+      ARCHIVE: AstraOS-Dot-Linux-1.1.0-rc3.zip
+      PACKAGE: astra-os_1.1.0~rc3_amd64.deb
       ASTRA_EVIDENCE: ${{ github.workspace }}/evidence
       XDG_DATA_HOME: ${{ github.workspace }}/qa-profile
     steps:
@@ -21,6 +21,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /astra-os/downloads/*1.1.0*rc2*
+            /linux110_rc3.py
             /perf110.py
             /preferences.py
             /skills_core.py
@@ -30,29 +31,26 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$ASTRA_EVIDENCE"
+          /usr/bin/python3 -B linux110_rc3.py --source-only
           cd astra-os/downloads
           sha256sum --check "$ARCHIVE.sha256"
+          cp "$ARCHIVE" "$ARCHIVE.sha256" DOT-1.1.0-RC3-RU.txt "$ASTRA_EVIDENCE/"
           unzip -q "$ARCHIVE"
           cd Astra-Dot
           python3 build.py
           cd dist
           sha256sum --check "$PACKAGE.sha256"
-          if [[ -f "../../$PACKAGE" ]]; then
-            (cd ../.. && sha256sum --check "$PACKAGE.sha256")
-            # Compression versions vary. Check the actual package members.
-            for action in --ctrl-tarfile --fsys-tarfile; do
-              cmp <(dpkg-deb "$action" "$PACKAGE") <(dpkg-deb "$action" "../../$PACKAGE")
-            done
-            cp "../../$PACKAGE" "./$PACKAGE"
-            cp "../../$PACKAGE.sha256" "./$PACKAGE.sha256"
-          fi
+          echo "775a101c62a08cdcf0c8bb78f3fad15caee51d64a69db30a0e15ee65bd79b020  $PACKAGE" | sha256sum --check
           dpkg-deb --info "$PACKAGE"
-          ! dpkg-query -W astra-os
+          if dpkg-query -W astra-os >/dev/null 2>&1; then exit 1; fi
           sudo apt-get -o Acquire::Retries=3 update
           sudo apt-get -y install "./$PACKAGE" xvfb xauth openbox libgl1-mesa-dri dbus-x11 sox pulseaudio python3-psutil
           test -x /usr/lib/astra-os/engine/llama-server
           LD_LIBRARY_PATH=/usr/lib/astra-os/engine /usr/lib/astra-os/engine/llama-server --version
-          dpkg-query -W astra-os
+          test "$(dpkg-query -W -f='${Version}' astra-os)" = '1.1.0~rc3'
+          for module in preferences.py skills_core.py local_engine.py; do
+            cmp "$GITHUB_WORKSPACE/$module" "/usr/lib/astra-os/$module"
+          done
           cp "$PACKAGE" "$PACKAGE.sha256" "$ASTRA_EVIDENCE/"
           cd ..
           node test_intent.cjs
@@ -92,10 +90,7 @@ jobs:
           timeout 110 astra-os --smoke --smoke-scene
           timeout 240 /usr/bin/python3 -Bu test_gtk.py
           QA
-      - name: Install new Astra Core modules for the Windows candidate on the Linux bench
-        run: sudo install -m 644 preferences.py skills_core.py local_engine.py /usr/lib/astra-os/
       - name: Repeat the same 100 local model calls without networking
-        if: always() && !cancelled()
         shell: bash
         run: |
           set -euo pipefail
@@ -113,4 +108,26 @@ jobs:
           path: evidence
           if-no-files-found: warn
           retention-days: 10
-
+  release:
+    needs: ubuntu
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ubuntu-evidence
+          path: release
+      - name: Publish the tested Ubuntu candidate for Dot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd release
+          src=AstraOS-Dot-Linux-1.1.0-rc3.zip
+          deb=astra-os_1.1.0.rc3_amd64.deb
+          sha256sum --check "$src.sha256"
+          sha256sum --check astra-os_1.1.0~rc3_amd64.deb.sha256
+          cp astra-os_1.1.0~rc3_amd64.deb "$deb"
+          sha256sum "$deb" > "$deb.sha256"
+          gh release create v1.1.0-linux-rc3 --repo "$GITHUB_REPOSITORY" --prerelease --target "$GITHUB_SHA" --title "Astra OS 1.1.0 RC3 · Ubuntu 24.04 · Для Dot" --notes 'Для проверки на Ubuntu 24.04 amd64. Установка в папке загрузки — sudo apt install ./astra-os_1.1.0.rc3_amd64.deb. Перед обновлением сделайте копию профиля. Проверка реального микрофона и Wayland ещё предстоит. См. инструкцию DOT-1.1.0-RC3-RU.txt.' "$deb" "$deb.sha256" "$src" "$src.sha256" DOT-1.1.0-RC3-RU.txt

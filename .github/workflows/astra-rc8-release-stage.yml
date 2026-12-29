@@ -1,0 +1,54 @@
+name: Stage verified Astra RC8 release
+on:
+  push:
+    branches: [astra-rc8-release-staging]
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish_verified:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Fetch exact final acceptance artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: astra-rc8-native-evidence
+          run-id: 52504713266
+          github-token: ${{ github.token }}
+          path: /tmp/rc8-evidence
+      - name: Validate source, package and measured outcomes
+        run: |
+          set -euo pipefail
+          cd /tmp/rc8-evidence
+          sha256sum -c *.sha256
+          test "$(dpkg-deb -f astra-os_1.1.0~rc8_amd64.deb Version)" = '1.1.0~rc8'
+          echo 'cd164de4d6cf9551b66632b03d7c3dd199e4a98a0f7a11c3265455708e568e06  astra-os_1.1.0~rc8_amd64.deb' | sha256sum -c
+          echo 'ea8119b4c8f0224d8723afae32f6191cbcf1d92f9b6baadde7c933e361d265fe  AstraOS-Dot-Linux-1.1.0-rc8.zip' | sha256sum -c
+      - name: Stage website, leave all previous files intact
+        run: |
+          set -euo pipefail
+          python3 astra-os/qa/publish_rc8_site.py "$PWD" /tmp/rc8-evidence 52504713266
+          git add astra-os/index.html astra-os/downloads/*rc8* astra-os/qa-*-rc8.json astra-os/rc8-*.png astra-os/public-research-smoke.png
+          git -c user.name='Astra OS release' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Stage verified RC8 interface, voice, browser and onboarding evidence'
+          git push origin HEAD:astra-rc8-release-staging
+      - name: Publish RC8 prerelease and re-download its files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          SHA=$(git rev-parse HEAD)
+          cd /tmp/rc8-evidence
+          cp astra-os_1.1.0~rc8_amd64.deb astra-os_1.1.0.rc8_amd64.deb
+          sha256sum astra-os_1.1.0.rc8_amd64.deb > astra-os_1.1.0.rc8_amd64.deb.sha256
+          gh release create v1.1.0-linux-rc8 --repo "$GITHUB_REPOSITORY" --target "$SHA" --prerelease --title 'Astra OS 1.1.0 RC8 · new interface, weather and browser safety' --notes 'Experimental Linux RC8. Native WebKit: 48/48 expected outcomes across two real Qwen3 models, safe manual login in the same local tab on a synthetic fixture; direct official Python index and live weather checks; five real interface sections and viewport sizes, native voice synthesis, 42/42 synthetic voice results, X11 cursor movement. Physical microphone, external browsers, arbitrary websites, DRM, actual accounts, Wayland and Windows 11 not certified here. See raw evidence assets. © 2026 Nikolaj Yurchik.' astra-os_1.1.0.rc8_amd64.deb astra-os_1.1.0.rc8_amd64.deb.sha256 AstraOS-Dot-Linux-1.1.0-rc8.zip AstraOS-Dot-Linux-1.1.0-rc8.zip.sha256 browser-qa.json handoff-qa.json research-qa.json rc8-workspace.json rc7-layout.json rc8-onboarding.json voice-rc8.json parser.json rc8-chat.png rc8-models.png rc8-persona.png rc8-memory.png rc8-browser.png rc8-native-browser.png public-research-smoke.png
+          mkdir -p /tmp/rc8-release-check
+          gh release download v1.1.0-linux-rc8 --repo "$GITHUB_REPOSITORY" --dir /tmp/rc8-release-check
+          cd /tmp/rc8-release-check
+          sha256sum -c *.sha256
+          for f in browser-qa.json handoff-qa.json research-qa.json rc8-workspace.json rc7-layout.json rc8-onboarding.json voice-rc8.json; do cmp "$f" "/tmp/rc8-evidence/$f"; done
+          echo "Verified release target $SHA"

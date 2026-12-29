@@ -11,7 +11,7 @@ for item in records:
  im=Image.open(source).convert('RGB');assert im.size==(item['width'],item['height'])
  for key,width,suffix in [('preview',800,'view'),('thumbnail',360,'thumb')]:
   target=root/'previews'/(source.stem+'-'+suffix+'.webp');assert not target.exists()
-  resized=im.copy();resized.thumbnail((width,1000),Image.Resampling.LANCZOS)
+  resized=im.copy();resized.thumbnail((width,1000),getattr(Image,'Resampling',Image).LANCZOS)
   resized.save(target,'WEBP',quality=84,method=6)
   assert target.stat().st_size<source.stat().st_size
   item[key]='previews/'+target.name

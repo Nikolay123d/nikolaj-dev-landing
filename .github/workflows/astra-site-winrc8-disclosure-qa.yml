@@ -1,0 +1,53 @@
+name: Verify Windows RC8 disclosure and voluntary statistics
+on:
+  push:
+    branches: [astra-site-winrc8-disclosure-final]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 18
+    env:
+      ASTRA_EVIDENCE: ${{ github.workspace }}/website-evidence
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          sparse-checkout: |
+            astra-os
+      - name: Static hashes, preserve release and consent infrastructure
+        run: |
+          set -euo pipefail
+          mkdir -p "$ASTRA_EVIDENCE"
+          python3 astra-os/qa/check_site_links.py | tee "$ASTRA_EVIDENCE/site-static.txt"
+          git diff --exit-code HEAD^ HEAD -- astra-os/admin astra-os/metrics.js astra-os/archive astra-os/data/gallery.json astra-os/data/benchmarks.json astra-os/downloads
+          node --check astra-os/home-v3.js
+          node --check astra-os/legal.js
+      - name: Sandbox Chromium isolated mock transfers, no production requests
+        run: |
+          set -euo pipefail
+          timeout 180 npm install --prefix "$RUNNER_TEMP/astra-playwright" playwright@1.58.2 --fetch-retries=1 --fetch-timeout=90000
+          export NODE_PATH="$RUNNER_TEMP/astra-playwright/node_modules"
+          timeout 300 "$RUNNER_TEMP/astra-playwright/node_modules/.bin/playwright" install --with-deps chromium
+          export ASTRA_TEST_CHROMIUM=$(node -p "require('playwright').chromium.executablePath()")
+          timeout 300 node astra-os/qa/test_home_v3.cjs
+          timeout 300 node astra-os/qa/test_website_v2.cjs
+      - name: Actual mobile Lighthouse measurement
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          timeout 180 npm install --prefix "$RUNNER_TEMP/astra-lighthouse" lighthouse@12.8.2 --fetch-retries=1 --fetch-timeout=90000
+          export NODE_PATH="$RUNNER_TEMP/astra-playwright/node_modules"
+          export CHROME_PATH=$(node -p "require('playwright').chromium.executablePath()")
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/astra-site-http.log 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          timeout 120 "$RUNNER_TEMP/astra-lighthouse/node_modules/.bin/lighthouse" http://127.0.0.1:8765/astra-os/ --chrome-flags="--headless --disable-dev-shm-usage" --only-categories=performance,accessibility,seo --output=json --output-path="$ASTRA_EVIDENCE/lighthouse.json" --quiet
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: astra-site-winrc8-disclosure-qa-evidence
+          path: website-evidence/
+          if-no-files-found: warn
+          retention-days: 10

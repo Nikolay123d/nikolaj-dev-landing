@@ -61,6 +61,7 @@ jobs:
           path: /tmp/rc20-input
       - name: Install exact same-run RC20 package and unit regressions
         id: install
+        timeout-minutes: 30
         run: |
           set -euo pipefail
           mkdir -p "$ASTRA_EVIDENCE" "$ASTRA_MODELS"
@@ -69,39 +70,42 @@ jobs:
           cp *.sha256 "$ASTRA_EVIDENCE/"
           cd "$GITHUB_WORKSPACE"
           unzip -q /tmp/rc20-input/AstraOS-Dot-Linux-1.1.0-rc20.zip
-          sudo apt-get -o Acquire::Retries=3 update
-          sudo apt-get -y install /tmp/rc20-input/astra-os_1.1.0~rc20_amd64.deb xvfb xauth openbox libgl1-mesa-dri dbus-x11 ffmpeg gstreamer1.0-plugins-good gstreamer1.0-libav gir1.2-gstreamer-1.0 gstreamer1.0-plugins-base gstreamer1.0-pulseaudio python3-psutil pulseaudio rhvoice rhvoice-russian sox openssl
+          # Use the official signed Ubuntu primary archive after run2 azure mirror exhaustion.
+          sudo sed -i "s|http://azure.archive.ubuntu.com/ubuntu|https://archive.ubuntu.com/ubuntu|g; s|https://azure.archive.ubuntu.com/ubuntu|https://archive.ubuntu.com/ubuntu|g" /etc/apt/sources.list.d/ubuntu.sources
+          sudo timeout 240 apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update
+          sudo timeout 1200 apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 -y install /tmp/rc20-input/astra-os_1.1.0~rc20_amd64.deb xvfb xauth openbox libgl1-mesa-dri dbus-x11 ffmpeg gstreamer1.0-plugins-good gstreamer1.0-libav gir1.2-gstreamer-1.0 gstreamer1.0-plugins-base gstreamer1.0-pulseaudio python3-psutil pulseaudio rhvoice rhvoice-russian sox openssl
           dpkg-query -W astra-os | tee "$ASTRA_EVIDENCE/installed-package.txt"
           cd Astra-Dot
-          /usr/bin/python3 -B test_regression.py
-          /usr/bin/python3 -B test_memory_hardening.py
-          /usr/bin/python3 -B test_contract.py
-          /usr/bin/python3 -B test_voice_correction.py
-          /usr/bin/python3 -B test_browser_commands.py | tee "$ASTRA_EVIDENCE/parser.json"
-          node test_intent.cjs
-          node test_voice.js
-          node test_speech_ui.cjs 2>&1 | tee "$ASTRA_EVIDENCE/rc20-speech-ui.log"
-          node test_browser_click_guard.cjs | tee "$ASTRA_EVIDENCE/click-guard.json"
-          /usr/bin/python3 -B test_browser_handoff.py | tee "$ASTRA_EVIDENCE/handoff-unit.json"
-          /usr/bin/python3 -B test_web_research.py
-          /usr/bin/python3 -B test_onboarding.py
-          /usr/bin/python3 -B test_public_api_rc11.py
-          /usr/bin/python3 -B test_app_inventory_display.py --gio
-          /usr/bin/python3 -B test_dialogue_honesty_rc11.py
-          /usr/bin/python3 -B test_rc16_greeting.py
-          /usr/bin/python3 -B test_scheduler.py
-          /usr/bin/python3 -B test_tour.py
-          /usr/bin/python3 -B test_aurora_core.py
-          /usr/bin/python3 -B test_appearance.py
-          /usr/bin/python3 -B test_update_wizard.py
-          /usr/bin/python3 -B test_aurora_browser_guard.py
-          /usr/bin/python3 -B test_browser_setup_rc12.py
-          /usr/bin/python3 -B test_external_browser.py
-          /usr/bin/python3 -B test_browser_start.py 2>&1 | tee "$ASTRA_EVIDENCE/rc15-start-unit.log"
-          /usr/bin/python3 -B test_rc14_commands.py 2>&1 | tee "$ASTRA_EVIDENCE/rc14-unit.log"
-          /usr/bin/python3 -B test_startup_restore.py 2>&1 | tee "$ASTRA_EVIDENCE/rc20-restore-unit.log"
-          /usr/bin/python3 -B test_speech_capture.py 2>&1 | tee "$ASTRA_EVIDENCE/rc20-speech-unit.log"
-          /usr/bin/python3 -B test_rc6_linux_browser_research.py | tee "$ASTRA_EVIDENCE/rc20-browser-weather-unit.json"
+          set -x
+          timeout 120 /usr/bin/python3 -B test_regression.py
+          timeout 120 /usr/bin/python3 -B test_memory_hardening.py
+          timeout 120 /usr/bin/python3 -B test_contract.py
+          timeout 120 /usr/bin/python3 -B test_voice_correction.py
+          timeout 120 /usr/bin/python3 -B test_browser_commands.py | tee "$ASTRA_EVIDENCE/parser.json"
+          timeout 120 node test_intent.cjs
+          timeout 120 node test_voice.js
+          timeout 120 node test_speech_ui.cjs 2>&1 | tee "$ASTRA_EVIDENCE/rc20-speech-ui.log"
+          timeout 120 node test_browser_click_guard.cjs | tee "$ASTRA_EVIDENCE/click-guard.json"
+          timeout 120 /usr/bin/python3 -B test_browser_handoff.py | tee "$ASTRA_EVIDENCE/handoff-unit.json"
+          timeout 120 /usr/bin/python3 -B test_web_research.py
+          timeout 120 /usr/bin/python3 -B test_onboarding.py
+          timeout 120 /usr/bin/python3 -B test_public_api_rc11.py
+          timeout 120 /usr/bin/python3 -B test_app_inventory_display.py --gio
+          timeout 120 /usr/bin/python3 -B test_dialogue_honesty_rc11.py
+          timeout 120 /usr/bin/python3 -B test_rc16_greeting.py
+          timeout 120 /usr/bin/python3 -B test_scheduler.py
+          timeout 120 /usr/bin/python3 -B test_tour.py
+          timeout 120 /usr/bin/python3 -B test_aurora_core.py
+          timeout 120 /usr/bin/python3 -B test_appearance.py
+          timeout 120 /usr/bin/python3 -B test_update_wizard.py
+          timeout 120 /usr/bin/python3 -B test_aurora_browser_guard.py
+          timeout 120 /usr/bin/python3 -B test_browser_setup_rc12.py
+          timeout 120 /usr/bin/python3 -B test_external_browser.py
+          timeout 120 /usr/bin/python3 -B test_browser_start.py 2>&1 | tee "$ASTRA_EVIDENCE/rc15-start-unit.log"
+          timeout 120 /usr/bin/python3 -B test_rc14_commands.py 2>&1 | tee "$ASTRA_EVIDENCE/rc14-unit.log"
+          timeout 120 /usr/bin/python3 -B test_startup_restore.py 2>&1 | tee "$ASTRA_EVIDENCE/rc20-restore-unit.log"
+          timeout 120 /usr/bin/python3 -B test_speech_capture.py 2>&1 | tee "$ASTRA_EVIDENCE/rc20-speech-unit.log"
+          timeout 120 /usr/bin/python3 -B test_rc6_linux_browser_research.py | tee "$ASTRA_EVIDENCE/rc20-browser-weather-unit.json"
       - name: Installed native RC20 visual, planner, tutorial restart and RC15 theme gate
         run: |
           set -euo pipefail
@@ -260,6 +264,17 @@ jobs:
           cp *.sha256 "$ASTRA_EVIDENCE/"
           cd "$GITHUB_WORKSPACE"
           unzip -q /tmp/rc20-input/AstraOS-Dot-Linux-1.1.0-rc20.zip
+          python3 - <<'PYCODE'
+          import ast,pathlib
+          p=pathlib.Path('astra-os/qa/test_gtk_dialogue_rc13_targeted.py')
+          src=p.read_text();tree=ast.parse(src)
+          run=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='run')
+          waits=[n for n in ast.walk(run) if isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id=='wait' and len(n.args)>1 and isinstance(n.args[1],ast.Constant) and n.args[1].value==110]
+          assert len(waits)==1
+          expr=ast.unparse(waits[0]);assert "app.mode == 'local'" in expr and 'app.local.name == model.stem' in expr and 'app.local.proc.poll() is None' in expr and 'app.unlocked' in expr
+          assert "assert Path(app.local.target['path']).resolve()==model.resolve() and app.mode=='local' and not app.valid" in src
+          print('bounded actual readiness predicate and original target/no-cloud assertion verified')
+          PYCODE
           cp astra-os/qa/test_gtk_dialogue_rc13_targeted.py Astra-Dot/
           sha256sum Astra-Dot/test_gtk_dialogue_rc13_targeted.py > "$ASTRA_EVIDENCE/targeted-test.sha256"
           sudo timeout 240 apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update

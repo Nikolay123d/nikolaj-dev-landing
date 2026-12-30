@@ -130,6 +130,198 @@
       "thumbnail": "previews/win111-rc7-planner-thumb.webp"
     },
     {
+      "id": "rc20-aurora-chat",
+      "title": "Aurora RC20 · Чат",
+      "caption": "Реальный снимок установленного Linux RC20 из финального нативного CI. Синтетический профиль.",
+      "description": "Реальный снимок установленного Linux RC20 из финального нативного CI. Синтетический профиль.",
+      "summary": "Реальный снимок установленного Linux RC20 из финального нативного CI. Синтетический профиль.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Ubuntu 24.04 X11",
+      "version": "1.1.0 RC20",
+      "status": "verified",
+      "statusLabel": "Реальный снимок",
+      "image": "rc20-aurora-chat.png",
+      "src": "rc20-aurora-chat.png",
+      "preview": "previews/rc20-aurora-chat-view.webp",
+      "thumbnail": "previews/rc20-aurora-chat-thumb.webp",
+      "width": 1280,
+      "height": 800,
+      "bytes": 970925,
+      "sha256": "6b603296326a4808a4a1ac6ebbdcf12e441ed78dc96573d26c48a7aece02a7b1",
+      "hash": "6b603296326a4808a4a1ac6ebbdcf12e441ed78dc96573d26c48a7aece02a7b1",
+      "evidence": [
+        {
+          "label": "Нативный CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52645199698"
+        },
+        {
+          "label": "Точный архив доказательств",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc20/AstraOS-Dot-Linux-1.1.0-rc20-Evidence.zip"
+        }
+      ]
+    },
+    {
+      "id": "rc20-aurora-browser-start-real",
+      "title": "Aurora RC20 · Локальный WebKit",
+      "caption": "Реальный снимок установленного Linux RC20 из финального нативного CI. Синтетический профиль.",
+      "description": "Реальный снимок установленного Linux RC20 из финального нативного CI. Синтетический профиль.",
+      "summary": "Реальный снимок установленного Linux RC20 из финального нативного CI. Синтетический профиль.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Ubuntu 24.04 X11",
+      "version": "1.1.0 RC20",
+      "status": "verified",
+      "statusLabel": "Реальный снимок",
+      "image": "rc20-aurora-browser-start-real.png",
+      "src": "rc20-aurora-browser-start-real.png",
+      "preview": "previews/rc20-aurora-browser-start-real-view.webp",
+      "thumbnail": "previews/rc20-aurora-browser-start-real-thumb.webp",
+      "width": 1120,
+      "height": 780,
+      "bytes": 398280,
+      "sha256": "155f0c8c783734e6da5c6fb2dda1fbd9786fcf83425574d5de76ab9fdc528402",
+      "hash": "155f0c8c783734e6da5c6fb2dda1fbd9786fcf83425574d5de76ab9fdc528402",
+      "evidence": [
+        {
+          "label": "Нативный CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52645199698"
+        },
+        {
+          "label": "Точный архив доказательств",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc20/AstraOS-Dot-Linux-1.1.0-rc20-Evidence.zip"
+        }
+      ]
+    },
+    {
+      "id": "rc20-aurora-planner",
+      "title": "Aurora RC20 · Планировщик",
+      "caption": "Реальный снимок установленного Linux RC20 из финального нативного CI. Синтетический профиль.",
+      "description": "Реальный снимок установленного Linux RC20 из финального нативного CI. Синтетический профиль.",
+      "summary": "Реальный снимок установленного Linux RC20 из финального нативного CI. Синтетический профиль.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Ubuntu 24.04 X11",
+      "version": "1.1.0 RC20",
+      "status": "verified",
+      "statusLabel": "Реальный снимок",
+      "image": "rc20-aurora-planner.png",
+      "src": "rc20-aurora-planner.png",
+      "preview": "previews/rc20-aurora-planner-view.webp",
+      "thumbnail": "previews/rc20-aurora-planner-thumb.webp",
+      "width": 1280,
+      "height": 800,
+      "bytes": 973369,
+      "sha256": "86454eadadf502775de852e5dcaa10aadd8cbd9709e6981c895f463c300b7624",
+      "hash": "86454eadadf502775de852e5dcaa10aadd8cbd9709e6981c895f463c300b7624",
+      "evidence": [
+        {
+          "label": "Нативный CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52645199698"
+        },
+        {
+          "label": "Точный архив доказательств",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc20/AstraOS-Dot-Linux-1.1.0-rc20-Evidence.zip"
+        }
+      ]
+    },
+    {
+      "id": "rc20-aurora-memory",
+      "title": "Aurora RC20 · Память",
+      "caption": "Реальный снимок установленного Linux RC20 из финального нативного CI. Синтетический профиль.",
+      "description": "Реальный снимок установленного Linux RC20 из финального нативного CI. Синтетический профиль.",
+      "summary": "Реальный снимок установленного Linux RC20 из финального нативного CI. Синтетический профиль.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Ubuntu 24.04 X11",
+      "version": "1.1.0 RC20",
+      "status": "verified",
+      "statusLabel": "Реальный снимок",
+      "image": "rc20-aurora-memory.png",
+      "src": "rc20-aurora-memory.png",
+      "preview": "previews/rc20-aurora-memory-view.webp",
+      "thumbnail": "previews/rc20-aurora-memory-thumb.webp",
+      "width": 1280,
+      "height": 800,
+      "bytes": 908346,
+      "sha256": "cee5ee6842005f9c384ff1462ecaf84b2ccbca589ccac0eb3ee0624552977f8c",
+      "hash": "cee5ee6842005f9c384ff1462ecaf84b2ccbca589ccac0eb3ee0624552977f8c",
+      "evidence": [
+        {
+          "label": "Нативный CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52645199698"
+        },
+        {
+          "label": "Точный архив доказательств",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc20/AstraOS-Dot-Linux-1.1.0-rc20-Evidence.zip"
+        }
+      ]
+    },
+    {
+      "id": "rc20-first-start-ready",
+      "title": "Aurora RC20 · Первый запуск 3D",
+      "caption": "Реальный снимок установленного Linux RC20 из финального нативного CI. Синтетический профиль.",
+      "description": "Реальный снимок установленного Linux RC20 из финального нативного CI. Синтетический профиль.",
+      "summary": "Реальный снимок установленного Linux RC20 из финального нативного CI. Синтетический профиль.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Ubuntu 24.04 X11",
+      "version": "1.1.0 RC20",
+      "status": "verified",
+      "statusLabel": "Реальный снимок",
+      "image": "rc20-first-start-ready.png",
+      "src": "rc20-first-start-ready.png",
+      "preview": "previews/rc20-first-start-ready-view.webp",
+      "thumbnail": "previews/rc20-first-start-ready-thumb.webp",
+      "width": 1280,
+      "height": 800,
+      "bytes": 1016763,
+      "sha256": "645274b4e8dd65f535ed9f12712b751ec1e947c59fb75197edd044ed2d36324e",
+      "hash": "645274b4e8dd65f535ed9f12712b751ec1e947c59fb75197edd044ed2d36324e",
+      "evidence": [
+        {
+          "label": "Нативный CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52645199698"
+        },
+        {
+          "label": "Точный архив доказательств",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc20/AstraOS-Dot-Linux-1.1.0-rc20-Evidence.zip"
+        }
+      ]
+    },
+    {
+      "id": "rc20-speech-opt-in",
+      "title": "Aurora RC20 · Добровольное распознавание",
+      "caption": "Реальный снимок установленного Linux RC20 из финального нативного CI. Синтетический профиль.",
+      "description": "Реальный снимок установленного Linux RC20 из финального нативного CI. Синтетический профиль.",
+      "summary": "Реальный снимок установленного Linux RC20 из финального нативного CI. Синтетический профиль.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Ubuntu 24.04 X11",
+      "version": "1.1.0 RC20",
+      "status": "verified",
+      "statusLabel": "Реальный снимок",
+      "image": "rc20-speech-opt-in.png",
+      "src": "rc20-speech-opt-in.png",
+      "preview": "previews/rc20-speech-opt-in-view.webp",
+      "thumbnail": "previews/rc20-speech-opt-in-thumb.webp",
+      "width": 1280,
+      "height": 800,
+      "bytes": 542507,
+      "sha256": "c9105c1d4e720a0eaedaf2c6b5cc371b24ef1ab6859aa4bafb6b141441deb0e7",
+      "hash": "c9105c1d4e720a0eaedaf2c6b5cc371b24ef1ab6859aa4bafb6b141441deb0e7",
+      "evidence": [
+        {
+          "label": "Нативный CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52645199698"
+        },
+        {
+          "label": "Точный архив доказательств",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc20/AstraOS-Dot-Linux-1.1.0-rc20-Evidence.zip"
+        }
+      ]
+    },
+    {
       "id": "win111-rc6-home-png",
       "title": "Windows RC6 · Новый чат",
       "caption": "Быстрые команды, выбор модели и 3D-помощница в теме Aurora. Снимок тестового профиля Windows 1.1.1 RC6.",

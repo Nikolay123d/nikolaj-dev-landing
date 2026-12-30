@@ -77,7 +77,7 @@ assert not rc5['featured'] and not rc5['current'] and rc5['status']=='experiment
 assert rc6['download']['sha256']=='eb2f2727a03dd26076071552dac940a97df3f21db216d7da315559442df31bc6' and rc6['download']['size_bytes']==368793679
 assert rc6['source']['sha256']=='e40b122a316f98c0a7a2d0e6d04e0b58f372b531c95aba914e4e2abeea886545' and rc6['source']['size_bytes']==20966689
 assert rc6['extras'][0]['sha256']=='bbd6ba8f72447ccec5688b33a6ffdcbe47fd00d64d9613dd0b34abfd76336778' and rc6['extras'][0]['size_bytes']==24608121
-assert release_rows['linux-rc19']['current'] and release_rows['linux-rc19']['download']['sha256']=='d8a4207768b41b4d0130fa36efe4d8882af150d61352e459757d3e5c4d5cc44b'
+assert not release_rows['linux-rc19']['current'] and release_rows['linux-rc19']['status']=='archived' and release_rows['linux-rc19']['download']['sha256']=='d8a4207768b41b4d0130fa36efe4d8882af150d61352e459757d3e5c4d5cc44b'
 assert 'windows-rc4-111' not in release_rows
 rc6shots={'win111-rc6-home.png':'7e5d6aa1c0618bd5afab23e7e7ac1cb7904a6433a7ee9c6c6cdf8429846cb3c7','win111-rc6-recognition.png':'7de2cddaa0f25807c31b13e9ae6167a9c364f2c3b2aba9c64e6b52a35f3b204d','win111-rc6-browser.png':'bce12c0e0a8680cc977e68f4bc0176cce7794538d372c26df7d1b718a9fa721c','win111-rc6-planner.png':'13744c7a8b7b1fa3e1b36dcb4391a09cc47c93937a0d54891c28357b007747e5'}
 seen=set()
@@ -102,6 +102,12 @@ for x in json.loads((root/'data/gallery.json').read_text())['items']:
   seen.add(name)
 assert seen==set(rc7shots)
 print('PASS exact RC7 artifacts and four actual screenshot bytes, RC6/RC5 rollback and RC19 retained')
+assert release_rows['linux-rc20']['current'] and release_rows['linux-rc20']['download']['sha256']=='f0e65846512ab70cb577b56cd13472ce4a60e8a004374ec1ea0498712cfbab09'
+rc20shots=[x for x in json.loads((root/'data/gallery.json').read_text())['items'] if x.get('id','').startswith('rc20-')]
+assert len(rc20shots)==6
+for x in rc20shots:
+ assert (root/x['image']).stat().st_size==x['bytes'] and hashlib.sha256((root/x['image']).read_bytes()).hexdigest()==x['sha256']
+print('PASS RC20 current, RC19 rollback and six exact native screenshot hashes')
 print('Checked relative references:' ,len(refs),'distinct external refs preserved:',len(external))
 print('Errors',json.dumps(errors,ensure_ascii=False))
 assert not errors,errors[:30]

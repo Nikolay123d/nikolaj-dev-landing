@@ -50,19 +50,34 @@ def run():
   model=next(iter(Path(os.environ["ASTRA_MODELS"]).glob("*.gguf")),None)
   assert model is not None
   assert app.local.add_path(model)
-  js('(window.confirm=()=>true,document.getElementById("voice").checked=false,true)')
+  js('(window.confirm=()=>true,true)')
   click("browseModels")
   wait(lambda:js("document.querySelector('#modelList')?.textContent.includes("+json.dumps(model.stem)+")"))
   js("(()=>{const row=[...document.querySelectorAll('#modelList .modelRow')].find(e=>e.querySelector('strong')?.textContent==="+json.dumps(model.stem)+");if(!row)return false;row.querySelector('button').click();return true})()")
   wait(lambda:app.local.name==model.stem and app.unlocked and js("document.getElementById('gate').hidden&&!document.getElementById('modelDialog').open"),130)
   verify("actual selected pinned local model with no cloud credentials",app.mode=="local" and not app.valid)
+  # The RC20 reveal() restores durable voice settings. Use the actual UI setting,
+  # not a transient checkbox value set before model selection.
+  js('(document.getElementById("voice").checked=false,document.getElementById("voice").dispatchEvent(new Event("change",{bubbles:true})),true)')
+  wait(lambda:app.settings.get("voiceEnabled") is False and js('!document.getElementById("voice").checked&&!document.getElementById("voice").disabled&&config.voiceEnabled===false&&!talking&&!working') and (host["voice"] is None or host["voice"].poll() is not None),35)
+  verify("actual persisted voice setting OFF by UI",app.describe()["voiceEnabled"] is False and app.read(app.path).get("voiceEnabled") is False)
   app.listener.listen=lambda stop:stop.wait()
   click("mic");wait(lambda:app.mic_consent and app.listener.mode=="talk")
   initial=app.listener.process
   def voice(text,word):
+   # Wait for the real consent/quiet conditions which a normal ASR endpoint requires.
+   wait(lambda:app.mic_consent and app.listener.mode=="talk" and not app.listener.muted and not app.listener.global_stop_only and not app.listener.tour_stop_only and not app.listener.calibrating and time.monotonic()>=app.listener.until and (host["voice"] is None or host["voice"].poll() is not None) and js('consent&&listening==="talk"&&!working&&!talking&&!voiceModalBlocked()&&!manualBrowser&&!connecting&&document.getElementById("gate").hidden'),35)
    before=app.local.generations;start=time.monotonic()
-   with app.listener.lock:app.listener.pending=text
-   wait(lambda:app.local.generations>before and js('!working&&[...document.querySelectorAll("#messages .assistant")].some(x=>x.textContent.toLowerCase().includes('+json.dumps(word.lower())+'))'),150)
+   with app.listener.lock:
+    assert not app.listener.pending
+    app.listener.pending=text
+   try:
+    wait(lambda:app.local.generations>before and js('!working&&[...document.querySelectorAll("#messages .assistant")].some(x=>x.textContent.toLowerCase().includes('+json.dumps(word.lower())+'))'),150)
+   except Exception:
+    snapshot={"generations_before":before,"generations_after":app.local.generations,"native_mode":app.listener.mode,"native_mic_consent":app.mic_consent,"native_muted":app.listener.muted,"native_pending":bool(app.listener.pending),"native_global_stop_only":app.listener.global_stop_only,"native_tour_stop_only":app.listener.tour_stop_only,"ui":js('({consent,listening,working,talking,voiceBlocked:voiceModalBlocked(),manualBrowser,connecting,gateHidden:document.getElementById("gate").hidden,voice:document.getElementById("voice").checked,workspaceMode})')}
+    print("SYNTHETIC POST-ASR diagnostic",json.dumps(snapshot),flush=True)
+    (evidence/"global-model-native-timeout.json").write_text(json.dumps(snapshot,indent=2))
+    raise
    verify("real single local model inference for synthetic recognized phrase: "+word,app.local.generations==before+1 and app.mode=="local" and not app.valid and app.listener.process is initial)
    checks[-1].update(elapsed_ms=round((time.monotonic()-start)*1000),generations_before=before,generations_after=app.local.generations,model=model.stem)
   click("models");wait(lambda:js("workspaceMode==='models'&&document.getElementById('modelDialog').open"))
@@ -72,6 +87,8 @@ def run():
   js('(document.getElementById("desktopOverlayAuto").checked=true,document.getElementById("desktopOverlayAuto").dispatchEvent(new Event("change",{bubbles:true})),true)')
   wait(lambda:app.settings.get("desktopOverlayAuto") is True)
   js('(document.getElementById("voice").checked=true,document.getElementById("voice").dispatchEvent(new Event("change")),true)')
+  wait(lambda:app.settings.get("voiceEnabled") is True and js('document.getElementById("voice").checked&&!document.getElementById("voice").disabled&&config.voiceEnabled===true&&!talking&&!working'),35)
+  verify("actual persisted voice setting ON by UI",app.describe()["voiceEnabled"] is True and app.read(app.path).get("voiceEnabled") is True)
   win.iconify()
   wait(lambda:bool(win.get_window().get_state()&Gdk.WindowState.ICONIFIED) and host.get("desktop_avatar") and host["desktop_avatar"].window.get_visible(),35)
   desk=host["desktop_avatar"];wait(lambda:desk.ready,60);wait(lambda:js("window.AstraOverlay?.visualReady===true&&window.AstraOverlay?.model==='AstraScout'",desk.view),60)

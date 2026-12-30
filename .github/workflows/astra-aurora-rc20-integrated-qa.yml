@@ -23,7 +23,7 @@ jobs:
           curl -fL --retry 3 --connect-timeout 30 --max-time 300 'https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc19/AstraOS-Dot-Linux-1.1.0-rc19.zip' -o /tmp/rc19-base.zip
           echo '3c48b2251f31bff73a91b3604e01f0fe0d368015088695db17fecc9eb3745ed1  /tmp/rc19-base.zip' | sha256sum -c
           base64 -d astra-os/qa/rc20-integrated.patch.b64 | gzip -d > /tmp/rc20-integrated.patch
-          echo '80c75dc101ef6b2fcdf98fa4cef4c1cc0f7e2a07f1c950941cca396b91e612e4  /tmp/rc20-integrated.patch' | sha256sum -c
+          echo '5873887908ea53b9e0bb9b468cc4f2f24a96ed90fd2b2d3b5a48e9a385b97e7e  /tmp/rc20-integrated.patch' | sha256sum -c
           unzip -q /tmp/rc19-base.zip
           cd Astra-Dot
           patch --batch --forward --fuzz=0 -p1 < /tmp/rc20-integrated.patch
@@ -277,6 +277,8 @@ jobs:
           PYCODE
           cp astra-os/qa/test_gtk_dialogue_rc13_targeted.py Astra-Dot/
           sha256sum Astra-Dot/test_gtk_dialogue_rc13_targeted.py > "$ASTRA_EVIDENCE/targeted-test.sha256"
+          python3 -c 'import ast,pathlib; ast.parse(pathlib.Path("astra-os/qa/global-model-native.py").read_text())'
+          sha256sum astra-os/qa/global-model-native.py > "$ASTRA_EVIDENCE/global-model-test.sha256"
           sudo timeout 240 apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update
           sudo timeout 360 apt-get -o Acquire::Retries=3 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 -y install /tmp/rc20-input/astra-os_1.1.0~rc20_amd64.deb xvfb xauth openbox libgl1-mesa-dri dbus-x11 ffmpeg gstreamer1.0-plugins-good gstreamer1.0-libav python3-psutil pulseaudio rhvoice rhvoice-russian sox
           dpkg-query -W astra-os | tee "$ASTRA_EVIDENCE/installed-package.txt"
@@ -328,7 +330,7 @@ jobs:
   chromium:
     needs: build
     runs-on: ubuntu-22.04
-    timeout-minutes: 18
+    timeout-minutes: 25
     steps:
       - uses: actions/download-artifact@v4
         with:
@@ -341,11 +343,15 @@ jobs:
           sha256sum -c *.sha256
           cd "$GITHUB_WORKSPACE"
           unzip -q /tmp/rc20-chromium-input/AstraOS-Dot-Linux-1.1.0-rc20.zip
-          sudo apt-get -o Acquire::Retries=3 update
-          sudo apt-get -y install ffmpeg python3-gi
+          # Preserve signed official Ubuntu packages; alternate primary mirror avoids run2/run3 slow azure transfers.
+          for f in /etc/apt/sources.list /etc/apt/sources.list.d/ubuntu.sources; do
+            if [ -f "$f" ]; then sudo sed -i 's|http://azure.archive.ubuntu.com/ubuntu|https://archive.ubuntu.com/ubuntu|g; s|https://azure.archive.ubuntu.com/ubuntu|https://archive.ubuntu.com/ubuntu|g' "$f"; fi
+          done
+          sudo timeout 240 apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update
+          sudo timeout 360 apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 -y install ffmpeg python3-gi
           cd Astra-Dot
-          npm install --no-audit --no-fund --save-exact playwright@1.62.1
-          npx playwright install --with-deps chromium
+          timeout 240 npm install --no-audit --no-fund --save-exact playwright@1.62.1
+          timeout 600 npx playwright install --with-deps chromium
       - name: Actual Chromium native messaging fixture with sandbox enabled
         env:
           ASTRA_EVIDENCE: ${{ github.workspace }}/evidence-chromium

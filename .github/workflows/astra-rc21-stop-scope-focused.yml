@@ -1,7 +1,7 @@
 name: Astra RC21 focused stop scope transition acceptance
 on:
   push:
-    branches: [astra-rc21-stop-scope-focused]
+    branches: [astra-rc21-voice-final-focused]
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,7 +23,7 @@ jobs:
           curl -fL --retry 3 --connect-timeout 30 --max-time 300 'https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc20/AstraOS-Dot-Linux-1.1.0-rc20.zip' -o /tmp/rc20-base.zip
           echo 'ac7a08a9f4faf274fc993e180f139065215ae7d82650a4e810b21744c2863e7c  /tmp/rc20-base.zip' | sha256sum -c
           base64 -d astra-os/qa/rc21-integrated.patch.b64 | gzip -d > /tmp/rc21-integrated.patch
-          echo '1e9211cca8df0883bdf16dffe26f1924acba4d5d15f7f4b43d3206c69e590a8e  /tmp/rc21-integrated.patch' | sha256sum -c
+          echo '4707d3a47b7237ddd7e950da316cb7576812bab2df88662aec39708908184578  /tmp/rc21-integrated.patch' | sha256sum -c
           unzip -q /tmp/rc20-base.zip
           cd Astra-Dot
           patch --batch --forward --fuzz=0 -p1 < /tmp/rc21-integrated.patch

@@ -2,7 +2,7 @@
 (()=>{
  const endpoint="https://astra-os-metrics.nikolay123d-astra.workers.dev";
  const form=document.querySelector("#stats"),status=document.querySelector("#status");
- const keys=["win","linux","winTotal","linuxTotal"];
+ const keys=["win","linux","winTotal","linuxTotal","rc7Requests","rc7Unique"];
  if(form){
   form.hidden=false;
   status.textContent="Для просмотра введите ключ администратора.";
@@ -33,7 +33,7 @@
     const {day,counts}=await r.json();
     if(pending!==request)return;
     if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||!keys.every(k=>Number.isSafeInteger(counts[k])&&counts[k]>=0)||
-       counts.win>counts.winTotal||counts.linux>counts.linuxTotal)throw Error();
+       counts.win>counts.winTotal||counts.linux>counts.linuxTotal||counts.rc7Unique>counts.rc7Requests)throw Error();
     for(const id of keys)byId(id).textContent=counts[id].toLocaleString("ru-RU");
     for(const os of ["win","linux"]){
      const bar=byId(os+"Bar"),total=counts[os+"Total"];
@@ -47,7 +47,7 @@
   });
   return;
  }
- // Native downloads start immediately. Buffered mode is a separate, optional
+ // Native downloads start immediately. Buffered mode is a separate
  // transaction that counts only a validated, fully received installer.
  const panel=document.createElement("section");panel.id="astraDownloadStatus";panel.hidden=true;
  panel.setAttribute("aria-label","Скачивание");panel.className="astra-download-status";
@@ -95,17 +95,26 @@
  window.addEventListener("pagehide",()=>{if(pending)stop(pending);failed=null;panel.hidden=true});
  document.addEventListener("astra-download",async ev=>{
   if(pending)return;
+  if(!window.consumeDownload117?.(ev.detail))return;
   const {link:a,stats}=ev.detail;
   const url=new URL(a.dataset.astraDownload,document.baseURI).href,kind=a.dataset.os;
   failed=null;
   const request={link:a,url,kind};
+  if(url==="https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/AstraOS-1.1.1-rc7-Windows-x64.exe"){
+   nativeDownload(request);
+   if(stats===true&&kind==="win"&&a.dataset.experimental==="true"&&!privateMode()&&window.fetch){
+    fetch(endpoint+"/win-rc7-request?optin=1",{method:"POST",credentials:"omit",referrerPolicy:"no-referrer",keepalive:true,redirect:"error",cache:"no-store"}).catch(()=>{});
+   }
+   return;
+  }
+  if(a.dataset.directOnly==="true"){nativeDownload(request);return}
   if(!stats||privateMode()||!["win","linux"].includes(kind)||!window.fetch||!URL.createObjectURL||!window.ReadableStream){
    nativeDownload(request);return;
   }
   pending=request;request.controller=new AbortController();
   a.setAttribute("aria-busy","true");touch(request);
   request.totalTimer=setTimeout(()=>request.controller.abort(),10*60*1000);
-  update("Подключаемся к серверу. Получение файла для добровольной статистики…",{loading:true,offer:true});
+  update("Подключаемся к серверу. Получаю установщик…",{loading:true,offer:true});
   try{
    const r=await fetch(url,{credentials:"omit",redirect:"error",signal:request.controller.signal,referrerPolicy:"no-referrer"});
    if(pending!==request)return;
@@ -140,7 +149,7 @@
    setTimeout(()=>URL.revokeObjectURL(objectURL),90000);
    finish(request);
    update("Файл получен ("+mb(blob.size)+") и передан браузеру. Сохранение смотрите в разделе «Загрузки».");
-   // Exactly one optional POST, never on a cancelled, direct or failed transfer.
+   // Exactly one POST after consent, never on a cancelled, direct or failed transfer.
    if(!privateMode())fetch(endpoint+"/"+kind,{method:"POST",credentials:"omit",referrerPolicy:"no-referrer",keepalive:true,redirect:"error"}).catch(()=>{});
   }catch{
    if(pending!==request)return;

@@ -5,7 +5,7 @@ const statusLabels={pass:'PASS',partial:'PARTIAL',experimental:'ЭКСПЕРИМ
 const fmt=n=>typeof n==='number'&&Number.isFinite(n)?new Intl.NumberFormat('ru-RU',{maximumFractionDigits:3}).format(n):'—';
 const localHref=value=>{try{if(typeof value!=='string')return null;if(value.startsWith('https://')){const u=new URL(value);return u.protocol==='https:'&&['github.com','www.python.org'].includes(u.hostname)?u.href:null;}if(/^(?:qa-[a-z0-9-]+\.(?:json|log)|rc14-voice-(?:default|adjusted)\.wav|win110-chat\.png|legacy\.html|downloads\/[a-zA-Z0-9_.~\-]+)$/.test(value))return '../'+value;return null;}catch{return null;}};
 const el=(tag,cls,text)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(text!==undefined)a.textContent=text;return a;};
-function link(label,url){const href=localHref(url);if(!href)return null;const a=el('a',null,label+' ↗');a.href=href;if(href.startsWith('https:')){a.target='_blank';a.rel='noopener';}return a;}
+function link(label,url){const href=localHref(url);if(!href)return null;const a=el('a',null,label+' ↗');a.href=/(?:[.](?:exe|deb|msi|appimage|rpm|tar[.]gz)|[.]zip)(?:[?#]|$)/i.test(href)&&!/(?:evidence|proof|tests)[^/]*[.]zip(?:[?#]|$)/i.test(href)?"../archive/#acceptArchive":href;if(href.startsWith('https:')){a.target='_blank';a.rel='noopener';}return a;}
 function append(parent,item){if(item)parent.append(item);}
 function metric(label,value,unit=''){if(value===null||value===undefined)return;const m=el('span','metric');m.append(el('strong',null,fmt(value)+unit),document.createTextNode(' '+label));return m;}
 function summary(r){const m=r.metrics||{};return Number.isFinite(m.passed)&&Number.isFinite(m.total)?fmt(m.passed)+'/'+fmt(m.total):null;}

@@ -39,20 +39,65 @@ const server=http.createServer((req,res)=>{
  let target=file;try{if(fs.statSync(target).isDirectory())target=path.join(target,'index.html');const buf=fs.readFileSync(target);res.writeHead(200,{'Content-Type':mime[path.extname(target)]||'application/octet-stream','Content-Length':buf.length});res.end(req.method==='HEAD'?undefined:buf)}catch{res.writeHead(404);res.end('Not found')}
 });
 const sleep=n=>new Promise(r=>setTimeout(r,n));
+const metrics='https://astra-os-metrics.nikolay123d-astra.workers.dev';
+const submitButton='#agreement button[type=submit]';
+async function isolate(context,base){
+ // No unmocked requests outside the per-run HTTP server, including failed test cases.
+ await context.route(/^https?:\/\//,route=>new URL(route.request().url()).origin===new URL(base).origin?route.continue():route.abort());
+ await context.route(metrics+'/**',async route=>{
+  const r=route.request();
+  posts.push([r.method(),r.url().slice(metrics.length),r.postData(),r.headers().referer||null]);
+  await route.fulfill({status:204,headers:{'Access-Control-Allow-Origin':'*'}});
+ });
+}
+async function openGate(page,link){
+ const terms=page.locator('#acceptTerms'),stats=page.locator('#allowStats'),submit=page.locator(submitButton);
+ const before=[downloads.length,posts.length];
+ await link.click();
+ assert(await page.locator('#downloadDialog').isVisible());
+ assert(await page.locator('#statsChoice').isVisible());
+ assert.match(await page.locator('#statsChoice').innerText(),/Соглашаюсь на сбор автором статистики скачиваний/);
+ for(const box of [terms,stats]){
+  assert(await box.evaluate(el=>el.required&&!el.defaultChecked&&!el.checked));
+ }
+ async function blocked(){
+  assert(await submit.isDisabled());
+  await page.locator('#agreement').dispatchEvent('submit',{cancelable:true,bubbles:true});
+  assert(await page.locator('#downloadDialog').isVisible());
+  assert.deepEqual([downloads.length,posts.length],before);
+ }
+ await blocked();
+ await terms.check();await blocked();
+ await terms.uncheck();await stats.check();await blocked();
+ await terms.check();assert(await submit.isEnabled());
+}
+async function transfer(page,filename,metric){
+ const n=posts.length;
+ const event=metric?page.waitForRequest(r=>r.method()==='POST'&&r.url()===metrics+metric,{timeout:5000}):null;
+ const [download]=await Promise.all([page.waitForEvent('download'),page.locator(submitButton).click(),event]);
+ assert.equal(download.suggestedFilename(),filename);
+ assert(await download.path());
+ await sleep(150);
+ assert.deepEqual(posts.slice(n),metric?[['POST',metric,null,null]]:[]);
+ await page.locator('#astraDownloadStatus').getByRole('button',{name:'Закрыть',exact:true}).click();
+}
+
 (async()=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port+'/astra-os/';
  let browser;
  try{
   browser=await chromium.launch({executablePath:process.env.ASTRA_TEST_CHROMIUM||undefined,headless:true,chromiumSandbox:true,args:['--disable-dev-shm-usage']});
-  let context=await browser.newContext({acceptDownloads:true,viewport:{width:390,height:844},reducedMotion:'reduce'});
-  await context.route('https://astra-os-metrics.nikolay123d-astra.workers.dev/**',async route=>{posts.push(route.request().url());await route.fulfill({status:204,headers:{'Access-Control-Allow-Origin':'*'}})});
+  let context=await browser.newContext({serviceWorkers:'block',acceptDownloads:true,viewport:{width:390,height:844},reducedMotion:'reduce'});
+   await isolate(context,base);
   await context.route('https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc1/AstraOS-1.1.1-rc1-Windows-x64.exe',async route=>await route.fulfill({status:200,headers:{'Content-Type':'application/octet-stream','Content-Disposition':'attachment; filename=AstraOS-1.1.1-rc1-Windows-x64.exe'},body:Buffer.from('MZ synthetic test download')}));
   await context.route('https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc2/AstraOS-1.1.1-rc2-Windows-x64.exe',async route=>await route.fulfill({status:200,headers:{'Content-Type':'application/octet-stream','Content-Disposition':'attachment; filename=AstraOS-1.1.1-rc2-Windows-x64.exe'},body:Buffer.from('MZ synthetic test download')}));
   await context.route('https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc5/AstraOS-1.1.1-rc5-Windows-x64.exe',async route=>await route.fulfill({status:200,headers:{'Content-Type':'application/octet-stream','Content-Disposition':'attachment; filename=AstraOS-1.1.1-rc5-Windows-x64.exe'},body:Buffer.from('MZ synthetic test download')}));
   await context.route('https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc6/AstraOS-1.1.1-rc6-Windows-x64.exe',async route=>await route.fulfill({status:200,headers:{'Content-Type':'application/octet-stream','Content-Disposition':'attachment; filename=AstraOS-1.1.1-rc6-Windows-x64.exe'},body:Buffer.from('MZ synthetic test download')}));
   await context.route('https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/AstraOS-1.1.1-rc7-Windows-x64.exe',async route=>await route.fulfill({status:200,headers:{'Content-Type':'application/octet-stream','Content-Disposition':'attachment; filename=AstraOS-1.1.1-rc7-Windows-x64.exe'},body:Buffer.from('MZ synthetic test download')}));
   let p=await context.newPage();p.on('pageerror',e=>errors.push(String(e)));
-  await p.goto('chrome://sandbox');const sandbox=await p.locator('body').innerText();fs.writeFileSync(path.join(evidence,'sandbox.txt'),sandbox);assert(/adequately sandboxed/i.test(sandbox)&&/Seccomp-BPF sandbox\s*Yes/i.test(sandbox));record('runtime Chromium sandbox');
+  await p.goto('chrome://sandbox');const sandbox=await p.locator('body').innerText();fs.writeFileSync(path.join(evidence,'sandbox.txt'),sandbox);if(process.platform==='linux'){
+   assert(/adequately sandboxed/i.test(sandbox)&&/Seccomp-BPF sandbox\s*Yes/i.test(sandbox));record('runtime Chromium Linux sandbox');
+  }else{assert(sandbox.trim().length);record('Chromium sandbox information captured',{platform:process.platform,linuxSeccompCheck:'not applicable'})}
   for(const width of [320,360,390,412,430,768,1024,1366,1920]){
    await p.setViewportSize({width,height:width<600?844:1000});await p.goto(base,{waitUntil:'domcontentloaded'});
    await p.waitForFunction(()=>document.querySelectorAll('#releaseGrid .download-card').length===2&&document.querySelectorAll('#dots button').length===8);
@@ -68,12 +113,55 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
   await p.locator('.showcase').evaluate(e=>{e.dispatchEvent(new TouchEvent('touchstart',{bubbles:true,changedTouches:[new Touch({identifier:1,target:e,screenX:270})]}));e.dispatchEvent(new TouchEvent('touchend',{bubbles:true,changedTouches:[new Touch({identifier:1,target:e,screenX:100})]}))});assert((await p.locator('#shotTitle').innerText()).includes('Память'));record('gallery simulated touch swipe');
   await p.locator('[data-mode=cloud]').click();assert((await p.locator('#modeTitle').innerText()).includes('Облачный'));await p.locator('#models details summary').click();assert((await p.locator('#requirements').innerText()).includes('4 ГБ'));await p.locator('[data-mode=local]').click();assert((await p.locator('#requirements').innerText()).includes('16 ГБ'));await p.locator('#models details summary').click();record('model tabs and folded requirements');
   assert.equal(await p.locator('#features .feature').count(),4);assert.equal(await p.locator('#guide .steps li').count(),3);assert.equal(await p.locator('#guide .fold').count(),4);assert((await p.locator('#guide').innerText()).includes('Как улучшить распознавание в Windows RC7?'));assert((await p.locator('#guide').innerText()).includes('Почему Windows предупреждает?'));await p.locator('#guide details summary').first().click();assert(await p.locator('#guide details[open]').count());record('4 feature cards, 3 quick-start steps and 4 FAQ incl RC7');
-  for(const os of ['win','linux']){const a=p.locator('#hero'+(os==='win'?'Win':'Linux'));await a.click();assert(await p.locator('#downloadDialog').isVisible());assert(!(await p.locator('#allowStats').isChecked()));assert(!(await p.locator('#acceptTerms').isChecked()));await p.locator('#acceptTerms').check();const old=posts.length;const [d]=await Promise.all([p.waitForEvent('download'),p.locator('#agreement button[type=submit]').click()]);await d.path();assert.equal(posts.length,old);record('hero '+os+' download gate opt-out')}
-  for(const os of ['win','linux']){const a=p.locator('#releaseGrid a.btn.primary[data-os='+os+']:visible').first();await a.click();await p.locator('#acceptTerms').check();const [d]=await Promise.all([p.waitForEvent('download'),p.locator('#agreement button[type=submit]').click()]);await d.path();record('release card '+os+' download gate')}
-  await p.locator('#releaseGrid .download-card').first().locator(':scope > .release-proof-row details.fold summary').click();assert(await p.locator('#releaseGrid .download-card').first().locator(':scope > .release-proof-row details.fold code').isVisible());record('actual published SHA-256 disclosure');
-  const featured=p.locator('#windows-rc7 > a[data-experimental=true]');assert(await featured.isVisible());assert((await featured.boundingBox()).height>=44);await featured.click();assert(!(await p.locator('#acceptTerms').isChecked()));assert((await p.locator('#gateInfo').innerText()).includes('RC7'));assert(!(await p.locator('#statsChoice').isVisible()));const caveat=await p.locator('#gateInfo').innerText();assert(/некоммерческ/i.test(caveat)&&caveat.includes('Silero CC BY-NC 4.0')&&caveat.includes('без цифровой подписи')&&caveat.includes('Физический микрофон')&&caveat.includes('чистая установка')&&caveat.includes('длительная стабильность')&&caveat.includes('не подтверждены')&&caveat.includes('без отправки события')&&caveat.includes('--verify')&&caveat.includes('16/20')&&caveat.includes('Opera'));await p.locator('#acceptTerms').check();const old=posts.length;const [rc7]=await Promise.all([p.waitForEvent('download'),p.locator('#agreement button[type=submit]').click()]);assert.equal(rc7.suggestedFilename(),'AstraOS-1.1.1-rc7-Windows-x64.exe');await rc7.path();assert.equal(posts.length,old);record('featured Windows RC7 direct GitHub gate, synthetic transfer, no analytics');
-  await p.locator('#windows-rc7 .previous-rcs > summary').click();for(const id of ['RC6','RC5']){const previous=p.locator('#windows-rc7 .previous-rcs a[data-rollback='+id+']');assert(await previous.isVisible());assert((await previous.boundingBox()).height>=44);await previous.click();assert(!(await p.locator('#acceptTerms').isChecked()));assert((await p.locator('#gateInfo').innerText()).includes(id));assert(!(await p.locator('#statsChoice').isVisible()));await p.locator('#acceptTerms').check();const beforePrior=posts.length;const [rollback]=await Promise.all([p.waitForEvent('download'),p.locator('#agreement button[type=submit]').click()]);assert.equal(rollback.suggestedFilename(),'AstraOS-1.1.1-'+id.toLowerCase()+'-Windows-x64.exe');await rollback.path();assert.equal(posts.length,beforePrior);record('Windows '+id+' rollback direct gate, synthetic transfer, no analytics')}await p.locator('#windows-rc7 .previous-rcs > summary').click();
-  await p.locator('#windows-rc7 .win-rollback:not(.previous-rcs) > summary').click();const beta=p.locator('#windows-rc7 .win-rollback:not(.previous-rcs) a[data-os=win]');assert(await beta.isVisible());assert((await beta.boundingBox()).height>=44);await beta.click();assert(!(await p.locator('#acceptTerms').isChecked()));assert(!(await p.locator('#allowStats').isChecked()));await p.locator('#acceptTerms').check();const previousPosts=posts.length;const [rollback]=await Promise.all([p.waitForEvent('download'),p.locator('#agreement button[type=submit]').click()]);assert.equal(rollback.suggestedFilename(),win.download.filename);await rollback.path();assert.equal(posts.length,previousPosts);record('Windows beta rollback preserves explicit consent and opt-out');
+  assert.deepEqual(posts,[],'no public requests for analytics or counts');
+  for(const [location,os] of [['hero','win'],['hero','linux'],['card','win'],['card','linux']]){
+   const link=location==='hero'?p.locator(os==='win'?'#heroWin':'#heroLinux'):p.locator('#releaseGrid a.btn.primary[data-os='+os+']:visible').first();
+   if(location==='card')assert((await link.boundingBox()).height>=44);
+   await openGate(p,link);
+   const detail=await p.locator('#statsChoice').innerText();
+   if(os==='win'){
+    assert.equal(await link.getAttribute('data-experimental'),'true');
+    assert((await p.locator('#chosenBuild').innerText()).includes('RC7'));
+    const caveat=await p.locator('#gateInfo').innerText();
+    for(const text of [/некоммерческ/i,/Silero CC BY-NC 4\.0/,/без цифровой подписи/,/микрофон/i,/чистая установка/,/длительная стабильность/,/не подтверждены/])assert.match(caveat,text);
+    assert.match(detail,/запрос/i);assert.match(detail,/не подтверждает получение/);
+    await transfer(p,rc7data.download.filename,'/win-rc7-request?optin=1');
+   }else{
+    assert.match(detail,/получени/i);
+    await transfer(p,linux.download.filename,'/linux');
+   }
+   record(location+' '+os+' two required boxes, synthetic '+(os==='win'?'RC7 request':'DEB receipt'));
+  }
+  const winCard=p.locator('#windows-rc7');
+  assert.match(await winCard.innerText(),/16\/20/);assert.match(await winCard.innerText(),/Opera/);
+  const proof=winCard.locator(':scope > .release-proof-row details.fold');
+  await proof.locator('summary').click();assert.equal(await proof.locator('code').innerText(),rc7data.download.sha256);record('RC7 SHA-256 disclosure');
+  const previous=winCard.locator('.previous-rcs > summary');
+  await previous.click();
+  for(const [id,release] of [['RC6',rc6data],['RC5',rc5data]]){
+   const link=winCard.locator('.previous-rcs a[data-rollback='+id+']');
+   assert((await link.boundingBox()).height>=44);
+   await openGate(p,link);
+   assert((await p.locator('#chosenBuild').innerText()).includes(id));
+   assert.match(await p.locator('#statsChoice').innerText(),/не получает событий|не отправ/);
+   await transfer(p,release.download.filename,null);
+   record(id+' rollback, two required boxes, no receipt or RC7 request');
+  }
+  await previous.click();
+  const beta=winCard.locator('.win-rollback:not(.previous-rcs)');
+  await beta.locator(':scope > summary').click();
+  await openGate(p,beta.locator('a[data-os=win]'));
+  await transfer(p,win.download.filename,'/win');
+  record('Windows beta receipt separate from RC7 requests');
+  for(const flag of ['globalPrivacyControl','doNotTrack']){
+   const priv=await context.newPage();
+   await priv.addInitScript(key=>Object.defineProperty(navigator,key,{get:()=>key==='doNotTrack'?'1':true}),flag);
+   await priv.goto(base);await priv.waitForSelector('#heroWin[data-experimental=true]');
+   await openGate(priv,priv.locator('#heroWin'));
+   assert.match(await priv.locator('#statsChoice').innerText(),/не отправ/i);
+   await transfer(priv,rc7data.download.filename,null);
+   await priv.close();record(flag+' preserves required confirmations and suppresses RC7 metrics');
+  }
   // Dedicated pages, no actual public analytics or downloads.
   for(const pageName of ['docs','tests','gallery','archive']){for(const width of [360,390,430,1366]){await p.setViewportSize({width,height:844});await p.goto(base+pageName+'/',{waitUntil:'domcontentloaded'});if(pageName==='docs')await p.waitForFunction(()=>document.querySelectorAll('#faq-list details').length>=1||document.querySelectorAll('#features-help details').length>=1);if(pageName==='tests')await p.waitForFunction(()=>document.querySelectorAll('#run-list .run').length>=1);if(pageName==='gallery')await p.waitForFunction(()=>document.querySelectorAll('#thumbs button').length===3);if(pageName==='archive')await p.waitForFunction(()=>document.querySelector('#releaseList')?.children.length>=1);
    const d=await p.evaluate(()=>({w:innerWidth,scroll:document.documentElement.scrollWidth}));assert(d.scroll<=width+1,pageName+' '+JSON.stringify(d));record(pageName+' width '+width,d);if(width===390)await p.screenshot({path:path.join(evidence,pageName+'-390.png'),fullPage:true})
@@ -82,6 +170,38 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
   await p.goto(base+'tests/');await p.waitForFunction(()=>document.querySelectorAll('#run-list .run').length===5);assert.equal(await p.locator('#run-list .run[open]').count(),0);await p.locator('#version-tabs button').filter({hasText:'Win RC1'}).click();assert((await p.locator('#run-list').innerText()).includes('ОТЧЁТ CODEX'));await p.locator('#run-list .run summary').first().click();assert.equal(await p.locator('#run-list .run[open]').count(),1);await p.locator('#more-runs').click();assert((await p.locator('#run-list .run').count())>5);record('tests version-first RC1, disclosure and pagination');await p.locator('#version-tabs button').filter({hasText:'Win RC6'}).click();assert((await p.locator('#run-list').innerText()).includes('ОТЧЁТ CODEX'));await p.locator('#more-runs').click();assert((await p.locator('#run-list').innerText()).includes('FAIL · ОТЧЁТ CODEX'));record('Windows RC6 scoped publisher evidence and known 3D failure visible');await p.locator('#version-tabs button').filter({hasText:'Win RC7'}).click();assert((await p.locator('#run-list').innerText()).includes('16/20'));await p.locator('#more-runs').click();await p.locator('#more-runs').click();assert((await p.locator('#run-list').innerText()).includes('NOT TESTED · ОТЧЁТ CODEX'));assert((await p.locator('#run-list').innerText()).includes('Opera'));record('Windows RC7 measured STT and NOT TESTED scope visible');
   await p.goto(base+'gallery/');await p.waitForFunction(()=>document.querySelectorAll('#thumbs button').length===3);assert.equal(await p.locator('#proof').getAttribute('open'),null);const count1=await p.locator('#counter').innerText();await p.locator('#next').click();assert.notEqual(await p.locator('#counter').innerText(),count1);await p.locator('#pageNext').click();assert((await p.locator('#counter').innerText()).startsWith('4 /'));await p.locator('#subjects button[data-subject=browser]').click();assert.equal(await p.locator('#subjects button[data-subject=browser]').getAttribute('aria-pressed'),'true');await p.locator('#allSubjects').click();await p.locator('.advanced summary').click();await p.selectOption('#platform','win');assert(await p.locator('#shotVersion').innerText());await p.selectOption('#platform','all');await p.selectOption('#category','concept');assert(await p.locator('#statusBadge').innerText());await p.selectOption('#category','all');await p.locator('#fullscreen').click();assert(await p.locator('#fullDialog').isVisible());await p.locator('#fullClose').click();assert(!(await p.locator('#fullDialog').isVisible()));await p.locator('#proof summary').click();assert(await p.locator('#proofContent a').count()>0);record('gallery filters, pagination, original evidence');
   await p.goto(base+'archive/');await p.waitForFunction(()=>document.querySelector('#releaseList')?.children.length>=1);await p.locator('[data-platform=Windows]').click();assert((await p.locator('#releaseList').innerText()).includes('1.1.1 RC1'));assert((await p.locator('#releaseList').innerText()).includes('1.1.1 RC2'));assert((await p.locator('#releaseList').innerText()).includes('1.1.1 RC5'));assert((await p.locator('#releaseList').innerText()).includes('1.1.1 RC6'));assert((await p.locator('#releaseList').innerText()).includes('1.1.1 RC7'));assert((await p.locator('#releaseList a').evaluateAll(a=>a.map(x=>x.href))).includes('https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.1-windows-rc1'));assert(!(await p.locator('#acceptArchive').isChecked()));const archivedRC1=p.locator('#releaseList details.release').filter({has:p.locator('summary strong').filter({hasText:/^1[.]1[.]1 RC1$/})});assert.equal(await archivedRC1.count(),1);assert.equal(await archivedRC1.locator('button[data-download]').count(),0);assert.equal(await p.locator('#releaseList details[open]').count(),0);await p.locator('[data-platform=Linux]').click();assert((await p.locator('#releaseList').innerText()).includes('RC18'));assert((await p.locator('#releaseList').innerText()).includes('RC19'));record('archive current and experimental versions, closed detail, consent');
+  const beforeArchive=posts.length;
+  await p.goto(base+'archive/#acceptArchive');
+  await p.waitForSelector('#releaseList details.release');
+  const consent=p.locator('#acceptArchive'),stats=p.locator('#statsArchive'),buttons=p.locator('button[data-download]');
+  assert(await consent.evaluate(el=>document.activeElement===el));
+  assert.match(await p.locator('.agreement').innerText(),/Соглашаюсь на сбор автором статистики скачиваний/);
+  for(const el of [consent,stats])assert(await el.evaluate(box=>box.required&&!box.checked));
+  assert(await buttons.count()>0);
+  assert(await buttons.evaluateAll(list=>list.every(b=>b.disabled)));
+  await consent.check();
+  const asset=p.locator('button[data-download$="'+linux.download.filename+'"]').first();
+  await asset.dispatchEvent('pointerdown');
+  assert(await stats.evaluate(el=>document.activeElement===el));
+  assert(await buttons.evaluateAll(list=>list.every(b=>b.disabled)));
+  await consent.uncheck();await stats.check();
+  assert(await buttons.evaluateAll(list=>list.every(b=>b.disabled)));
+  await consent.check();assert(await asset.isEnabled());
+  await asset.evaluate(el=>{el.closest('details').open=true});
+  const [archived]=await Promise.all([p.waitForEvent('download'),asset.click()]);
+  assert.equal(archived.suggestedFilename(),linux.download.filename);assert(await archived.path());
+  assert(!(await consent.isChecked())&&!(await stats.isChecked()));
+  assert(await buttons.evaluateAll(list=>list.every(b=>b.disabled)));
+  assert.equal(posts.length,beforeArchive);
+  record('archive focus, two required boxes, reset after transfer, no metric');
+  assert.deepEqual(posts.map(row=>row[1]),['/win-rc7-request?optin=1','/linux','/win-rc7-request?optin=1','/linux','/win']);
+  await p.setViewportSize({width:320,height:780});
+  await p.goto(base+'admin/');
+  assert(await p.locator('#stats input[type=password]').isVisible());
+  for(const id of ['win','winTotal','linux','linuxTotal','rc7Requests','rc7Unique'])assert.equal((await p.locator('#'+id).innerText()).trim(),'—');
+  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  assert.equal(posts.length,beforeArchive);
+  record('private counts remain empty before admin login, 320px layout');
   assert.equal(errors.length,0,errors.join('\n'));record('zero JavaScript page errors');
   fs.writeFileSync(path.join(evidence,'home-v3-results.json'),JSON.stringify({passed:true,scope:'actual Chromium sandbox, local synthetic downloads; exact binary hashes checked separately',rows,errors},null,2));
  }catch(e){fs.writeFileSync(path.join(evidence,'home-v3-results.json'),JSON.stringify({passed:false,rows,errors,error:String(e.stack||e)},null,2));throw e}finally{await browser?.close();server.close()}

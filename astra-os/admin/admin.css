@@ -56,3 +56,16 @@ details p{margin-top:.7em}
  .row{gap:6px}
 }
 @media(max-width:375px){.layout{grid-template-columns:minmax(0,1fr)}.downloads{grid-column:auto}.brand{gap:5px;letter-spacing:.06em}}
+
+main,form,.auth,.row,.top,.layout,.layout>*,.requests117>*,.tag,header,.brand{min-width:0;max-width:100%}
+body{overflow-wrap:anywhere}
+header{height:auto;min-height:60px;flex-wrap:wrap;gap:7px}
+header a{font-size:clamp(12px,4vw,16px)}
+.auth form input{width:0}
+@media(max-width:420px){.auth .row{flex-direction:column;align-items:stretch}.auth form input{width:100%;flex:auto}.auth .row button{width:100%}.tag{flex-wrap:wrap}header{padding:9px 0}.brand img{width:29px;height:29px}.brand{gap:7px;letter-spacing:0}}
+.requests117{display:grid;grid-template-columns:2.6fr repeat(2,minmax(0,1fr));align-items:center;gap:22px;border-color:#516ea0;background:linear-gradient(110deg,#152948,#081626)}
+.requests117 .tag{margin-bottom:8px;flex-wrap:wrap}
+.requests117 .tag small{margin-left:0;color:#b9daff;border-color:#5676ad;background:#1a3763}
+.requests117 strong{color:#afd4ff;margin:0}
+.receipt117{font-size:clamp(17px,3vw,22px);margin:26px 0 12px}
+@media(max-width:680px){.requests117{grid-template-columns:1fr 1fr;gap:14px}.requests117>div:first-child{grid-column:1/-1}}

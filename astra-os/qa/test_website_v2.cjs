@@ -24,29 +24,74 @@ const server=http.createServer((req,res)=>{
  let target=file;try{if(fs.statSync(target).isDirectory())target=path.join(target,'index.html');const buf=fs.readFileSync(target);res.writeHead(200,{'Content-Type':mime[path.extname(target)]||'application/octet-stream','Content-Length':buf.length});res.end(req.method==='HEAD'?undefined:buf)}catch{res.writeHead(404);res.end('Not found')}
 });
 const sleep=n=>new Promise(r=>setTimeout(r,n));
+const metrics='https://astra-os-metrics.nikolay123d-astra.workers.dev';
+const submitButton='#agreement button[type=submit]';
+async function isolate(context,base){
+ // No unmocked requests outside the per-run HTTP server, including failed test cases.
+ await context.route(/^https?:\/\//,route=>new URL(route.request().url()).origin===new URL(base).origin?route.continue():route.abort());
+ await context.route(metrics+'/**',async route=>{
+  const r=route.request();
+  posts.push([r.method(),r.url().slice(metrics.length),r.postData(),r.headers().referer||null]);
+  await route.fulfill({status:204,headers:{'Access-Control-Allow-Origin':'*'}});
+ });
+}
+async function openGate(page,link){
+ const terms=page.locator('#acceptTerms'),stats=page.locator('#allowStats'),submit=page.locator(submitButton);
+ const before=[downloads.length,posts.length];
+ await link.click();
+ assert(await page.locator('#downloadDialog').isVisible());
+ assert(await page.locator('#statsChoice').isVisible());
+ assert.match(await page.locator('#statsChoice').innerText(),/Соглашаюсь на сбор автором статистики скачиваний/);
+ for(const box of [terms,stats]){
+  assert(await box.evaluate(el=>el.required&&!el.defaultChecked&&!el.checked));
+ }
+ async function blocked(){
+  assert(await submit.isDisabled());
+  await page.locator('#agreement').dispatchEvent('submit',{cancelable:true,bubbles:true});
+  assert(await page.locator('#downloadDialog').isVisible());
+  assert.deepEqual([downloads.length,posts.length],before);
+ }
+ await blocked();
+ await terms.check();await blocked();
+ await terms.uncheck();await stats.check();await blocked();
+ await terms.check();assert(await submit.isEnabled());
+}
+async function transfer(page,filename,metric){
+ const n=posts.length;
+ const event=metric?page.waitForRequest(r=>r.method()==='POST'&&r.url()===metrics+metric,{timeout:5000}):null;
+ const [download]=await Promise.all([page.waitForEvent('download'),page.locator(submitButton).click(),event]);
+ assert.equal(download.suggestedFilename(),filename);
+ assert(await download.path());
+ await sleep(150);
+ assert.deepEqual(posts.slice(n),metric?[['POST',metric,null,null]]:[]);
+ await page.locator('#astraDownloadStatus').getByRole('button',{name:'Закрыть',exact:true}).click();
+}
+
 (async()=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port+'/astra-os/';
  let browser;
  try{
  browser=await chromium.launch({executablePath:process.env.ASTRA_TEST_CHROMIUM||undefined,headless:true,chromiumSandbox:true,args:['--disable-dev-shm-usage']});
- let context=await browser.newContext({acceptDownloads:true,viewport:{width:1366,height:850},reducedMotion:'reduce'});
- await context.route('https://astra-os-metrics.nikolay123d-astra.workers.dev/**',async route=>{posts.push(route.request().url());await route.fulfill({status:204,headers:{'Access-Control-Allow-Origin':'*'}})});
+ let context=await browser.newContext({serviceWorkers:'block',acceptDownloads:true,viewport:{width:1366,height:850},reducedMotion:'reduce'});
+  await isolate(context,base);
  let page=await context.newPage();page.on('pageerror',e=>errors.push(String(e)));
- await page.goto('chrome://sandbox');const sandbox=await page.locator('body').innerText();fs.writeFileSync(path.join(evidence,'sandbox.txt'),sandbox);assert(/adequately sandboxed/i.test(sandbox)&&/Seccomp-BPF sandbox\s*Yes/i.test(sandbox));record('runtime Chromium sandbox');
- await page.goto(base,{waitUntil:'domcontentloaded'});
+ await page.goto('chrome://sandbox');const sandbox=await page.locator('body').innerText();fs.writeFileSync(path.join(evidence,'sandbox.txt'),sandbox);if(process.platform==='linux'){
+   assert(/adequately sandboxed/i.test(sandbox)&&/Seccomp-BPF sandbox\s*Yes/i.test(sandbox));record('runtime Chromium Linux sandbox');
+  }else{assert(sandbox.trim().length);record('Chromium sandbox information captured',{platform:process.platform,linuxSeccompCheck:'not applicable'})}
+ await page.goto(base+"site-v2.html",{waitUntil:'domcontentloaded'});
  await page.waitForFunction(()=>document.querySelectorAll('#releaseGrid .release-card').length===2&&document.querySelectorAll('#featureGrid .feature-card').length>=10&&document.querySelectorAll('#thumbs button').length>=25&&document.querySelectorAll('#faqList details').length>=10);
  record('all structured content loaded',{featureCards:await page.locator('#featureGrid .feature-card').count(),gallery:await page.locator('#thumbs button').count(),faq:await page.locator('#faqList details').count()});
  for(const width of [320,360,390,412,430,768,1024,1366,1920]){
-  await page.setViewportSize({width,height:width<600?844:1000});await page.goto(base,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelectorAll('#releaseGrid .release-card').length===2&&document.querySelectorAll('#thumbs button').length>=25);
+  await page.setViewportSize({width,height:width<600?844:1000});await page.goto(base+"site-v2.html",{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelectorAll('#releaseGrid .release-card').length===2&&document.querySelectorAll('#thumbs button').length>=25);
   await page.locator('body').evaluate(async el=>{for(const img of document.images)if(img.loading==='lazy')img.loading='eager';await Promise.allSettled([...document.images].map(x=>x.decode()))});
   let dimensions=await page.evaluate(()=>({viewport:innerWidth,scroll:document.documentElement.scrollWidth,body:document.body.scrollWidth,header:document.querySelector('header').getBoundingClientRect().height,broken:[...document.images].filter(x=>x.complete&&x.naturalWidth===0).map(x=>x.getAttribute('src'))}));
   assert(dimensions.scroll<=width+1&&dimensions.body<=width+1,JSON.stringify({width,dimensions}));assert(!dimensions.broken.length,dimensions.broken.join(','));
   record('viewport '+width,dimensions);
   if([390,1366,1920].includes(width)){await page.screenshot({path:path.join(evidence,'home-'+width+'.png')});await page.screenshot({path:path.join(evidence,'full-'+width+'.png'),fullPage:true})}
  }
- await page.setViewportSize({width:390,height:844});await page.goto(base);await page.waitForFunction(()=>document.querySelectorAll('#thumbs button').length>=25);
+ await page.setViewportSize({width:390,height:844});await page.goto(base+"site-v2.html");await page.waitForFunction(()=>document.querySelectorAll('#thumbs button').length>=25);
  await page.locator('#menuToggle').click();assert.equal(await page.locator('#menuToggle').getAttribute('aria-expanded'),'true');await page.keyboard.press('Escape');assert.equal(await page.locator('#menuToggle').getAttribute('aria-expanded'),'false');record('mobile menu keyboard');
- assert.equal(await page.locator('#featureGrid .feature-row:visible').count(),6);await page.locator('#featureGrid .showMoreFeatures').click();assert.equal(await page.locator('#featureGrid .feature-row:visible').count(),16);await page.locator('#featureGrid .showMoreFeatures').click();await page.locator('#featureGrid details').first().locator('summary').click();assert(await page.locator('#featureGrid details[open]').count()>0);record('feature disclosure');
+ assert.equal(await page.locator('#featureGrid .feature-row:visible').count(),6);await page.locator('#featureGrid .showMoreFeatures').click();assert.equal(await page.locator('#featureGrid .feature-row:visible').count(),await page.locator('#featureGrid .feature-row').count());await page.locator('#featureGrid .showMoreFeatures').click();await page.locator('#featureGrid details').first().locator('summary').click();assert(await page.locator('#featureGrid details[open]').count()>0);record('feature disclosure');
  await page.locator('.section-switcher a[data-panel=look]').click();assert(await page.locator('#look').isVisible());assert(!(await page.locator('#features').isVisible()));await page.locator('#gallery').scrollIntoViewIfNeeded();const first=await page.locator('#shot').getAttribute('src');await page.locator('#nextShot').click();assert.notEqual(await page.locator('#shot').getAttribute('src'),first);await page.locator('#gallery').focus();await page.keyboard.press('ArrowLeft');assert.equal(await page.locator('#shot').getAttribute('src'),first);record('gallery arrow and keyboard');
  await page.locator('#galleryPlatforms button').filter({hasText:'Windows'}).click();assert(await page.locator('#thumbs button').count()>0);await page.locator('#galleryPlatforms button').filter({hasText:'Архив'}).click();assert(await page.locator('#thumbs button').count()>0);await page.locator('#galleryPlatforms button').first().click();await page.locator('#galleryFilters button').filter({hasText:'Концепции'}).click();assert(await page.locator('#thumbs button').count()>0);record('gallery platform/category filters');
  await page.locator('#galleryFilters button').first().click();await page.locator('#openFull').getAttribute('href').then(v=>assert(v));record('full image link');
@@ -56,13 +101,21 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
  await page.locator('#faqSearch').fill('браузер');assert(await page.locator('#faqList details').count()>0);await page.locator('#faqSearch').fill('QQQQNoSuchItem');assert((await page.locator('#faqList').innerText()).includes('Ничего'));await page.locator('#faqSearch').fill('');record('FAQ search');
  await page.locator('.section-switcher a[data-panel=tests]').click();assert(await page.locator('#tests').isVisible());assert.equal(await page.locator('#benchGrid .score-row[open]').count(),0);await page.locator('#benchVersions button').filter({hasText:'RC8'}).click();assert((await page.locator('#benchGrid').innerText()).includes('RC8'));await page.locator('#benchVersions button').filter({hasText:'RC13'}).click();assert((await page.locator('#benchGrid').innerText()).includes('RC13'));await page.locator('#tests').evaluate(el=>el.scrollIntoView({block:'start'}));await page.screenshot({path:path.join(evidence,'compact-tests-390.png')});record('compact version tabs and hidden details');await page.locator('.section-switcher a[data-panel=download]').click();
  // Synthetic installers, no telemetry touches real worker.
- let win=page.locator('#releaseGrid a[data-os=win]'),linux=page.locator('#releaseGrid a[data-os=linux]');
- async function openGate(link,stats=false){await link.click();assert(await page.locator('#downloadDialog').isVisible());assert(!(await page.locator('#allowStats').isChecked()));assert(!(await page.locator('#acceptTerms').isChecked()));await page.locator('#acceptTerms').check();if(stats)await page.locator('#allowStats').check();}
- let n=downloads.length, p=posts.length;await openGate(win);const t=Date.now();const [d]=await Promise.all([page.waitForEvent('download'),page.locator('#agreement button[type=submit]').click()]);await d.path();assert.equal(downloads.length,n+1);assert.equal(posts.length,p);record('fast native Windows download, opt-out zero stats',{time_ms:Date.now()-t});
- n=downloads.length;await openGate(linux);const [dd]=await Promise.all([page.waitForEvent('download'),page.locator('#agreement button[type=submit]').click()]);await dd.path();assert.equal(downloads.length,n+1);assert.equal(posts.length,p);record('fast native Linux download, opt-out zero stats');
- await openGate(win,true);await page.locator('#agreement button[type=submit]').click();await page.getByRole('button',{name:'Отменить',exact:true}).waitFor();await page.getByRole('button',{name:'Отменить',exact:true}).click();await sleep(600);assert.equal(posts.length,p);record('opt-in cancel no metric');
- // Wait for fully received test blob, validate metric is generated only after download.
- await openGate(win,true);const [d3]=await Promise.all([page.waitForEvent('download'),page.locator('#agreement button[type=submit]').click()]);await d3.path();await sleep(300);assert.equal(posts.length,p+1);record('opt-in validated receipt one mocked metric');
+ const win=page.locator('#releaseGrid a[data-os=win]'),linux=page.locator('#releaseGrid a[data-os=linux]');
+ assert.deepEqual(posts,[],'no analytics before agreement');
+ await openGate(page,win);
+ await page.locator(submitButton).click();
+ const cancel=page.getByRole('button',{name:'Отменить',exact:true});
+ await cancel.waitFor();await cancel.click();await sleep(600);
+ assert.deepEqual(posts,[]);record('cancelled transfer, no receipt');
+ await page.locator('#astraDownloadStatus').getByRole('button',{name:'Закрыть',exact:true}).click();
+ for(const [link,os,platform] of [[win,'win','Windows'],[linux,'linux','Linux']]){
+  const n=downloads.length;
+  await openGate(page,link);
+  await transfer(page,current.find(x=>x.platform===platform).download.filename,'/'+os);
+  assert.equal(downloads.length,n+1);
+  record('v2 '+platform+' both boxes required and one verified mock receipt');
+ }
  await page.goto(base+'benchmarks/',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelector('#run-list')?.children.length>0&&document.querySelector('#platform')?.options.length>1);
  for(const width of [320,390,768,1366,1920]){await page.setViewportSize({width,height:900});const info=await page.evaluate(()=>({size:document.documentElement.scrollWidth,offenders:[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1&&getComputedStyle(e).display!=='none').slice(0,12).map(e=>({tag:e.tagName,id:e.id,cls:String(e.className),right:Math.round(e.getBoundingClientRect().right)}))}));assert(info.size<=width+1,JSON.stringify({width,info}));if([390,1366].includes(width))await page.screenshot({path:path.join(evidence,'benchmarks-'+width+'.png'),fullPage:true})}
  const before=await page.locator('#count').innerText();assert.equal(await page.locator('#run-list .run').count(),5);assert.equal(await page.locator('#run-list .run[open]').count(),0);assert(!(await page.locator('.archive-drawer').getAttribute('open')));await page.locator('#run-list .run summary').first().click();assert.equal(await page.locator('#run-list .run[open]').count(),1);await page.locator('#more-runs').click();assert((await page.locator('#run-list .run').count())>5);await page.locator('#version-tabs button').filter({hasText:'Windows'}).click();assert.equal(await page.locator('#run-list .run').count(),1);await page.locator('.filter-drawer summary').click();await page.locator('#reset').click();assert.equal(await page.locator('#count').innerText(),before);await page.locator('.chart-panel summary').click();await page.locator('#chart-group').selectOption({index:1});assert(await page.locator('#charts').innerText());record('benchmarks compact version tabs, pagination, disclosure, filter/reset and chart');
@@ -71,12 +124,14 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
  assert.equal(errors.length,0,errors.join('\n'));record('no JavaScript page errors');
  await context.close();
  for(const privacy of ['GPC','DNT']){
-   const pc=await browser.newContext({acceptDownloads:true,viewport:{width:390,height:844}});
+   const pc=await browser.newContext({serviceWorkers:'block',acceptDownloads:true,viewport:{width:390,height:844}});
    await pc.addInitScript(mode=>{Object.defineProperty(navigator,mode==='GPC'?'globalPrivacyControl':'doNotTrack',{get:()=>mode==='GPC'?true:'1'});},privacy);
-   await pc.route('https://astra-os-metrics.nikolay123d-astra.workers.dev/**',async route=>{posts.push(route.request().url());await route.fulfill({status:204})});
-   const pp=await pc.newPage();await pp.goto(base);await pp.waitForFunction(()=>document.querySelectorAll('#releaseGrid .release-card').length===2);
-   await pp.locator('#releaseGrid a[data-os=win]').click();assert(!(await pp.locator('#statsChoice').isVisible()));
-   await pp.locator('#acceptTerms').check();const old=posts.length;const [px]=await Promise.all([pp.waitForEvent('download'),pp.locator('#agreement button[type=submit]').click()]);await px.path();assert.equal(posts.length,old);await pc.close();record(privacy+' suppresses optional statistics');
+   await isolate(pc,base);
+   const pp=await pc.newPage();await pp.goto(base+"site-v2.html");await pp.waitForFunction(()=>document.querySelectorAll('#releaseGrid .release-card').length===2);
+   await openGate(pp,pp.locator('#releaseGrid a[data-os=win]'));
+   assert.match(await pp.locator('#statsChoice').innerText(),/не отправ/i);
+   await transfer(pp,current.find(x=>x.platform==='Windows').download.filename,null);
+   await pc.close();record(privacy+' suppresses telemetry with both boxes checked');
  }
  fs.writeFileSync(path.join(evidence,'site-v2-results.json'),JSON.stringify({passed:true,scope:'actual Chromium sandbox; local synthetic file transfers, no live worker calls; separate actual installer SHA',rows,errors,posts:posts.length},null,2));
  }catch(e){fs.writeFileSync(path.join(evidence,'site-v2-results.json'),JSON.stringify({passed:false,rows,errors,error:String(e)},null,2));throw e}

@@ -13,7 +13,7 @@
     if(typeof raw!=='string'||!raw.trim())return null;
     try {const u=new URL(raw,root); return u.protocol==='https:' || (u.protocol==='http:'&&u.origin===location.origin) ? u.href : null;} catch{return null;}
   }
-  function link(label,raw) {const addr=safeUrl(raw);if(!addr)return null;const e=node('a',label);e.href=addr;return e;}
+  function link(label,raw) {const addr=safeUrl(raw);if(!addr)return null;const e=node('a',label);e.href=/(?:[.](?:exe|deb|msi|appimage|rpm|tar[.]gz)|[.]zip)(?:[?#]|$)/i.test(addr)&&!/(?:evidence|proof|tests)[^/]*[.]zip(?:[?#]|$)/i.test(addr)?"../archive/#acceptArchive":addr;return e;}
   function evidence(parent,entry) {
     const list=asArray(entry?.evidence||entry?.source||entry?.links);const box=node('div',null,'evidence');const seen=new Set();
     for (const l of list) {const href=safeUrl(l?.url||l?.href);if(!href||seen.has(href))continue;seen.add(href);const e=link(l.label||'Источник ↗',href);if(e)box.append(e);}

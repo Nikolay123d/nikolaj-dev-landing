@@ -124,6 +124,7 @@ async function transfer(page,filename,metric){
     assert((await p.locator('#chosenBuild').innerText()).includes('RC8'));
     const caveat=await p.locator('#gateInfo').innerText();
     for(const text of [/некоммерческ/i,/Silero CC BY-NC 4\.0/,/без цифровой подписи/,/микрофон/i,/чистая установка/,/длительная стабильность/,/не подтверждены/])assert.match(caveat,text);
+    assert.match(caveat,/Первый вход в сам RC8 требует оба разрешения/);assert.match(caveat,/Без этого выберите RC7/);assert.match(caveat,/Реальная Opera не проверена/);assert.match(caveat,/Статистика сайта добровольна/);
     assert.match(detail,/запрос/i);assert.match(detail,/не подтверждает получение/);
     await transfer(p,rc8data.download.filename,'/win-rc8-request?optin=1');
    }else{
@@ -134,11 +135,12 @@ async function transfer(page,filename,metric){
   }
   for(const [link,release] of [[p.locator('#heroWin'),rc8data],[p.locator('#heroLinux'),linux]]){
    await openGate(p,link,false);
+   if(release.id==='windows-rc8-111')await p.locator('#downloadDialog').screenshot({path:path.join(evidence,'rc8-download-consent-390.png')});
    await transfer(p,release.download.filename,null);
    record(release.id+' terms only, direct transfer and zero metrics');
   }
   const winCard=p.locator('#windows-rc8');
-  assert.match(await winCard.innerText(),/без приветствия/);assert.match(await winCard.innerText(),/Opera/);
+  assert.match(await winCard.innerText(),/Первый вход требует оба доступа/);assert.match(await winCard.innerText(),/Не согласны — RC7/);assert.match(await winCard.innerText(),/Физический микрофон и Opera не проверены/);const voiceFaq=p.locator('#guide details').filter({hasText:'Как улучшить распознавание в Windows RC8?'});await voiceFaq.locator('summary').click();assert.match(await voiceFaq.innerText(),/без приветствия/);await voiceFaq.locator('summary').click();record('RC8 first-run joint permission requirement and RC7 alternative disclosed before download');
   const proof=winCard.locator(':scope > .release-proof-row details.fold');
   await proof.locator('summary').click();assert.equal(await proof.locator('code').innerText(),rc8data.download.sha256);record('RC8 SHA-256 disclosure');
   const previous=winCard.locator('.previous-rcs > summary');
@@ -155,6 +157,7 @@ async function transfer(page,filename,metric){
     assert.match(await p.locator('#statsChoice').innerText(),/не получает событий|не отправ/);
     await transfer(p,release.download.filename,null);
    }
+   if(id==='RC7'){await openGate(p,link,false);await transfer(p,release.download.filename,null);record('RC7 rollback without optional metrics');}
    record(id+' rollback and private event policy');
   }
   await previous.click();
@@ -175,6 +178,14 @@ async function transfer(page,filename,metric){
    await transfer(priv,rc8data.download.filename,null);
    await priv.close();record(flag+' preserves mandatory terms and suppresses RC8 metrics');
   }
+  // Nonfeatured candidate uses the exact local fixture manifest; no external action.
+  const fallback=await context.newPage();
+  const beforeFallback=posts.length;
+  await fallback.route('**/data/releases.json*',route=>{const d=JSON.parse(fs.readFileSync(path.join(root,'astra-os/data/releases.json'),'utf8'));d.releases.find(x=>x.id==='windows-rc8-111').featured=false;return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(d)})});
+  await fallback.goto(base);await fallback.locator('#windows-rc8').waitFor();
+  assert.equal(await fallback.locator('.hero-win-preview').getAttribute('href'),'#windows-rc8');
+  await fallback.locator('.hero-win-preview').click();assert.equal(await fallback.evaluate(()=>location.hash),'#windows-rc8');
+  assert.equal(posts.length,beforeFallback);await fallback.close();record('RC8 nonfeatured fallback anchor points to actual candidate');
   // Dedicated pages, no actual public analytics or downloads.
   for(const pageName of ['docs','tests','gallery','archive']){for(const width of [360,390,430,1366]){await p.setViewportSize({width,height:844});await p.goto(base+pageName+'/',{waitUntil:'domcontentloaded'});if(pageName==='docs')await p.waitForFunction(()=>document.querySelectorAll('#faq-list details').length>=1||document.querySelectorAll('#features-help details').length>=1);if(pageName==='tests')await p.waitForFunction(()=>document.querySelectorAll('#run-list .run').length>=1);if(pageName==='gallery')await p.waitForFunction(()=>document.querySelectorAll('#thumbs button').length===3);if(pageName==='archive')await p.waitForFunction(()=>document.querySelector('#releaseList')?.children.length>=1);
    const d=await p.evaluate(()=>({w:innerWidth,scroll:document.documentElement.scrollWidth}));assert(d.scroll<=width+1,pageName+' '+JSON.stringify(d));record(pageName+' width '+width,d);if(width===390)await p.screenshot({path:path.join(evidence,pageName+'-390.png'),fullPage:true})

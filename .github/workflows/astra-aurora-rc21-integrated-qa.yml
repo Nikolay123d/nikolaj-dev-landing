@@ -23,7 +23,7 @@ jobs:
           curl -fL --retry 3 --connect-timeout 30 --max-time 300 'https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc20/AstraOS-Dot-Linux-1.1.0-rc20.zip' -o /tmp/rc20-base.zip
           echo 'ac7a08a9f4faf274fc993e180f139065215ae7d82650a4e810b21744c2863e7c  /tmp/rc20-base.zip' | sha256sum -c
           base64 -d astra-os/qa/rc21-integrated.patch.b64 | gzip -d > /tmp/rc21-integrated.patch
-          echo '591d5b51e0a5efca9cf9920c69aa94a49c4c88799772151855b877030bc0e30e  /tmp/rc21-integrated.patch' | sha256sum -c
+          echo 'd7b2e0d92bb573f5552aeadbc7510065342328a2c4ba2323f42bfc318c9ef358  /tmp/rc21-integrated.patch' | sha256sum -c
           unzip -q /tmp/rc20-base.zip
           cd Astra-Dot
           patch --batch --forward --fuzz=0 -p1 < /tmp/rc21-integrated.patch

@@ -2,6 +2,134 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "win111-rc11-home-png",
+      "title": "Windows RC11 · Новый чат",
+      "caption": "Главное окно Windows 1.1.1 RC11. Снимок изолированного профиля.",
+      "description": "Главное окно Windows 1.1.1 RC11. Снимок изолированного профиля.",
+      "summary": "Главное окно Windows 1.1.1 RC11. Снимок изолированного профиля.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Windows x64",
+      "version": "1.1.1 RC11",
+      "status": "verified",
+      "statusLabel": "Снимок тестового интерфейса",
+      "image": "win111-rc11-home.png",
+      "src": "win111-rc11-home.png",
+      "width": 1280,
+      "height": 800,
+      "bytes": 1144906,
+      "sha256": "84b5d12f6208d234e91f10b4eb87c99a3ba4e33de7b18b747030993a00c57d50",
+      "hash": "84b5d12f6208d234e91f10b4eb87c99a3ba4e33de7b18b747030993a00c57d50",
+      "evidence": [
+        {
+          "label": "Оригинальный PNG",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc11/rc11-home.png"
+        },
+        {
+          "label": "Отчёт и ограничения",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc11/TESTS.md"
+        }
+      ],
+      "preview": "previews/win111-rc11-home-view.webp",
+      "thumbnail": "previews/win111-rc11-home-thumb.webp"
+    },
+    {
+      "id": "win111-rc11-recognition-png",
+      "title": "Windows RC11 · Распознавание речи",
+      "caption": "Выбор движка и языка распознавания в тестовом профиле Windows 1.1.1 RC11. Запись с микрофона не проверялась.",
+      "description": "Выбор движка и языка распознавания в тестовом профиле Windows 1.1.1 RC11. Запись с микрофона не проверялась.",
+      "summary": "Выбор движка и языка распознавания в тестовом профиле Windows 1.1.1 RC11. Запись с микрофона не проверялась.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Windows x64",
+      "version": "1.1.1 RC11",
+      "status": "verified",
+      "statusLabel": "Снимок тестового интерфейса",
+      "image": "win111-rc11-recognition.png",
+      "src": "win111-rc11-recognition.png",
+      "width": 1280,
+      "height": 800,
+      "bytes": 674120,
+      "sha256": "b7a5e6d4a03c8794b5442f8312cc8e8cff5afa27ea5b293878d4b583da04a09a",
+      "hash": "b7a5e6d4a03c8794b5442f8312cc8e8cff5afa27ea5b293878d4b583da04a09a",
+      "evidence": [
+        {
+          "label": "Оригинальный PNG",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc11/rc11-recognition.png"
+        },
+        {
+          "label": "Отчёт и ограничения",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc11/TESTS.md"
+        }
+      ],
+      "preview": "previews/win111-rc11-recognition-view.webp",
+      "thumbnail": "previews/win111-rc11-recognition-thumb.webp"
+    },
+    {
+      "id": "win111-rc11-browser-png",
+      "title": "Windows RC11 · Локальный браузер",
+      "caption": "Окно встроенного браузера Windows 1.1.1 RC11 в изолированном тестовом профиле. Это не проверка работы в Opera.",
+      "description": "Окно встроенного браузера Windows 1.1.1 RC11 в изолированном тестовом профиле. Это не проверка работы в Opera.",
+      "summary": "Окно встроенного браузера Windows 1.1.1 RC11 в изолированном тестовом профиле. Это не проверка работы в Opera.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Windows x64",
+      "version": "1.1.1 RC11",
+      "status": "verified",
+      "statusLabel": "Снимок тестового интерфейса",
+      "image": "win111-rc11-browser.png",
+      "src": "win111-rc11-browser.png",
+      "width": 1280,
+      "height": 800,
+      "bytes": 1014957,
+      "sha256": "1da1bc358cfe8463303058dd4b8a23341f76867987a94865994bf3eeb90d807b",
+      "hash": "1da1bc358cfe8463303058dd4b8a23341f76867987a94865994bf3eeb90d807b",
+      "evidence": [
+        {
+          "label": "Оригинальный PNG",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc11/rc11-browser.png"
+        },
+        {
+          "label": "Отчёт и ограничения",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc11/TESTS.md"
+        }
+      ],
+      "preview": "previews/win111-rc11-browser-view.webp",
+      "thumbnail": "previews/win111-rc11-browser-thumb.webp"
+    },
+    {
+      "id": "win111-rc11-planner-png",
+      "title": "Windows RC11 · Планировщик",
+      "caption": "Планировщик Windows 1.1.1 RC11 в тестовом профиле.",
+      "description": "Планировщик Windows 1.1.1 RC11 в тестовом профиле.",
+      "summary": "Планировщик Windows 1.1.1 RC11 в тестовом профиле.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Windows x64",
+      "version": "1.1.1 RC11",
+      "status": "verified",
+      "statusLabel": "Снимок тестового интерфейса",
+      "image": "win111-rc11-planner.png",
+      "src": "win111-rc11-planner.png",
+      "width": 1280,
+      "height": 800,
+      "bytes": 847243,
+      "sha256": "f342956ac163adfb4841a0e1073e0285f583cbf77fa2c63e85a3de6580b9d85b",
+      "hash": "f342956ac163adfb4841a0e1073e0285f583cbf77fa2c63e85a3de6580b9d85b",
+      "evidence": [
+        {
+          "label": "Оригинальный PNG",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc11/rc11-planner.png"
+        },
+        {
+          "label": "Отчёт и ограничения",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc11/TESTS.md"
+        }
+      ],
+      "preview": "previews/win111-rc11-planner-view.webp",
+      "thumbnail": "previews/win111-rc11-planner-thumb.webp"
+    },
+    {
       "id": "win111-rc10-home-png",
       "title": "Windows RC10 · Новый чат",
       "caption": "Главное окно Windows 1.1.1 RC10. Снимок изолированного профиля.",

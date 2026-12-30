@@ -57,13 +57,13 @@ async function isolate(context,base){
  });
 }
 async function openGate(page,link,optIn=true){
- const terms=page.locator('#acceptTerms'),stats=page.locator('#allowStats'),submit=page.locator(submitButton);
+ const terms=page.locator('#acceptTerms'),submit=page.locator(submitButton);
  const before=[downloads.length,posts.length,aggregate.length];
  await link.click();
  assert(await page.locator('#downloadDialog').isVisible());
  assert(await page.locator('#statsChoice').isVisible());
  assert(await terms.evaluate(el=>el.required&&!el.defaultChecked&&!el.checked));
- assert(await stats.evaluate(el=>!el.required&&!el.defaultChecked&&!el.checked));
+ assert.equal(await page.locator('#allowStats').count(),0);
  async function blocked(){
   assert(await submit.isDisabled());
   await page.locator('#agreement').dispatchEvent('submit',{cancelable:true,bubbles:true});
@@ -71,22 +71,20 @@ async function openGate(page,link,optIn=true){
   assert.deepEqual([downloads.length,posts.length,aggregate.length],before);
  }
  await blocked();
- if(await stats.isEnabled()){await stats.check();await blocked();await stats.uncheck();}
  const notice=page.locator('#readTotals');
  assert(await notice.evaluate(el=>el.required&&!el.defaultChecked&&!el.checked));
  await notice.check();await blocked();await notice.uncheck();
  await terms.check();await blocked();
  await notice.check();assert(await submit.isEnabled());
- if(optIn&&await stats.isEnabled())await stats.check();
 }
 async function transfer(page,filename,metric){
- const n=posts.length;
+ const n=aggregate.length,beforeOld=posts.length;
  const event=metric?page.waitForRequest(r=>r.method()==='POST'&&r.url()===metrics+metric,{timeout:5000}):null;
  const [download]=await Promise.all([page.waitForEvent('download'),page.locator(submitButton).click(),event]);
  assert.equal(download.suggestedFilename(),filename);
  assert(await download.path());
  await sleep(150);
- assert.deepEqual(posts.slice(n),metric?[['POST',metric,null,null]]:[]);
+ assert.deepEqual(aggregate.slice(n),metric?[['POST',metric,null,null]]:[]);assert.equal(posts.length,beforeOld);
  await page.locator('#astraDownloadStatus').getByRole('button',{name:'Закрыть',exact:true}).click();
 }
 
@@ -137,25 +135,25 @@ async function transfer(page,filename,metric){
     assert((await p.locator('#chosenBuild').innerText()).includes('RC12.1'));
     const caveat=await p.locator('#gateInfo').innerText();
     for(const text of [/некоммерческ/i,/Silero CC BY-NC 4\.0/,/без цифровой подписи/,/микрофон/i,/чистая установка/,/длительная стабильность/,/не подтверждены/])assert.match(caveat,text);
-    assert.match(caveat,/До первого входа нужно разрешить поиск в интернете и управление ПК/);assert.match(caveat,/Для входа без этих разрешений выберите RC7/);assert.match(caveat,/В RC11 Opera проверялась на тестовой странице. Для RC12.1 проверка Opera не подтверждена/);assert.match(caveat,/Учёт разных IP по желанию/);
+    assert.match(caveat,/До первого входа нужно разрешить поиск в интернете и управление ПК/);assert.match(caveat,/Для входа без этих разрешений выберите RC7/);assert.match(caveat,/В RC11 Opera проверялась на тестовой странице. Для RC12.1 проверка Opera не подтверждена/);
     assert.match(detail,/запрос/i);assert.match(detail,/не подтверждает получение/);
-    await transfer(p,rc12data.download.filename,'/win-rc12-request?optin=1');
+    await transfer(p,rc12data.download.filename,'/totals/win-rc12');
    }else{
     assert.match(detail,/получени/i);
-    await transfer(p,linux.download.filename,'/linux');
+    await transfer(p,linux.download.filename,'/totals/linux-rc20');
    }
-   record(location+' '+os+' terms, totals notice, optional marks, synthetic '+(os==='win'?'RC12 request':'DEB receipt'));
+   record(location+' '+os+' terms, totals notice, count only, synthetic '+(os==='win'?'RC12 request':'DEB request'));
   }
   for(const [link,release] of [[p.locator('#heroWin'),rc12data],[p.locator('#heroLinux'),linux]]){
    await openGate(p,link,false);
    if(release.id==='windows-rc12-111')await p.locator('#downloadDialog').screenshot({path:path.join(evidence,'rc12-download-consent-390.png')});
-   await transfer(p,release.download.filename,null);
-   record(release.id+' terms and notice, no optional marks');
+   await transfer(p,release.download.filename,release.platform==='Windows'?'/totals/win-rc'+release.version.match(/RC(\d+)/)[1]:'/totals/linux-rc20');
+   record(release.id+' terms and notice, no IP events');
   }
   const winCard=p.locator('#windows-rc12');
-  assert.match(await winCard.innerText(),/Первый вход требует оба доступа/);assert.match(await winCard.innerText(),/Не согласны — RC7/);assert.match(await winCard.innerText(),/В RC11 Opera и Chrome проверялись на тестовой странице. Для RC12.1 проверка браузеров и физического микрофона не подтверждена/);const voiceFaq=p.locator('#guide details').filter({hasText:'Как улучшить распознавание в Windows RC12.1?'});await voiceFaq.locator('summary').click();assert.match(await voiceFaq.innerText(),/без приветствия/);await voiceFaq.locator('summary').click();record('RC12 first-run joint permission requirement and RC7 alternative disclosed before download');
+  assert.match(await winCard.innerText(),/Первый вход требует оба доступа/);assert.match(await winCard.innerText(),/Не согласны — RC7/);assert(!(await winCard.locator('.release-notes').getAttribute('open')));await winCard.locator('.release-notes>summary').click();assert.match(await winCard.innerText(),/В RC11 Opera и Chrome проверялись на тестовой странице. Для RC12.1 проверка браузеров и физического микрофона не подтверждена/);const voiceFaq=p.locator('#guide details').filter({hasText:'Как улучшить распознавание в Windows RC12.1?'});await voiceFaq.locator('summary').click();assert.match(await voiceFaq.innerText(),/без приветствия/);await voiceFaq.locator('summary').click();record('RC12 first-run joint permission requirement and RC7 alternative disclosed before download');
   assert.match(await winCard.innerText(),/источники по ссылкам/);assert.match(await winCard.innerText(),/озвучки ответов в чате/);
-  assert.match(await winCard.innerText(),/продолжить сохранённые главы/);assert.match(await winCard.innerText(),/найти фото по теме/);assert.match(await winCard.innerText(),/структуру документа/);assert.match(await winCard.innerText(),/полноту перед экспортом/);assert.match(await winCard.innerText(),/доступность источников до подготовки ответа/);
+  assert.match(await winCard.innerText(),/продолжить сохранённые главы/);assert.match(await winCard.innerText(),/найти фото по теме/);assert.match(await winCard.innerText(),/структуру документа/);assert.match(await winCard.innerText(),/полноту перед экспортом/);assert.match(await winCard.innerText(),/доступность источников до подготовки ответа/);await winCard.locator('.release-notes>summary').click();
   const proof=winCard.locator(':scope > .release-proof-row details.fold');
   await proof.locator('summary').click();assert.equal(await proof.locator('code').innerText(),rc12data.download.sha256);record('RC12 SHA-256 disclosure');
   const previous=winCard.locator('.previous-rcs > summary');
@@ -166,25 +164,25 @@ async function transfer(page,filename,metric){
    await openGate(p,link);
    assert((await p.locator('#chosenBuild').innerText()).includes(id));
    assert((await p.locator('#statsChoice').innerText()).includes(id));
-   await transfer(p,release.download.filename,'/win-'+id.toLowerCase()+'-request?optin=1');
-   await openGate(p,link,false);await transfer(p,release.download.filename,null);record(id+' rollback without optional metrics');
+   await transfer(p,release.download.filename,'/totals/win-'+id.toLowerCase());
+   await openGate(p,link,false);await transfer(p,release.download.filename,release.platform==='Windows'?'/totals/win-rc'+release.version.match(/RC(\d+)/)[1]:'/totals/linux-rc20');record(id+' rollback repeat count only');
    record(id+' rollback and private event policy');
   }
   await previous.click();
   const beta=winCard.locator('.win-rollback:not(.previous-rcs)');
   await beta.locator(':scope > summary').click();
   await openGate(p,beta.locator('a[data-os=win]'));
-  await transfer(p,win.download.filename,'/win');
+  await transfer(p,win.download.filename,'/totals/win-beta');
   await openGate(p,beta.locator('a[data-os=win]'),false);
-  await transfer(p,win.download.filename,null);record('Windows beta terms and notice, no optional marks');
-  record('Windows beta receipt separate from RC12 requests');
+  await transfer(p,win.download.filename,'/totals/win-beta');record('Windows beta terms and notice, no IP events');
+  record('Windows beta request separate from RC12 requests');
   for(const flag of ['globalPrivacyControl','doNotTrack']){
    const priv=await context.newPage();
    await priv.addInitScript(key=>Object.defineProperty(navigator,key,{get:()=>key==='doNotTrack'?'1':true}),flag);
    await priv.goto(base);await priv.waitForSelector('#heroWin[data-experimental=true]');
    await openGate(priv,priv.locator('#heroWin'));
    assert.match(await priv.locator('#statsChoice').innerText(),/не отправ/i);
-   assert(await priv.locator('#allowStats').isDisabled());
+   assert.equal(await priv.locator('#allowStats').count(),0);
    await transfer(priv,rc12data.download.filename,null);
    await priv.close();record(flag+' preserves mandatory terms and suppresses RC12 metrics');
   }
@@ -226,14 +224,26 @@ async function transfer(page,filename,metric){
   assert.equal(posts.length,beforeArchive);
   record('archive focus, mandatory terms and notice, reset after transfer, no metric');
   assert.deepEqual(aggregate,["win-rc12","linux-rc20","win-rc12","linux-rc20","win-rc12","linux-rc20","win-rc11","win-rc11","win-rc10","win-rc10","win-rc9","win-rc9","win-rc8","win-rc8","win-rc7","win-rc7","win-beta","win-beta"].map(k=>["POST","/totals/"+k,null,null]));
-  assert.deepEqual(posts.map(row=>row[1]),['/win-rc12-request?optin=1','/linux','/win-rc12-request?optin=1','/linux','/win-rc11-request?optin=1','/win-rc10-request?optin=1','/win-rc9-request?optin=1','/win-rc8-request?optin=1','/win-rc7-request?optin=1','/win']);
+  assert.deepEqual(posts,[],'no legacy IP-related events');
   await p.setViewportSize({width:320,height:780});
   await p.goto(base+'admin/');
   assert(await p.locator('#stats input[type=password]').isVisible());
-  for(const id of ['win','winTotal','linux','linuxTotal','rc7Requests','rc7Unique','rc8Requests','rc8Unique','rc9Requests','rc9Unique','rc10Requests','rc10Unique','rc11Requests','rc11Unique','rc12Requests','rc12Unique','win-rc12','win-rc11','win-rc10','win-rc9','win-rc8','win-rc7','win-beta','linux-rc20'])assert.equal((await p.locator('#'+id).innerText()).trim(),'—');
+  for(const id of ['winTotal','linuxTotal','win-rc12','win-rc11','win-rc10','win-rc9','win-rc8','win-rc7','win-beta','linux-rc20'])assert.equal((await p.locator('#'+id).innerText()).trim(),'—');
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   assert.equal(posts.length,beforeArchive);
   record('private counts remain empty before admin login, 320px layout');
+  // Synthetic response only, never actual admin key or data.
+  const keys=['win-rc12','win-rc11','win-rc10','win-rc9','win-rc8','win-rc7','win-beta','linux-rc20'];
+  const totals=Object.fromEntries(keys.map((k,i)=>[k,i+1]));let response={day:'2026-12-30',totals};let code=200;
+  await p.route(metrics+'/stats',async route=>{
+   if(route.request().method()==='OPTIONS')return route.fulfill({status:204,headers:{'Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'authorization'}});
+   assert.equal(route.request().headers().authorization,'Bearer synthetic-test-key');
+   await route.fulfill({status:code,headers:{'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'authorization','Content-Type':'application/json'},body:JSON.stringify(response)});
+  });
+  async function adminSubmit(){await p.locator('#token').fill('synthetic-test-key');await p.locator('#stats button').click();await p.waitForFunction(()=>['ok','error'].includes(document.querySelector('#status').dataset.state));assert.equal(await p.locator('#token').inputValue(),'')}
+  await adminSubmit();assert.equal(await p.locator('#winTotal').innerText(),'28');assert.equal(await p.locator('#linuxTotal').innerText(),'8');assert.equal(await p.locator('#win-rc12').innerText(),'1');assert.equal(await p.locator('#rc12Unique').count(),0);record('admin synthetic aggregate totals only');
+  delete totals['win-rc11'];await adminSubmit();assert.equal(await p.locator('#winTotal').innerText(),'—');assert.equal(await p.locator('#linuxTotal').innerText(),'8');record('missing counters do not create a false zero');
+  code=401;await adminSubmit();assert.equal(await p.locator('#win-rc12').innerText(),'—');assert.match(await p.locator('#status').innerText(),/ключ/);record('admin auth refusal clears metrics');
   assert.equal(errors.length,0,errors.join('\n'));record('zero JavaScript page errors');
   fs.writeFileSync(path.join(evidence,'home-v3-results.json'),JSON.stringify({passed:true,scope:'actual Chromium sandbox, local synthetic downloads; exact binary hashes checked separately',rows,errors},null,2));
  }catch(e){fs.writeFileSync(path.join(evidence,'home-v3-results.json'),JSON.stringify({passed:false,rows,errors,error:String(e.stack||e)},null,2));throw e}finally{await browser?.close();server.close()}

@@ -36,13 +36,13 @@ async function isolate(context,base){
  });
 }
 async function openGate(page,link,optIn=true){
- const terms=page.locator('#acceptTerms'),stats=page.locator('#allowStats'),submit=page.locator(submitButton);
+ const terms=page.locator('#acceptTerms'),notice=page.locator('#readTotals'),submit=page.locator(submitButton);
  const before=[downloads.length,posts.length];
  await link.click();
  assert(await page.locator('#downloadDialog').isVisible());
  assert(await page.locator('#statsChoice').isVisible());
  assert(await terms.evaluate(el=>el.required&&!el.defaultChecked&&!el.checked));
- assert(await stats.evaluate(el=>!el.required&&!el.defaultChecked&&!el.checked));
+ assert.equal(await page.locator('#allowStats').count(),0);assert(await notice.evaluate(el=>el.required&&!el.defaultChecked&&!el.checked));
  async function blocked(){
   assert(await submit.isDisabled());
   await page.locator('#agreement').dispatchEvent('submit',{cancelable:true,bubbles:true});
@@ -50,9 +50,8 @@ async function openGate(page,link,optIn=true){
   assert.deepEqual([downloads.length,posts.length],before);
  }
  await blocked();
- if(await stats.isEnabled()){await stats.check();await blocked();await stats.uncheck();}
- await terms.check();assert(await submit.isEnabled());
- if(optIn&&await stats.isEnabled())await stats.check();
+ await notice.check();await blocked();await notice.uncheck();
+ await terms.check();await blocked();await notice.check();assert(await submit.isEnabled());
 }
 async function transfer(page,filename,metric){
  const n=posts.length;
@@ -101,18 +100,13 @@ async function transfer(page,filename,metric){
  // Synthetic installers, no telemetry touches real worker.
  const win=page.locator('#releaseGrid a[data-os=win]'),linux=page.locator('#releaseGrid a[data-os=linux]');
  assert.deepEqual(posts,[],'no analytics before agreement');
- await openGate(page,win);
- await page.locator(submitButton).click();
- const cancel=page.getByRole('button',{name:'Отменить',exact:true});
- await cancel.waitFor();await cancel.click();await sleep(600);
- assert.deepEqual(posts,[]);record('cancelled transfer, no receipt');
- await page.locator('#astraDownloadStatus').getByRole('button',{name:'Закрыть',exact:true}).click();
+ await openGate(page,win);await page.locator('#closeGate').click();assert.deepEqual(posts,[]);record('closed gate never starts transfer or metrics');
  for(const [link,os,platform] of [[win,'win','Windows'],[linux,'linux','Linux']]){
   const n=downloads.length;
   await openGate(page,link);
-  await transfer(page,current.find(x=>x.platform===platform).download.filename,'/'+os);
+  await transfer(page,current.find(x=>x.platform===platform).download.filename,'/totals/'+(os==='win'?'win-beta':'linux-rc20'));
   assert.equal(downloads.length,n+1);
-  record('v2 '+platform+' mandatory terms; optional statistics and one verified mock receipt');
+  record('v2 '+platform+' mandatory terms; one aggregate mock request');
  }
  await page.goto(base+'benchmarks/',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelector('#run-list')?.children.length>0&&document.querySelector('#platform')?.options.length>1);
  for(const width of [320,390,768,1366,1920]){await page.setViewportSize({width,height:900});const info=await page.evaluate(()=>({size:document.documentElement.scrollWidth,offenders:[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1&&getComputedStyle(e).display!=='none').slice(0,12).map(e=>({tag:e.tagName,id:e.id,cls:String(e.className),right:Math.round(e.getBoundingClientRect().right)}))}));assert(info.size<=width+1,JSON.stringify({width,info}));if([390,1366].includes(width))await page.screenshot({path:path.join(evidence,'benchmarks-'+width+'.png'),fullPage:true})}
@@ -128,7 +122,7 @@ async function transfer(page,filename,metric){
    const pp=await pc.newPage();await pp.goto(base+"site-v2.html");await pp.waitForFunction(()=>document.querySelectorAll('#releaseGrid .release-card').length===2);
    await openGate(pp,pp.locator('#releaseGrid a[data-os=win]'));
    assert.match(await pp.locator('#statsChoice').innerText(),/не отправ/i);
-   assert(await pp.locator('#allowStats').isDisabled());
+   assert.equal(await pp.locator('#allowStats').count(),0);
    await transfer(pp,current.find(x=>x.platform==='Windows').download.filename,null);
    await pc.close();record(privacy+' suppresses telemetry with terms accepted');
  }

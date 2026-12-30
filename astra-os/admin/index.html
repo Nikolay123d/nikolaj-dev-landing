@@ -9,7 +9,7 @@
 <title>Astra OS · Статистика</title>
 <link rel="icon" href="../logo.png">
 <link rel="stylesheet" href="admin.css?v=321rc7">
-<script defer src="../metrics.js?v=328rc121"></script>
+<script defer src="../metrics.js?v=329totals"></script>
 </head>
 <body>
 <header>
@@ -18,7 +18,7 @@
 </header>
 <main>
 <div class="top">
-  <div><small>ПАНЕЛЬ АДМИНИСТРАТОРА</small><h1>Запросы и загрузки за сегодня</h1></div>
+  <div><small>ПАНЕЛЬ АДМИНИСТРАТОРА</small><h1>Запросы на скачивание за сегодня</h1></div>
   <span class="zone">Прага · с 00:00</span>
 </div>
 <section class="auth" aria-label="Доступ к статистике">
@@ -31,7 +31,8 @@
   </form>
   <p id="status" role="status">Для просмотра статистики включите JavaScript.</p>
 </section>
-<h2>Запросы к установщикам</h2><p>Нажатия после ознакомления, включая повторные. Получение файла и установка не проверяются. В таблице нет IP и меток.</p><article class="requests117"><div class="tag">Windows RC12</div><div><strong id="win-rc12">—</strong><p>Запросов</p></div></article>
+<div class="layout" aria-label="Запросы по платформам"><article class="downloads"><div class="tag">Windows</div><strong id="winTotal">—</strong><p>Запросов</p></article><article class="downloads"><div class="tag">Linux</div><strong id="linuxTotal">—</strong><p>Запросов</p></article></div>
+<h2>Запросы к установщикам</h2><p>Нажатия после ознакомления, включая повторные. Получение файла и установка не проверяются. Показываем общий счётчик без разбивки по IP.</p><article class="requests117"><div class="tag">Windows RC12</div><div><strong id="win-rc12">—</strong><p>Запросов</p></div></article>
 <article class="requests117"><div class="tag">Windows RC11</div><div><strong id="win-rc11">—</strong><p>Запросов</p></div></article>
 <article class="requests117"><div class="tag">Windows RC10</div><div><strong id="win-rc10">—</strong><p>Запросов</p></div></article>
 <article class="requests117"><div class="tag">Windows RC9</div><div><strong id="win-rc9">—</strong><p>Запросов</p></div></article>
@@ -39,64 +40,7 @@
 <article class="requests117"><div class="tag">Windows RC7</div><div><strong id="win-rc7">—</strong><p>Запросов</p></div></article>
 <article class="requests117"><div class="tag">Windows beta</div><div><strong id="win-beta">—</strong><p>Запросов</p></div></article>
 <article class="requests117"><div class="tag">Linux RC20</div><div><strong id="linux-rc20">—</strong><p>Запросов</p></div></article>
-<h2>Добровольная статистика</h2><p>Отдельная выборка по суточным меткам. Не складывайте её с общими запросами.</p><article class="requests117" aria-labelledby="rc12Label">
- <div><div class="tag" id="rc12Label">Windows RC12 <small>ЗАПРОСЫ</small></div>
- <p>Переходы к установщику GitHub с согласия на статистику. Получение файла и установка не подтверждены.</p></div>
- <div><strong id="rc12Requests">—</strong><p>Запросов</p></div>
- <div><strong id="rc12Unique">—</strong><p>Разных IP</p></div>
-</article>
-<article class="requests117" aria-labelledby="rc11Label">
- <div><div class="tag" id="rc11Label">Windows RC11 <small>ЗАПРОСЫ</small></div>
- <p>Переходы к установщику GitHub с согласия на статистику. Получение файла и установка не подтверждены.</p></div>
- <div><strong id="rc11Requests">—</strong><p>Запросов</p></div>
- <div><strong id="rc11Unique">—</strong><p>Разных IP</p></div>
-</article>
-<article class="requests117" aria-labelledby="rc10Label">
- <div><div class="tag" id="rc10Label">Windows RC10 <small>ЗАПРОСЫ</small></div>
- <p>Переходы к установщику GitHub с согласия на статистику. Получение файла и установка не подтверждены.</p></div>
- <div><strong id="rc10Requests">—</strong><p>Запросов</p></div>
- <div><strong id="rc10Unique">—</strong><p>Разных IP</p></div>
-</article>
-<article class="requests117" aria-labelledby="rc9Label">
- <div><div class="tag" id="rc9Label">Windows RC9 <small>ЗАПРОСЫ</small></div>
- <p>Переходы к установщику GitHub с согласия на статистику. Получение файла и установка не подтверждены.</p></div>
- <div><strong id="rc9Requests">—</strong><p>Запросов</p></div>
- <div><strong id="rc9Unique">—</strong><p>Разных IP</p></div>
-</article>
-<article class="requests117" aria-labelledby="rc8Label">
- <div><div class="tag" id="rc8Label">Windows RC8 <small>ЗАПРОСЫ</small></div>
- <p>Переходы к установщику GitHub с согласия на статистику. Получение файла и установка не подтверждены.</p></div>
- <div><strong id="rc8Requests">—</strong><p>Запросов</p></div>
- <div><strong id="rc8Unique">—</strong><p>Разных IP</p></div>
-</article>
-<article class="requests117" aria-labelledby="rc7Label">
- <div><div class="tag" id="rc7Label">Windows RC7 <small>ЗАПРОСЫ</small></div>
- <p>Переходы к установщику GitHub с согласия на статистику. Получение файла и установка не подтверждены.</p></div>
- <div><strong id="rc7Requests">—</strong><p>Запросов</p></div>
- <div><strong id="rc7Unique">—</strong><p>Разных IP</p></div>
-</article>
-<h2 class="receipt117">Файлы, полученные браузером</h2>
-<div class="layout" aria-label="Загрузки">
-  <article class="downloads">
-    <div class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5l20-3v20L2 19zM11 4v16M2 12h20"/></svg>Windows <small>EXE</small></div>
-    <strong id="win">—</strong><p>Загрузки с разных IP</p>
-    <meter id="winBar" min="0" max="1" value="0" hidden aria-label="Доля первых загрузок Windows"></meter>
-    <div class="breakdown"><span>Всего <b id="winTotal">—</b></span><span>Повторно <b id="winRepeat">—</b></span></div>
-  </article>
-  <article class="downloads">
-    <div class="tag"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="3" r="2"/><circle cx="4.2" cy="16.5" r="2"/><circle cx="19.8" cy="16.5" r="2"/><path d="M8.8 5a8 8 0 0 0-4.2 8.3M7 18a8 8 0 0 0 10 0m2.5-4.7A8 8 0 0 0 15.2 5"/></svg>Linux <small>DEB</small></div>
-    <strong id="linux">—</strong><p>Загрузки с разных IP</p>
-    <meter id="linuxBar" min="0" max="1" value="0" hidden aria-label="Доля первых загрузок Linux"></meter>
-    <div class="breakdown"><span>Всего <b id="linuxTotal">—</b></span><span>Повторно <b id="linuxRepeat">—</b></span></div>
-  </article>
-</div>
-<details>
-  <summary>Как считаются загрузки?</summary>
-  <p>В добровольной выборке учитываются только события с отдельным согласием. Для каждой платформы один IP учитывается один раз за сутки по Праге. Несколько человек могут пользоваться одним IP. Один человек с разных адресов попадёт в статистику несколько раз.</p>
-  <p>RC12, RC11, RC10, RC9, RC8 и RC7 показывают запросы через сайт с согласием на статистику. Они не входят в число полученных файлов. Прямые посещения GitHub и предыдущие RC здесь не учитываются.</p>
-  <p>Для Windows beta и Linux загрузка засчитывается, когда браузер получил файл целиком через кнопку сайта. Полоса показывает долю первых загрузок среди всех за день. Сохранение файла и установку сайт не проверяет. Прямые ссылки, блокировщики и режимы отказа от отслеживания могут уменьшать показатели.</p>
-  <p>В базе Cloudflare хранятся суточные метки HMAC без открытых IP. Статистика до подключения счётчика недоступна. Админка не учитывает собственные посещения и не сохраняет ключ в хранилище браузера.</p>
-</details>
+<details><summary>Как считаются запросы?</summary><p>Суммы по платформам показываются только при наличии всех соответствующих счётчиков. Прямые загрузки GitHub, архив и браузеры с DNT или GPC сюда не входят. Данные не означают число людей, полученных файлов или установок. Отдельный учёт IP на сайте отключён.</p><p>Ключ администратора не сохраняется в хранилище браузера. Админка не учитывает собственные посещения.</p></details>
 </main>
 </body>
 </html>

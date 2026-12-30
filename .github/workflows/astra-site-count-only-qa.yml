@@ -1,0 +1,45 @@
+name: Verify Astra aggregate-only download counting
+on:
+  push:
+    branches: [astra-site-count-only]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 18
+    env:
+      ASTRA_EVIDENCE: ${{ github.workspace }}/website-evidence
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 5
+          sparse-checkout: |
+            astra-os
+      - name: Static links and preserve release artifacts
+        run: |
+          set -euo pipefail
+          mkdir -p "$ASTRA_EVIDENCE"
+          python3 astra-os/qa/check_site_links.py | tee "$ASTRA_EVIDENCE/site-static.txt"
+          git diff --exit-code 016123d4c54576a62f4344752ae3e2e432f7ccb3 HEAD -- astra-os/archive astra-os/data/releases.json astra-os/data/gallery.json astra-os/data/benchmarks.json astra-os/downloads
+          node --check astra-os/legal.js
+          node --check astra-os/metrics.js
+          cmp astra-os/terms.html astra-os/legal.html
+          ! grep -Eq 'allowStats|optin=1|/win-rc[0-9]+-request' astra-os/{legal.js,metrics.js,index.html,site-v2.html,legacy.html}
+      - name: Real isolated Chromium with mocked downloads and analytics
+        run: |
+          set -euo pipefail
+          timeout 180 npm install --prefix "$RUNNER_TEMP/astra-playwright" playwright@1.58.2 --fetch-retries=1 --fetch-timeout=90000
+          export NODE_PATH="$RUNNER_TEMP/astra-playwright/node_modules"
+          timeout 300 "$RUNNER_TEMP/astra-playwright/node_modules/.bin/playwright" install --with-deps chromium
+          export ASTRA_TEST_CHROMIUM=$(node -p "require('playwright').chromium.executablePath()")
+          timeout 300 node astra-os/qa/test_home_v3.cjs
+          timeout 300 node astra-os/qa/test_website_v2.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: astra-site-count-only-evidence
+          path: website-evidence/
+          if-no-files-found: warn
+          retention-days: 10

@@ -147,7 +147,7 @@ async function transfer(page,filename,metric){
   for(const [link,release] of [[p.locator('#heroWin'),rc12data],[p.locator('#heroLinux'),linux]]){
    await openGate(p,link,false);
    if(release.id==='windows-rc12-111')await p.locator('#downloadDialog').screenshot({path:path.join(evidence,'rc12-download-consent-390.png')});
-   await transfer(p,release.download.filename,release.platform==='Windows'?'/totals/win-'+release.version.match(/RC(\d+)/)[1]:'/totals/linux-rc20');
+   await transfer(p,release.download.filename,release.platform==='Windows'?'/totals/win-rc'+release.version.match(/RC(\d+)/)[1]:'/totals/linux-rc20');
    record(release.id+' terms and notice, no IP events');
   }
   const winCard=p.locator('#windows-rc12');
@@ -165,7 +165,7 @@ async function transfer(page,filename,metric){
    assert((await p.locator('#chosenBuild').innerText()).includes(id));
    assert((await p.locator('#statsChoice').innerText()).includes(id));
    await transfer(p,release.download.filename,'/totals/win-'+id.toLowerCase());
-   await openGate(p,link,false);await transfer(p,release.download.filename,release.platform==='Windows'?'/totals/win-'+release.version.match(/RC(\d+)/)[1]:'/totals/linux-rc20');record(id+' rollback repeat count only');
+   await openGate(p,link,false);await transfer(p,release.download.filename,release.platform==='Windows'?'/totals/win-rc'+release.version.match(/RC(\d+)/)[1]:'/totals/linux-rc20');record(id+' rollback repeat count only');
    record(id+' rollback and private event policy');
   }
   await previous.click();

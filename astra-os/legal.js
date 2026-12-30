@@ -19,13 +19,13 @@
    const file=actual.split("/").pop();
    const preview=a.dataset.experimental==="true";
    const rc=file.match(/-rc([0-9]+)-Windows-x64[.]exe$/i)?.[1];
-   const request=(actual==="https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/AstraOS-1.1.1-rc7-Windows-x64.exe"||actual==="https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc8/AstraOS-1.1.1-rc8-Windows-x64.exe"||actual==="https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc9/AstraOS-1.1.1-rc9-Windows-x64.exe") && a.dataset.os==="win" && preview;
+   const request=(actual==="https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/AstraOS-1.1.1-rc7-Windows-x64.exe"||actual==="https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc8/AstraOS-1.1.1-rc8-Windows-x64.exe"||actual==="https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc9/AstraOS-1.1.1-rc9-Windows-x64.exe"||actual==="https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc10/AstraOS-1.1.1-rc10-Windows-x64.exe") && a.dataset.os==="win" && preview;
    const receipt=!preview&&a.dataset.directOnly!=="true"&&["win","linux"].includes(a.dataset.os)&&
      new URL(actual,document.baseURI).origin===location.origin&&!!URL.createObjectURL&&!!window.ReadableStream;
    eligible=(request||receipt)&&!privateMode()&&!!window.fetch;
    build.textContent=preview?"Windows 1.1.1 RC"+rc+" · EXE · тест":({win:"Windows x64 · EXE",linux:"Ubuntu · DEB"})[a.dataset.os]||file;
    if(info)info.textContent=preview?"Предварительная версия без цифровой подписи. Silero CC BY-NC 4.0 допускает только некоммерческое тестирование. Живой микрофон, чистая установка и длительная стабильность не подтверждены."+
-     (rc==="6"?" У RC6 известен сбой слишком тёмной 3D при нагрузке.":"")+(rc==="9"?" До первого входа нужно разрешить поиск в интернете и управление ПК. Согласие запоминается. Права можно отключить отдельно после входа. Для входа без этих разрешений выберите RC7. Реальная Opera не проверена. Учёт разных IP по желанию.":"")+(rc==="8"?" Первый вход в сам RC8 требует оба разрешения (поиск и управление ПК), отключение по отдельности после входа. Без этого выберите RC7. Реальная Opera не проверена. Учёт разных IP по желанию.":""):standardInfo;
+     (rc==="6"?" У RC6 известен сбой слишком тёмной 3D при нагрузке.":"")+(rc==="9"||rc==="10"?" До первого входа нужно разрешить поиск в интернете и управление ПК. Согласие запоминается. Права можно отключить отдельно после входа. Для входа без этих разрешений выберите RC7. Реальная Opera не проверена. Учёт разных IP по желанию.":"")+(rc==="8"?" Первый вход в сам RC8 требует оба разрешения (поиск и управление ПК), отключение по отдельности после входа. Без этого выберите RC7. Реальная Opera не проверена. Учёт разных IP по желанию.":""):standardInfo;
    choice.hidden=false;box.disabled=!eligible;
    const details=privateMode()?"Браузер запрещает отслеживание. Сайт не отправит статистику. Скачивание доступно напрямую.":
     !eligible?"Отдельный учёт разных IP недоступен. Ссылки вне сайта работают по правилам соответствующей платформы.":

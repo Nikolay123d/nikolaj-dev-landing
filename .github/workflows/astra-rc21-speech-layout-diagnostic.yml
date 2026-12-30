@@ -1,0 +1,64 @@
+name: RC21 speech panel geometry diagnostic on exact failed package
+on:
+  push:
+    branches: [astra-rc21-speech-layout-diagnostic]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  layout-diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      XDG_DATA_HOME: ${{ github.workspace }}/profile-diagnostic
+      ASTRA_EVIDENCE: ${{ github.workspace }}/evidence-diagnostic
+      ASTRA_APP_ROOT: /usr/lib/astra-os
+      LIBGL_ALWAYS_SOFTWARE: 1
+      WEBKIT_DISABLE_DMABUF_RENDERER: 1
+      GDK_BACKEND: x11
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: astra-os/qa/speech-layout-diagnostic.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc21-exact-build
+          run-id: 52652912244
+          github-token: ${{ github.token }}
+          path: /tmp/rc21-diagnostic
+      - name: Verify and install exact rejected run2 DEB
+        timeout-minutes: 22
+        run: |
+          set -euo pipefail
+          mkdir -p "$ASTRA_EVIDENCE"
+          cd /tmp/rc21-diagnostic
+          sha256sum -c *.sha256
+          echo '47eeec56984e6a984ff6cfa5fd959b3d4abb914364edd5e39d5ee83b9ce6c9ad  astra-os_1.1.0~rc21_amd64.deb' | sha256sum -c
+          echo '2663df4bf298ea6f8da7f6d7cd55b72721c4ee35e7ee1e27c76db892f7c9e6f2  AstraOS-Dot-Linux-1.1.0-rc21.zip' | sha256sum -c
+          cp *.sha256 "$ASTRA_EVIDENCE/"
+          sudo sed -i "s|http://azure.archive.ubuntu.com/ubuntu|https://archive.ubuntu.com/ubuntu|g; s|https://azure.archive.ubuntu.com/ubuntu|https://archive.ubuntu.com/ubuntu|g" /etc/apt/sources.list.d/ubuntu.sources
+          sudo timeout 240 apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update
+          sudo timeout 1200 apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 -y install /tmp/rc21-diagnostic/astra-os_1.1.0~rc21_amd64.deb xvfb xauth openbox libgl1-mesa-dri dbus-x11 ffmpeg gstreamer1.0-plugins-good gstreamer1.0-libav gir1.2-gstreamer-1.0 gstreamer1.0-plugins-base gstreamer1.0-pulseaudio python3-psutil pulseaudio rhvoice rhvoice-russian sox openssl
+          dpkg-query -W astra-os | tee "$ASTRA_EVIDENCE/installed-package.txt"
+      - name: Measure and capture actual GTK/WebKit geometry on all three viewports (expected diagnostic may fail)
+        run: |
+          set -euo pipefail
+          echo '81895cfbe6d66b5222f1ed02e6a1196f24b861aa535d5662e03f8a68e440e7b3  astra-os/qa/speech-layout-diagnostic.py' | sha256sum -c
+          export XDG_RUNTIME_DIR="$(mktemp -d)"
+          xvfb-run -a -s '-screen 0 2800x1700x24 +extension GLX' dbus-run-session -- bash -euo pipefail <<'QA'
+          openbox >/dev/null 2>&1 &
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=astra_tour_test
+          pactl set-default-sink astra_tour_test
+          eval "$(printf '%s' test-only | gnome-keyring-daemon --unlock --components=secrets)"
+          timeout 240 /usr/bin/python3 -Bu astra-os/qa/speech-layout-diagnostic.py </dev/null
+          QA
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: astra-rc21-speech-layout-diagnostic
+          path: evidence-diagnostic/
+          if-no-files-found: warn
+          retention-days: 10

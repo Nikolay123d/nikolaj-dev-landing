@@ -1,0 +1,67 @@
+name: RC21 exact failed package STOP recognizer diagnostic
+on:
+  push:
+    branches: [astra-rc21-stop-diagnostic]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  stop-diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      XDG_DATA_HOME: ${{ github.workspace }}/profile-diagnostic
+      ASTRA_EVIDENCE: ${{ github.workspace }}/evidence-diagnostic
+      ASTRA_APP_ROOT: /usr/lib/astra-os
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: astra-os/qa/stop-diagnostic.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc21-exact-build
+          run-id: 52659596158
+          github-token: ${{ github.token }}
+          path: /tmp/rc21-diagnostic
+      - name: Verify install exact rejected run4 package
+        timeout-minutes: 20
+        run: |
+          set -euo pipefail
+          mkdir -p "$ASTRA_EVIDENCE"
+          cd /tmp/rc21-diagnostic
+          sha256sum -c *.sha256
+          echo 'd925e1c958dd928353cca7b9a30fcfad21ff317bdfda9a02a03c648dd378c7d7  astra-os_1.1.0~rc21_amd64.deb' | sha256sum -c
+          echo 'ac0fb04dd7c41c6c37d8beb4da25c586a9b2c123064ee1942d772be5c12f3e14  AstraOS-Dot-Linux-1.1.0-rc21.zip' | sha256sum -c
+          cp *.sha256 "$ASTRA_EVIDENCE/"
+          unzip -q AstraOS-Dot-Linux-1.1.0-rc21.zip -d /tmp/rc21-source
+          sudo sed -i "s|http://azure.archive.ubuntu.com/ubuntu|https://archive.ubuntu.com/ubuntu|g; s|https://azure.archive.ubuntu.com/ubuntu|https://archive.ubuntu.com/ubuntu|g" /etc/apt/sources.list.d/ubuntu.sources
+          sudo timeout 240 apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update
+          sudo timeout 900 apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 -y install /tmp/rc21-diagnostic/astra-os_1.1.0~rc21_amd64.deb pulseaudio rhvoice rhvoice-russian sox dbus-x11
+          dpkg-query -W astra-os rhvoice rhvoice-russian pulseaudio sox | tee "$ASTRA_EVIDENCE/installed-package.txt"
+      - name: Instrument exact STOP fixture and verified quiet boundary, then independent echo
+        timeout-minutes: 12
+        run: |
+          set -euo pipefail
+          echo '07360951360a3261111a19f3bc034109a9916e36f489974e24df5224ae76344c  astra-os/qa/stop-diagnostic.py' | sha256sum -c
+          export XDG_RUNTIME_DIR="$(mktemp -d)"
+          dbus-run-session -- bash -euo pipefail <<'QA'
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=astra_test
+          pactl set-default-source astra_test.monitor
+          set +e
+          timeout 420 /usr/bin/python3 -Bu astra-os/qa/stop-diagnostic.py </dev/null
+          stop_rc=$?
+          timeout 180 /usr/bin/python3 -Bu /tmp/rc21-source/Astra-Dot/test_voice_echo_rc21.py </dev/null
+          echo_rc=$?
+          printf 'stop=%s\necho=%s\n' "$stop_rc" "$echo_rc" | tee "$ASTRA_EVIDENCE/status.txt"
+          test "$stop_rc" = 0 && test "$echo_rc" = 0
+          QA
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: astra-rc21-stop-diagnostic
+          path: evidence-diagnostic/
+          if-no-files-found: warn
+          retention-days: 10

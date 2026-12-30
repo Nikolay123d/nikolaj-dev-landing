@@ -2,6 +2,134 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "win111-rc8-home-png",
+      "title": "Windows RC8 · Новый чат",
+      "caption": "Главное окно Windows 1.1.1 RC8. Снимок изолированного профиля.",
+      "description": "Главное окно Windows 1.1.1 RC8. Снимок изолированного профиля.",
+      "summary": "Главное окно Windows 1.1.1 RC8. Снимок изолированного профиля.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Windows x64",
+      "version": "1.1.1 RC8",
+      "status": "verified",
+      "statusLabel": "Снимок тестового интерфейса",
+      "image": "win111-rc8-home.png",
+      "src": "win111-rc8-home.png",
+      "width": 1280,
+      "height": 800,
+      "bytes": 1155296,
+      "sha256": "7148e967eb236241b81476531674fe6193b81db308cfd95d4e83e2f0a3657a57",
+      "hash": "7148e967eb236241b81476531674fe6193b81db308cfd95d4e83e2f0a3657a57",
+      "evidence": [
+        {
+          "label": "Оригинальный PNG",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc8/rc8-home.png"
+        },
+        {
+          "label": "Отчёт и ограничения",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc8/TESTS.md"
+        }
+      ],
+      "preview": "previews/win111-rc8-home-view.webp",
+      "thumbnail": "previews/win111-rc8-home-thumb.webp"
+    },
+    {
+      "id": "win111-rc8-recognition-png",
+      "title": "Windows RC8 · Распознавание речи",
+      "caption": "Выбор движка и языка распознавания в тестовом профиле Windows 1.1.1 RC8. Запись с микрофона не проверялась.",
+      "description": "Выбор движка и языка распознавания в тестовом профиле Windows 1.1.1 RC8. Запись с микрофона не проверялась.",
+      "summary": "Выбор движка и языка распознавания в тестовом профиле Windows 1.1.1 RC8. Запись с микрофона не проверялась.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Windows x64",
+      "version": "1.1.1 RC8",
+      "status": "verified",
+      "statusLabel": "Снимок тестового интерфейса",
+      "image": "win111-rc8-recognition.png",
+      "src": "win111-rc8-recognition.png",
+      "width": 1280,
+      "height": 800,
+      "bytes": 947030,
+      "sha256": "e33f59259cb695045c2580a0a8cfcec53048c0767bacdc1bd2202707bae2587b",
+      "hash": "e33f59259cb695045c2580a0a8cfcec53048c0767bacdc1bd2202707bae2587b",
+      "evidence": [
+        {
+          "label": "Оригинальный PNG",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc8/rc8-recognition.png"
+        },
+        {
+          "label": "Отчёт и ограничения",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc8/TESTS.md"
+        }
+      ],
+      "preview": "previews/win111-rc8-recognition-view.webp",
+      "thumbnail": "previews/win111-rc8-recognition-thumb.webp"
+    },
+    {
+      "id": "win111-rc8-browser-png",
+      "title": "Windows RC8 · Локальный браузер",
+      "caption": "Окно встроенного браузера Windows 1.1.1 RC8 в изолированном тестовом профиле. Это не проверка работы в Opera.",
+      "description": "Окно встроенного браузера Windows 1.1.1 RC8 в изолированном тестовом профиле. Это не проверка работы в Opera.",
+      "summary": "Окно встроенного браузера Windows 1.1.1 RC8 в изолированном тестовом профиле. Это не проверка работы в Opera.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Windows x64",
+      "version": "1.1.1 RC8",
+      "status": "verified",
+      "statusLabel": "Снимок тестового интерфейса",
+      "image": "win111-rc8-browser.png",
+      "src": "win111-rc8-browser.png",
+      "width": 1280,
+      "height": 800,
+      "bytes": 1013877,
+      "sha256": "fec89b63ae2392be1a9da13b9989ccf96909d1441017c6e59fc811ed10506ff1",
+      "hash": "fec89b63ae2392be1a9da13b9989ccf96909d1441017c6e59fc811ed10506ff1",
+      "evidence": [
+        {
+          "label": "Оригинальный PNG",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc8/rc8-browser.png"
+        },
+        {
+          "label": "Отчёт и ограничения",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc8/TESTS.md"
+        }
+      ],
+      "preview": "previews/win111-rc8-browser-view.webp",
+      "thumbnail": "previews/win111-rc8-browser-thumb.webp"
+    },
+    {
+      "id": "win111-rc8-planner-png",
+      "title": "Windows RC8 · Планировщик",
+      "caption": "Планировщик Windows 1.1.1 RC8 в тестовом профиле.",
+      "description": "Планировщик Windows 1.1.1 RC8 в тестовом профиле.",
+      "summary": "Планировщик Windows 1.1.1 RC8 в тестовом профиле.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Windows x64",
+      "version": "1.1.1 RC8",
+      "status": "verified",
+      "statusLabel": "Снимок тестового интерфейса",
+      "image": "win111-rc8-planner.png",
+      "src": "win111-rc8-planner.png",
+      "width": 1280,
+      "height": 800,
+      "bytes": 849083,
+      "sha256": "c2edcb8816655741bd9feb5f15cac0a91dfa588d3f1a924f0f87910ab67fc60e",
+      "hash": "c2edcb8816655741bd9feb5f15cac0a91dfa588d3f1a924f0f87910ab67fc60e",
+      "evidence": [
+        {
+          "label": "Оригинальный PNG",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc8/rc8-planner.png"
+        },
+        {
+          "label": "Отчёт и ограничения",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc8/TESTS.md"
+        }
+      ],
+      "preview": "previews/win111-rc8-planner-view.webp",
+      "thumbnail": "previews/win111-rc8-planner-thumb.webp"
+    },
+    {
       "id": "win111-rc7-home-png",
       "title": "Windows RC7 · Новый чат",
       "caption": "Быстрые команды, выбор модели и 3D-помощница. Снимок изолированного тестового профиля.",

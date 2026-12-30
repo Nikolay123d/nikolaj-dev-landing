@@ -18,7 +18,7 @@
    const file=actual.split("/").pop();
    const preview=a.dataset.experimental==="true";
    const rc=file.match(/-rc([0-9]+)-Windows-x64[.]exe$/i)?.[1];
-   const request=actual==="https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/AstraOS-1.1.1-rc7-Windows-x64.exe" && a.dataset.os==="win" && preview;
+   const request=(actual==="https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/AstraOS-1.1.1-rc7-Windows-x64.exe"||actual==="https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc8/AstraOS-1.1.1-rc8-Windows-x64.exe") && a.dataset.os==="win" && preview;
    const receipt=!preview&&a.dataset.directOnly!=="true"&&["win","linux"].includes(a.dataset.os)&&
      new URL(actual,document.baseURI).origin===location.origin&&!!URL.createObjectURL&&!!window.ReadableStream;
    eligible=(request||receipt)&&!privateMode()&&!!window.fetch;
@@ -28,7 +28,7 @@
    choice.hidden=false;box.disabled=!eligible;
    const details=privateMode()?"Браузер запрещает отслеживание. Сайт не отправит статистику. Скачивание доступно напрямую.":
     !eligible?"При такой загрузке счётчик сайта не получает событий. Ссылки вне сайта работают по правилам соответствующей платформы.":
-    request?"Автор учитывает в Cloudflare запросы на скачивание RC7. Переход на GitHub не подтверждает получение файла.":
+    request?"Автор учитывает в Cloudflare запросы на скачивание RC"+rc+". Переход на GitHub не подтверждает получение файла.":
     "После получения и проверки файла браузером сайт отправит в Cloudflare событие загрузки. Установка не проверяется.";
    explanation.replaceChildren(document.createTextNode(details+(eligible?" Только по желанию; без отметки — прямая загрузка без события. В базе сохраняется суточная метка без открытого IP. ":" ")),privacy);
    modal.showModal();terms.focus();

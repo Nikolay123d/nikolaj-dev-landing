@@ -10,7 +10,7 @@
   const submit=form.querySelector("button");
   const show=(text,state)=>{status.textContent=text;status.dataset.state=state};
   function clear(){
-   for(const id of [...keys,"winRepeat","linuxRepeat"])byId(id).textContent="—";
+   for(const id of [...keys,"rc8Requests","rc8Unique","winRepeat","linuxRepeat"])byId(id).textContent="—";
    for(const os of ["win","linux"])byId(os+"Bar").hidden=true;
   }
   let pending=null;
@@ -34,6 +34,11 @@
     if(pending!==request)return;
     if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||!keys.every(k=>Number.isSafeInteger(counts[k])&&counts[k]>=0)||
        counts.win>counts.winTotal||counts.linux>counts.linuxTotal||counts.rc7Unique>counts.rc7Requests)throw Error();
+    if("rc8Requests" in counts||"rc8Unique" in counts){
+     if(!Number.isSafeInteger(counts.rc8Requests)||!Number.isSafeInteger(counts.rc8Unique)||
+        counts.rc8Unique<0||counts.rc8Requests<counts.rc8Unique)throw Error();
+     for(const id of ["rc8Requests","rc8Unique"])byId(id).textContent=counts[id].toLocaleString("ru-RU");
+    }
     for(const id of keys)byId(id).textContent=counts[id].toLocaleString("ru-RU");
     for(const os of ["win","linux"]){
      const bar=byId(os+"Bar"),total=counts[os+"Total"];
@@ -100,10 +105,10 @@
   const url=new URL(a.dataset.astraDownload,document.baseURI).href,kind=a.dataset.os;
   failed=null;
   const request={link:a,url,kind};
-  if(url==="https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/AstraOS-1.1.1-rc7-Windows-x64.exe"){
+  if(url==="https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/AstraOS-1.1.1-rc7-Windows-x64.exe"||url==="https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc8/AstraOS-1.1.1-rc8-Windows-x64.exe"){
    nativeDownload(request);
    if(stats===true&&kind==="win"&&a.dataset.experimental==="true"&&!privateMode()&&window.fetch){
-    fetch(endpoint+"/win-rc7-request?optin=1",{method:"POST",credentials:"omit",referrerPolicy:"no-referrer",keepalive:true,redirect:"error",cache:"no-store"}).catch(()=>{});
+    fetch(endpoint+(url==="https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc8/AstraOS-1.1.1-rc8-Windows-x64.exe"?"/win-rc8-request?optin=1":"/win-rc7-request?optin=1"),{method:"POST",credentials:"omit",referrerPolicy:"no-referrer",keepalive:true,redirect:"error",cache:"no-store"}).catch(()=>{});
    }
    return;
   }

@@ -10,13 +10,79 @@
   "source_of_metadata": "GitHub Releases REST API (official mirror + historical source repository), GitHub Pages checksums and repository tree. Sizes are bytes, not estimates.",
   "releases": [
     {
+      "platform": "Windows",
+      "status": "experimental",
+      "current": false,
+      "arch": "x64",
+      "os": "Windows 11 x64",
+      "id": "windows-rc8-111",
+      "version": "1.1.1 RC8",
+      "status_label": "RC8 · ТЕСТОВЫЙ ВЫПУСК",
+      "published_at": "2026-12-30T01:33:32Z",
+      "featured": true,
+      "download": {
+        "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc8/AstraOS-1.1.1-rc8-Windows-x64.exe",
+        "filename": "AstraOS-1.1.1-rc8-Windows-x64.exe",
+        "size_bytes": 368853746,
+        "sha256": "2172d8a40d6e75623d4fab265fab85b14db091a66cef581f4277310f2e388167",
+        "sha256_url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc8/SHA256SUMS.txt",
+        "github_url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc8/AstraOS-1.1.1-rc8-Windows-x64.exe"
+      },
+      "source": {
+        "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc8/AstraOS-1.1.1-rc8-Windows-Source.zip",
+        "filename": "AstraOS-1.1.1-rc8-Windows-Source.zip",
+        "size_bytes": 21137083,
+        "sha256": "222858681b351e574e20bb4dcc2dfa6ebe9ac31641eefc5724f79bbea7743248",
+        "sha256_url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc8/SHA256SUMS.txt",
+        "github_url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc8/AstraOS-1.1.1-rc8-Windows-Source.zip"
+      },
+      "extras": [
+        {
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc8/AstraOS-1.1.1-rc8-Windows-Evidence.zip",
+          "filename": "AstraOS-1.1.1-rc8-Windows-Evidence.zip",
+          "size_bytes": 25866783,
+          "sha256": "e4674e7d7bd2b9d65fd9a67a1427671b2fcaba853589c197829f01d4666b4d86",
+          "sha256_url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc8/SHA256SUMS.txt",
+          "github_url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc8/AstraOS-1.1.1-rc8-Windows-Evidence.zip"
+        }
+      ],
+      "notes": [
+        "При первом входе разреши поиск в интернете и управление ПК. Оба разрешения можно отдельно отключить в настройках доступа.",
+        "Микрофон у поля ввода принимает одну команду без приветствия. Для беседы нажми «Голосовой режим». Ожидание «Привет, Астра» включается отдельно. При первом обращении подтверди доступ к микрофону. Отозвать его можно в настройках голоса.",
+        "Астра ищет кнопки по подписи и цвету, прокручивает страницы и переключает вкладки. Для статьи с источниками подключи модель. Сохрани результат в DOCX, Markdown или TXT. Кнопка «Следующая глава» продолжает тот же документ.",
+        "Для некоммерческого тестирования. Физический микрофон, работа в реальной Opera и чистая установка на другом ПК не проверены. В установщике нет цифровой подписи. Проверка --verify не подтверждает полную установку."
+      ],
+      "evidence": [
+        {
+          "label": "Официальный Windows RC8",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.1-windows-rc8"
+        },
+        {
+          "label": "Проверки и ограничения",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc8/TESTS.md"
+        },
+        {
+          "label": "Изменения RC8",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc8/CHANGELOG.md"
+        },
+        {
+          "label": "Материалы испытаний",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc8/AstraOS-1.1.1-rc8-Windows-Evidence.zip"
+        },
+        {
+          "label": "Контрольные суммы",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc8/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
       "id": "windows-rc7-111",
       "platform": "Windows",
       "version": "1.1.1 RC7",
       "status": "experimental",
       "status_label": "RC7 · ТЕСТОВЫЙ ВЫПУСК",
       "current": false,
-      "featured": true,
+      "featured": false,
       "arch": "x64",
       "os": "Windows 11 x64",
       "published_at": "2026-12-29T23:37:39Z",

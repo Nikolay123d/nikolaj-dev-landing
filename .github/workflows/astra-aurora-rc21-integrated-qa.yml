@@ -23,7 +23,7 @@ jobs:
           curl -fL --retry 3 --connect-timeout 30 --max-time 300 'https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc20/AstraOS-Dot-Linux-1.1.0-rc20.zip' -o /tmp/rc20-base.zip
           echo 'ac7a08a9f4faf274fc993e180f139065215ae7d82650a4e810b21744c2863e7c  /tmp/rc20-base.zip' | sha256sum -c
           base64 -d astra-os/qa/rc21-integrated.patch.b64 | gzip -d > /tmp/rc21-integrated.patch
-          echo '1be145650fc4955766a5c76a8896a6b9e75ca94c5138373d29d0d03f84be95d8  /tmp/rc21-integrated.patch' | sha256sum -c
+          echo '881f8004e9440a35357670beff9834d836bec89aaaadfde2e299621f761c84bc  /tmp/rc21-integrated.patch' | sha256sum -c
           unzip -q /tmp/rc20-base.zip
           cd Astra-Dot
           patch --batch --forward --fuzz=0 -p1 < /tmp/rc21-integrated.patch
@@ -161,6 +161,16 @@ jobs:
             evidence-browser/aurora*.png
             evidence-browser/nova*.png
             evidence-browser/setup*.png
+            evidence-browser/rc20-restore/*.json
+            evidence-browser/rc20-restore/*.png
+            evidence-browser/rc20-browser-weather/*.json
+            evidence-browser/rc20-browser-weather/*.png
+            evidence-browser/rc21-clarification/*.json
+            evidence-browser/rc21-clarification/*.png
+            evidence-browser/rc21-speech-layout/*.json
+            evidence-browser/rc21-speech-layout/*.png
+            evidence-browser/rc21-voice-safety/*.json
+            evidence-browser/rc21-voice-safety/*.png
             evidence-browser/*.sha256
           if-no-files-found: warn
           retention-days: 10

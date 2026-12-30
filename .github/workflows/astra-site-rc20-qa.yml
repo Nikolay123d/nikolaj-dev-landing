@@ -1,46 +1,28 @@
-name: Verify exact RC20 website scope and consent
+name: Verify exact committed RC20 website and consent
 on:
   push:
-    branches: [astra-site-rc20-qa]
+    branches: [astra-site-rc20-final-qa]
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
   verify:
     runs-on: ubuntu-22.04
-    timeout-minutes: 20
+    timeout-minutes: 18
     env:
       ASTRA_EVIDENCE: ${{ github.workspace }}/website-evidence
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 4
           sparse-checkout: |
             astra-os
-      - name: Materialize exact public RC20 files only if not staged yet
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          mkdir -p "$ASTRA_EVIDENCE"
-          if ! test -f 'astra-os/downloads/astra-os_1.1.0~rc20_amd64.deb'; then
-            mkdir -p /tmp/astra-rc20
-            timeout 180 gh release download v1.1.0-linux-rc20 --repo Nikolay123d/astra-os --dir /tmp/astra-rc20
-            cd /tmp/astra-rc20
-            echo 'f0e65846512ab70cb577b56cd13472ce4a60e8a004374ec1ea0498712cfbab09  astra-os_1.1.0.rc20_amd64.deb' | sha256sum -c
-            echo 'ac7a08a9f4faf274fc993e180f139065215ae7d82650a4e810b21744c2863e7c  AstraOS-Dot-Linux-1.1.0-rc20.zip' | sha256sum -c
-            echo 'de0512374f7a777c457deca5c2fd90c699cfa995f47227baa642c173594fda10  AstraOS-Dot-Linux-1.1.0-rc20-Evidence.zip' | sha256sum -c
-            echo '64b23768be7d6ac17f720bb231c7a04572d672a25cf8f08527bd46a8329de37e  ASTRA-RC20-QA-RU.md' | sha256sum -c
-            cd "$GITHUB_WORKSPACE"
-            timeout 90 sudo apt-get update -q
-            timeout 90 sudo apt-get -y install python3-pil
-            /usr/bin/python3 astra-os/qa/stage_rc20_assets.py
-          fi
       - name: Static exact hashes, prior archives, voluntary consent
         run: |
           set -euo pipefail
+          mkdir -p "$ASTRA_EVIDENCE"
           python3 astra-os/qa/check_site_links.py | tee "$ASTRA_EVIDENCE/site-static.txt"
-          git diff --exit-code HEAD^ HEAD -- astra-os/admin astra-os/metrics.js astra-os/legal.js astra-os/terms.html astra-os/legal.html astra-os/archive
+          git diff --exit-code 2068c57fa5c9ad54fa7357c038cbdb11338bbf1f HEAD -- astra-os/admin astra-os/metrics.js astra-os/legal.js astra-os/terms.html astra-os/legal.html astra-os/archive
           node --check astra-os/home-v3.js
           node --check astra-os/legal.js
       - name: Real isolated Chromium homepage and archive QA
@@ -52,19 +34,20 @@ jobs:
           export ASTRA_TEST_CHROMIUM=$(node -p "require('playwright').chromium.executablePath()")
           timeout 300 node astra-os/qa/test_home_v3.cjs
           timeout 300 node astra-os/qa/test_website_v2.cjs
-      - name: Commit only QA-verified exact RC20 assets to isolated stage
+      - name: Lighthouse actual mobile measurement, no analytics or release downloads
+        continue-on-error: true
         run: |
           set -euo pipefail
-          git add -f 'astra-os/downloads/astra-os_1.1.0~rc20_amd64.deb' 'astra-os/downloads/astra-os_1.1.0~rc20_amd64.deb.sha256' astra-os/downloads/AstraOS-Dot-Linux-1.1.0-rc20.zip astra-os/downloads/AstraOS-Dot-Linux-1.1.0-rc20.zip.sha256 astra-os/rc20-*.png astra-os/previews/rc20-*.webp
-          if git diff --cached --quiet; then echo 'Exact asset head; no writes'; exit 0; fi
-          git config user.name "Astra release bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Stage exact verified RC20 binaries and native screenshots"
-          git push origin HEAD:astra-site-rc20-qa
+          timeout 180 npm install --prefix "$RUNNER_TEMP/astra-lighthouse" lighthouse@12.8.2 --fetch-retries=1 --fetch-timeout=90000
+          export NODE_PATH="$RUNNER_TEMP/astra-playwright/node_modules"
+          export CHROME_PATH=$(node -p "require('playwright').chromium.executablePath()")
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/astra-site-http.log 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          timeout 120 "$RUNNER_TEMP/astra-lighthouse/node_modules/.bin/lighthouse" http://127.0.0.1:8765/astra-os/ --chrome-flags="--headless --disable-dev-shm-usage" --only-categories=performance,accessibility,seo --output=json --output-path="$ASTRA_EVIDENCE/lighthouse.json" --quiet
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: astra-site-rc20-qa-evidence
+          name: astra-site-rc20-final-qa-evidence
           path: website-evidence/
           if-no-files-found: warn
           retention-days: 10

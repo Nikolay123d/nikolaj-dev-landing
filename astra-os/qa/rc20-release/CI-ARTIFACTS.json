@@ -1,0 +1,47 @@
+{
+  "run": 52645199698,
+  "head": "75b128c8de70b41a3a16e88354f94857ddea0431",
+  "status": "success",
+  "package_sha256": {
+    "astra-os_1.1.0~rc20_amd64.deb": "f0e65846512ab70cb577b56cd13472ce4a60e8a004374ec1ea0498712cfbab09",
+    "AstraOS-Dot-Linux-1.1.0-rc20.zip": "ac7a08a9f4faf274fc993e180f139065215ae7d82650a4e810b21744c2863e7c"
+  },
+  "artifacts": {
+    "build": {
+      "job": 162916590898,
+      "artifact": 18196707485,
+      "sha256": "c271616b042680bf5b1dc1e8bb7ceb4101b26641b6a4f190ed8cbdc344391cdb"
+    },
+    "native": {
+      "job": 162917085258,
+      "artifact": 18198825415,
+      "sha256": "cc0d9ed09b4061867114a88c81391600003e3b06b976ef58472d601270426064"
+    },
+    "theme": {
+      "job": 162917085258,
+      "artifact": 18197137307,
+      "sha256": "2dc72ac6afa32854cf73bc5177175fe5be64aac7a21b1b3be92770e035093809"
+    },
+    "qwen17": {
+      "job": 162917085303,
+      "artifact": 18197940277,
+      "sha256": "c89d9d1e15f8d02158a73d7591fbb18e30e4fef73c4d1acccbcd7afc45c7fb43"
+    },
+    "qwen8": {
+      "job": 162917085352,
+      "artifact": 18196333181,
+      "sha256": "3ee1288e405494ff6398525a79455a1b0fedf4dea482fb8374a82120fe4f290c"
+    },
+    "speech": {
+      "job": 162917085445,
+      "artifact": 18197536812,
+      "sha256": "0bfcc0461266de999bffe36f27f0cf8b040384cd6ab2c0161ae29d24a7e31ad4"
+    },
+    "chromium": {
+      "job": 162917085344,
+      "artifact": 18195304671,
+      "sha256": "2629a20d3235dab1ceb825b46261f5a0edde32731b1bad7d7b588392fc549c9e"
+    }
+  },
+  "archive_scope": "Exact run4 evidence, deduplicated theme (all byte-identical to native). Contains synthetic only; no private key; no prior failed job evidence used as final PASS."
+}

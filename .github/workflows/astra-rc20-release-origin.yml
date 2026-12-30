@@ -1,0 +1,159 @@
+name: Publish exact accepted Linux RC20 experimental prerelease
+on:
+  push:
+    branches: [astra-rc20-release-origin]
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: astra-os/qa/rc20-release
+          sparse-checkout-cone-mode: false
+      - name: Require exact successful run and all six jobs before release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run view 52645199698 --repo "$GITHUB_REPOSITORY" --json status,conclusion,headSha | python3 -c 'import json,sys;r=json.load(sys.stdin);assert r["status"]=="completed" and r["conclusion"]=="success" and r["headSha"]=="75b128c8de70b41a3a16e88354f94857ddea0431",r'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/52645199698/jobs" | python3 -c 'import json,sys;r=json.load(sys.stdin);j={x["id"]:x["conclusion"] for x in r["jobs"]};assert j=={162916590898:"success",162917085258:"success",162917085303:"success",162917085344:"success",162917085352:"success",162917085445:"success"},j'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/52645199698/artifacts?per_page=100" > /tmp/rc20-artifacts.json
+          python3 - <<'PY'
+          import json,pathlib
+          meta=json.loads(pathlib.Path('astra-os/qa/rc20-release/CI-ARTIFACTS.json').read_text())
+          actual={x['id']:x for x in json.load(open('/tmp/rc20-artifacts.json'))['artifacts']}
+          assert len(meta['artifacts'])==7
+          for v in meta['artifacts'].values():
+           a=actual[v['artifact']];assert not a['expired'] and a['digest']=='sha256:'+v['sha256'],v
+          PY
+          if gh release view v1.1.0-linux-rc20 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then echo 'Refuse existing RC20 release overwrite';exit 1;fi
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc20-exact-build
+          run-id: 52645199698
+          github-token: ${{ github.token }}
+          path: /tmp/rc20-in/build
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc20-native-evidence
+          run-id: 52645199698
+          github-token: ${{ github.token }}
+          path: /tmp/rc20-in/native
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc20-theme-visual-evidence
+          run-id: 52645199698
+          github-token: ${{ github.token }}
+          path: /tmp/rc20-in/theme
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc20-targeted-qwen17-evidence
+          run-id: 52645199698
+          github-token: ${{ github.token }}
+          path: /tmp/rc20-in/qwen17
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc20-targeted-qwen8-evidence
+          run-id: 52645199698
+          github-token: ${{ github.token }}
+          path: /tmp/rc20-in/qwen8
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc20-speech-evidence
+          run-id: 52645199698
+          github-token: ${{ github.token }}
+          path: /tmp/rc20-in/speech
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc20-chromium-evidence
+          run-id: 52645199698
+          github-token: ${{ github.token }}
+          path: /tmp/rc20-in/chromium
+      - name: Reconstruct exact approved release bytes and independently verify every evidence file
+        run: |
+          set -euo pipefail
+          cd /tmp/rc20-in/build
+          sha256sum -c *.sha256
+          echo 'f0e65846512ab70cb577b56cd13472ce4a60e8a004374ec1ea0498712cfbab09  astra-os_1.1.0~rc20_amd64.deb' | sha256sum -c
+          echo 'ac7a08a9f4faf274fc993e180f139065215ae7d82650a4e810b21744c2863e7c  AstraOS-Dot-Linux-1.1.0-rc20.zip' | sha256sum -c
+          test "$(dpkg-deb -f astra-os_1.1.0~rc20_amd64.deb Version)" = '1.1.0~rc20'
+          cd "$GITHUB_WORKSPACE/astra-os/qa/rc20-release"
+          echo '64b23768be7d6ac17f720bb231c7a04572d672a25cf8f08527bd46a8329de37e  ASTRA-RC20-QA-RU.md' | sha256sum -c
+          echo 'ef27cd55cb1a9354b608a3540e4acfe3b4bb64f136a5ea73891429269bae9f72  CI-ARTIFACTS.json' | sha256sum -c
+          echo 'da11fe776fc9e9466636719f7edc51667e7ce660ee4175f72c9a84ac7e30d9a2  EVIDENCE-SHA256SUMS' | sha256sum -c
+          python3 - <<'PY'
+          import hashlib,json,pathlib,zipfile,shutil
+          D=pathlib.Path('/tmp/rc20-in');F=pathlib.Path('/tmp/rc20-release');F.mkdir()
+          T=pathlib.Path.cwd()
+          sha={'astra-os_1.1.0~rc20_amd64.deb':'f0e65846512ab70cb577b56cd13472ce4a60e8a004374ec1ea0498712cfbab09','AstraOS-Dot-Linux-1.1.0-rc20.zip':'ac7a08a9f4faf274fc993e180f139065215ae7d82650a4e810b21744c2863e7c'}
+          def digest(p):
+           with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+          for n,h in sha.items():assert digest(D/'build'/n)==h
+          with zipfile.ZipFile(D/'build'/'AstraOS-Dot-Linux-1.1.0-rc20.zip') as z:
+           assert z.testzip() is None
+           m=json.loads(z.read('Astra-Dot/inputs.json'));assert len(m)==220 and all(hashlib.sha256(z.read('Astra-Dot/'+k)).hexdigest()==v for k,v in m.items())
+          for d in ('native','theme','qwen17','qwen8','speech'):
+           for n,h in sha.items():assert (D/d/(n+'.sha256')).read_text().split()[0]==h
+          for p in (D/'theme').rglob('*'):
+           if p.is_file():assert digest(p)==digest(D/'native'/p.relative_to(D/'theme'))
+          expected={}
+          for line in (T/'EVIDENCE-SHA256SUMS').read_text().splitlines():
+           h,n=line.split('  ',1);assert n not in expected and not pathlib.PurePosixPath(n).is_absolute() and '..' not in pathlib.PurePosixPath(n).parts;expected[n]=h
+          files={}
+          for d in ('native','qwen17','qwen8','speech','chromium'):
+           for p in (D/d).rglob('*'):
+            if not p.is_file():continue
+            n=str(p.relative_to(D));assert p.suffix.lower() in ('.json','.png','.crt','.sha256','.txt','.wav','.webm','.log'),n
+            files[n]=p
+          for n in ('CI-ARTIFACTS.json','ASTRA-RC20-QA-RU.md'):files[n]=T/n
+          assert len(files)==156 and set(files)==set(expected)
+          assert all(digest(p)==expected[n] for n,p in files.items())
+          files['EVIDENCE-SHA256SUMS']=T/'EVIDENCE-SHA256SUMS'
+          ev=F/'AstraOS-Dot-Linux-1.1.0-rc20-Evidence.zip'
+          with zipfile.ZipFile(ev,'w',compression=zipfile.ZIP_STORED) as z:
+           for n,p in sorted(files.items()):
+            zi=zipfile.ZipInfo(n,date_time=(1980,1,1,0,0,0));zi.create_system=3;zi.external_attr=0o100644<<16;zi.compress_type=zipfile.ZIP_STORED;z.writestr(zi,p.read_bytes())
+          assert ev.stat().st_size==46304388 and digest(ev)=='de0512374f7a777c457deca5c2fd90c699cfa995f47227baa642c173594fda10'
+          with zipfile.ZipFile(ev) as z:assert z.testzip() is None and len(z.namelist())==157
+          # Actual public asset name deliberately uses dot alias as in RC19; DEB version and bytes unchanged.
+          alias='astra-os_1.1.0.rc20_amd64.deb';shutil.copyfile(D/'build'/'astra-os_1.1.0~rc20_amd64.deb',F/alias)
+          source='AstraOS-Dot-Linux-1.1.0-rc20.zip';shutil.copyfile(D/'build'/source,F/source)
+          shutil.copyfile(T/'ASTRA-RC20-QA-RU.md',F/'ASTRA-RC20-QA-RU.md')
+          for n in (alias,source):(F/(n+'.sha256')).write_text(digest(F/n)+'  '+n+'\n')
+          names=(alias,source,'ASTRA-RC20-QA-RU.md',ev.name)
+          (F/'SHA256SUMS.txt').write_text(''.join(digest(F/n)+'  '+n+'\n' for n in names))
+          assert digest(F/'SHA256SUMS.txt')=='a5daa16c31c4d03412478ff20b6831539099e4a4de1d226ffaed631a4c2ee19c'
+          print('220 package source inputs, 156 evidence digests, exact 157-entry archive and public release checksums PASS')
+          PY
+      - name: Publish only verified experimental release after draft download roundtrip
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd /tmp/rc20-release
+          sha256sum -c SHA256SUMS.txt
+          sha256sum -c *.sha256
+          cat > /tmp/rc20-release-notes.md <<'NOTES'
+          Astra OS Linux 1.1.0 RC20 — экспериментальный предварительный выпуск (Ubuntu 24.04 x86_64). Не stable.
+          Точная сборка прошла все шесть заданий CI: https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52645199698. Исходный commit 75b128c8de70b41a3a16e88354f94857ddea0431; все 220 файлов манифеста подтверждены.
+          Фоновое восстановление модели/профиля без блокировки команд (10/10 native), исправлен белый начальный кадр; GTK/WebKit, оригинальная 3D-голограмма, работа голоса и STOP (42/42 синтетических Vosk, 15/15 STOP), real WebKit 42 действия + 6 безопасных отказов, прогноз Open-Meteo с явным согласием (реальный public smoke PASS), уточнение города/даты и неоднозначных вкладок.
+          GigaAM необязательный экспериментальный локальный пакет ~260.6 МБ, только после согласия, Vosk остаётся по умолчанию и управляет wake/STOP: 13/16 совпадений синтетической расшифровки, 4/4 шума отказ, не универсальная точность. Физический микрофон, акустическое эхо, отдельное разрешение wake в патруле, Wayland и аппаратные PulseAudio/PipeWire НЕ ПРОВЕРЕНЫ. 
+          Локальные Qwen1.7B/8B: узкие объективные 7/7 на каждой, настоящий локальный post-ASR/GLB/TTS 9/9, но 1.7B допускает качественную ошибку «Я человек, но не живой…». Полный набор 100 генеративных сценариев именно RC20 не повторён. Обычная установка адаптера на пользовательском Chrome/Opera, облачный Grok/API и внешние аккаунты, DRM, реальный APT update/rollback и чистый пользовательский ПК НЕ ПРОВЕРЕНЫ. Chromium только sandbox fixture; удалённого облачного браузера не заявлено. Open-Meteo — личное некоммерческое использование.
+          DEB имя для скачивания содержит точку вместо тильды, фактическая версия пакета 1.1.0~rc20, байты неизменны. SHA-256 integrity, не издательская подпись. Оригинальный отчёт и доказательства приложены; читайте ограничения и сторонние лицензии. © 2026 Николай Юрчик / Nikolay123d.
+          NOTES
+          if gh release view v1.1.0-linux-rc20 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then echo 'Refuse existing RC20 release overwrite';exit 1;fi
+          gh release create v1.1.0-linux-rc20 --repo "$GITHUB_REPOSITORY" --target 75b128c8de70b41a3a16e88354f94857ddea0431 --draft --prerelease --latest=false --title 'Astra OS 1.1.0 RC20 · Aurora, local speech and verified browser' --notes-file /tmp/rc20-release-notes.md ./*
+          mkdir -p /tmp/rc20-release-check
+          gh release download v1.1.0-linux-rc20 --repo "$GITHUB_REPOSITORY" --dir /tmp/rc20-release-check
+          cd /tmp/rc20-release-check
+          sha256sum -c SHA256SUMS.txt
+          sha256sum -c *.sha256
+          for f in /tmp/rc20-release/*;do cmp "$f" "$(basename "$f")";done
+          gh release edit v1.1.0-linux-rc20 --repo "$GITHUB_REPOSITORY" --draft=false --prerelease --latest=false
+          gh release view v1.1.0-linux-rc20 --repo "$GITHUB_REPOSITORY" --json isDraft,isPrerelease --jq '.isDraft == false and .isPrerelease == true' | grep -Fx true

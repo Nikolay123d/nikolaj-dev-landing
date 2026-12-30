@@ -2,7 +2,7 @@
 (()=>{
  const endpoint="https://astra-os-metrics.nikolay123d-astra.workers.dev";
  const form=document.querySelector("#stats"),status=document.querySelector("#status");
- const builds=["win-rc11","win-rc10","win-rc9", "win-rc8", "win-rc7", "win-beta", "linux-rc20"];
+ const builds=["win-rc12","win-rc11","win-rc10","win-rc9", "win-rc8", "win-rc7", "win-beta", "linux-rc20"];
  const keys=["win","linux","winTotal","linuxTotal","rc7Requests","rc7Unique"];
  if(form){
   form.hidden=false;
@@ -11,7 +11,7 @@
   const submit=form.querySelector("button");
   const show=(text,state)=>{status.textContent=text;status.dataset.state=state};
   function clear(){
-   for(const id of [...keys,...builds,"rc11Requests","rc11Unique","rc10Requests","rc10Unique","rc9Requests","rc9Unique","rc8Requests","rc8Unique","winRepeat","linuxRepeat"])byId(id).textContent="—";
+   for(const id of [...keys,...builds,"rc12Requests","rc12Unique","rc11Requests","rc11Unique","rc10Requests","rc10Unique","rc9Requests","rc9Unique","rc8Requests","rc8Unique","winRepeat","linuxRepeat"])byId(id).textContent="—";
    for(const os of ["win","linux"])byId(os+"Bar").hidden=true;
   }
   let pending=null;
@@ -36,7 +36,7 @@
     if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||!keys.every(k=>Number.isSafeInteger(counts[k])&&counts[k]>=0)||
        counts.win>counts.winTotal||counts.linux>counts.linuxTotal||counts.rc7Unique>counts.rc7Requests)throw Error();
     if(totals!==undefined){
-     if(!totals||!builds.every(k=>((k==="win-rc10"||k==="win-rc11")&&!(k in totals))||(Number.isSafeInteger(totals[k])&&totals[k]>=0)))throw Error();
+     if(!totals||!builds.every(k=>((k==="win-rc10"||k==="win-rc11"||k==="win-rc12")&&!(k in totals))||(Number.isSafeInteger(totals[k])&&totals[k]>=0)))throw Error();
      for(const id of builds)if(id in totals)byId(id).textContent=totals[id].toLocaleString("ru-RU");
     }
     if("rc8Requests" in counts||"rc8Unique" in counts){
@@ -58,6 +58,11 @@
      if(!Number.isSafeInteger(counts.rc11Requests)||!Number.isSafeInteger(counts.rc11Unique)||
         counts.rc11Unique<0||counts.rc11Requests<counts.rc11Unique)throw Error();
      for(const id of ["rc11Requests","rc11Unique"])byId(id).textContent=counts[id].toLocaleString("ru-RU");
+    }
+    if("rc12Requests" in counts||"rc12Unique" in counts){
+     if(!Number.isSafeInteger(counts.rc12Requests)||!Number.isSafeInteger(counts.rc12Unique)||
+        counts.rc12Unique<0||counts.rc12Requests<counts.rc12Unique)throw Error();
+     for(const id of ["rc12Requests","rc12Unique"])byId(id).textContent=counts[id].toLocaleString("ru-RU");
     }
     for(const id of keys)byId(id).textContent=counts[id].toLocaleString("ru-RU");
     for(const os of ["win","linux"]){
@@ -127,14 +132,14 @@
   const request={link:a,url,kind};
   // Only successful submission of both required boxes reaches this handler.
   // Count a request once, even if a buffered download falls back to native.
-  const build=new Map([["https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc11/AstraOS-1.1.1-rc11-Windows-x64.exe", "win-rc11"], ["https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc10/AstraOS-1.1.1-rc10-Windows-x64.exe", "win-rc10"], ["https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc9/AstraOS-1.1.1-rc9-Windows-x64.exe", "win-rc9"], ["https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc8/AstraOS-1.1.1-rc8-Windows-x64.exe", "win-rc8"], ["https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/AstraOS-1.1.1-rc7-Windows-x64.exe", "win-rc7"], ["downloads/AstraOS-1.1.0-Windows-x64.exe", "win-beta"], ["downloads/astra-os_1.1.0~rc20_amd64.deb", "linux-rc20"]]).get(a.dataset.astraDownload);
+  const build=new Map([["https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc12.1/AstraOS-1.1.1-rc12.1-Windows-x64.exe", "win-rc12"], ["https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc11/AstraOS-1.1.1-rc11-Windows-x64.exe", "win-rc11"], ["https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc10/AstraOS-1.1.1-rc10-Windows-x64.exe", "win-rc10"], ["https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc9/AstraOS-1.1.1-rc9-Windows-x64.exe", "win-rc9"], ["https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc8/AstraOS-1.1.1-rc8-Windows-x64.exe", "win-rc8"], ["https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/AstraOS-1.1.1-rc7-Windows-x64.exe", "win-rc7"], ["downloads/AstraOS-1.1.0-Windows-x64.exe", "win-beta"], ["downloads/astra-os_1.1.0~rc20_amd64.deb", "linux-rc20"]]).get(a.dataset.astraDownload);
   if(build&&!privateMode()&&window.fetch){
    fetch(endpoint+"/totals/"+build,{method:"POST",credentials:"omit",referrerPolicy:"no-referrer",keepalive:true,redirect:"error",cache:"no-store"}).catch(()=>{});
   }
-  if(url==="https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/AstraOS-1.1.1-rc7-Windows-x64.exe"||url==="https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc8/AstraOS-1.1.1-rc8-Windows-x64.exe"||url==="https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc9/AstraOS-1.1.1-rc9-Windows-x64.exe"||url==="https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc10/AstraOS-1.1.1-rc10-Windows-x64.exe"||url==="https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc11/AstraOS-1.1.1-rc11-Windows-x64.exe"){
+  if(url==="https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/AstraOS-1.1.1-rc7-Windows-x64.exe"||url==="https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc8/AstraOS-1.1.1-rc8-Windows-x64.exe"||url==="https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc9/AstraOS-1.1.1-rc9-Windows-x64.exe"||url==="https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc10/AstraOS-1.1.1-rc10-Windows-x64.exe"||url==="https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc11/AstraOS-1.1.1-rc11-Windows-x64.exe"||url==="https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc12.1/AstraOS-1.1.1-rc12.1-Windows-x64.exe"){
    nativeDownload(request);
    if(stats===true&&kind==="win"&&a.dataset.experimental==="true"&&!privateMode()&&window.fetch){
-    fetch(endpoint+(url==="https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc11/AstraOS-1.1.1-rc11-Windows-x64.exe"?"/win-rc11-request?optin=1":url==="https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc10/AstraOS-1.1.1-rc10-Windows-x64.exe"?"/win-rc10-request?optin=1":url==="https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc9/AstraOS-1.1.1-rc9-Windows-x64.exe"?"/win-rc9-request?optin=1":url==="https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc8/AstraOS-1.1.1-rc8-Windows-x64.exe"?"/win-rc8-request?optin=1":"/win-rc7-request?optin=1"),{method:"POST",credentials:"omit",referrerPolicy:"no-referrer",keepalive:true,redirect:"error",cache:"no-store"}).catch(()=>{});
+    fetch(endpoint+(url==="https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc12.1/AstraOS-1.1.1-rc12.1-Windows-x64.exe"?"/win-rc12-request?optin=1":url==="https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc11/AstraOS-1.1.1-rc11-Windows-x64.exe"?"/win-rc11-request?optin=1":url==="https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc10/AstraOS-1.1.1-rc10-Windows-x64.exe"?"/win-rc10-request?optin=1":url==="https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc9/AstraOS-1.1.1-rc9-Windows-x64.exe"?"/win-rc9-request?optin=1":url==="https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc8/AstraOS-1.1.1-rc8-Windows-x64.exe"?"/win-rc8-request?optin=1":"/win-rc7-request?optin=1"),{method:"POST",credentials:"omit",referrerPolicy:"no-referrer",keepalive:true,redirect:"error",cache:"no-store"}).catch(()=>{});
    }
    return;
   }

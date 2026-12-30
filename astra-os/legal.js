@@ -7,8 +7,8 @@
  const explanation=choice.querySelector("p"),privacy=explanation.querySelector("a");
  const submit=form.querySelector('button[type="submit"]');
  let link,actual,eligible,ticket;
- function sync(){submit.disabled=!terms.checked||!box.checked}
- function reset(){form.reset();terms.checked=box.checked=false;ticket=null;sync()}
+ function sync(){submit.disabled=!terms.checked}
+ function reset(){form.reset();terms.checked=box.checked=false;box.disabled=false;ticket=null;sync()}
  terms.onchange=box.onchange=sync;
  modal.onclose=()=>{link=null;reset()};
  reset();
@@ -25,16 +25,16 @@
    build.textContent=preview?"Windows 1.1.1 RC"+rc+" · EXE · тест":({win:"Windows x64 · EXE",linux:"Ubuntu · DEB"})[a.dataset.os]||file;
    if(info)info.textContent=preview?"Предварительная версия без цифровой подписи. Silero CC BY-NC 4.0 допускает только некоммерческое тестирование. Живой микрофон, чистая установка и длительная стабильность не подтверждены."+
      (rc==="6"?" У RC6 известен сбой слишком тёмной 3D при нагрузке.":""):standardInfo;
-   choice.hidden=false;
-   const details=privateMode()?"Браузер запрещает отслеживание. Сайт не отправит статистику. Обе галочки обязательны.":
+   choice.hidden=false;box.disabled=!eligible;
+   const details=privateMode()?"Браузер запрещает отслеживание. Сайт не отправит статистику. Скачивание доступно напрямую.":
     !eligible?"При такой загрузке счётчик сайта не получает событий. Ссылки вне сайта работают по правилам соответствующей платформы.":
     request?"Автор учитывает в Cloudflare запросы на скачивание RC7. Переход на GitHub не подтверждает получение файла.":
     "После получения и проверки файла браузером сайт отправит в Cloudflare событие загрузки. Установка не проверяется.";
-   explanation.replaceChildren(document.createTextNode(details+(eligible?" В базе сохраняется суточная метка без открытого IP. ":" ")),privacy);
+   explanation.replaceChildren(document.createTextNode(details+(eligible?" Только по желанию; без отметки — прямая загрузка без события. В базе сохраняется суточная метка без открытого IP. ":" ")),privacy);
    modal.showModal();terms.focus();
  }
  window.consumeDownload117=detail=>{
-   if(!ticket||ticket!==detail||!terms.checked||!box.checked)return false;
+   if(!ticket||ticket!==detail||!terms.checked)return false;
    ticket=null;return true;
  };
  // Delegate so release cards loaded from a manifest use the same gate.
@@ -49,8 +49,8 @@
  document.querySelector("#closeGate").onclick=()=>modal.close();
  form.onsubmit=ev=>{
    ev.preventDefault();
-   if(!link||!terms.checked||!box.checked||submit.disabled||!modal.open||link.dataset.astraDownload!==actual)return;
-   const detail=Object.freeze({link,stats:eligible&&!privateMode()});
+   if(!link||!terms.checked||submit.disabled||!modal.open||link.dataset.astraDownload!==actual)return;
+   const detail=Object.freeze({link,stats:box.checked&&!box.disabled&&eligible&&!privateMode()});
    link=null;submit.disabled=true;
    ticket=detail;
    try{document.dispatchEvent(new CustomEvent("astra-download",{detail}))}

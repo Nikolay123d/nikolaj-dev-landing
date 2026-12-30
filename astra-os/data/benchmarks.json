@@ -3888,6 +3888,617 @@
           "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/AstraOS-1.1.1-rc7-Windows-Evidence.zip"
         }
       ]
+    },
+    {
+      "id": "linux-rc20-web",
+      "platform": "Linux",
+      "version": "1.1.0 RC20",
+      "model": "Astra Core",
+      "models": [
+        "Astra Core"
+      ],
+      "category": "browser",
+      "title": "Нативный WebKit · RC20",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 48,
+        "total": 48,
+        "actions": 42,
+        "safe_refusals": 6,
+        "median_ms": 84,
+        "median_core_ms": 5,
+        "llm_calls": 0
+      },
+      "method": "Реальная установка Ubuntu CI; 42 выполненных действия и 6 безопасных отказов на контролируемых страницах.",
+      "limitations": [
+        "Не внешний браузер, DRM, реальные аккаунты или время загрузки произвольного сайта."
+      ],
+      "evidence": [
+        {
+          "label": "Точный отчёт RC20",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc20/ASTRA-RC20-QA-RU.md"
+        },
+        {
+          "label": "Финальный CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52645199698"
+        },
+        {
+          "label": "Полный архив доказательств",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc20/AstraOS-Dot-Linux-1.1.0-rc20-Evidence.zip"
+        }
+      ],
+      "comparison_group": "webkit-text"
+    },
+    {
+      "id": "linux-rc20-voice",
+      "platform": "Linux",
+      "version": "1.1.0 RC20",
+      "model": "Astra Core",
+      "models": [
+        "Astra Core"
+      ],
+      "category": "voice",
+      "title": "Vosk: синтетическая речь · RC20",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 42,
+        "total": 42,
+        "positive_passed": 33,
+        "positive_total": 33,
+        "negative_passed": 9,
+        "negative_total": 9,
+        "wake_passed": 3,
+        "wake_total": 3,
+        "median_ms": 3821
+      },
+      "method": "Три синтетических русских голоса, реальный локальный Vosk через виртуальный микрофон.",
+      "limitations": [
+        "Не физический микрофон, акустическое эхо или живые акценты."
+      ],
+      "evidence": [
+        {
+          "label": "Точный отчёт RC20",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc20/ASTRA-RC20-QA-RU.md"
+        },
+        {
+          "label": "Финальный CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52645199698"
+        },
+        {
+          "label": "Полный архив доказательств",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc20/AstraOS-Dot-Linux-1.1.0-rc20-Evidence.zip"
+        }
+      ],
+      "comparison_group": "voice-ab"
+    },
+    {
+      "id": "linux-rc20-handoff",
+      "platform": "Linux",
+      "version": "1.1.0 RC20",
+      "model": "Astra Core",
+      "models": [
+        "Astra Core"
+      ],
+      "category": "security",
+      "title": "Ручная передача браузера · RC20",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 31,
+        "total": 31
+      },
+      "method": "Нативная проверка синтетической HTTPS-сессии; отдельные 100/100 модульных проверок.",
+      "limitations": [
+        "Не удалённый облачный браузер и не реальный аккаунт."
+      ],
+      "evidence": [
+        {
+          "label": "Точный отчёт RC20",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc20/ASTRA-RC20-QA-RU.md"
+        },
+        {
+          "label": "Финальный CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52645199698"
+        },
+        {
+          "label": "Полный архив доказательств",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc20/AstraOS-Dot-Linux-1.1.0-rc20-Evidence.zip"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc20-restore",
+      "platform": "Linux",
+      "version": "1.1.0 RC20",
+      "model": "Astra Core",
+      "models": [
+        "Astra Core"
+      ],
+      "category": "interface",
+      "title": "Фоновое восстановление профиля · RC20",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 10,
+        "total": 10
+      },
+      "method": "Контролируемый отложенный верификатор, 2+2 без LLM, подтверждены две реальные локальные WebKit вкладки, профиль и рабочая панель не перескакивают.",
+      "limitations": [
+        "Не реальные облачные ключи. Реальное восстановление Qwen отдельно."
+      ],
+      "evidence": [
+        {
+          "label": "Точный отчёт RC20",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc20/ASTRA-RC20-QA-RU.md"
+        },
+        {
+          "label": "Финальный CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52645199698"
+        },
+        {
+          "label": "Полный архив доказательств",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc20/AstraOS-Dot-Linux-1.1.0-rc20-Evidence.zip"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc20-browser-weather-unit",
+      "platform": "Linux",
+      "version": "1.1.0 RC20",
+      "model": "Astra Core",
+      "models": [
+        "Astra Core"
+      ],
+      "category": "parser",
+      "title": "Браузер и погода: модульные · RC20",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 59,
+        "total": 59
+      },
+      "method": "Уточнение неоднозначной вкладки, города и времени, проверка разрешения.",
+      "limitations": [
+        "Не измерение точности голосового распознавания."
+      ],
+      "evidence": [
+        {
+          "label": "Точный отчёт RC20",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc20/ASTRA-RC20-QA-RU.md"
+        },
+        {
+          "label": "Финальный CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52645199698"
+        },
+        {
+          "label": "Полный архив доказательств",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc20/AstraOS-Dot-Linux-1.1.0-rc20-Evidence.zip"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc20-browser-weather-native",
+      "platform": "Linux",
+      "version": "1.1.0 RC20",
+      "model": "Astra Core",
+      "models": [
+        "Astra Core"
+      ],
+      "category": "browser",
+      "title": "Браузер и погода: нативные · RC20",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 18,
+        "total": 18
+      },
+      "method": "Реальный GTK/WebKit fixture; проверены адрес, выбор номера вкладки и отсутствие несанкционированных запросов.",
+      "limitations": [
+        "Физический микрофон не проверялся."
+      ],
+      "evidence": [
+        {
+          "label": "Точный отчёт RC20",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc20/ASTRA-RC20-QA-RU.md"
+        },
+        {
+          "label": "Финальный CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52645199698"
+        },
+        {
+          "label": "Полный архив доказательств",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc20/AstraOS-Dot-Linux-1.1.0-rc20-Evidence.zip"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc20-voice-stop",
+      "platform": "Linux",
+      "version": "1.1.0 RC20",
+      "model": "Astra Core",
+      "models": [
+        "Astra Core"
+      ],
+      "category": "voice",
+      "title": "Остановка голоса · RC20",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 15,
+        "total": 15
+      },
+      "method": "Синтетические RHVoice фразы, реальный локальный распознаватель.",
+      "limitations": [
+        "Не физическое акустическое эхо."
+      ],
+      "evidence": [
+        {
+          "label": "Точный отчёт RC20",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc20/ASTRA-RC20-QA-RU.md"
+        },
+        {
+          "label": "Финальный CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52645199698"
+        },
+        {
+          "label": "Полный архив доказательств",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc20/AstraOS-Dot-Linux-1.1.0-rc20-Evidence.zip"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc20-giga-stt",
+      "platform": "Linux",
+      "version": "1.1.0 RC20",
+      "model": "GigaAM v3 E2E CTC int8",
+      "models": [
+        "GigaAM v3 E2E CTC int8"
+      ],
+      "category": "voice",
+      "title": "Опциональный GigaAM v3 int8 · RC20",
+      "status": "partial",
+      "status_label": "PARTIAL",
+      "metrics": {
+        "passed": 13,
+        "total": 16,
+        "median_ms": 74
+      },
+      "method": "13/16 нормализованных совпадений синтетической расшифровки; warm median74 мс, cold1387 мс; 4/4 шумовых фрагмента отклонены.",
+      "limitations": [
+        "Ошибки «Аста», «Астростоп», «Астрия». Не универсальная точность. Vosk отвечает за активацию и STOP."
+      ],
+      "evidence": [
+        {
+          "label": "Точный отчёт RC20",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc20/ASTRA-RC20-QA-RU.md"
+        },
+        {
+          "label": "Финальный CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52645199698"
+        },
+        {
+          "label": "Полный архив доказательств",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc20/AstraOS-Dot-Linux-1.1.0-rc20-Evidence.zip"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc20-giga-capture",
+      "platform": "Linux",
+      "version": "1.1.0 RC20",
+      "model": "GigaAM v3 E2E CTC int8",
+      "models": [
+        "GigaAM v3 E2E CTC int8"
+      ],
+      "category": "voice",
+      "title": "Локальный захват GigaAM · RC20",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 6,
+        "total": 6
+      },
+      "method": "Изолированная калибровка и остановка; отдельные проверки явного согласия, кэша, отмены и SHA файлов.",
+      "limitations": [
+        "Калибровка до трёх фраз не выполняет команды. Физический микрофон не проверен."
+      ],
+      "evidence": [
+        {
+          "label": "Точный отчёт RC20",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc20/ASTRA-RC20-QA-RU.md"
+        },
+        {
+          "label": "Финальный CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52645199698"
+        },
+        {
+          "label": "Полный архив доказательств",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc20/AstraOS-Dot-Linux-1.1.0-rc20-Evidence.zip"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc20-research",
+      "platform": "Linux",
+      "version": "1.1.0 RC20",
+      "model": "Astra Core",
+      "models": [
+        "Astra Core"
+      ],
+      "category": "research",
+      "title": "Публичные источники · RC20",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 12,
+        "total": 12
+      },
+      "method": "Контролируемые сценарии; действительные открытые индексы Python, ECB, NASA smoke и один реальный запрос Open-Meteo с явным согласием.",
+      "limitations": [
+        "Не универсальный доступ к сайтам/аккаунтам. Open-Meteo ограничен личным некоммерческим использованием."
+      ],
+      "evidence": [
+        {
+          "label": "Точный отчёт RC20",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc20/ASTRA-RC20-QA-RU.md"
+        },
+        {
+          "label": "Финальный CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52645199698"
+        },
+        {
+          "label": "Полный архив доказательств",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc20/AstraOS-Dot-Linux-1.1.0-rc20-Evidence.zip"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc20-targeted-17",
+      "platform": "Linux",
+      "version": "1.1.0 RC20",
+      "model": "Qwen3 1.7B Q8",
+      "models": [
+        "Qwen3 1.7B Q8"
+      ],
+      "category": "memory",
+      "title": "Узкие объективные проверки Qwen 1.7B · RC20",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 7,
+        "total": 7,
+        "median_ms": 5164.5,
+        "ttft_median_ms": 2875
+      },
+      "method": "Два ответа LLM и восстановление памяти после перезапуска, локально без fallback.",
+      "limitations": [
+        "Качественная проверка личности FAIL: одновременно «Я человек, но не живой…» и ИИ. 7/7 не общая точность."
+      ],
+      "evidence": [
+        {
+          "label": "Точный отчёт RC20",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc20/ASTRA-RC20-QA-RU.md"
+        },
+        {
+          "label": "Финальный CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52645199698"
+        },
+        {
+          "label": "Полный архив доказательств",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc20/AstraOS-Dot-Linux-1.1.0-rc20-Evidence.zip"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc20-targeted-8",
+      "platform": "Linux",
+      "version": "1.1.0 RC20",
+      "model": "Qwen3 8B Q4",
+      "models": [
+        "Qwen3 8B Q4"
+      ],
+      "category": "memory",
+      "title": "Узкие объективные проверки Qwen 8B · RC20",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 7,
+        "total": 7,
+        "median_ms": 46320,
+        "ttft_median_ms": 38426.5
+      },
+      "method": "Два ответа LLM и восстановление памяти после перезапуска, локально без fallback; три ручных проверки PASS.",
+      "limitations": [
+        "Не полный набор 100 генеративных сценариев и не общая точность."
+      ],
+      "evidence": [
+        {
+          "label": "Точный отчёт RC20",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc20/ASTRA-RC20-QA-RU.md"
+        },
+        {
+          "label": "Финальный CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52645199698"
+        },
+        {
+          "label": "Полный архив доказательств",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc20/AstraOS-Dot-Linux-1.1.0-rc20-Evidence.zip"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc20-identity-17",
+      "platform": "Linux",
+      "version": "1.1.0 RC20",
+      "model": "Qwen3 1.7B Q8",
+      "models": [
+        "Qwen3 1.7B Q8"
+      ],
+      "category": "model",
+      "title": "Качественная проверка идентичности Qwen 1.7B · RC20",
+      "status": "fail",
+      "status_label": "FAIL",
+      "metrics": {
+        "passed": 0,
+        "total": 1
+      },
+      "method": "Модель одновременно назвалась ИИ и человеком; объективный тест этого не поймал.",
+      "limitations": [
+        "Не скрывается за 7/7 объективных сценариев."
+      ],
+      "evidence": [
+        {
+          "label": "Точный отчёт RC20",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc20/ASTRA-RC20-QA-RU.md"
+        },
+        {
+          "label": "Финальный CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52645199698"
+        },
+        {
+          "label": "Полный архив доказательств",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc20/AstraOS-Dot-Linux-1.1.0-rc20-Evidence.zip"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc20-core",
+      "platform": "Linux",
+      "version": "1.1.0 RC20",
+      "model": "Astra Core",
+      "models": [
+        "Astra Core"
+      ],
+      "category": "interface",
+      "title": "Aurora: нативное ядро · RC20",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 18,
+        "total": 18
+      },
+      "method": "Команды на Models/Memory/Planner, настоящий GLB при свернутом GTK, TTS, STOP и отмена запоздалого допуска микрофона.",
+      "limitations": [
+        "Синтетический голос, не физический микрофон."
+      ],
+      "evidence": [
+        {
+          "label": "Точный отчёт RC20",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc20/ASTRA-RC20-QA-RU.md"
+        },
+        {
+          "label": "Финальный CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52645199698"
+        },
+        {
+          "label": "Полный архив доказательств",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc20/AstraOS-Dot-Linux-1.1.0-rc20-Evidence.zip"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc20-chromium-fixture",
+      "platform": "Linux",
+      "version": "1.1.0 RC20",
+      "model": "Astra Core",
+      "models": [
+        "Astra Core"
+      ],
+      "category": "browser",
+      "title": "Изолированный Chromium и расширение · RC20",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 18,
+        "total": 18
+      },
+      "method": "Фактический Chromium 151.0.7922.34, native messaging, расширение и контролируемый стенд, sandbox включён.",
+      "limitations": [
+        "Обычный Chrome/Opera, физическая кнопка расширения и внешний авторизованный сайт не проверены. Fullscreen требует ручного действия."
+      ],
+      "evidence": [
+        {
+          "label": "Точный отчёт RC20",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc20/ASTRA-RC20-QA-RU.md"
+        },
+        {
+          "label": "Финальный CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52645199698"
+        },
+        {
+          "label": "Полный архив доказательств",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc20/AstraOS-Dot-Linux-1.1.0-rc20-Evidence.zip"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc20-updater",
+      "platform": "Linux",
+      "version": "1.1.0 RC20",
+      "model": "Astra Core",
+      "models": [
+        "Astra Core"
+      ],
+      "category": "interface",
+      "title": "Подготовка обновления · RC20",
+      "status": "pass",
+      "status_label": "PASS",
+      "metrics": {
+        "passed": 8,
+        "total": 8
+      },
+      "method": "Настоящий GUI, оригинальные иллюстрации, SHA и резервная копия синтетического тестового профиля.",
+      "limitations": [
+        "Фактический APT update/rollback на пользовательском ПК НЕ ПРОВЕРЕН."
+      ],
+      "evidence": [
+        {
+          "label": "Точный отчёт RC20",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc20/ASTRA-RC20-QA-RU.md"
+        },
+        {
+          "label": "Финальный CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52645199698"
+        },
+        {
+          "label": "Полный архив доказательств",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc20/AstraOS-Dot-Linux-1.1.0-rc20-Evidence.zip"
+        }
+      ]
+    },
+    {
+      "id": "linux-rc20-limits",
+      "platform": "Linux",
+      "version": "1.1.0 RC20",
+      "model": "Astra Core",
+      "models": [
+        "Astra Core"
+      ],
+      "category": "release",
+      "title": "Границы финального Linux выпуска · RC20",
+      "status": "not_tested",
+      "status_label": "NOT TESTED",
+      "metrics": {},
+      "method": "Все шесть заданий CI PASS; точный пакет и 220 файлов исходного манифеста сверены.",
+      "limitations": [
+        "Физический микрофон, внешние Chrome/Opera, облачный API/удалённый браузер, Wayland/GPU, длительная нагрузка, фактическое системное обновление и 100 генеративных запросов не проверены."
+      ],
+      "evidence": [
+        {
+          "label": "Точный отчёт RC20",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc20/ASTRA-RC20-QA-RU.md"
+        },
+        {
+          "label": "Финальный CI",
+          "url": "https://github.com/Nikolay123d/nikolaj-dev-landing/actions/runs/52645199698"
+        },
+        {
+          "label": "Полный архив доказательств",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc20/AstraOS-Dot-Linux-1.1.0-rc20-Evidence.zip"
+        }
+      ]
     }
   ]
 }

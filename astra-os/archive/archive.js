@@ -2,11 +2,11 @@
 (()=>{
 const $=s=>document.querySelector(s),list=$("#releaseList"),legacy=$("#legacyList"),count=$("#archiveCount"),accept=$("#acceptArchive");
 let data,platform="all";
-const ready=()=>accept.checked;
+const notice=$("#readArchive"),ready=()=>accept.checked&&notice.checked;
 function sync(){for(const b of document.querySelectorAll("button[data-download]"))b.disabled=!ready()}
-function reset(){accept.checked=false;sync()}
+function reset(){accept.checked=notice.checked=false;sync()}
 function pointToConsent(){
- const missing=accept;
+ const missing=accept.checked?notice:accept;
  missing.focus({preventScroll:true});missing.scrollIntoView({block:"center"});
 }
 function transfer(url){if(!ready()){pointToConsent();return}reset();location.assign(url)}
@@ -35,7 +35,7 @@ if(st!=="not_published"&&st!=="unknown"){const allow=st!=="experimental"&&r.id!=
 function legacyInfo(f){const p=/Windows|Chess/i.test(f.filename)?"Windows":"Linux",v=f.filename.match(/1\.0\.\d+/)?.[0]||"Ранние версии без номера";return{p,v}}
 function render(){list.replaceChildren();legacy.replaceChildren();const rs=data.releases.filter(r=>platform==="all"||r.platform===platform),assets=data.legacy_assets.filter(a=>platform==="all"||legacyInfo(a).p===platform);for(const r of rs)list.append(release(r));if(!rs.length)list.append(make("p","empty","Нет выпусков для этой платформы."));const groups=new Map;for(const asset of assets){const {p,v}=legacyInfo(asset),k=p+"|"+v;if(!groups.has(k))groups.set(k,{p,v,assets:[]});groups.get(k).assets.push(asset)}for(const {p,v,assets:group} of [...groups.values()].sort((a,b)=>a.p.localeCompare(b.p)||b.v.localeCompare(a.v,"ru",{numeric:true}))){const a=accordion(v,p+" · "+group.length+" файл(ов)","Архив","archived");for(const asset of group){const entry=assetCard(asset,/\.zip$/i.test(asset.filename)&&!asset.filename.includes("Chess")?"Исходники":"Файл");if(entry){const gh="https://github.com/Nikolay123d/nikolaj-dev-landing/blob/main/astra-os/downloads/"+encodeURIComponent(asset.filename);put(entry.querySelector(".links"),anchor("Архив на GitHub",gh));a.body.append(entry)}}legacy.append(a.details)}if(!assets.length)legacy.append(make("p","empty","Ранних файлов для этой платформы нет."));count.textContent=rs.length+" выпусков · "+assets.length+" ранних файлов";}
 for(const b of document.querySelectorAll("[data-platform]"))b.addEventListener("click",()=>{platform=b.dataset.platform;for(const y of document.querySelectorAll("[data-platform]"))y.setAttribute("aria-pressed",String(y===b));if(data)render()});
-accept.onchange=sync;
+accept.onchange=notice.onchange=sync;
 window.addEventListener("pageshow",()=>{reset();if(location.hash==="#acceptArchive")pointToConsent()});reset();
 fetch("../data/releases.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error("HTTP");return r.json()}).then(d=>{if(!Array.isArray(d.releases)||!Array.isArray(d.legacy_assets))throw Error("schema");data=d;render()}).catch(()=>{count.textContent="Не удалось загрузить список. Откройте реестр выпусков ниже или GitHub Releases."});
 })();

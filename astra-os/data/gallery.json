@@ -2,6 +2,134 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "win111-rc9-home-png",
+      "title": "Windows RC9 · Новый чат",
+      "caption": "Главное окно Windows 1.1.1 RC9. Снимок изолированного профиля.",
+      "description": "Главное окно Windows 1.1.1 RC9. Снимок изолированного профиля.",
+      "summary": "Главное окно Windows 1.1.1 RC9. Снимок изолированного профиля.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Windows x64",
+      "version": "1.1.1 RC9",
+      "status": "verified",
+      "statusLabel": "Снимок тестового интерфейса",
+      "image": "win111-rc9-home.png",
+      "src": "win111-rc9-home.png",
+      "width": 1280,
+      "height": 800,
+      "bytes": 1147526,
+      "sha256": "03ae5127edfac4426ff04a2231eefaced72cf6fcc7c2ccdd5c97155b4a721d8b",
+      "hash": "03ae5127edfac4426ff04a2231eefaced72cf6fcc7c2ccdd5c97155b4a721d8b",
+      "evidence": [
+        {
+          "label": "Оригинальный PNG",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc9/rc9-home.png"
+        },
+        {
+          "label": "Отчёт и ограничения",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc9/TESTS.md"
+        }
+      ],
+      "preview": "previews/win111-rc9-home-view.webp",
+      "thumbnail": "previews/win111-rc9-home-thumb.webp"
+    },
+    {
+      "id": "win111-rc9-recognition-png",
+      "title": "Windows RC9 · Распознавание речи",
+      "caption": "Выбор движка и языка распознавания в тестовом профиле Windows 1.1.1 RC9. Запись с микрофона не проверялась.",
+      "description": "Выбор движка и языка распознавания в тестовом профиле Windows 1.1.1 RC9. Запись с микрофона не проверялась.",
+      "summary": "Выбор движка и языка распознавания в тестовом профиле Windows 1.1.1 RC9. Запись с микрофона не проверялась.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Windows x64",
+      "version": "1.1.1 RC9",
+      "status": "verified",
+      "statusLabel": "Снимок тестового интерфейса",
+      "image": "win111-rc9-recognition.png",
+      "src": "win111-rc9-recognition.png",
+      "width": 1280,
+      "height": 800,
+      "bytes": 945837,
+      "sha256": "46721cd3b3c95b328ec8bf2cf3d27cdb223baa1d04c04c0979810b35c9d9a01e",
+      "hash": "46721cd3b3c95b328ec8bf2cf3d27cdb223baa1d04c04c0979810b35c9d9a01e",
+      "evidence": [
+        {
+          "label": "Оригинальный PNG",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc9/rc9-recognition.png"
+        },
+        {
+          "label": "Отчёт и ограничения",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc9/TESTS.md"
+        }
+      ],
+      "preview": "previews/win111-rc9-recognition-view.webp",
+      "thumbnail": "previews/win111-rc9-recognition-thumb.webp"
+    },
+    {
+      "id": "win111-rc9-browser-png",
+      "title": "Windows RC9 · Локальный браузер",
+      "caption": "Окно встроенного браузера Windows 1.1.1 RC9 в изолированном тестовом профиле. Это не проверка работы в Opera.",
+      "description": "Окно встроенного браузера Windows 1.1.1 RC9 в изолированном тестовом профиле. Это не проверка работы в Opera.",
+      "summary": "Окно встроенного браузера Windows 1.1.1 RC9 в изолированном тестовом профиле. Это не проверка работы в Opera.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Windows x64",
+      "version": "1.1.1 RC9",
+      "status": "verified",
+      "statusLabel": "Снимок тестового интерфейса",
+      "image": "win111-rc9-browser.png",
+      "src": "win111-rc9-browser.png",
+      "width": 1280,
+      "height": 800,
+      "bytes": 1010361,
+      "sha256": "996318fb9b5cb7be0e1f50b54d1c9ac0d9c429d70f0a13ad0bd76f9456a851d0",
+      "hash": "996318fb9b5cb7be0e1f50b54d1c9ac0d9c429d70f0a13ad0bd76f9456a851d0",
+      "evidence": [
+        {
+          "label": "Оригинальный PNG",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc9/rc9-browser.png"
+        },
+        {
+          "label": "Отчёт и ограничения",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc9/TESTS.md"
+        }
+      ],
+      "preview": "previews/win111-rc9-browser-view.webp",
+      "thumbnail": "previews/win111-rc9-browser-thumb.webp"
+    },
+    {
+      "id": "win111-rc9-planner-png",
+      "title": "Windows RC9 · Планировщик",
+      "caption": "Планировщик Windows 1.1.1 RC9 в тестовом профиле.",
+      "description": "Планировщик Windows 1.1.1 RC9 в тестовом профиле.",
+      "summary": "Планировщик Windows 1.1.1 RC9 в тестовом профиле.",
+      "category": "screenshot",
+      "categoryLabel": "Реальные снимки",
+      "platform": "Windows x64",
+      "version": "1.1.1 RC9",
+      "status": "verified",
+      "statusLabel": "Снимок тестового интерфейса",
+      "image": "win111-rc9-planner.png",
+      "src": "win111-rc9-planner.png",
+      "width": 1280,
+      "height": 800,
+      "bytes": 848294,
+      "sha256": "f84017f4aeb88a266d209520830d8809ba555598102661442c8bc69ace36ba0d",
+      "hash": "f84017f4aeb88a266d209520830d8809ba555598102661442c8bc69ace36ba0d",
+      "evidence": [
+        {
+          "label": "Оригинальный PNG",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc9/rc9-planner.png"
+        },
+        {
+          "label": "Отчёт и ограничения",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc9/TESTS.md"
+        }
+      ],
+      "preview": "previews/win111-rc9-planner-view.webp",
+      "thumbnail": "previews/win111-rc9-planner-thumb.webp"
+    },
+    {
       "id": "win111-rc8-home-png",
       "title": "Windows RC8 · Новый чат",
       "caption": "Главное окно Windows 1.1.1 RC8. Снимок изолированного профиля.",

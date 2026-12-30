@@ -15,11 +15,79 @@
       "current": false,
       "arch": "x64",
       "os": "Windows 11 x64",
+      "id": "windows-rc9-111",
+      "version": "1.1.1 RC9",
+      "status_label": "RC9 · ТЕСТОВЫЙ ВЫПУСК",
+      "published_at": "2026-12-30T14:02:43Z",
+      "featured": true,
+      "download": {
+        "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc9/AstraOS-1.1.1-rc9-Windows-x64.exe",
+        "filename": "AstraOS-1.1.1-rc9-Windows-x64.exe",
+        "size_bytes": 368896251,
+        "sha256": "e0764916afc63ad5ab5b4ffbd3e36fbe4dbf91625e90715c29415b59f1b20815",
+        "sha256_url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc9/SHA256SUMS.txt",
+        "github_url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc9/AstraOS-1.1.1-rc9-Windows-x64.exe"
+      },
+      "source": {
+        "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc9/AstraOS-1.1.1-rc9-Windows-Source.zip",
+        "filename": "AstraOS-1.1.1-rc9-Windows-Source.zip",
+        "size_bytes": 21269499,
+        "sha256": "4048d91d3ecef071c5cfe90ed058ed487347a0e4aa6f247a01edc123ca898e2e",
+        "sha256_url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc9/SHA256SUMS.txt",
+        "github_url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc9/AstraOS-1.1.1-rc9-Windows-Source.zip"
+      },
+      "extras": [
+        {
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc9/AstraOS-1.1.1-rc9-Windows-Evidence.zip",
+          "filename": "AstraOS-1.1.1-rc9-Windows-Evidence.zip",
+          "size_bytes": 28284656,
+          "sha256": "b4240a3227fb0c28e4089e5bd2c81b9fc991ab5fe5ab616009c147166a9b1718",
+          "sha256_url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc9/SHA256SUMS.txt",
+          "github_url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc9/AstraOS-1.1.1-rc9-Windows-Evidence.zip"
+        }
+      ],
+      "notes": [
+        "До первого входа в Windows RC9 нужно принять оба разрешения — поиск в интернете и управление ПК. Астра запоминает выбор. После входа каждое разрешение можно отключить отдельно. Если не хотите давать оба разрешения, выберите RC7 в предыдущих версиях.",
+        "После согласия открывается чат. Вы сами выбираете локальную модель или подключаете облачный сервис своим API-ключом. Под ответом видно, какая модель его подготовила и сколько времени это заняло. Пока голос и модель готовятся к работе, виден их статус и доступны локальные команды.",
+        "Микрофон у поля ввода принимает одну команду без приветствия. Для беседы нажмите «Голосовой режим». На 3D-модели появится гарнитура. Ожидание «Привет, Астра» включается отдельно. Доступ к микрофону можно отозвать в настройках голоса.",
+        "Попросите «Прокрути вкладку ниже» или назовите точный текст кнопки на странице. Астра принимает cookie только по вашей явной команде. Вход и CAPTCHA проходите самостоятельно.",
+        "Для статьи с источниками подключите модель. Сохраните результат в DOCX, Markdown или TXT. Кнопка «Следующая глава» продолжает тот же документ. Астра может ошибаться. Перед использованием проверьте файлы и сверьте факты с источниками.",
+        "Для некоммерческого тестирования. Физический микрофон, работа в реальной Opera и чистая установка на другом ПК не проверены. В установщике нет цифровой подписи. Проверка --verify не подтверждает полную установку."
+      ],
+      "evidence": [
+        {
+          "label": "Официальный Windows RC9",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.1-windows-rc9"
+        },
+        {
+          "label": "Проверки и ограничения",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc9/TESTS.md"
+        },
+        {
+          "label": "Изменения RC9",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc9/CHANGELOG.md"
+        },
+        {
+          "label": "Материалы испытаний",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc9/AstraOS-1.1.1-rc9-Windows-Evidence.zip"
+        },
+        {
+          "label": "Контрольные суммы",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc9/SHA256SUMS.txt"
+        }
+      ]
+    },
+    {
+      "platform": "Windows",
+      "status": "experimental",
+      "current": false,
+      "arch": "x64",
+      "os": "Windows 11 x64",
       "id": "windows-rc8-111",
       "version": "1.1.1 RC8",
       "status_label": "RC8 · ТЕСТОВЫЙ ВЫПУСК",
       "published_at": "2026-12-30T01:33:32Z",
-      "featured": true,
+      "featured": false,
       "download": {
         "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc8/AstraOS-1.1.1-rc8-Windows-x64.exe",
         "filename": "AstraOS-1.1.1-rc8-Windows-x64.exe",

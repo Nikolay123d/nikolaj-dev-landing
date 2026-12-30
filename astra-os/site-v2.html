@@ -5,7 +5,7 @@
 <meta name="description" content="Astra OS: локальный ИИ, голос, память и 3D-персонаж. Для Windows и Linux. Скачивания, возможности, проверенные тесты.">
 <meta name="theme-color" content="#081320"><link rel="icon" type="image/svg+xml" href="favicon-v2.svg">
 <link rel="preload" as="image" imagesrcset="art/astra-hero-mobile-v2.webp 780w, art/astra-hero-v2.webp 1500w" imagesizes="(max-width: 820px) calc(100vw - 30px), 50vw" fetchpriority="high"><link rel="stylesheet" href="policy.css?v=321rc7"><link rel="stylesheet" href="download-status.css?v=200"><link rel="stylesheet" href="v2.css?v=203">
-<script defer src="legal.js?v=323rc8scope"></script><script defer src="metrics.js?v=322rc8"></script><script defer src="v2.js?v=321rc7"></script>
+<script defer src="legal.js?v=325rc9"></script><script defer src="metrics.js?v=325rc9"></script><script defer src="v2.js?v=321rc7"></script>
 </head><body>
 <a class="skip" href="#main">К содержанию</a>
 <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -43,11 +43,11 @@
 <button id="closeGate" type="button" aria-label="Закрыть">×</button>
 <small id="chosenBuild"></small>
 <h2 id="gateTitle">Перед скачиванием</h2>
-<p id="gateInfo">Перед скачиванием примите условия. Статистика добровольна.</p>
+<p id="gateInfo">Две первые отметки обязательны. Учёт разных IP по желанию.</p>
 <label><input required type="checkbox" id="acceptTerms"><span>Принимаю <a href="terms.html#terms" target="_blank" rel="noopener">пользовательское соглашение</a></span></label>
-<div id="statsChoice">
-<label><input type="checkbox" id="allowStats"><span>Соглашаюсь на сбор автором статистики скачиваний</span></label>
-<p>По желанию. Без этой отметки файл также доступен напрямую. <a href="terms.html#privacy" target="_blank" rel="noopener">Как это работает</a></p>
+<label><input required type="checkbox" id="readTotals"><span>Я ознакомился с <a href="terms.html#privacy" target="_blank" rel="noopener">учётом запросов</a> по сборкам без IP, меток и cookies в общем счётчике</span></label><div id="statsChoice">
+<label><input type="checkbox" id="allowStats"><span>Разрешаю отдельный учёт разных IP по суточным меткам (по желанию)</span></label>
+<p>Эта отметка не обязательна. <a href="terms.html#privacy" target="_blank" rel="noopener">Как это работает</a></p>
 </div>
 <button class="btn" type="submit" disabled><svg aria-hidden="true"><use href="#down"/></svg> Скачать</button>
 </form>

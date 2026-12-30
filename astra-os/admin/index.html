@@ -9,7 +9,7 @@
 <title>Astra OS · Статистика</title>
 <link rel="icon" href="../logo.png">
 <link rel="stylesheet" href="admin.css?v=321rc7">
-<script defer src="../metrics.js?v=322rc8"></script>
+<script defer src="../metrics.js?v=325rc9"></script>
 </head>
 <body>
 <header>
@@ -18,7 +18,7 @@
 </header>
 <main>
 <div class="top">
-  <div><small>ПАНЕЛЬ АДМИНИСТРАТОРА</small><h1>Скачивания за сегодня</h1></div>
+  <div><small>ПАНЕЛЬ АДМИНИСТРАТОРА</small><h1>Запросы и загрузки за сегодня</h1></div>
   <span class="zone">Прага · с 00:00</span>
 </div>
 <section class="auth" aria-label="Доступ к статистике">
@@ -31,6 +31,17 @@
   </form>
   <p id="status" role="status">Для просмотра статистики включите JavaScript.</p>
 </section>
+<h2>Запросы к установщикам</h2><p>Нажатия после ознакомления, включая повторные. Получение файла и установка не проверяются. В таблице нет IP и меток.</p><article class="requests117"><div class="tag">Windows RC9</div><div><strong id="win-rc9">—</strong><p>Запросов</p></div></article>
+<article class="requests117"><div class="tag">Windows RC8</div><div><strong id="win-rc8">—</strong><p>Запросов</p></div></article>
+<article class="requests117"><div class="tag">Windows RC7</div><div><strong id="win-rc7">—</strong><p>Запросов</p></div></article>
+<article class="requests117"><div class="tag">Windows beta</div><div><strong id="win-beta">—</strong><p>Запросов</p></div></article>
+<article class="requests117"><div class="tag">Linux RC20</div><div><strong id="linux-rc20">—</strong><p>Запросов</p></div></article>
+<h2>Добровольная статистика</h2><p>Отдельная выборка по суточным меткам. Не складывайте её с общими запросами.</p><article class="requests117" aria-labelledby="rc9Label">
+ <div><div class="tag" id="rc9Label">Windows RC9 <small>ЗАПРОСЫ</small></div>
+ <p>Переходы к установщику GitHub с согласия на статистику. Получение файла и установка не подтверждены.</p></div>
+ <div><strong id="rc9Requests">—</strong><p>Запросов</p></div>
+ <div><strong id="rc9Unique">—</strong><p>Разных IP</p></div>
+</article>
 <article class="requests117" aria-labelledby="rc8Label">
  <div><div class="tag" id="rc8Label">Windows RC8 <small>ЗАПРОСЫ</small></div>
  <p>Переходы к установщику GitHub с согласия на статистику. Получение файла и установка не подтверждены.</p></div>
@@ -60,8 +71,8 @@
 </div>
 <details>
   <summary>Как считаются загрузки?</summary>
-  <p>Считаются только события с согласия на статистику. Для каждой платформы один IP учитывается один раз за сутки по Праге. Несколько человек могут пользоваться одним IP. Один человек с разных адресов попадёт в статистику несколько раз.</p>
-  <p>RC8 и RC7 показывают запросы через сайт с согласием на статистику. Они не входят в число полученных файлов. Прямые посещения GitHub и предыдущие RC здесь не учитываются.</p>
+  <p>В добровольной выборке учитываются только события с отдельным согласием. Для каждой платформы один IP учитывается один раз за сутки по Праге. Несколько человек могут пользоваться одним IP. Один человек с разных адресов попадёт в статистику несколько раз.</p>
+  <p>RC9, RC8 и RC7 показывают запросы через сайт с согласием на статистику. Они не входят в число полученных файлов. Прямые посещения GitHub и предыдущие RC здесь не учитываются.</p>
   <p>Для Windows beta и Linux загрузка засчитывается, когда браузер получил файл целиком через кнопку сайта. Полоса показывает долю первых загрузок среди всех за день. Сохранение файла и установку сайт не проверяет. Прямые ссылки, блокировщики и режимы отказа от отслеживания могут уменьшать показатели.</p>
   <p>В базе Cloudflare хранятся суточные метки HMAC без открытых IP. Статистика до подключения счётчика недоступна. Админка не учитывает собственные посещения и не сохраняет ключ в хранилище браузера.</p>
 </details>

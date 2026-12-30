@@ -2,6 +2,7 @@
 (()=>{
  const endpoint="https://astra-os-metrics.nikolay123d-astra.workers.dev";
  const form=document.querySelector("#stats"),status=document.querySelector("#status");
+ const builds=["win-rc9", "win-rc8", "win-rc7", "win-beta", "linux-rc20"];
  const keys=["win","linux","winTotal","linuxTotal","rc7Requests","rc7Unique"];
  if(form){
   form.hidden=false;
@@ -10,7 +11,7 @@
   const submit=form.querySelector("button");
   const show=(text,state)=>{status.textContent=text;status.dataset.state=state};
   function clear(){
-   for(const id of [...keys,"rc8Requests","rc8Unique","winRepeat","linuxRepeat"])byId(id).textContent="—";
+   for(const id of [...keys,...builds,"rc9Requests","rc9Unique","rc8Requests","rc8Unique","winRepeat","linuxRepeat"])byId(id).textContent="—";
    for(const os of ["win","linux"])byId(os+"Bar").hidden=true;
   }
   let pending=null;
@@ -30,14 +31,23 @@
    try{
     const r=await fetch(endpoint+"/stats",{method:"POST",headers:{Authorization:"Bearer "+key},signal:request.signal,cache:"no-store",redirect:"error",credentials:"omit",referrerPolicy:"no-referrer"});
     if(!r.ok){show(r.status===401?"Проверьте ключ администратора.":"Ошибка сервиса "+r.status,"error");return}
-    const {day,counts}=await r.json();
+    const {day,counts,totals}=await r.json();
     if(pending!==request)return;
     if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||!keys.every(k=>Number.isSafeInteger(counts[k])&&counts[k]>=0)||
        counts.win>counts.winTotal||counts.linux>counts.linuxTotal||counts.rc7Unique>counts.rc7Requests)throw Error();
+    if(totals!==undefined){
+     if(!totals||!builds.every(k=>Number.isSafeInteger(totals[k])&&totals[k]>=0))throw Error();
+     for(const id of builds)byId(id).textContent=totals[id].toLocaleString("ru-RU");
+    }
     if("rc8Requests" in counts||"rc8Unique" in counts){
      if(!Number.isSafeInteger(counts.rc8Requests)||!Number.isSafeInteger(counts.rc8Unique)||
         counts.rc8Unique<0||counts.rc8Requests<counts.rc8Unique)throw Error();
      for(const id of ["rc8Requests","rc8Unique"])byId(id).textContent=counts[id].toLocaleString("ru-RU");
+    }
+    if("rc9Requests" in counts||"rc9Unique" in counts){
+     if(!Number.isSafeInteger(counts.rc9Requests)||!Number.isSafeInteger(counts.rc9Unique)||
+        counts.rc9Unique<0||counts.rc9Requests<counts.rc9Unique)throw Error();
+     for(const id of ["rc9Requests","rc9Unique"])byId(id).textContent=counts[id].toLocaleString("ru-RU");
     }
     for(const id of keys)byId(id).textContent=counts[id].toLocaleString("ru-RU");
     for(const os of ["win","linux"]){
@@ -61,7 +71,7 @@
  const progress=document.createElement("progress");progress.max=100;progress.hidden=true;progress.setAttribute("aria-label","Получение файла");
  const actions=document.createElement("div");actions.className="astra-download-actions";
  function button(label){const b=document.createElement("button");b.type="button";b.textContent=label;return b}
- const fast=button("Скачать напрямую без статистики"),cancel=button("Отменить"),close=button("Закрыть");
+ const fast=button("Скачать напрямую без метки IP"),cancel=button("Отменить"),close=button("Закрыть");
  actions.append(fast,cancel,close);panel.append(title,message,progress,actions);document.body.append(panel);
  let pending=null;
  function privateMode(){return navigator.globalPrivacyControl||navigator.doNotTrack==="1"||window.doNotTrack==="1"}
@@ -105,10 +115,16 @@
   const url=new URL(a.dataset.astraDownload,document.baseURI).href,kind=a.dataset.os;
   failed=null;
   const request={link:a,url,kind};
-  if(url==="https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/AstraOS-1.1.1-rc7-Windows-x64.exe"||url==="https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc8/AstraOS-1.1.1-rc8-Windows-x64.exe"){
+  // Only successful submission of both required boxes reaches this handler.
+  // Count a request once, even if a buffered download falls back to native.
+  const build=new Map([["https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc9/AstraOS-1.1.1-rc9-Windows-x64.exe", "win-rc9"], ["https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc8/AstraOS-1.1.1-rc8-Windows-x64.exe", "win-rc8"], ["https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/AstraOS-1.1.1-rc7-Windows-x64.exe", "win-rc7"], ["downloads/AstraOS-1.1.0-Windows-x64.exe", "win-beta"], ["downloads/astra-os_1.1.0~rc20_amd64.deb", "linux-rc20"]]).get(a.dataset.astraDownload);
+  if(build&&!privateMode()&&window.fetch){
+   fetch(endpoint+"/totals/"+build,{method:"POST",credentials:"omit",referrerPolicy:"no-referrer",keepalive:true,redirect:"error",cache:"no-store"}).catch(()=>{});
+  }
+  if(url==="https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc7/AstraOS-1.1.1-rc7-Windows-x64.exe"||url==="https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc8/AstraOS-1.1.1-rc8-Windows-x64.exe"||url==="https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc9/AstraOS-1.1.1-rc9-Windows-x64.exe"){
    nativeDownload(request);
    if(stats===true&&kind==="win"&&a.dataset.experimental==="true"&&!privateMode()&&window.fetch){
-    fetch(endpoint+(url==="https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc8/AstraOS-1.1.1-rc8-Windows-x64.exe"?"/win-rc8-request?optin=1":"/win-rc7-request?optin=1"),{method:"POST",credentials:"omit",referrerPolicy:"no-referrer",keepalive:true,redirect:"error",cache:"no-store"}).catch(()=>{});
+    fetch(endpoint+(url==="https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc9/AstraOS-1.1.1-rc9-Windows-x64.exe"?"/win-rc9-request?optin=1":url==="https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc8/AstraOS-1.1.1-rc8-Windows-x64.exe"?"/win-rc8-request?optin=1":"/win-rc7-request?optin=1"),{method:"POST",credentials:"omit",referrerPolicy:"no-referrer",keepalive:true,redirect:"error",cache:"no-store"}).catch(()=>{});
    }
    return;
   }
@@ -159,7 +175,7 @@
   }catch{
    if(pending!==request)return;
    const timedOut=request.controller.signal.aborted;stop(request);failed=request;
-   update(timedOut?"Получение файла не завершилось вовремя. Можно скачать напрямую без статистики.":"Не удалось получить или проверить файл. Можно скачать напрямую без статистики.",{offer:true});
+   update(timedOut?"Получение файла не завершилось вовремя. Можно скачать напрямую без метки IP.":"Не удалось получить или проверить файл. Можно скачать напрямую без метки IP.",{offer:true});
   }
  });
 })();

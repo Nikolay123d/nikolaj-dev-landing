@@ -151,3 +151,7 @@
  #download .win-rc p{margin:2px 0 0;line-height:1.28}
  #download .next-link.wide{margin-top:7px;min-height:44px}
 }
+
+/* Keep RC details in the existing compact proof row; no disclosure is removed. */
+.download-card .release-proof-row .release-notes{flex:0 1 auto;min-width:0;color:#d4e5f4}.download-card .release-proof-row .release-notes summary{cursor:pointer;color:#bdcbff;text-decoration:underline;padding:7px 4px;font-size:13px}.download-card .release-proof-row .release-notes[open]{flex:1 1 100%;text-align:left}.release-notes p{font-size:13px;line-height:1.45;margin:5px 0}.release-notes>a{display:inline-block;margin:4px 0;color:#b8c5ff}
+@media(max-width:430px){.download-card .release-proof-row .release-notes summary{padding:5px 4px}}

@@ -151,9 +151,9 @@ async function transfer(page,filename,metric){
    record(release.id+' terms and notice, no IP events');
   }
   const winCard=p.locator('#windows-rc12');
-  assert.match(await winCard.innerText(),/Первый вход требует оба доступа/);assert.match(await winCard.innerText(),/Не согласны — RC7/);assert.match(await winCard.innerText(),/В RC11 Opera и Chrome проверялись на тестовой странице. Для RC12.1 проверка браузеров и физического микрофона не подтверждена/);const voiceFaq=p.locator('#guide details').filter({hasText:'Как улучшить распознавание в Windows RC12.1?'});await voiceFaq.locator('summary').click();assert.match(await voiceFaq.innerText(),/без приветствия/);await voiceFaq.locator('summary').click();record('RC12 first-run joint permission requirement and RC7 alternative disclosed before download');
+  assert.match(await winCard.innerText(),/Первый вход требует оба доступа/);assert.match(await winCard.innerText(),/Не согласны — RC7/);assert(!(await winCard.locator('.release-notes').getAttribute('open')));await winCard.locator('.release-notes>summary').click();assert.match(await winCard.innerText(),/В RC11 Opera и Chrome проверялись на тестовой странице. Для RC12.1 проверка браузеров и физического микрофона не подтверждена/);const voiceFaq=p.locator('#guide details').filter({hasText:'Как улучшить распознавание в Windows RC12.1?'});await voiceFaq.locator('summary').click();assert.match(await voiceFaq.innerText(),/без приветствия/);await voiceFaq.locator('summary').click();record('RC12 first-run joint permission requirement and RC7 alternative disclosed before download');
   assert.match(await winCard.innerText(),/источники по ссылкам/);assert.match(await winCard.innerText(),/озвучки ответов в чате/);
-  assert.match(await winCard.innerText(),/продолжить сохранённые главы/);assert.match(await winCard.innerText(),/найти фото по теме/);assert.match(await winCard.innerText(),/структуру документа/);assert.match(await winCard.innerText(),/полноту перед экспортом/);assert.match(await winCard.innerText(),/доступность источников до подготовки ответа/);
+  assert.match(await winCard.innerText(),/продолжить сохранённые главы/);assert.match(await winCard.innerText(),/найти фото по теме/);assert.match(await winCard.innerText(),/структуру документа/);assert.match(await winCard.innerText(),/полноту перед экспортом/);assert.match(await winCard.innerText(),/доступность источников до подготовки ответа/);await winCard.locator('.release-notes>summary').click();
   const proof=winCard.locator(':scope > .release-proof-row details.fold');
   await proof.locator('summary').click();assert.equal(await proof.locator('code').innerText(),rc12data.download.sha256);record('RC12 SHA-256 disclosure');
   const previous=winCard.locator('.previous-rcs > summary');
@@ -236,8 +236,9 @@ async function transfer(page,filename,metric){
   const keys=['win-rc12','win-rc11','win-rc10','win-rc9','win-rc8','win-rc7','win-beta','linux-rc20'];
   const totals=Object.fromEntries(keys.map((k,i)=>[k,i+1]));let response={day:'2026-12-30',totals};let code=200;
   await p.route(metrics+'/stats',async route=>{
+   if(route.request().method()==='OPTIONS')return route.fulfill({status:204,headers:{'Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'authorization'}});
    assert.equal(route.request().headers().authorization,'Bearer synthetic-test-key');
-   await route.fulfill({status:code,headers:{'Access-Control-Allow-Origin':'*','Content-Type':'application/json'},body:JSON.stringify(response)});
+   await route.fulfill({status:code,headers:{'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'authorization','Content-Type':'application/json'},body:JSON.stringify(response)});
   });
   async function adminSubmit(){await p.locator('#token').fill('synthetic-test-key');await p.locator('#stats button').click();await p.waitForFunction(()=>['ok','error'].includes(document.querySelector('#status').dataset.state));assert.equal(await p.locator('#token').inputValue(),'')}
   await adminSubmit();assert.equal(await p.locator('#winTotal').innerText(),'28');assert.equal(await p.locator('#linuxTotal').innerText(),'8');assert.equal(await p.locator('#win-rc12').innerText(),'1');assert.equal(await p.locator('#rc12Unique').count(),0);record('admin synthetic aggregate totals only');

@@ -37,7 +37,8 @@ function appendCandidate(card,d){
  action.dataset.os="win";action.dataset.directOnly="true";action.dataset.experimental="true";
  action.setAttribute("role","button");action.setAttribute("tabindex","0");action.setAttribute("aria-haspopup","dialog");
  const size=(dl.size_bytes/1000000).toLocaleString("ru-RU",{maximumFractionDigits:1})+" МБ";
- const info=el("p",null,"Первый вход требует оба доступа (поиск и ПК). Не согласны — RC7. В RC12.1 можно продолжить сохранённые главы после прерывания и найти фото по теме прямо в чате. Снимки интерфейса относятся к RC12. Задайте структуру документа и проверьте полноту перед экспортом. Астра проверяет доступность источников до подготовки ответа. Сверьте источники по ссылкам. Для озвучки ответов в чате нажмите «Озвучить». В RC11 Opera и Chrome проверялись на тестовой странице. Для RC12.1 проверка браузеров и физического микрофона не подтверждена. Silero — некоммерческое тестирование.");
+ const info=el("p",null,"Первый вход требует оба доступа (поиск и ПК). Не согласны — RC7. Только некоммерческое тестирование.");
+ const notes=el("details","release-notes");notes.append(el("summary",null,"Что нового"),el("p",null,"В RC12.1 можно продолжить сохранённые главы после прерывания и найти фото по теме прямо в чате. Снимки интерфейса относятся к RC12. Задайте структуру документа и проверьте полноту перед экспортом. Астра проверяет доступность источников до подготовки ответа. Сверьте источники по ссылкам. Для озвучки ответов в чате нажмите «Озвучить». В RC11 Opera и Chrome проверялись на тестовой странице. Для RC12.1 проверка браузеров и физического микрофона не подтверждена. Silero — некоммерческое тестирование."));
  const row=el("div","release-proof-row"),proof=el("details","fold"),summary=el("summary",null,"SHA-256");
  summary.append(el("span",null,"+"));
  proof.append(summary,el("code",null,dl.sha256));
@@ -45,7 +46,7 @@ function appendCandidate(card,d){
  report.href="https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.1-windows-rc12.1";
  row.append(proof,report);
  // Promote the verified candidate only. Keep the existing beta button, consent
- // and its optional counted download intact in a separate rollback section.
+ // and its aggregate-counted download intact in a separate rollback section.
  if(release.featured===true&&release.id==="windows-rc12-111"){
   const hero=$("#heroWin"),body=card.querySelector(".platform-info");
   const secondary=card.querySelector(".btn"),secondaryProof=card.querySelector(".release-proof-row");
@@ -75,6 +76,7 @@ function appendCandidate(card,d){
    const copy=row.cloneNode(true);copy.querySelector("code").textContent=sha;copy.querySelector("a").href="https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.1-windows-"+build.toLowerCase();
    prior.append(el("small",null,"1.1.1 "+build+" · EXE · "+(size/1000000).toFixed(1)+" МБ · без цифровой подписи"),back,copy);
   }
+  report.replaceWith(notes);notes.append(report);
   card.append(action,info,row,prior,rollback);
   Object.assign(hero.dataset,action.dataset);
   hero.replaceChildren(svg("win"),document.createTextNode("Windows RC12.1"),el("span","download-arrow","↓"));
@@ -83,6 +85,7 @@ function appendCandidate(card,d){
   label.href="#"+card.id;hero.parentElement.after(label);
   return;
  }
+ report.replaceWith(notes);notes.append(report);
  panel.append(heading,action,info,row);
  card.append(panel);
  const intro=el("a","hero-win-preview","Попробовать Windows 1.1.1 RC12.1 ↓");

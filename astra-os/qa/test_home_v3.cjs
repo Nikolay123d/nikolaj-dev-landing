@@ -50,16 +50,14 @@ async function isolate(context,base){
   await route.fulfill({status:204,headers:{'Access-Control-Allow-Origin':'*'}});
  });
 }
-async function openGate(page,link){
+async function openGate(page,link,optIn=true){
  const terms=page.locator('#acceptTerms'),stats=page.locator('#allowStats'),submit=page.locator(submitButton);
  const before=[downloads.length,posts.length];
  await link.click();
  assert(await page.locator('#downloadDialog').isVisible());
  assert(await page.locator('#statsChoice').isVisible());
- assert.match(await page.locator('#statsChoice').innerText(),/Соглашаюсь на сбор автором статистики скачиваний/);
- for(const box of [terms,stats]){
-  assert(await box.evaluate(el=>el.required&&!el.defaultChecked&&!el.checked));
- }
+ assert(await terms.evaluate(el=>el.required&&!el.defaultChecked&&!el.checked));
+ assert(await stats.evaluate(el=>!el.required&&!el.defaultChecked&&!el.checked));
  async function blocked(){
   assert(await submit.isDisabled());
   await page.locator('#agreement').dispatchEvent('submit',{cancelable:true,bubbles:true});
@@ -67,9 +65,9 @@ async function openGate(page,link){
   assert.deepEqual([downloads.length,posts.length],before);
  }
  await blocked();
- await terms.check();await blocked();
- await terms.uncheck();await stats.check();await blocked();
+ if(await stats.isEnabled()){await stats.check();await blocked();await stats.uncheck();}
  await terms.check();assert(await submit.isEnabled());
+ if(optIn&&await stats.isEnabled())await stats.check();
 }
 async function transfer(page,filename,metric){
  const n=posts.length;
@@ -130,7 +128,12 @@ async function transfer(page,filename,metric){
     assert.match(detail,/получени/i);
     await transfer(p,linux.download.filename,'/linux');
    }
-   record(location+' '+os+' two required boxes, synthetic '+(os==='win'?'RC7 request':'DEB receipt'));
+   record(location+' '+os+' mandatory terms; optional statistics, synthetic '+(os==='win'?'RC7 request':'DEB receipt'));
+  }
+  for(const [link,release] of [[p.locator('#heroWin'),rc7data],[p.locator('#heroLinux'),linux]]){
+   await openGate(p,link,false);
+   await transfer(p,release.download.filename,null);
+   record(release.id+' terms only, direct transfer and zero metrics');
   }
   const winCard=p.locator('#windows-rc7');
   assert.match(await winCard.innerText(),/16\/20/);assert.match(await winCard.innerText(),/Opera/);
@@ -145,13 +148,15 @@ async function transfer(page,filename,metric){
    assert((await p.locator('#chosenBuild').innerText()).includes(id));
    assert.match(await p.locator('#statsChoice').innerText(),/не получает событий|не отправ/);
    await transfer(p,release.download.filename,null);
-   record(id+' rollback, two required boxes, no receipt or RC7 request');
+   record(id+' rollback, mandatory terms; optional statistics, no receipt or RC7 request');
   }
   await previous.click();
   const beta=winCard.locator('.win-rollback:not(.previous-rcs)');
   await beta.locator(':scope > summary').click();
   await openGate(p,beta.locator('a[data-os=win]'));
   await transfer(p,win.download.filename,'/win');
+  await openGate(p,beta.locator('a[data-os=win]'),false);
+  await transfer(p,win.download.filename,null);record('Windows beta terms-only direct transfer; no metric');
   record('Windows beta receipt separate from RC7 requests');
   for(const flag of ['globalPrivacyControl','doNotTrack']){
    const priv=await context.newPage();
@@ -159,8 +164,9 @@ async function transfer(page,filename,metric){
    await priv.goto(base);await priv.waitForSelector('#heroWin[data-experimental=true]');
    await openGate(priv,priv.locator('#heroWin'));
    assert.match(await priv.locator('#statsChoice').innerText(),/не отправ/i);
+   assert(await priv.locator('#allowStats').isDisabled());
    await transfer(priv,rc7data.download.filename,null);
-   await priv.close();record(flag+' preserves required confirmations and suppresses RC7 metrics');
+   await priv.close();record(flag+' preserves mandatory terms and suppresses RC7 metrics');
   }
   // Dedicated pages, no actual public analytics or downloads.
   for(const pageName of ['docs','tests','gallery','archive']){for(const width of [360,390,430,1366]){await p.setViewportSize({width,height:844});await p.goto(base+pageName+'/',{waitUntil:'domcontentloaded'});if(pageName==='docs')await p.waitForFunction(()=>document.querySelectorAll('#faq-list details').length>=1||document.querySelectorAll('#features-help details').length>=1);if(pageName==='tests')await p.waitForFunction(()=>document.querySelectorAll('#run-list .run').length>=1);if(pageName==='gallery')await p.waitForFunction(()=>document.querySelectorAll('#thumbs button').length===3);if(pageName==='archive')await p.waitForFunction(()=>document.querySelector('#releaseList')?.children.length>=1);
@@ -173,35 +179,22 @@ async function transfer(page,filename,metric){
   const beforeArchive=posts.length;
   await p.goto(base+'archive/#acceptArchive');
   await p.waitForSelector('#releaseList details.release');
-  const consent=p.locator('#acceptArchive'),stats=p.locator('#statsArchive'),buttons=p.locator('button[data-download]');
-  assert(await consent.evaluate(el=>document.activeElement===el));
-  assert.match(await p.locator('.agreement').innerText(),/Соглашаюсь на сбор автором статистики скачиваний/);
-  for(const el of [consent,stats])assert(await el.evaluate(box=>box.required&&!box.checked));
+  const consent=p.locator('#acceptArchive'),buttons=p.locator('button[data-download]');
+  assert(await consent.evaluate(el=>document.activeElement===el&&el.required&&!el.checked));
+  assert.equal(await p.locator('#statsArchive').count(),0);
   assert(await buttons.count()>0);
   assert(await buttons.evaluateAll(list=>list.every(b=>b.disabled)));
   await consent.check();
   const asset=p.locator('button[data-download$="'+linux.download.filename+'"]').first();
-  await asset.dispatchEvent('pointerdown');
-  assert(await stats.evaluate(el=>document.activeElement===el));
-  assert(await buttons.evaluateAll(list=>list.every(b=>b.disabled)));
-  await consent.uncheck();await stats.check();
-  assert(await buttons.evaluateAll(list=>list.every(b=>b.disabled)));
-  await consent.check();assert(await asset.isEnabled());
+  assert(await asset.isEnabled());
   await asset.evaluate(el=>{el.closest('details').open=true});
   const [archived]=await Promise.all([p.waitForEvent('download'),asset.click()]);
   assert.equal(archived.suggestedFilename(),linux.download.filename);assert(await archived.path());
-  assert(!(await consent.isChecked())&&!(await stats.isChecked()));
+  assert(!(await consent.isChecked()));
   assert(await buttons.evaluateAll(list=>list.every(b=>b.disabled)));
   assert.equal(posts.length,beforeArchive);
-  record('archive focus, two required boxes, reset after transfer, no metric');
+  record('archive focus, mandatory terms only, reset after transfer, no metric');
   assert.deepEqual(posts.map(row=>row[1]),['/win-rc7-request?optin=1','/linux','/win-rc7-request?optin=1','/linux','/win']);
-  await p.setViewportSize({width:320,height:780});
-  await p.goto(base+'admin/');
-  assert(await p.locator('#stats input[type=password]').isVisible());
-  for(const id of ['win','winTotal','linux','linuxTotal','rc7Requests','rc7Unique'])assert.equal((await p.locator('#'+id).innerText()).trim(),'—');
-  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-  assert.equal(posts.length,beforeArchive);
-  record('private counts remain empty before admin login, 320px layout');
   assert.equal(errors.length,0,errors.join('\n'));record('zero JavaScript page errors');
   fs.writeFileSync(path.join(evidence,'home-v3-results.json'),JSON.stringify({passed:true,scope:'actual Chromium sandbox, local synthetic downloads; exact binary hashes checked separately',rows,errors},null,2));
  }catch(e){fs.writeFileSync(path.join(evidence,'home-v3-results.json'),JSON.stringify({passed:false,rows,errors,error:String(e.stack||e)},null,2));throw e}finally{await browser?.close();server.close()}

@@ -1,0 +1,44 @@
+name: Verify voluntary download statistics
+on:
+  push:
+    branches: [astra-voluntary-consent-qa-rebase]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    env:
+      ASTRA_EVIDENCE: ${{ github.workspace }}/website-evidence
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          sparse-checkout: |
+            astra-os
+      - name: Static checks and unchanged admin
+        run: |
+          set -euo pipefail
+          mkdir -p "$ASTRA_EVIDENCE"
+          python3 astra-os/qa/check_site_links.py | tee "$ASTRA_EVIDENCE/site-static.txt"
+          node --check astra-os/legal.js
+          node --check astra-os/archive/archive.js
+          node --check astra-os/metrics.js
+          git diff --exit-code HEAD^ HEAD -- astra-os/admin astra-os/metrics.js astra-os/data/releases.json
+      - name: Native Chromium with isolated mock downloads, NO production telemetry
+        run: |
+          set -euo pipefail
+          timeout 180 npm install --prefix "$RUNNER_TEMP/astra-playwright" playwright@1.58.2 --fetch-retries=1 --fetch-timeout=90000
+          export NODE_PATH="$RUNNER_TEMP/astra-playwright/node_modules"
+          timeout 300 "$RUNNER_TEMP/astra-playwright/node_modules/.bin/playwright" install --with-deps chromium
+          export ASTRA_TEST_CHROMIUM=$(node -p "require('playwright').chromium.executablePath()")
+          timeout 300 node astra-os/qa/test_home_v3.cjs
+          timeout 300 node astra-os/qa/test_website_v2.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: astra-voluntary-consent-qa-evidence
+          path: website-evidence/
+          if-no-files-found: warn
+          retention-days: 10

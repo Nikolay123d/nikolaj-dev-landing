@@ -14,7 +14,7 @@ Source: exact previous `astra-os/index.html` on `Nikolay123d/nikolaj-dev-landing
 | `download` | release cards + source FAQ + old archive | Current Windows beta EXE, Linux RC8 DEB, RC8 full source ZIP, release links, hashes, prior RC3/4/5/6 and beta artifacts; preserve optional chess archive with gated download in legacy. Do not remove any existing files. |
 | `help` | installation FAQs, current release UI, archive instructions | Windows unsigned EXE/WebView2/update procedure; Linux apt command, Universe/Secret Service and model steps |
 | `guide` | voice, overlay and browser FAQs; old quick-start in archive | Wake phrase, explicit mic consent, off/stop, patrol, full-access instructions only as earlier Windows beta documentation; chess only for confirmed bot/no opponent automation; physical mic, Wayland and Windows limitations clear |
-| `faq` | `data/faq.json` 18 items | Data handling, Windows update, install Ubuntu, memory, network requirements, hardware, required license acceptance and download statistics consent, GPC/DNT suppress telemetry, free/API costs, QA, desktop overlay; added browser/handoff/limitations/source/3D credit |
+| `faq` | `data/faq.json` 18 items | Data handling, Windows update, install Ubuntu, memory, network requirements, hardware, required license acceptance and optional download statistics consent, GPC/DNT suppress telemetry, free/API costs, QA, desktop overlay; added browser/handoff/limitations/source/3D credit |
 | Footer, dialog | Current footer + existing legal pages/download dialog + old archive | Author, Cat-Eared Maid Gunner / Ben Vidal / CC BY 4.0, Three.js attribution, OFL font, terms/data cookies, optional stats choice; do not link administrative routes publicly |
 
 ## Provenance and verification

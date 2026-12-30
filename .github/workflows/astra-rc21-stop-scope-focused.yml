@@ -1,0 +1,104 @@
+name: Astra RC21 focused stop scope transition acceptance
+on:
+  push:
+    branches: [astra-rc21-stop-scope-focused]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: astra-os/qa/rc21-integrated.patch.b64
+          sparse-checkout-cone-mode: false
+      - name: Verify published RC20 base and exact RC21 integration patch
+        run: |
+          set -euo pipefail
+          mkdir -p rc21-build
+          curl -fL --retry 3 --connect-timeout 30 --max-time 300 'https://github.com/Nikolay123d/astra-os/releases/download/v1.1.0-linux-rc20/AstraOS-Dot-Linux-1.1.0-rc20.zip' -o /tmp/rc20-base.zip
+          echo 'ac7a08a9f4faf274fc993e180f139065215ae7d82650a4e810b21744c2863e7c  /tmp/rc20-base.zip' | sha256sum -c
+          base64 -d astra-os/qa/rc21-integrated.patch.b64 | gzip -d > /tmp/rc21-integrated.patch
+          echo '1e9211cca8df0883bdf16dffe26f1924acba4d5d15f7f4b43d3206c69e590a8e  /tmp/rc21-integrated.patch' | sha256sum -c
+          unzip -q /tmp/rc20-base.zip
+          cd Astra-Dot
+          patch --batch --forward --fuzz=0 -p1 < /tmp/rc21-integrated.patch
+          python3 build.py
+          cp dist/* "$GITHUB_WORKSPACE/rc21-build/"
+          rm -rf dist
+          find . -type d -name __pycache__ -prune -exec rm -rf {} +
+          cd ..
+          zip -qr rc21-build/AstraOS-Dot-Linux-1.1.0-rc21.zip Astra-Dot
+          cd rc21-build
+          sha256sum AstraOS-Dot-Linux-1.1.0-rc21.zip > AstraOS-Dot-Linux-1.1.0-rc21.zip.sha256
+          sha256sum -c *.sha256
+          dpkg-deb -f astra-os_1.1.0~rc21_amd64.deb Version | grep -Fx '1.1.0~rc21'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: astra-rc21-exact-build
+          path: rc21-build/
+          if-no-files-found: error
+          retention-days: 10
+  stop-focused:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      XDG_DATA_HOME: ${{ github.workspace }}/profile-focused
+      ASTRA_EVIDENCE: ${{ github.workspace }}/evidence-focused
+      ASTRA_APP_ROOT: /usr/lib/astra-os
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: astra-rc21-exact-build
+          path: /tmp/rc21-input
+      - name: Verify install same-run new scope package
+        timeout-minutes: 20
+        run: |
+          set -euo pipefail
+          mkdir -p "$ASTRA_EVIDENCE"
+          cd /tmp/rc21-input
+          sha256sum -c *.sha256
+          cp *.sha256 "$ASTRA_EVIDENCE/"
+          cd "$GITHUB_WORKSPACE"
+          unzip -q /tmp/rc21-input/AstraOS-Dot-Linux-1.1.0-rc21.zip
+          sudo sed -i "s|http://azure.archive.ubuntu.com/ubuntu|https://archive.ubuntu.com/ubuntu|g; s|https://azure.archive.ubuntu.com/ubuntu|https://archive.ubuntu.com/ubuntu|g" /etc/apt/sources.list.d/ubuntu.sources
+          sudo timeout 240 apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 update
+          sudo timeout 900 apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 -y install /tmp/rc21-input/astra-os_1.1.0~rc21_amd64.deb pulseaudio rhvoice rhvoice-russian sox dbus-x11
+          dpkg-query -W astra-os rhvoice rhvoice-russian pulseaudio sox | tee "$ASTRA_EVIDENCE/installed-package.txt"
+          cd Astra-Dot
+          /usr/bin/python3 -B test_voice_safety_rc21.py 2>&1 | tee "$ASTRA_EVIDENCE/voice-safety-unit.log"
+          /usr/bin/python3 -B test_aurora_core.py 2>&1 | tee "$ASTRA_EVIDENCE/aurora-core-unit.log"
+          /usr/bin/python3 -B test_speech_capture.py 2>&1 | tee "$ASTRA_EVIDENCE/speech-capture-unit.log"
+      - name: Actual strict STOP15, native echo6 and existing speech regression42
+        timeout-minutes: 12
+        run: |
+          set -euo pipefail
+          export XDG_RUNTIME_DIR="$(mktemp -d)"
+          export VOICE_REPORT="$ASTRA_EVIDENCE/voice-rc14.json"
+          dbus-run-session -- bash -euo pipefail <<'QA'
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=astra_test
+          pactl set-default-source astra_test.monitor
+          set +e
+          timeout 180 /usr/bin/python3 -Bu Astra-Dot/test_voice_stop_aurora.py </dev/null
+          stop_rc=$?
+          timeout 180 /usr/bin/python3 -Bu Astra-Dot/test_voice_echo_rc21.py </dev/null
+          echo_rc=$?
+          timeout 320 /usr/bin/python3 -Bu Astra-Dot/test_voice_candidate.py </dev/null
+          speech_rc=$?
+          printf 'stop=%s\necho=%s\nspeech=%s\n' "$stop_rc" "$echo_rc" "$speech_rc" | tee "$ASTRA_EVIDENCE/status.txt"
+          test "$stop_rc" = 0 && test "$echo_rc" = 0 && test "$speech_rc" = 0 || exit 1
+          /usr/bin/python3 -c 'import json,os; r=json.load(open(os.environ["VOICE_REPORT"])); assert (r["passed"],r["total"],r["wake_passed"])==(42,42,3),r'
+          QA
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: astra-rc21-stop-focused-evidence
+          path: evidence-focused/
+          if-no-files-found: warn
+          retention-days: 10

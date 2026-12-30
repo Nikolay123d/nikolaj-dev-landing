@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 3
           sparse-checkout: |
             astra-os
       - name: Static links and preserve release artifacts
@@ -22,7 +22,7 @@ jobs:
           set -euo pipefail
           mkdir -p "$ASTRA_EVIDENCE"
           python3 astra-os/qa/check_site_links.py | tee "$ASTRA_EVIDENCE/site-static.txt"
-          git diff --exit-code HEAD^ HEAD -- astra-os/archive astra-os/data/releases.json astra-os/data/gallery.json astra-os/data/benchmarks.json astra-os/downloads
+          git diff --exit-code 016123d4c54576a62f4344752ae3e2e432f7ccb3 HEAD -- astra-os/archive astra-os/data/releases.json astra-os/data/gallery.json astra-os/data/benchmarks.json astra-os/downloads
           node --check astra-os/legal.js
           node --check astra-os/metrics.js
           cmp astra-os/terms.html astra-os/legal.html

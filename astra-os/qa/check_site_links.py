@@ -117,13 +117,13 @@ for x in json.loads((root/'data/gallery.json').read_text())['items']:
 assert seen==set(rc8shots)
 assert 'оба разрешения' in rc8['notes'][0] and 'Продолжить без них пока нельзя' in rc8['notes'][0]
 print('PASS exact RC8 metadata and four actual official screenshot SHA, required first-run permissions disclosed')
-# Current Windows release is RC12.2; RC8 remains an unchanged rollback.
+# Current Windows release is RC12.3; RC8 remains an unchanged rollback.
 rc12=release_rows['windows-rc12-111']
-assert rc12['featured'] and not rc12['current'] and rc12['status']=='experimental' and rc12['version']=='1.1.1 RC12.2'
-assert rc12['download']['sha256']=='4c3240ab3390f6579b1811d8e06b5662f1f91dc5a10c18a64b1ceb9b297ae5a7' and rc12['download']['size_bytes']==370804979
-assert rc12['source']['sha256']=='004d3b31f7afebc05d02375d77f379cac9a71add2e85ad0dc3b126314d315b6e' and rc12['source']['size_bytes']==23616797
+assert rc12['featured'] and not rc12['current'] and rc12['status']=='experimental' and rc12['version']=='1.1.1 RC12.3'
+assert rc12['download']['sha256']=='f8eadb51b70f4c6f11e762cf5856fc08364c84ac309cbf5bfd09592a98b7e822' and rc12['download']['size_bytes']==370815757
+assert rc12['source']['sha256']=='5ea94b12f6e836dc491e0becf4ec856425c66c74f1f6282856b98c1f99c8da14' and rc12['source']['size_bytes']==23670670
 assert [x['id'] for x in release_rows.values() if x.get('featured') and x['platform']=='Windows']==['windows-rc12-111']
-print('PASS RC12.2 exact site metadata and exclusive featured Windows candidate')
+print('PASS RC12.3 exact site metadata and exclusive featured Windows candidate')
 assert release_rows['linux-rc20']['current'] and release_rows['linux-rc20']['download']['sha256']=='f0e65846512ab70cb577b56cd13472ce4a60e8a004374ec1ea0498712cfbab09'
 rc20shots=[x for x in json.loads((root/'data/gallery.json').read_text())['items'] if x.get('id','').startswith('rc20-')]
 assert len(rc20shots)==6

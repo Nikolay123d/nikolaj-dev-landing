@@ -24,26 +24,26 @@ function activateDownload(a,os,url){if(!local(url))return;a.removeAttribute("hre
 function appendCandidate(card,d){
  const release=arr(d.releases).find(x=>x.id==="windows-rc12-111"&&x.current===false&&x.status==="experimental");
  const dl=release?.download;
- if(dl?.url!=="https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc12.2/AstraOS-1.1.1-rc12.2-Windows-x64.exe"||
-    dl.size_bytes!==370804979||dl.sha256!=="4c3240ab3390f6579b1811d8e06b5662f1f91dc5a10c18a64b1ceb9b297ae5a7")return;
- const build="1.1.1 RC12.2",heading=el("div","win-rc-heading");
+ if(dl?.url!=="https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc12.3/AstraOS-1.1.1-rc12.3-Windows-x64.exe"||
+    dl.size_bytes!==370815757||dl.sha256!=="f8eadb51b70f4c6f11e762cf5856fc08364c84ac309cbf5bfd09592a98b7e822")return;
+ const build="1.1.1 RC12.3",heading=el("div","win-rc-heading");
  const panel=el("section","win-rc");
  panel.id="windows-rc12";
  panel.setAttribute("aria-label","Тестовая версия Windows");
  heading.append(el("strong",null,build),el("span",null,"Тестовая версия"));
  const action=el("a","btn win-rc-button");
- action.append(svg("win"),document.createTextNode("Скачать Windows RC12.2"),el("span","download-arrow","↓"));
+ action.append(svg("win"),document.createTextNode("Скачать Windows RC12.3"),el("span","download-arrow","↓"));
  action.dataset.astraDownload=dl.url;
  action.dataset.os="win";action.dataset.directOnly="true";action.dataset.experimental="true";
  action.setAttribute("role","button");action.setAttribute("tabindex","0");action.setAttribute("aria-haspopup","dialog");
  const size=(dl.size_bytes/1000000).toLocaleString("ru-RU",{maximumFractionDigits:1})+" МБ";
  const info=el("p",null,"Первый вход требует оба доступа (поиск и ПК). Не согласны — RC7. Только некоммерческое тестирование.");
- const notes=el("details","release-notes");notes.append(el("summary",null,"Что нового"),el("p",null,"В RC12.2 можно продолжить сохранённые главы после прерывания и найти фото по теме прямо в чате. Если поиск недоступен, ответ модели помечен как неподтверждённый. У сохранённых источников указана дата. Снимки интерфейса относятся к RC12. Задайте структуру документа и проверьте полноту перед экспортом. Астра проверяет доступность источников до подготовки ответа. Сверьте источники по ссылкам. Для озвучки ответов в чате нажмите «Озвучить». В RC11 Opera и Chrome проверялись на тестовой странице. Для RC12.2 проверка браузеров и физического микрофона не подтверждена. Silero — некоммерческое тестирование."));
+ const notes=el("details","release-notes");notes.append(el("summary",null,"Что нового"),el("p",null,"В RC12.3 можно продолжить сохранённые главы после прерывания и найти фото по теме прямо в чате. Если поиск недоступен, ответ модели помечен как неподтверждённый. У сохранённых источников указана дата. Раздел «Модели» можно открыть во время ответа. Черновик сообщения сохраняется. Астра отличает новый запрос от продолжения документа и проверяет больше источников перед подготовкой ответа. Снимки интерфейса относятся к RC12. Задайте структуру документа и проверьте полноту перед экспортом. Астра проверяет доступность источников до подготовки ответа. Сверьте источники по ссылкам. Для озвучки ответов в чате нажмите «Озвучить». В RC11 Opera и Chrome проверялись на тестовой странице. Для RC12.3 проверка браузеров и физического микрофона не подтверждена. Silero — некоммерческое тестирование."));
  const row=el("div","release-proof-row"),proof=el("details","fold"),summary=el("summary",null,"SHA-256");
  summary.append(el("span",null,"+"));
  proof.append(summary,el("code",null,dl.sha256));
  const report=el("a",null,"О выпуске ↗");
- report.href="https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.1-windows-rc12.2";
+ report.href="https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.1-windows-rc12.3";
  row.append(proof,report);
  // Promote the verified candidate only. Keep the existing beta button, consent
  // and its aggregate-counted download intact in a separate rollback section.
@@ -79,8 +79,8 @@ function appendCandidate(card,d){
   report.replaceWith(notes);notes.append(report);
   card.append(action,info,row,prior,rollback);
   Object.assign(hero.dataset,action.dataset);
-  hero.replaceChildren(svg("win"),document.createTextNode("Windows RC12.2"),el("span","download-arrow","↓"));
-  hero.setAttribute("aria-label","Скачать Windows 1.1.1 RC12.2, тестовая версия");
+  hero.replaceChildren(svg("win"),document.createTextNode("Windows RC12.3"),el("span","download-arrow","↓"));
+  hero.setAttribute("aria-label","Скачать Windows 1.1.1 RC12.3, тестовая версия");
   const label=el("a","hero-win-preview","Тестовая версия Windows · подробнее");
   label.href="#"+card.id;hero.parentElement.after(label);
   return;
@@ -88,7 +88,7 @@ function appendCandidate(card,d){
  report.replaceWith(notes);notes.append(report);
  panel.append(heading,action,info,row);
  card.append(panel);
- const intro=el("a","hero-win-preview","Попробовать Windows 1.1.1 RC12.2 ↓");
+ const intro=el("a","hero-win-preview","Попробовать Windows 1.1.1 RC12.3 ↓");
  intro.href="#windows-rc12";$("#heroWin").parentElement.after(intro);
 }
 function renderReleases(d){const grid=$("#releaseGrid");const active=arr(d.releases).filter(r=>r.current&&["published","beta"].includes(r.status)&&local(r.download?.url));grid.replaceChildren();for(const os of ["win","linux"]){const x=active.find(r=>String(r.platform).toLowerCase().includes(os==="win"?"win":"linux"));if(!x)continue;const dl=x.download,card=el("article","download-card "+os),head=el("div","platform-head"),logo=el("span","os-logo "+os);const art=el("img");art.src="art/"+(os==="win"?"windows-reference":"ubuntu-reference")+".webp";art.alt="";art.width=160;art.height=120;art.loading="lazy";logo.append(art);const info=el("div","platform-info");info.append(el("h3",null,os==="win"?"Windows x64":"Ubuntu 24.04"),el("small",null,(os==="win"?"EXE":"DEB")+" · "+(dl.size_bytes/1000000).toFixed(1)+" МБ"));const ver=el("span","status-badge "+(x.status==="beta"?"beta":""),x.version.replace("β","Beta"));info.append(ver,el("p","warning",os==="win"?"Установщик без цифровой подписи":"Экспериментальная сборка"));head.append(logo,info);const a=el("a","btn primary");a.append(svg(os==="win"?"win":"ubuntu"),document.createTextNode(os==="win"?"Скачать для Windows":"Скачать для Linux"),el("span","download-arrow","↓"));activateDownload(a,os,dl.url);card.append(head,a);const proof=el("details","fold");const title=el("summary",null,"SHA-256");title.append(el("span",null,"+"));proof.append(title,el("code",null,dl.sha256));if(local(dl.sha256_url)){const l=el("a",null,"Скачать контрольную сумму ↗");l.href=dl.sha256_url;proof.append(l)}const proofRow=el("div","release-proof-row");proofRow.append(proof);try{const u=new URL(dl.github_url);const parts=u.pathname.split("/");if(u.hostname==="github.com"&&parts[1]==="Nikolay123d"&&parts[2]==="astra-os"&&parts[3]==="releases"&&parts[4]==="download"&&parts[5]){const gh=el("a",null,"GitHub ↗");gh.href="https://github.com/Nikolay123d/astra-os/releases/tag/"+encodeURIComponent(parts[5]);proofRow.append(gh)}}catch{}card.append(proofRow);activateDownload(os==="win"?$("#heroWin"):$("#heroLinux"),os,dl.url);if(os==="win")appendCandidate(card,d);grid.append(card)}

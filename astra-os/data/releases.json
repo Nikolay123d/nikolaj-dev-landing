@@ -16,39 +16,40 @@
       "arch": "x64",
       "os": "Windows 11 x64",
       "id": "windows-rc12-111",
-      "version": "1.1.1 RC12.2",
-      "status_label": "RC12.2 · ТЕСТОВЫЙ ВЫПУСК",
-      "published_at": "2026-12-31T13:31:53Z",
+      "version": "1.1.1 RC12.3",
+      "status_label": "RC12.3 · ТЕСТОВЫЙ ВЫПУСК",
+      "published_at": "2026-12-31T14:25:51Z",
       "featured": true,
       "download": {
-        "filename": "AstraOS-1.1.1-rc12.2-Windows-x64.exe",
-        "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc12.2/AstraOS-1.1.1-rc12.2-Windows-x64.exe",
-        "github_url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc12.2/AstraOS-1.1.1-rc12.2-Windows-x64.exe",
-        "sha256": "4c3240ab3390f6579b1811d8e06b5662f1f91dc5a10c18a64b1ceb9b297ae5a7",
-        "sha256_url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc12.2/SHA256SUMS.txt",
-        "size_bytes": 370804979
+        "filename": "AstraOS-1.1.1-rc12.3-Windows-x64.exe",
+        "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc12.3/AstraOS-1.1.1-rc12.3-Windows-x64.exe",
+        "github_url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc12.3/AstraOS-1.1.1-rc12.3-Windows-x64.exe",
+        "sha256": "f8eadb51b70f4c6f11e762cf5856fc08364c84ac309cbf5bfd09592a98b7e822",
+        "sha256_url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc12.3/SHA256SUMS.txt",
+        "size_bytes": 370815757
       },
       "source": {
-        "filename": "AstraOS-1.1.1-rc12.2-Windows-Source.zip",
-        "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc12.2/AstraOS-1.1.1-rc12.2-Windows-Source.zip",
-        "github_url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc12.2/AstraOS-1.1.1-rc12.2-Windows-Source.zip",
-        "sha256": "004d3b31f7afebc05d02375d77f379cac9a71add2e85ad0dc3b126314d315b6e",
-        "sha256_url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc12.2/SHA256SUMS.txt",
-        "size_bytes": 23616797
+        "filename": "AstraOS-1.1.1-rc12.3-Windows-Source.zip",
+        "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc12.3/AstraOS-1.1.1-rc12.3-Windows-Source.zip",
+        "github_url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc12.3/AstraOS-1.1.1-rc12.3-Windows-Source.zip",
+        "sha256": "5ea94b12f6e836dc491e0becf4ec856425c66c74f1f6282856b98c1f99c8da14",
+        "sha256_url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc12.3/SHA256SUMS.txt",
+        "size_bytes": 23670670
       },
       "extras": [
         {
-          "filename": "AstraOS-1.1.1-rc12.2-Windows-Evidence.zip",
-          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc12.2/AstraOS-1.1.1-rc12.2-Windows-Evidence.zip",
-          "github_url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc12.2/AstraOS-1.1.1-rc12.2-Windows-Evidence.zip",
-          "sha256": "f2bc9e637832053e3427de3f393f3923172312a9d51782ed7924bfcb833f4ac4",
-          "sha256_url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc12.2/SHA256SUMS.txt",
-          "size_bytes": 13241113
+          "filename": "AstraOS-1.1.1-rc12.3-Windows-Evidence.zip",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc12.3/AstraOS-1.1.1-rc12.3-Windows-Evidence.zip",
+          "github_url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc12.3/AstraOS-1.1.1-rc12.3-Windows-Evidence.zip",
+          "sha256": "6bc773a9b4ecc6ab1833cdf9df856831624595715a9eccc60407a4fc25f8d9dc",
+          "sha256_url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc12.3/SHA256SUMS.txt",
+          "size_bytes": 16497363
         }
       ],
       "notes": [
-        "До первого входа в Windows RC12.2 нужно принять оба разрешения — поиск в интернете и управление ПК. Астра запоминает выбор. После входа каждое разрешение можно отключить отдельно. Если не хотите давать оба разрешения, выберите RC7 в предыдущих версиях.",
-        "В RC12.2 можно продолжить сохранённые главы после прерывания и найти фото по теме прямо в чате. Снимки интерфейса относятся к RC12.",
+        "До первого входа в Windows RC12.3 нужно принять оба разрешения — поиск в интернете и управление ПК. Астра запоминает выбор. После входа каждое разрешение можно отключить отдельно. Если не хотите давать оба разрешения, выберите RC7 в предыдущих версиях.",
+        "В RC12.3 можно продолжить сохранённые главы после прерывания и найти фото по теме прямо в чате. Снимки интерфейса относятся к RC12.",
+        "Раздел «Модели» можно открыть во время ответа. Черновик сообщения сохраняется. Астра отличает новый запрос от продолжения документа и проверяет больше источников перед подготовкой ответа.",
         "Если поиск недоступен, ответ модели помечен как неподтверждённый. У сохранённых источников указана дата.",
         "Задайте все главы одним запросом. Если работа прервётся, откройте последнее сообщение с сохранённым черновиком в том же чате. Для продолжения нажмите «Следующая глава». Если главы готовы, но файл не создан, используйте «Повторить экспорт», когда кнопка доступна.",
         "Разрешите интернет-поиск и попросите «Покажи 10 фотографий подсолнуха». Нажмите на миниатюру, чтобы открыть источник. Проверьте автора и лицензию перед использованием. Число найденных фото зависит от доступных материалов.",
@@ -56,28 +57,28 @@
         "Укажите в задании обязательные разделы, объём и формат. Перед экспортом сверьте полноту документа с требованиями. Доступны DOCX, Markdown и TXT.",
         "При разрешённом поиске Астра проверяет доступность источников перед подготовкой ответа. Откройте ссылки и сверьте выводы с оригиналами.",
         "Чтобы прослушать ответ в чате, нажмите «Озвучить». Автоматически Астра читает краткую сводку.",
-        "Для некоммерческого тестирования. В RC11 Opera и Chrome проверялись на тестовой странице. Для RC12.2 работа в этих браузерах, физический микрофон и чистая установка на другом ПК отдельно не подтверждены. В установщике нет цифровой подписи. Проверка --verify не подтверждает полную установку."
+        "Для некоммерческого тестирования. В RC11 Opera и Chrome проверялись на тестовой странице. Для RC12.3 работа в этих браузерах, физический микрофон и чистая установка на другом ПК отдельно не подтверждены. В установщике нет цифровой подписи. Проверка --verify не подтверждает полную установку."
       ],
       "evidence": [
         {
-          "label": "Windows RC12.2 · выпуск",
-          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.1-windows-rc12.2"
+          "label": "Windows RC12.3 · выпуск",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/tag/v1.1.1-windows-rc12.3"
         },
         {
-          "label": "Проверки RC12.2",
-          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc12.2/AstraOS-1.1.1-rc12.2-Windows-Evidence.zip"
+          "label": "Проверки RC12.3",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc12.3/AstraOS-1.1.1-rc12.3-Windows-Evidence.zip"
         },
         {
-          "label": "Контрольные суммы RC12.2",
-          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc12.2/SHA256SUMS.txt"
+          "label": "Контрольные суммы RC12.3",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc12.3/SHA256SUMS.txt"
         },
         {
-          "label": "RC12.2 · проверки и ограничения",
-          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc12.2/TESTS.md"
+          "label": "RC12.3 · проверки и ограничения",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc12.3/TESTS.md"
         },
         {
-          "label": "RC12.2 · изменения",
-          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc12.2/CHANGELOG.md"
+          "label": "RC12.3 · изменения",
+          "url": "https://github.com/Nikolay123d/astra-os/releases/download/v1.1.1-windows-rc12.3/CHANGELOG.md"
         }
       ]
     },

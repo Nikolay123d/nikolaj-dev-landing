@@ -155,3 +155,17 @@
 /* Keep RC details in the existing compact proof row; no disclosure is removed. */
 .download-card .release-proof-row .release-notes{flex:0 1 auto;min-width:0;color:#d4e5f4}.download-card .release-proof-row .release-notes summary{cursor:pointer;color:#bdcbff;text-decoration:underline;padding:7px 4px;font-size:13px}.download-card .release-proof-row .release-notes[open]{flex:1 1 100%;text-align:left}.release-notes p{font-size:13px;line-height:1.45;margin:5px 0}.release-notes>a{display:inline-block;margin:4px 0;color:#b8c5ff}
 @media(max-width:430px){.download-card .release-proof-row .release-notes summary{padding:5px 4px}}
+
+/* Full width for both expanded panels, even with notes and checksum open together. */
+#windows-rc12 > .release-proof-row { flex-wrap: wrap; }
+#windows-rc12 > .release-proof-row > details[open] {
+  flex: 1 1 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+#windows-rc12 > .release-proof-row code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
